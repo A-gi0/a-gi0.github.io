@@ -1,0 +1,56 @@
+{
+  "title": "What is an AI actually doing?",
+  "fps": 30, "voice": "Cillian (Higgsfield preset)", "lead": 0.5, "tail": 2.6,
+  "scenes": [
+    {"id": "hook", "gap": 0.45, "old": 0, "say": "You've probably talked to an AI. But what is it actually doing?"},
+    {"id": "promise", "gap": 0.7, "say": "Give me ten minutes. You'll know what's inside it, who makes it, and how to get real work out of it."},
+    {"id": "chat", "gap": 0.35, "old": 1, "say": "It starts with a language model. You ask, it answers. You ask again, it answers again."},
+    {"id": "guess", "gap": 1.0, "old": 2, "say": "Underneath, it's doing one simple thing: guessing the next word. Then the next. Then the next. It learned from so much text that its guesses usually make sense. Usually. Not always."},
+
+    {"id": "makers", "gap": 0.6, "say": "So who makes these things? This is where people get lost, because everything has three names. The company. The model, which is the brain. And the app you actually type into."},
+    {"id": "openai", "gap": 0.6, "say": "Take OpenAI. That's the company. Its model is called GPT. The app is ChatGPT. And its coding agent, the one that builds things, is Codex."},
+    {"id": "anthropic", "gap": 0.6, "say": "Anthropic makes Claude. The app is Claude. The models are also Claude, with names like Haiku, Sonnet and Opus. And the coding agent is Claude Code. You may spot a theme."},
+    {"id": "google", "gap": 0.7, "say": "Google makes Gemini. That's the app, and the model. Its coding agent is Antigravity. There was another one, called Jules. It was due to shut down the very day this script was written."},
+    {"id": "others", "gap": 0.6, "say": "Those three get most of the traffic, but they're not alone. Elon Musk has Grok. Meta has Meta AI. Microsoft has Copilot, which borrows brains from the others. Mistral is the French one. And from China, DeepSeek and Qwen.", "tts": "Those three get most of the traffic, but they're not alone. Elon Musk has Grok. Meta has Meta A.I. Microsoft has Copilot, which borrows brains from the others. Mistral is the French one. And from China, DeepSeek and Kwen."},
+    {"id": "tuesday", "gap": 1.1, "say": "I'd write these names down in pencil. They change constantly. If one of them is wrong by the time you watch this, that's not a mistake. That's just Tuesday."},
+
+    {"id": "kinds", "gap": 0.5, "say": "Now, not every AI works with words."},
+    {"id": "image", "gap": 0.6, "say": "Ask an image model for a lighthouse made of bread. Many of them begin with pure noise, and clear it away, step by step, until there's a picture. ChatGPT has one built in. Google's is called Nano Banana. Serious company. Serious people."},
+    {"id": "video", "gap": 0.9, "say": "Video models add time. Seedance and Kling are two of the big ones. In fact, every paper scene in this film came out of one. No paper was harmed."},
+    {"id": "chess", "gap": 0.6, "say": "And some can't talk or draw at all. In 2017, a program called AlphaZero was given the rules of chess, and nothing else. It played itself, millions of times. Within hours, it had overtaken the best chess program in the world."},
+    {"id": "fold", "gap": 0.6, "say": "Its cousin, AlphaFold, predicts the shape of proteins. That one helped win a Nobel Prize. It still can't write you an email."},
+    {"id": "trick", "gap": 1.0, "say": "Different brains, different jobs, same trick: practise an absurd amount, then make a very good guess."},
+
+    {"id": "back", "gap": 1.0, "say": "Back to the one that talks. Because it can do rather more than talk."},
+    {"id": "agent", "gap": 0.9, "old": 4, "say": "Now give that same model a folder to work in. It can open files, write code, run it, and fix its own mistakes. That's a coding agent, like Codex or Claude Code. You don't just get an answer. You get something finished: a website, an app, a game."},
+    {"id": "loop", "gap": 0.7, "say": "The difference is a loop. A chat answers once, and waits. An agent looks, acts, checks what happened, and goes round again, until the job is done."},
+    {"id": "receipts", "gap": 1.0, "say": "And it isn't only for code. Say you have four hundred receipts, in a folder called misc. A chat will tell you how to sort them. An agent will sort them, add them up, and mention that you bought the same printer twice."},
+
+    {"id": "assistant", "gap": 1.0, "say": "Then there's the assistant. ChatGPT has Dots. Claude has Duet. It isn't a new kind of brain. It's a bridge. It sits above your chats, remembers what's going on, and passes the work to the right agent, while you get on with your day."},
+
+    {"id": "why", "gap": 0.6, "say": "So why is AI brilliant for some people, and useless for others? Mostly, because it knows nothing about them. Left alone, every new chat begins as a very clever stranger."},
+    {"id": "context", "gap": 0.6, "say": "Start with context: everything it can see right now. Think of it as a desk. Put the right papers on it, and the work is good. Pile on everything you own, and it starts losing things. So would you."},
+    {"id": "memory", "gap": 0.6, "say": "Memory is the notebook: small facts it keeps between chats, so you don't have to introduce yourself every morning."},
+    {"id": "rules", "gap": 0.6, "say": "Then, house rules. A plain text file that lives in your folder, and gets read first, every time. It's usually called AGENTS.md. Claude Code has its own, CLAUDE.md. For Nora's bakery, it might say: prices in kroner, keep it friendly, and never, ever, write the word artisanal.", "tts": "Then, house rules. A plain text file that lives in your folder, and gets read first, every time. It's usually called Agents dot M D. Claude Code has its own, Claude dot M D. For Nora's bakery, it might say: prices in kroner, keep it friendly, and never, ever, write the word artisanal."},
+    {"id": "skill", "gap": 0.6, "say": "And a skill is a recipe. One file, SKILL.md, that explains how you do one particular job. It stays in the box until that job comes up.", "tts": "And a skill is a recipe. One file, Skill dot M D, that explains how you do one particular job. It stays in the box until that job comes up."},
+    {"id": "menu", "gap": 1.0, "say": "Watch the difference. Same model, same request: write this week's menu. Without any of that, you get this. With it, you get this. The first could be anybody's. The second could go on the wall."},
+
+    {"id": "hands", "gap": 0.6, "say": "Next, it needs hands. On its own, a model can only write. To check a calendar, or send an email, it needs a way in."},
+    {"id": "api", "gap": 0.5, "say": "Most online services have a door for software. That door is called an API. The trouble is, every door has a different lock.", "tts": "Most online services have a door for software. That door is called an A.P.I. The trouble is, every door has a different lock."},
+    {"id": "mcp", "gap": 0.6, "say": "So in 2024, Anthropic proposed a standard one, called MCP. Think of USB-C: one shape of plug, and any AI can use it. The big names have all signed up, which almost never happens.", "tts": "So in 2024, Anthropic proposed a standard one, called M.C.P. Think of U.S.B. C: one shape of plug, and any A.I. can use it. The big names have all signed up, which almost never happens."},
+    {"id": "connect", "gap": 1.0, "say": "In practice, you rarely see any of this. You open the settings, pick a service, sign in, done. This film was made by an agent connected to a service called Higgsfield. After that, a lighthouse made of bread was one sentence. And a plugin is simply a few of these in one box, often with the recipes to match."},
+
+    {"id": "where", "gap": 0.6, "say": "So where does the work happen? On your own computer, the agent can use your files, but it stops when you close the lid. In the cloud, it borrows a computer, and carries on while you sleep."},
+    {"id": "git", "gap": 1.0, "say": "Either way, you want a way back. That's Git: a save button that remembers every save. Something breaks on Thursday? Go back to Wednesday. And GitHub is where those saves live online, so you, your colleagues and your agents can all reach them."},
+
+    {"id": "team", "gap": 0.6, "say": "Big job? One agent can call in others. They're called subagents. Each takes one piece, works at its own clean desk, and reports back."},
+    {"id": "schedule", "gap": 0.6, "say": "It can also run on a schedule. Every Monday at seven, the sales figures are ready. Which is more than can be said for most of us."},
+    {"id": "charge", "gap": 1.0, "say": "So who's in charge? You are. You decide what it may read, what it has to ask about, and what it must never touch. Start strict, and loosen up as it earns it. And check anything that matters, because it can be wrong with tremendous confidence."},
+
+    {"id": "cost", "gap": 0.9, "say": "Then, the bill. AI is measured in tokens, which are bits of words. A thousand of them is about seven hundred and fifty words, and reading counts as well as writing. So that messy desk? You're paying for it. Most people just pay a subscription: around twenty dollars a month for the main plans."},
+    {"id": "made", "gap": 1.1, "say": "Take this film. It began as a message typed on a phone. An agent in the cloud checked the facts, wrote the script, and drew every moving thing in code. The paper scenes, the music, and this voice came from Higgsfield. Yes. This voice. Hello."},
+
+    {"id": "map", "gap": 0.9, "say": "So, the whole map. A model, guessing the next word. Give it a folder, and it's an agent. Give it your rules, and it's yours. Give it tools, and it has hands. Put an assistant on top, and it comes to you."},
+    {"id": "end", "gap": 0.2, "say": "The hard part was never the technology. It's knowing what to ask for. So start small. Pick one folder, and one boring job you never want to do again. Your turn."}
+  ]
+}

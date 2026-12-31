@@ -1,0 +1,10 @@
+words.json
+narration.wav
+vo/
+clips/
+frames/
+music/
+out/
+img/
+events.json
+node_modules/
