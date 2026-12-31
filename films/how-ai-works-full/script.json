@@ -39,7 +39,7 @@
    "id": "pick",
    "take": "pick",
    "say": "A quick question in the chat? A small one will do. A big job for the agent? Send the big one. And the best of them all? That depends on the month.",
-   "gap": 0.9
+   "gap": 1.5
   },
   {
    "id": "jobs",
@@ -52,7 +52,7 @@
    "id": "special",
    "take": "special",
    "say": "AlphaZero plays chess. It taught itself, and within hours, it had overtaken a champion program. AlphaFold predicts the shape of proteins, and helped win a Nobel Prize. Neither of them can write you an email.",
-   "gap": 0.35,
+   "gap": 0.8,
    "pause": 0.22
   },
   {
@@ -66,7 +66,7 @@
    "id": "inside",
    "take": "inside",
    "say": "And some of them live in the same house as your chat. Ask ChatGPT for a picture, and it just walks next door.",
-   "gap": 0.6
+   "gap": 1.5
   },
   {
    "id": "lost",
@@ -148,43 +148,52 @@
    "take": "why"
   },
   {
-   "id": "context",
-   "gap": 0.6,
-   "say": "Start with context: everything it can see right now. Think of it as a desk. Put the right papers on it, and the work is good. Pile on everything you own, and it starts losing things. So would you.",
-   "take": "context"
+   "id": "learns",
+   "take": "learns",
+   "say": "The good news is, it learns as you go. Just by chatting. It notices that you run a bakery, and that you like short answers, and it keeps that in a little notebook, called memory. You can open it, and cross out anything that's wrong.",
+   "gap": 0.6
   },
   {
-   "id": "memory",
-   "gap": 0.6,
-   "say": "Memory is the notebook: small facts it keeps between chats, so you don't have to introduce yourself every morning.",
-   "take": "memory"
+   "id": "direct",
+   "take": "direct",
+   "say": "Or, don't wait for it to notice. Just tell it. There's a box in the settings for exactly this. ChatGPT calls it custom instructions. Whatever you write there comes along to every chat.",
+   "gap": 0.5
   },
   {
-   "id": "rules",
-   "gap": 0.6,
-   "say": "Then, house rules. A plain text file that lives in your folder, and gets read first, every time. It's usually called AGENTS.md. Claude Code has its own, CLAUDE.md. For Nora's bakery, it might say: prices in kroner, keep it friendly, and never, ever, write the word artisanal.",
-   "tts": "Then, house rules. A plain text file that lives in your folder, and gets read first, every time. It's usually called Agents dot M D. Claude Code has its own, Claude dot M D. For Nora's bakery, it might say: prices in kroner, keep it friendly, and never, ever, write the word artisanal.",
-   "take": "rules"
+   "id": "worry",
+   "take": "worry",
+   "say": "This is also the place for your nerves. Afraid it'll send emails behind your back, or go shopping with your card? Write it down. Never send an email before I've approved it. Never spend money without asking me first.",
+   "gap": 0.7
   },
   {
-   "id": "notepad",
-   "gap": 0.6,
-   "say": "And if MD sounds technical, it isn't. It's a notepad. Plain text, with your instructions in it.",
-   "take": "notepad",
-   "tts": "And if M.D. sounds technical, it isn't. It's a notepad. Plain text, with your instructions in it."
+   "id": "barrier",
+   "take": "barrier",
+   "say": "And does it listen? Nearly always. But a rule is a road sign. For the big things, you want a barrier. So when you connect your email, set the permission to: always ask. Now it has to stop, and wait for you.",
+   "gap": 1.9
   },
   {
-   "id": "places",
-   "gap": 0.6,
-   "say": "There are two places to put them. In the app's settings, your instructions follow you into every chat. In a file on your computer, they stay in one folder, for one project.",
-   "take": "places"
+   "id": "under",
+   "take": "under",
+   "say": "So what's really going on underneath? Nothing mysterious. It's text. Before the AI answers you, it reads your notes. And if you work in a folder on your own computer, you can open them yourself. It's a file, usually called AGENTS.md. Claude Code has its own, CLAUDE.md. Sounds technical. It's a notepad. For Nora's bakery, it might say: prices in kroner, keep it friendly, and never, ever, write the word artisanal.",
+   "gap": 0.8
+  },
+  {
+   "id": "desk",
+   "take": "desk",
+   "say": "Just don't overdo it. Everything the AI can see at once is called the context. Think of it as a desk. Put the right papers on it, and the work is good. Pile on everything you own, and it starts losing things. So would you.",
+   "gap": 0.6
   },
   {
    "id": "skill",
-   "gap": 0.6,
-   "say": "And a skill is a recipe. One file, SKILL.md, that explains how you do one particular job. It stays in the box until that job comes up.",
-   "tts": "And a skill is a recipe. One file, Skill dot M D, that explains how you do one particular job. It stays in the box until that job comes up.",
-   "take": "skill"
+   "take": "skill2",
+   "say": "That's why there are skills. A skill is a recipe. One file, SKILL.md, that explains how you do one particular job. It stays in the box, off the desk, until that job comes up.",
+   "gap": 0.6
+  },
+  {
+   "id": "four",
+   "take": "four",
+   "say": "If that sounds like a lot of files, it's really just one idea: notes, that it reads before it answers. Memory is what it picks up by itself. The settings are for every chat. The file is for one project. And a skill is for one job.",
+   "gap": 0.7
   },
   {
    "id": "write",
