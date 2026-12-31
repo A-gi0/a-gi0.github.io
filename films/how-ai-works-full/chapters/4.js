@@ -87,7 +87,7 @@ chapters.push(()=>{
 
   /* ── the assistant: a bridge ──────────── */
   const B=(w,n)=>W('assistant',w,n), wy=S('why'), tD=B('chatgpt'), br=B('bridge'), nb=B('isnt');
-  enter('sun','assistant',sy-.8,[1024,434,51],[1023,392,52],tD-.25,{max:100}); label(sy-.2,'The assistant');
+  enter('sun','assistant',sy-.8,[1024,434,51],[918,318,51],tD-.25,{max:100}); label(sy-.2,'The assistant');
   scene('twins',tD-.35,nb+.4,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
     const d=mk('ChatGPT','Dots',260),c=mk('Claude','Duet',1060),t1=B('dots')-.12,t2=B('claude')-.1,t3=B('duet')-.12,e1=endOf(d[1],38),e2=endOf(c[1],38);go(tD-.2,.5,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');go(t3-.3,.5,e2[0],e2[1]-23,23,190);ev(t3+.15,'pop');
     return t=>{show(d[0],t,tD-.1,nb-.3);show(d[1],t,t1,nb-.3);show(c[0],t,t2,nb-.3);show(c[1],t,t3,nb-.3)}});
