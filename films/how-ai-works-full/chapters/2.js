@@ -20,9 +20,9 @@ chapters.push(()=>{
     lead(C('pictures'),3);ev(no,'wrong');go(re-.3,.5,tb[3].x+TW/2,720,26,80);ev(re,'tick');
     // the banana
     const ban=add('abs',BANANA,`left:${tb[3].x+226}px;top:748px;transform-origin:50% 50%`,s),sr=G('serious');
-    return t=>{const o=P(t,z0-.4,.35,io);show(top,t,say[0]-.12,starts[0]-.3);show(sub,t,say[0]+.25,starts[0]-.3);sub.style.opacity*=.62;
+    return t=>{const o=P(t,z0-.4,.35,io);show(top,t,say[0]-.12,starts[0]-.5);show(sub,t,say[0]+.25,starts[0]-.5);sub.style.opacity*=.62;
       tb.forEach((c,i)=>{pop(c.e,t,say[i+1]-.15,z0-.4);if(i==3){const g=P(t,no-.1,.35,io)-P(t,bk,.4,io);c.e.style.opacity*=1-g;put(ds,g*(1-o));const q=P(t,re-.1,.3)-P(t,bk-.2,.3);rc.style.stroke=q>.5?RED:INK;rc.style.strokeOpacity=q>.5?1:.5;rc.style.strokeWidth=6+5*q*Math.abs(Math.sin((t-re)*4.2));show(nn,t,no-.05,bk);nn.style.opacity*=.62}});
-      desc.forEach((e,i)=>show(e,t,say[i+1]+.05,starts[0]-.3,{dy:16}));
+      desc.forEach((e,i)=>show(e,t,say[i+1]+.05,starts[0]-.5,{dy:16}));
       co.forEach((k,j)=>{show(k.e,t,k.a,k.b);const th=j==1?C('theme'):1e9;k.c.forEach((q,i)=>{if(!q)return;show(q[0],t,q[1],k.b,{dy:26});const u=cl((t-th+.4-i*.16)/.45);if(u>0&&u<1)q[0].style.transform+=` translateY(${-30*Math.sin(u*Math.PI)}px)`})});
       const w=P(t,sr-.15,2.7,io);pop(ban,t,G('banana')+.1,z0-.4,{r:-20+360*w})}});
   /* ── sizes ────────────────────────────── */
