@@ -77,7 +77,7 @@ chapters.push(()=>{
     const aw=add('abs lb','Keep it awake, and the app open',`left:auto;right:96px`,s);
     return t=>{const k=P(t,sl-.35,.7,io)-P(t,bt-.3,.45,io),e=c0-.5,q=nt2-.15;n.style.opacity=.82*k;gl.style.opacity=k*(.85+.15*Math.sin(t*3));show(ck,t,sl-.1,bt-.3);
       show(h1,t,G('cloud')-.12,tw+.1);h1.style.color=k>.5?'#fff':INK;r1.forEach(([x,a])=>{show(x,t,a-.12,bt-.25);x.style.color=k>.5?'#fff':INK});
-      show(h2,t,ow-.12,e);r2.forEach(({e:x,a,f,i})=>{show(x,t,a-.12,q);if(i){const u=P(t,f-.1,.35,back);x.children[0].style.opacity=1-cl(u);x.children[1].style.cssText+=`;opacity:${cl(u*2)};transform:scale(${mix(.4,1,u)})`}});pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,ow+.9,e,{dy:14})}});
+      show(h2,t,ow-.12,e);r2.forEach(({e:x,a,f,i})=>{show(x,t,a-.12,q);if(i){const u=P(t,f-.1,.35,back);x.children[0].style.opacity=1-cl(u);x.children[1].style.opacity=cl(u*2);x.children[1].style.transform=`scale(${mix(.4,1,u)})`}});pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,ow+.9,e,{dy:14})}});
   /* ── the desk ─────────────────────────── */
   open('white',c0-.35,771,736,58);
   const C=(w,n)=>W('desk',w,n), put0=C('put');
