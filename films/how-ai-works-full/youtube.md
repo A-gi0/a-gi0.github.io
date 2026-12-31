@@ -28,15 +28,23 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 7:45 Skills: notes, grouped by job
 8:03 Write it yourself, or just ask
 8:26 The layers
-9:01 3. The tools
-9:27 Connecting things: APIs and MCP
-10:07 A tool can be another AI
-10:17 Plugins
-10:28 Subagents, and a skill of your own
-10:57 On a schedule
-11:13 A way back: Git
-11:30 The whole picture
-11:57 How this film was made
+9:02 3. The tools
+9:27 Connecting things: what API and MCP stand for
+10:14 A tool can be another AI
+10:24 Plugins
+10:35 The AI that's already inside, like Gemini in Gmail
+10:59 One AI for all your apps
+11:25 Just ask
+11:35 Subagents, and a skill worth making
+12:04 On a schedule
+12:20 A way back: Git
+12:37 The whole picture
+13:04 How this film was made
+13:24 Try it: your first project, step by step
+13:45 Ask for something you can use
+14:04 Turn it into a skill
+14:16 Give it a tool
+14:28 Show us what you made
 
 The narration, the music, the paper scenes and the bread lighthouse are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
@@ -61,6 +69,10 @@ Names and numbers were checked on 31 December 2026:
 - Memory in Claude: https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-conversations
 - AGENTS.md: https://agents.md/
 - CLAUDE.md: https://code.claude.com/docs/en/memory
+- Gmail in Claude: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
+- Gemini in Gmail: https://support.google.com/mail/answer/14355636
+- Skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude
+- The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
 - Permissions, a settings file that the app itself enforces: https://code.claude.com/docs/en/permissions
 - SKILL.md: https://agentskills.io/clients
 - MCP: https://www.anthropic.com/news/model-context-protocol
