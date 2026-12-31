@@ -39,7 +39,7 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 12:20 Just ask
 12:30 Subagents, and a skill worth making
 12:58 On a schedule
-13:14 A way back: Git
+13:14 A way back: Git and GitHub
 13:31 The whole picture
 13:59 How this film was made
 14:18 Try it: your first project, step by step

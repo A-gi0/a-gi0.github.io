@@ -316,8 +316,8 @@
   {
    "id": "git",
    "gap": 1.0,
-   "say": "And on a big project, you want a way back. That's Git: a save button that remembers every save. Something breaks on Thursday? Go back to Wednesday. And GitHub is where those saves live online, so you, your colleagues and your agents can all reach them.",
-   "take": "git2"
+   "say": "And on a big project, you want a way back. That's Git: a save button that remembers every save. Something breaks on Thursday? Go back to Wednesday. And GitHub is where those saves live online, so you, your colleagues and your agents can all reach them. It isn't part of Claude, or of any other AI. They can all use it.",
+   "take": "git3"
   },
   {
    "id": "map",
