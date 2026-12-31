@@ -33,7 +33,7 @@
   },
   {
    "id": "sum",
-   "gap": 0.8,
+   "gap": 1.3,
    "say": "So, there are many companies, and many kinds of AI. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
    "take": "sum",
    "tts": "So, there are many companies, and many kinds of A.I. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine."
@@ -93,9 +93,9 @@
   },
   {
    "id": "three",
-   "gap": 0.8,
-   "say": "So how do you use one? There are only three things to learn. The app: where you work. The settings: how it behaves. And the tools: what it can do.",
-   "take": "three"
+   "gap": 1.0,
+   "say": "So how do you use one? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
+   "take": "three2"
   },
   {
    "id": "devices",
@@ -171,8 +171,8 @@
   },
   {
    "id": "worry",
-   "take": "worry2",
-   "say": "It's also the place for house rules. Show me every email before you send it. Ask me before you buy anything. It'll stick to that, nearly every time.",
+   "take": "worry3",
+   "say": "It's also the place for house rules. Always answer in plain words. Always check the price list first. And it sticks to them, chat after chat.",
    "gap": 0.9
   },
   {
@@ -195,15 +195,9 @@
   },
   {
    "id": "skill",
-   "take": "skill2",
-   "say": "That's why there are skills. A skill is a recipe. One file, SKILL.md, that explains how you do one particular job. It stays in the box, off the desk, until that job comes up.",
-   "gap": 0.6
-  },
-  {
-   "id": "four",
-   "take": "four",
-   "say": "If that sounds like a lot of files, it's really just one idea: notes, that it reads before it answers. Memory is what it picks up by itself. The settings are for every chat. The file is for one project. And a skill is for one job.",
-   "gap": 0.7
+   "take": "skill3",
+   "say": "That's why there are skills. It's the same idea: notes it reads before it answers. Only now, they're grouped by job. One for the invoices. One for the weekly menu. They wait in a box, off the desk. And when a job comes up, the right one comes out.",
+   "gap": 1.0
   },
   {
    "id": "write",
@@ -213,9 +207,21 @@
   },
   {
    "id": "menu",
-   "gap": 1.0,
+   "gap": 1.1,
    "say": "Watch the difference. Same model, same request: write this week's menu. Without any of that, you get this. With it, you get this. The first could be anybody's. The second could go on the wall.",
    "take": "menu"
+  },
+  {
+   "id": "four",
+   "take": "four3",
+   "say": "If that sounds like a lot, think of it as layers. At the bottom, memory: what it picks up by itself. Then, your rules: for every chat, or for just one project. Then skills: for one kind of job, and only when that job comes up. Three layers, but just one idea: notes it reads before it answers. And on top, for the things that really matter: permissions. What it may do without asking. Underneath, that's often a text file too. But this one, the app itself enforces.",
+   "gap": 1.1
+  },
+  {
+   "id": "okay",
+   "say": "So how much should it do on its own? That's up to you. When you connect your email, the app lets you choose. Looking things up? Go ahead. Writing a draft? Go ahead. Sending it? Ask me first. And that's more than a note. The app itself waits for your yes. So it writes the email, and you press send. Later, when you know each other better, you can let it do a little more.",
+   "gap": 2.0,
+   "take": "okay"
   },
   {
    "id": "builtin",
@@ -263,15 +269,9 @@
   },
   {
    "id": "plugin",
-   "gap": 0.8,
-   "say": "And a plugin? That's just a box of these: connections, recipes, or both.",
-   "take": "plugin"
-  },
-  {
-   "id": "okay",
-   "say": "So how much should it do on its own? That's up to you. When you connect your email, the app lets you choose. Looking things up? Go ahead. Writing a draft? Go ahead. Sending it? Ask me first. And that's more than a note. The app itself waits for your yes. So it writes the email, and you press send. Later, when you know each other better, you can let it do a little more.",
-   "gap": 1.6,
-   "take": "okay"
+   "gap": 1.2,
+   "say": "And a plugin? That's just a ready-made box of them, for one purpose. One for travel, say. Your calendar, maps, and Booking.com, all in one.",
+   "take": "plugin3"
   },
   {
    "id": "team",
@@ -318,15 +318,15 @@
   },
   {
    "id": "map",
-   "gap": 1.3,
-   "say": "So, the whole map. Start with a model, guessing the next word. Put it in an app, and you have a chat. Give it a folder, and you have an agent. Tell it how you like things, and it works your way. Give it tools, and it can search, and book, and send. And put an assistant on top, and it keeps track of it all.",
-   "take": "map2"
+   "gap": 2.6,
+   "say": "So, here's the whole picture. At the bottom, a model, guessing the next word. And on top of it, three compartments. The app is where you work. Want an answer? That's a chat. Give it a folder, and you have an agent. Not sure? The assistant picks for you. The settings are how it behaves. Memory, rules and skills: that's what it knows. Permissions: that's what it may do. And the tools are what it can reach. Some are built in. The rest, you connect. Or you pick up a whole box of them, called a plugin.",
+   "take": "map3"
   },
   {
    "id": "only",
-   "gap": 0.9,
-   "say": "And that's it. The only AI video you'll ever need. At least, until Tuesday.",
-   "take": "only"
+   "gap": 1.0,
+   "say": "And that's it. The only AI video you'll ever need. At least, until the names change again. So, until next week.",
+   "take": "only2"
   },
   {
    "id": "end",

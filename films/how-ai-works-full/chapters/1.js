@@ -13,9 +13,9 @@ chapters.push(()=>{
     const on=J('depends'),th=J('thousands'),bu=J('each'),kn=J('built'),C=88,NX=17,NY=10;
     go(on-.35,.45,1210,360,46,80);ev(j0+.05,'pop');path(th-.35,1.7,k=>{const z=mix(9,.72,io(k));return{x:960+27.8*z,y:540-20*z,r:Math.max(5,5.1*z)}});ev(th-.2,'whoosh');ev(bu,'whoosh2');
     const [,w]=word(s,'Each built for a job',{size:176,y:440,color:'#fff',t:kn,b:sp-.45,arc:170});
-    return t=>{const z=mix(9,.72,P(t,th-.35,1.7,io)),o=P(t,sp-.45,.35,io),d=P(t,kn-.1,.5,io),i0=P(t,j0-.1,.45,back),ap=P(t,th-.4,.6,lin);g.clearRect(0,0,1920,1080);
+    return t=>{const z=mix(9,.72,P(t,th-.35,1.7,io)),o=P(t,sp-.45,.35,io),d=P(t,kn-.1,.5,io),i0=P(t,j0+.05,.45,back),ap=P(t,th-.4,.6,lin);g.clearRect(0,0,1920,1080);
       for(let y=-NY;y<=NY;y++)for(let x=-NX;x<=NX;x++){const me=!x&&!y,X=960+x*C*z,YY=540+y*C*z;if(X<-300||X>2220||YY<-300||YY>1380)continue;const n=(y+NY)*(2*NX+1)+x+NX,k=me?0:1+Math.floor(rnd(n)*11),wv=Math.exp(-((((t-bu-.1)*1500-Math.hypot(X-960,YY-540))/190)**2));
-        g.globalAlpha=(me?1:ap*mix(.34,.72,rnd(n+.5))+wv*.5)*(1-o)*(1-.86*d);g.save();g.translate(X,YY);const q=z*2.05*(me?mix(.8,1,i0):1+.25*wv);g.scale(q,q);g.translate(-12,-12);g.fillStyle='#fff';g.fill(IC[k],'evenodd');g.restore()}
+        g.globalAlpha=(me?i0>0?1:0:ap*mix(.34,.72,rnd(n+.5))+wv*.5)*(1-o)*(1-.86*d);g.save();g.translate(X,YY);const q=z*2.05*(me?mix(.8,1,i0):1+.25*wv);g.scale(q,q);g.translate(-12,-12);g.fillStyle='#fff';g.fill(IC[k],'evenodd');g.restore()}
       g.globalAlpha=1;w(t)}});
   /* ── chess ────────────────────────────── */
   const H=(w,n)=>W('special',w,n), pl=H('plays'), ov=H('overtaken'), fo=H('alphafold');
@@ -56,9 +56,9 @@ chapters.push(()=>{
     at.forEach((a,i)=>{ev(a,'tick');go(a-.25,.36,[1,0,2,3].indexOf(i)>=0?405+i*370:0,360,22,i?70:140)});
     const [,w]=word(s,'Language models',{size:190,y:430,color:'#fff',t:lm+.35,b:rs-.05,arc:190});ev(Y('everybody'),'whoosh2');
     return t=>{const f=P(t,Y('everybody')-.2,.8,io);ic.forEach((e,i)=>{pop(e,t,at[i]-.12,i?Y('everybody')+.1:lm-.2);if(!i)e.style.transform+=` translate(${555*f}px,${-20*f}px) scale(${1+.5*f})`});w(t)}});
-  enter('ink','steps',rs+.35,[151,880,36],[1443,466,35],al-.4,{zoom:0,max:168,map:t=>(t-na+.1)*46});for(let i=0;i<5;i++)ev(na+.3+i*.42,'tick');
+  enter('ink','steps',rs+.35,[151,880,36],[1443,466,35],al-.95,{zoom:0,max:168,map:t=>(t-na+.1)*46});for(let i=0;i<5;i++)ev(na+.3+i*.42,'tick');
   scene('steps',rs+.7,al+.2,s=>{
     const q=[['. . .',350,560,Y('what')],['Woof.',640,462,Y('what')+.35],['Ook.',900,378,Y('what')+.7],['We have poetry.',1130,262,Y('ahead')]].map(([x,l,tp,a])=>{const e=add('abs bub paper',x,`left:${l}px;top:${tp}px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:20% 100%`,s);ev(a,'pop');return[e,a]});
     const h=add('abs bub paper','Hello.',`left:1480px;top:316px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:0 100%`,s);ev(fi+.05,'pop');
-    return t=>{q.forEach(([e,a])=>pop(e,t,a-.12,na-.25));pop(h,t,fi-.05,al-.35)}});
+    return t=>{q.forEach(([e,a])=>pop(e,t,a-.12,na-.25));pop(h,t,fi-.05,al-.9)}});
 });
