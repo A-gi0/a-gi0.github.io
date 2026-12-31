@@ -34,17 +34,19 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 10:24 Plugins
 10:35 The AI that's already inside, like Gemini in Gmail
 10:59 One AI for all your apps
-11:25 Just ask
-11:35 Subagents, and a skill worth making
-12:04 On a schedule
-12:20 A way back: Git
-12:37 The whole picture
-13:04 How this film was made
-13:24 Try it: your first project, step by step
-13:45 Ask for something you can use
-14:04 Turn it into a skill
-14:16 Give it a tool
-14:28 Show us what you made
+11:25 What to connect first
+11:58 A normal morning, from one place
+12:20 Just ask
+12:30 Subagents, and a skill worth making
+12:58 On a schedule
+13:14 A way back: Git
+13:31 The whole picture
+13:59 How this film was made
+14:18 Try it: your first project, step by step
+14:40 Ask for something you can use
+14:59 Turn it into a skill
+15:11 Give it a tool
+15:22 Show us what you made
 
 The narration, the music, the paper scenes and the bread lighthouse are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
@@ -71,6 +73,10 @@ Names and numbers were checked on 31 December 2026:
 - CLAUDE.md: https://code.claude.com/docs/en/memory
 - Gmail in Claude: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
 - Gemini in Gmail: https://support.google.com/mail/answer/14355636
+- Outlook and Microsoft 365 in Claude: https://claude.com/marketplace/connectors/microsoft-365
+- Tools to connect, by their pages in Claude's directory: https://claude.com/marketplace/connectors/canva , https://claude.com/marketplace/connectors/elevenlabs , https://claude.com/marketplace/connectors/quickbooks , https://claude.com/marketplace/connectors/xero , https://claude.com/marketplace/connectors/buffer , https://claude.com/marketplace/plugins/metricool-social-media-management
+- Suno's own connection: https://suno.com/mcp
+- Adding a connection of your own: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
 - Skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
 - Permissions, a settings file that the app itself enforces: https://code.claude.com/docs/en/permissions
