@@ -36,7 +36,7 @@ chapters.push(()=>{
     return t=>{const rp=P(t,rr-.1,1.0,io);s.style.filter=rp?`blur(${14*rp}px)`:'none';s.style.opacity=1-.7*rp;const o=P(t,lx,.35,io),dn=P(t,m0-.2,.6,io),q=P(t,wy-.2,.4,io);cs.forEach((c,i)=>{const k=P(t,tb-.25+i*.07,.5,back),t0=tb+.47+i*.42,j=t>t0&&t<t0+.3?Math.sin((t-t0)*60)*10*(1-(t-t0)/.3):0;put(c.e,cl((t-tb+.25-i*.07)/.15)*(1-o),j,110*dn-14*o+60*(1-P(t,tb-.25+i*.07,.5)),mix(.8,1,k));c.a.style.opacity=1-q;c.b.style.opacity=q});
       cp.forEach((p,i)=>{const u=P(t,wy+i*.13-.05,.5,io);p.style.strokeDashoffset=1-u;p.style.opacity=u?1-o:0});w(t);nm.forEach((e,i)=>show(e,t,bg+i*.14,lx))}});
   /* ── connecting something, in practice ── */
-  const K=(w,n)=>W('connect',w,n), w0=S('team'), fi=K('film'), pg=S('plugin'), pw=W('plugin','plugin'), v0=S('either'), lh=K('lighthouse'), pk0=K('pick')-.15;
+  const K=(w,n)=>W('connect',w,n), w0=S('okay'), fi=K('film'), pg=S('plugin'), pw=W('plugin','plugin'), v0=S('either'), lh=K('lighthouse'), pk0=K('pick')-.15;
   scene('settings',c0-.35,fi+.3,s=>{
     const p=add('abs paper card','','left:460px;top:120px;width:1000px;height:800px',s);add('abs big','Connect a service','left:60px;top:54px;font-size:84px',p);add('abs lab','Pick one from the list','left:64px;top:158px',p);
     const rw=['Calendar','Email','Higgsfield','Maps'].map((n,i)=>{const e=add('abs','',`left:60px;top:${250+i*128}px;width:880px;height:108px;border-radius:24px;background:#17191c0a`,p);add('abs',n,'left:36px;top:26px;font-size:48px;font-weight:500',e);const g=add('abs','','right:32px;top:26px;width:104px;height:56px;border-radius:28px;background:#17191c26',e),k=add('abs','','left:6px;top:6px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004',g);return{e,g,k}});

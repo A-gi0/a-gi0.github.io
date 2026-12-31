@@ -161,15 +161,9 @@
   },
   {
    "id": "worry",
-   "take": "worry",
-   "say": "This is also the place for your nerves. Afraid it'll send emails behind your back, or go shopping with your card? Write it down. Never send an email before I've approved it. Never spend money without asking me first.",
-   "gap": 0.7
-  },
-  {
-   "id": "barrier",
-   "take": "barrier",
-   "say": "And does it listen? Nearly always. But a rule is a road sign. For the big things, you want a barrier. So when you connect your email, set the permission to: always ask. Now it has to stop, and wait for you.",
-   "gap": 3.3
+   "take": "worry2",
+   "say": "It's also the place for house rules. Show me every email before you send it. Ask me before you buy anything. It'll stick to that, nearly every time.",
+   "gap": 0.9
   },
   {
    "id": "under",
@@ -253,9 +247,15 @@
   },
   {
    "id": "plugin",
-   "gap": 1.0,
+   "gap": 0.8,
    "say": "And a plugin? That's just a box of these: connections, recipes, or both.",
    "take": "plugin"
+  },
+  {
+   "id": "okay",
+   "say": "So how much should it do on its own? That's up to you. When you connect your email, the app lets you choose. Looking things up? Go ahead. Writing a draft? Go ahead. Sending it? Ask me first. And that's more than a note. The app itself waits for your yes. So it writes the email, and you press send. Later, when you know each other better, you can let it do a little more.",
+   "gap": 1.6,
+   "take": "okay"
   },
   {
    "id": "team",
@@ -270,10 +270,10 @@
    "take": "schedule"
   },
   {
-   "id": "charge",
-   "gap": 0.7,
-   "say": "So who's in charge? You are. You decide what it may read, what it has to ask about, and what it must never touch. Start strict, and loosen up as it earns it. And check anything that matters, because it can be wrong with tremendous confidence.",
-   "take": "charge"
+   "id": "check",
+   "say": "Still, double-check the things that matter. It can be wrong, and sound very sure of itself.",
+   "gap": 1.1,
+   "take": "check"
   },
   {
    "id": "private",
@@ -302,9 +302,9 @@
   },
   {
    "id": "map",
-   "gap": 0.9,
-   "say": "So, the whole map. A model, guessing the next word. Give it a folder, and it's an agent. Give it your rules, and it's yours. Give it tools, and it has hands. Put an assistant on top, and it comes to you.",
-   "take": "map"
+   "gap": 1.3,
+   "say": "So, the whole map. Start with a model, guessing the next word. Put it in an app, and you have a chat. Give it a folder, and you have an agent. Tell it how you like things, and it works your way. Give it tools, and it can search, and book, and send. And put an assistant on top, and it keeps track of it all.",
+   "take": "map2"
   },
   {
    "id": "only",

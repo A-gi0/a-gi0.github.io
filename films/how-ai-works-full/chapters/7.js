@@ -1,6 +1,30 @@
 chapters.push(()=>{
+  /* ── how much on its own? ─────────────── */
+  // where the ball lies in the clip, and its frames: at the slot, still waiting, letter gone, flag up
+  const MAIL={from:[405,848,68],to:[900,800,68],f:[30,60,95,120]};
+  const y0=S('okay'), t0=S('team'), K=(w,n)=>W('okay',w,n), mA=K('app',2)-.2, mE=t0-.8, GO='#2f9e6b';
+  const pill=(ask,css,par)=>add('abs mid',ask?'Ask me first':`<svg width=40 height=40 viewBox="0 0 50 50" style="margin-right:16px"><path d="M8 27l12 12 23-27" fill=none stroke="#fff" stroke-width=7 stroke-linecap=round stroke-linejoin=round /></svg>Go ahead`,`height:96px;padding:0 42px;border-radius:48px;font-size:48px;font-weight:560;white-space:nowrap;background:${ask?SUN:GO};color:${ask?INK:'#fff'};${css}`,par);
+  open('white',y0-.35,960,700,50);
+  scene('okay',y0-.3,mA+.7,s=>{
+    const up=K('up'),wh=K('when'),mo=K('more'),[,w]=word(s,'Up to you',{size:290,y:370,t:up,b:wh-.4,arc:170});
+    const pn=add('abs paper card','','left:260px;top:160px;width:1400px;height:790px',s);add('abs big','Email','left:70px;top:66px;font-size:96px',pn);const qn=add('abs lab','What may it do on its own?','left:366px;top:98px;font-size:50px',pn);
+    const IC=['<circle cx=66 cy=66 r=42 fill=none stroke="#17191c" stroke-width=12 /><path d="M98 98l38 38" stroke="#17191c" stroke-width=14 stroke-linecap=round />','<path d="M28 132l8-36 70-70a14 14 0 0 1 20 0l8 8a14 14 0 0 1 0 20l-70 70Z" fill=none stroke="#17191c" stroke-width=12 stroke-linejoin=round /><path d="M92 40l28 28" stroke="#17191c" stroke-width=12 />','<path d="M16 76L146 18l-42 126-28-52Z" fill=none stroke="#17191c" stroke-width=12 stroke-linejoin=round /><path d="M76 92l70-74" stroke="#17191c" stroke-width=10 />'];
+    const R=[['Look things up',K('looking'),K('ahead')],['Write a draft',K('writing'),K('ahead',2)],['Send it',K('sending'),K('ask')]].map(([n,a,b],i)=>{const y=228+i*178,r=add('abs',`<svg class=abs style="left:44px;top:34px" width=84 height=84 viewBox="0 0 160 160">${IC[i]}</svg><div class=abs style="left:176px;top:38px;font-size:62px;font-weight:500;white-space:nowrap">${n}</div>`,`left:50px;top:${y}px;width:1300px;height:152px;border-radius:30px;background:#17191c0a`,pn),k=pill(i==2,'right:28px;top:28px',r),q=k.getBoundingClientRect();
+      ev(a,'pop');ev(b,i==2?'pop':'done');go(b-.34,.38,q.left-44,q.top+48,24,i?70:120);return[r,k,a,b]});
+    go(wh-.35,.5,1620,190,28,130);ev(wh-.1,'pop');
+    return t=>{w(t);pop(pn,t,wh-.2,mA+.35,{s:.92});show(qn,t,K('choose')-.9);qn.style.opacity*=.62;const f=P(t,mo-.15,.4,io);R.forEach(([r,k,a,b],i)=>{show(r,t,a-.12,1e9,{dy:20});r.style.opacity*=1-(i<2?.72*f:0);pop(k,t,b-.1);r.style.boxShadow=i==2?`0 0 0 ${5*f}px ${SUN}`:'none'})}});
+  // the letter waits at the mailbox until you say yes
+  const pr=K('send'); enter('white','mail',mA,MAIL.from,MAIL.to,mE,{zoom:0,filter:'brightness(1.05)',arc:60,max:MAIL.f[3],map:track([[K('itself')-.05,0],[K('waits')+.35,MAIL.f[0]],[pr,MAIL.f[1]],[pr+1.15,MAIL.f[2]],[pr+1.85,MAIL.f[3]]])});
+  scene('mail',mA+.3,t0,s=>{
+    const wa=K('waits'),wr=K('writes'),em=K('email',2),py=K('press'),li=K('little');
+    const rd=add('abs bub ik','Ready when you are.','left:250px;top:330px;height:124px;line-height:120px;border-radius:62px;padding:0 50px;font-size:54px;transform-origin:20% 100%',s);ev(wa+.3,'pop');
+    const cd=add('abs paper card','<div class=abs style="left:52px;top:42px;font-size:44px;font-weight:440;color:#17191c90;white-space:nowrap">To&ensp;<span style="color:#17191c;font-weight:560">Nora</span></div><div class=abs style="left:52px;right:52px;top:112px;height:3px;background:#17191c1c"></div>','left:180px;top:120px;width:740px;height:440px',s),ln=['Hi Nora,','Tuesday at ten is perfect.','See you then!'].map((x,i)=>{const a=wr+.05+i*.36;for(let k=0;k<3;k++)ev(a+k*.1,'key');return[add('abs',x,`left:52px;top:${138+i*66}px;font-size:50px;font-weight:460;white-space:nowrap`,cd),a]});
+    const bt=add('abs mid','Send','right:44px;bottom:34px;width:200px;height:88px;border-radius:44px;font-size:48px;font-weight:580;color:#fff',cd);ev(wr-.2,'pop');ev(py-.2,'pop');ev(pr+.02,'tick');ev(pr+.1,'whoosh2');ev(pr+1.75,'done');
+    const c2=add('abs paper card','<div class="abs big" style="left:52px;top:52px;font-size:72px">Replies to Nora</div>','left:180px;top:150px;width:640px;height:300px',s),p1=pill(1,'left:52px;top:160px',c2),p2=pill(0,'left:52px;top:160px',c2),kn=K('know');ev(kn,'pop');ev(li+.05,'done');
+    return t=>{pop(rd,t,wa+.28,wr-.45);pop(cd,t,wr-.28,pr+.75,{s:.9});ln.forEach(([e,a])=>e.style.clipPath=`inset(-10px ${100-100*cl((t-a)/.34)}% -10px 0)`);pop(bt,t,py-.25);const c=t>pr&&t<pr+.3?Math.sin((t-pr)/.3*Math.PI):0;bt.style.transform+=` scale(${1-.12*c})`;bt.style.background=t>pr+.05?GO:INK;
+      pop(c2,t,kn-.15,t0-.75,{s:.9});pop(p1,t,kn-.05,li-.05);pop(p2,t,li)}});
   /* ── a team ───────────────────────────── */
-  const t0=S('team'), T_=(w,n)=>W('team',w,n), z0=S('schedule'), Z=(w,n)=>W('schedule',w,n), h0=S('charge');
+  const T_=(w,n)=>W('team',w,n), z0=S('schedule'), Z=(w,n)=>W('schedule',w,n), h0=S('check');
   open('ink',t0-.35,960,300,60);
   scene('team',t0-.3,z0+.2,s=>{
     const X=[330,750,1170,1590],Y=690,su=T_('subagents'),ea=T_('each'),rp=T_('reports'),cl2=T_('clean'),job=['Research','Write','Check','Pictures'];
@@ -21,20 +45,12 @@ chapters.push(()=>{
     const y=add('abs bub','You: still in bed','left:990px;top:750px;background:#ffffff24;color:#fff;transform-origin:0 50%',s);
     go(z0-.2,.5,570,210,32,80);go(sl-.35,.45,990+670,210,32,110);ev(mo-.05,'pop');ev(sv+.25,'done');ev(sl-.05,'pop');for(let i=0;i<4;i++)ev(sv-.45+i*.17,'key');
     return t=>{pop(c,t,Z('run')-.1,h0-.4,{s:.9});const m=Math.round(mix(6*60+31,420,P(t,mo,Math.max(.3,sv+.2-mo),io)));ck.textContent=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;pop(r,t,sl-.15,h0-.4,{s:.9});b.forEach((e,i)=>e.style.transform=`scaleY(${P(t,sl+.1+i*.09,.5,back)})`);pop(y,t,mb-.1,h0-.4)}});
-  /* ── you are in charge ────────────────── */
-  const C=(w,n)=>W('charge',w,n), q0=S('private'), it=C('it',4), chk=C('check');
-  scene('charge',h0-.25,C('start')+.3+99,s=>{
-    const y=C('you',1),g=[['Read',C('read'),'#8fe0b0'],['Ask first',C('ask'),'#f0c25c'],['Never',C('never'),'#ff7a66']],st=C('start'),lo=C('loosen');
-    const [,w]=word(s,'You are',{size:260,y:390,color:'#fff',t:y,b:C('decide')-.35,arc:140});
-    const rw=['Folders','Email','Bank account'],act=[['Read','Ask first'],['Ask first','Ask first'],['Never','Never']];
-    const cs=g.map(([n,a,c],i)=>{const e=add('abs paper card','',`left:${200+i*520}px;top:300px;width:480px;height:440px`,s);add('abs','',`left:0;top:0;width:480px;height:26px;border-radius:30px 30px 0 0;background:${c}`,e);add('abs big',n,'left:44px;top:70px;font-size:92px',e);
-      [['Your files','Your calendar'],['Sending email','Spending money'],['Deleting backups','The group chat']][i].forEach((x,j)=>add('abs',x,`left:48px;top:${220+j*84}px;font-size:46px;font-weight:460;color:#17191cc0;white-space:nowrap`,e));ev(a-.05,'pop');go(a-.32,.42,200+i*520+430,300+110,24,i?50:140);return[e,a]});
-    const sl=add('abs','<div class=abs style="left:0;top:0;width:1520px;height:12px;border-radius:6px;background:#ffffff38"></div><div class="abs lab" style="left:0;top:40px;color:#fff">Strict</div><div class="abs lab" style="right:0;top:40px;color:#fff">Relaxed</div>','left:200px;top:850px;width:1520px;height:100px',s);go(st-.3,.45,236,856,30,60);go(lo-.1,Math.max(.8,C('earns')-lo),900,856,30,0);ev(st,'tick');ev(lo,'tick');
-    return t=>{w(t);cs.forEach(([e,a])=>pop(e,t,a-.12,chk-.4));show(sl,t,st-.3,chk-.4)}});
-  scene('wrong',chk-.35,q0+.4,s=>{
-    const cb=C('because'),tr=C('tremendous'),b1=add('abs bub me','What’s the capital of Australia?','right:330px;top:270px;transform-origin:100% 100%;background:#434a53',s),b2=add('abs bub paper','Sydney. Absolutely certain.','left:330px;top:470px;transform-origin:0 100%',s),st=add('abs mid','Canberra',`left:900px;top:690px;height:120px;padding:0 50px;border:9px solid ${RED};color:#fff;background:${RED};border-radius:24px;font-size:76px;font-weight:600`,s);
-    go(chk-.2,.5,276,540,28,120);ev(chk,'pop');ev(cb,'pop');ev(tr+.5,'wrong');go(tr+.35,.4,850,750,28,80);
-    return t=>{pop(b1,t,chk-.15,q0-.5);pop(b2,t,cb-.15,q0-.5);pop(st,t,tr+.45,q0-.5,{s:1.6,r:-4})}});
+  /* ── still, double-check ──────────────── */
+  const C=(w,n)=>W('check',w,n), q0=S('private');
+  scene('wrong',h0-.35,q0+.4,s=>{
+    const a=C('doublecheck'),wg=C('wrong')-.3,su=C('sure'),b1=add('abs bub me','What’s the capital of Australia?','right:330px;top:270px;transform-origin:100% 100%;background:#434a53',s),b2=add('abs bub paper','Sydney. Absolutely certain.','left:330px;top:470px;transform-origin:0 100%',s),st=add('abs mid','Canberra',`left:900px;top:690px;height:120px;padding:0 50px;color:#fff;background:${RED};border-radius:24px;font-size:76px;font-weight:600`,s),z=E('check')+.05;
+    go(a-.2,.5,276,540,28,120);ev(a,'pop');ev(wg,'pop');ev(z,'wrong');go(z-.15,.4,850,750,28,80);
+    return t=>{pop(b1,t,a-.15,q0-.45);pop(b2,t,wg-.15,q0-.45);pop(st,t,z-.05,q0-.45,{s:1.6,r:-4})}});
 
   /* ── think before you paste ───────────── */
   const N=(w,n)=>W('private',w,n), g1=S('git');
@@ -103,13 +119,16 @@ chapters.push(()=>{
 
   /* ── the whole map ────────────────────── */
   const M=(w,n)=>W('map',w,n), e0=S('only'), X_=(w,n)=>W('end',w,n);
-  enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('give')-.6,{filter:'brightness(1.05)'}); label(m0,'The whole map');
-  scene('map',M('guessing')-.75,e0+.4,s=>{
-    const cx=960,cy=560,a=[['Folder','Agent',M('folder'),M('agent'),325,300,TEAL],['Your rules','Yours',M('rules'),M('yours'),1595,300,INK],['Tools','Hands',M('tools'),M('hands'),325,820,TEAL],['Assistant','Comes to you',M('assistant'),M('comes'),1595,820,'#a8741d']];
-    const gu=M('guessing')-.3,ct=add('abs c big','Guess the next word','top:330px;font-size:72px',s),ln=add('abs','<svg width=1920 height=1080>'+a.map(q=>`<path d="M${cx} ${cy} Q ${(cx+q[4])/2} ${cy+(q[5]<cy?-20:20)}, ${q[4]} ${q[5]}" fill=none stroke="#17191c" stroke-opacity=.28 stroke-width=8 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),lp=[...ln.querySelectorAll('path')];
-    const nd=a.map(([k,v,t1,t2,x,y,c])=>{const e=add('abs paper card','',`left:${x-235}px;top:${y-120}px;width:470px;height:240px`,s);add('abs lab','+ '+k,'left:44px;top:42px;font-size:46px',e);const n=add('abs big',v,`left:42px;top:112px;font-size:${v.length>8?66:88}px;color:${c}`,e);ev(t1-.1,'pop');ev(t2,'tick');return{e,n,t1,t2}});
-    go(M('give')-.58,.45,cx,cy,84,60);a.forEach(q=>{path(q[2]-.3,.55,k=>{const u=Math.sin(Math.PI*k)*.28;return{x:mix(cx,q[4],u),y:mix(cy,q[5],u),r:84}})});
-    return t=>{const o=P(t,e0-.45,.35,io);show(ct,t,gu-.05,e0-.45);ct.style.transform+=` translateY(${-264*(1-P(t,M('give')-.58,.45,io))}px)`;nd.forEach((d,i)=>{const u=P(t,d.t1-.25,.45,io);lp[i].style.strokeDashoffset=1-u;lp[i].style.opacity=u?1-o:0;pop(d.e,t,d.t1-.1,e0-.45);show(d.n,t,d.t2-.12,1e9,{dy:16})})}});
+  enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('put')-.6,{filter:'brightness(1.05)'}); label(m0,'The whole map',INK,3);
+  scene('map',M('model')-.6,e0+.4,s=>{
+    const bx=250,by=530,X=560,CW=480,Y=i=>150+i*190,p0=M('put')-.58,ct=add('abs c big','Guess the next word','top:110px;font-size:120px',s);
+    const IC=['<svg viewBox="0 0 200 180"><rect x=10 y=22 width=180 height=136 rx=18 fill="#17191c"/><rect x=22 y=52 width=156 height=94 rx=8 fill="#fff"/><circle cx=30 cy=37 r=5 fill="#fff8"/><circle cx=46 cy=37 r=5 fill="#fff8"/><rect x=36 y=112 width=128 height=20 rx=10 fill="#17191c22"/></svg>',FOLDER,'<svg viewBox="0 0 160 160"><rect x=24 y=8 width=112 height=144 rx=12 fill="#17191c"/><rect x=46 y=8 width=90 height=144 rx=10 fill="#fff" stroke="#17191c" stroke-width=7 /><path d="M64 50h52M64 80h52M64 110h34" stroke="#17191c" stroke-width=8 stroke-linecap=round /></svg>','<svg viewBox="0 20 200 164"><path d="M20 76h160v88a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10Z" fill="#17191c"/><path d="M66 74V46a14 14 0 0 1 14-14h40a14 14 0 0 1 14 14v28" fill=none stroke="#17191c" stroke-width=13 /><rect x=84 y=104 width=32 height=26 rx=6 fill="#fff"/></svg>','<svg viewBox="0 0 160 130"><path d="M14 118a66 66 0 0 1 132 0" fill=none stroke="#17191c" stroke-width=20 /><circle cx=80 cy=24 r=20 fill="#e4311f"/></svg>'];
+    const a=[['an app','a chat',M('app'),M('chat')],['a folder','an agent',M('folder'),M('agent')],['your notes','works your way',M('like'),M('works')],['tools','searches, books, sends',M('tools'),M('search')],['an assistant','keeps track of it all',M('assistant'),M('keeps')]];
+    const t1=add('abs big','A model','left:0;top:320px;font-size:88px',s),t2=add('abs lab','guesses the<br>next word','left:0;width:500px;text-align:center;top:668px;font-size:46px;line-height:1.15',s);t1.style.left=bx-wide(t1)/2+'px';
+    const ln=add('abs','<svg width=1920 height=1080>'+a.map((q,i)=>`<path d="M${bx+80} ${by} C ${bx+230} ${by}, ${X-170} ${Y(i)}, ${X} ${Y(i)}" fill=none stroke="#17191c" stroke-opacity=.26 stroke-width=8 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),lp=[...ln.querySelectorAll('path')];
+    const nd=a.map(([k,v,t1,t2],i)=>{const e=add('abs paper',`<div class="abs mid" style="left:36px;top:27px;width:84px;height:76px">${IC[i].replace('<svg ','<svg style="width:84px;height:76px" ')}</div><div class=abs style="left:146px;top:32px;font-size:54px;font-weight:520;white-space:nowrap">${k}</div>`,`left:${X}px;top:${Y(i)-65}px;width:${CW}px;height:130px;border-radius:65px;transform-origin:0 50%`,s),q=add('abs mid','=',`left:${X+CW+22}px;top:${Y(i)-50}px;width:60px;height:92px;font-size:64px;font-weight:460;color:#17191c70`,s),n=fit(add('abs big',v,`left:${X+CW+108}px;top:${Y(i)-42}px;font-size:80px;color:${i%2?TEAL:INK}`,s),720);ev(t1-.1,'pop');ev(t2,'tick');return{e,q,n,t1,t2}});
+    go(p0,.5,bx,by,100,60);nd.forEach((d,i)=>path(d.t1-.32,.5,k=>{const u=Math.sin(Math.PI*k)*.1;return{x:mix(bx,X,u),y:mix(by,Y(i),u),r:100}}));
+    return t=>{const b=e0-.45,o=P(t,b,.35,io);show(ct,t,M('guessing')-.3,p0);show(t1,t,p0+.2,b);show(t2,t,p0+.35,b);t2.style.opacity*=.7;nd.forEach((d,i)=>{const u=P(t,d.t1-.28,.42,io);lp[i].style.strokeDashoffset=1-u;lp[i].style.opacity=u?1-o:0;pop(d.e,t,d.t1-.1,b);show(d.q,t,d.t2-.2,b,{dy:0});show(d.n,t,d.t2-.12,b,{dy:0,dx:-24})})}});
   /* ── until Tuesday ────────────────────── */
   const O=(w,n)=>W('only',w,n), n0=S('end');
   scene('only',e0-.3,n0+.3,s=>{
