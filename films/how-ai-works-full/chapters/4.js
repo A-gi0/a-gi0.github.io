@@ -68,7 +68,7 @@ chapters.push(()=>{
   draws.push(t=>{const a=L('done')-.02,on=t>=a&&t<re-.1;dk.style.visibility=on?'visible':'hidden';if(on){dkp.style.strokeDashoffset=1-P(t,a,.3,io);dk.style.opacity=1-P(t,re-.4,.2)}});
   /* ── four hundred receipts ────────────── */
   const R=(w,n)=>W('receipts',w,n), sy=S('assistant');
-  scene('receipts',re-.3,sy+.3,s=>{
+  scene('receipts',re-.3,sy+.3,s=>{s.style.isolation='isolate';
     const fr=R('four'),ms=R('misc'),so=R('sort',2),ad=R('add'),pr=R('printer'),ct=R('chat'),n=84,cat=['Flour','Rent','Fuel','Repairs','Printers'],cx=[0,1,2,3,4].map(i=>250+i*355);
     const ttl=add('abs big','misc','left:0;width:1920px;text-align:center;top:60px;font-size:110px;color:#fff',s),cnt=add('abs lab','400 receipts','left:0;width:1920px;text-align:center;top:186px;color:#fff',s),[,oc]=word(s,'Not only for code',{size:190,y:420,color:'#fff',t:R('only'),b:R('say')-.3,arc:120});
     const rs=Array.from({length:n},(_,i)=>{const c=i<2?4:[0,0,0,0,1,2,2,3][i%8],w=112,h=150+rnd(i)*50|0,e=add('abs paper',Array.from({length:4+i%3},(_,k)=>`<div class=abs style="left:14px;top:${18+k*21}px;width:${34+rnd(i*7+k)*44}px;height:7px;border-radius:4px;background:#17191c${k?'30':'70'}"></div>`).join('')+`<div class=abs style="right:14px;bottom:16px;width:36px;height:9px;border-radius:4px;background:#17191c90"></div>`,`left:-56px;top:-80px;width:${w}px;height:${h}px;border-radius:8px;box-shadow:0 8px 20px #0003`,s);

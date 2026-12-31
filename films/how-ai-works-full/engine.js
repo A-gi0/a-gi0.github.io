@@ -32,7 +32,7 @@ function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};co
   if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e);if(clip.filter)im.style.filter=clip.filter;im.style.transformOrigin=`${clip.at[0]}px ${clip.at[1]}px`;
     const map=clip.map||(now=>(now-clip.t)*30);reel(im,clip.name,now=>now>=t&&now<clip.out+.5?cl(Math.floor(map(now)+1e-6),0,clip.max??120):-1)}
   const prev=grounds.at(-1);if(prev)prev.end=t+d+.05;grounds.push(g);
-  draws.push(now=>{const on=now>=t&&now<(g.end??1e9),p=d?P(now,t,d,io):1;e.style.visibility=on?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';if(clip){flat.style.opacity=P(now,clip.out,.32,io);im.style.transform=`scale(${1+clip.zoom*cl((now-clip.t)/(clip.out-clip.t))})`}});
+  draws.push(now=>{const on=now>=t&&now<(g.end??1e9),p=d?P(now,t,d,io):1;e.style.visibility=on?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';if(clip){flat.style.opacity=P(now,clip.out,.22,io);im.style.transform=`scale(${1+clip.zoom*cl((now-clip.t)/(clip.out-clip.t))})`}});
   return e}
 // the dot lands where the ball lies in a clip, the world opens around it, and the ball takes over until `out`
 // while it plays, the camera moves in slowly around the ball

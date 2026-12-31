@@ -82,7 +82,7 @@ chapters.push(()=>{
     const gu=M('guessing')-.3,ct=add('abs c big','Guess the next word','top:330px;font-size:72px',s),ln=add('abs','<svg width=1920 height=1080>'+a.map(q=>`<path d="M${cx} ${cy} Q ${(cx+q[4])/2} ${cy+(q[5]<cy?-20:20)}, ${q[4]} ${q[5]}" fill=none stroke="#17191c" stroke-opacity=.28 stroke-width=8 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),lp=[...ln.querySelectorAll('path')];
     const nd=a.map(([k,v,t1,t2,x,y,c])=>{const e=add('abs paper card','',`left:${x-235}px;top:${y-120}px;width:470px;height:240px`,s);add('abs lab','+ '+k,'left:44px;top:42px;font-size:46px',e);const n=add('abs big',v,`left:42px;top:112px;font-size:${v.length>8?66:88}px;color:${c}`,e);ev(t1-.1,'pop');ev(t2,'tick');return{e,n,t1,t2}});
     go(M('give')-.58,.45,cx,cy,84,60);a.forEach(q=>{path(q[2]-.3,.55,k=>{const u=Math.sin(Math.PI*k)*.28;return{x:mix(cx,q[4],u),y:mix(cy,q[5],u),r:84}})});
-    return t=>{const o=P(t,e0-.45,.35,io);show(ct,t,gu-.05,e0-.45);nd.forEach((d,i)=>{const u=P(t,d.t1-.25,.45,io);lp[i].style.strokeDashoffset=1-u;lp[i].style.opacity=u?1-o:0;pop(d.e,t,d.t1-.1,e0-.45);show(d.n,t,d.t2-.12,1e9,{dy:16})})}});
+    return t=>{const o=P(t,e0-.45,.35,io);show(ct,t,gu-.05,e0-.45);ct.style.transform+=` translateY(${-230*(1-P(t,M('give')-.58,.45,io))}px)`;nd.forEach((d,i)=>{const u=P(t,d.t1-.25,.45,io);lp[i].style.strokeDashoffset=1-u;lp[i].style.opacity=u?1-o:0;pop(d.e,t,d.t1-.1,e0-.45);show(d.n,t,d.t2-.12,1e9,{dy:16})})}});
   /* ── your turn ────────────────────────── */
   scene('end',e0-.3,1e9,s=>{
     const hd=X_('hard'),kn=X_('knowing'),sm=X_('small'),fo=X_('folder'),jo=X_('job'),ag=X_('again'),yt=X_('your',1);
