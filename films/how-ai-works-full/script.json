@@ -359,7 +359,8 @@
    "id": "end",
    "gap": 0.2,
    "say": "The hard part was never the technology. It's knowing what to ask for. So don't just chat with it. Make something. Your turn.",
-   "take": "end2"
+   "take": "end2",
+   "pause": 0.62
   }
  ]
 }
