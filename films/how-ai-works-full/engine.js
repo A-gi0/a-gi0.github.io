@@ -57,9 +57,9 @@ const BANANA='<svg width=220 height=220 viewBox="0 0 220 220"><path d="M34 48C40
 const track=p=>t=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<p[i][0])return mix(p[i-1][1],p[i][1],(t-p[i-1][0])/(p[i][0]-p[i-1][0]));return p.at(-1)[1]};
 const FOLDER='<svg width=100% height=100% viewBox="0 0 560 440"><path d="M20 60a28 28 0 0 1 28-28h150l50 52h264a28 28 0 0 1 28 28v280a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#e9bd59"/><path d="M20 150h520v242a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#f2cd72"/></svg>';
 // where are we? three words, top left, from a to b; starts = when each part begins
-const nights=[];                                                  // times when a light world is dark
+const quiet=[],nights=[];                                                  // times when a light world is dark
 function header(names,starts,b){const h=add('abs hd'),q=names.map((n,i)=>add('hi',`<i>${i+1}</i>${n}`,'',h));
-  draws.push(t=>{const on=t>=starts[0]&&t<b+.4;h.style.visibility=on?'visible':'hidden';if(!on)return;h.style.opacity=P(t,starts[0],.5)*(1-P(t,b,.35,io));const g=grounds.findLast(g=>t>=g.t+.25),dark=g&&(g.kind=='ink'||g.kind=='teal')||nights.some(([a,z])=>t>a&&t<z);h.style.color=dark?'#fff':INK;
+  draws.push(t=>{const on=t>=starts[0]&&t<b+.4;h.style.visibility=on?'visible':'hidden';if(!on)return;h.style.opacity=quiet.reduce((o,[x,y])=>o*(1-P(t,x,.3)+P(t,y,.3)),P(t,starts[0],.5)*(1-P(t,b,.35,io)));const g=grounds.findLast(g=>t>=g.t+.25),dark=g&&(g.kind=='ink'||g.kind=='teal')||nights.some(([a,z])=>t>a&&t<z);h.style.color=dark?'#fff':INK;
     const k=starts.findLastIndex(a=>t>=a);q.forEach((e,i)=>{e.style.opacity=i==k?1:.36;e.firstChild.style.background=i==k?RED:'transparent';e.firstChild.style.borderColor=i==k?RED:'currentColor';e.firstChild.style.color=i==k?'#fff':'currentColor'})})}
 const env=t=>{const i=Math.floor(t*50);return ENV[i]||0};
 const chapters=[];

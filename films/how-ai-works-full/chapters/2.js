@@ -1,9 +1,9 @@
 chapters.push(()=>{
   const M=(w,n)=>W('makers',w,n), B=(w,n)=>W('brain',w,n), K=(w,n)=>W('pick',w,n);
-  const m0=S('makers'), t0=M('each')-.3, b0=S('brain'), z0=B('sizes')-.35, p0=S('pick'), j0=S('jobs');
+  const m0=S('makers'), t0=M('things')-.05, b0=S('brain'), z0=B('sizes')-.35, p0=S('pick'), j0=S('jobs');
   /* ── who makes them: three towers, then one table ── */
   label(m0+.2,'Who makes what');
-  enter('white','towers',m0-.42,[760,873,40],[760,872,40],t0,{filter:'brightness(1.06)',map:track([[m0-.1,0],[M('three')-.15,14],[M('way')+.05,46],[t0+.1,100]])});
+  enter('white','towers',m0-.42,[760,873,40],[760,872,40],t0,{filter:'brightness(1.06)',map:track([[m0-.1,0],[M('three')-.15,14],[M('way')+.05,46],[M('gives'),96],[t0+.1,118]])});
   const CX=560,CW=350,MX=985,MW=310,AX=1370,AW=420,Y=j=>214+j*214,H=176, SY=j=>300+j*240;
   scene('table',t0,p0+.3,s=>{
     const ch=M('chat'),ag=M('agent'),mo=B('model'),br=B('brain'),eb=M('everybody');
@@ -26,10 +26,10 @@ chapters.push(()=>{
     // …and into the model: sizes
     ev(z0,'whoosh');go(z0,.6,960,150,24,60);
     const sm=B('small'),bi=B('big');ev(sm,'tick');ev(bi,'pop');
-    const a1=add('abs','quick and cheap','left:560px;top:96px;font-size:50px;font-weight:480;color:#17191cc0',s),a2=add('abs','thinks harder','right:140px;top:96px;font-size:50px;font-weight:480;color:#17191cc0',s),ar=add('abs','<svg width=1920 height=60><path d="M960 30H1430M1404 10l26 20-26 20" fill=none stroke="#17191c" stroke-opacity=.4 stroke-width=6 stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="1 1"/></svg>','left:0;top:98px',s),ap=ar.querySelector('path');
-    go(sm-.3,.5,930,128,20,30);go(bi-.35,.6,1470,128,28,0);
+    const a1=add('abs','quick and cheap','left:560px;top:96px;font-size:50px;font-weight:480;color:#17191cc0',s),a2=add('abs','thinks harder','right:140px;top:96px;font-size:50px;font-weight:480;color:#17191cc0',s),ar=add('abs','<svg width=1920 height=60><path d="M970 30H1410M1384 10l26 20-26 20" fill=none stroke="#17191c" stroke-opacity=.4 stroke-width=6 stroke-linecap=round stroke-linejoin=round /></svg>','left:0;top:98px',s);
+    go(sm-.3,.5,944,128,16,30);go(bi-.35,.6,1446,128,22,0);
     const X=[640,905,1210,1590],F=[46,60,78,100],sz=[['OpenAI','the night sky',B('openai'),['Luna','Terra','Sol','Astra'],B('night')],['Anthropic','the bookshelf',B('anthropic'),['Haiku','Sonnet','Opus','Fable'],B('bookshelf')],['Google','the periodic table',B('google'),[0,'Helium','Neon','Carbon'],B('periodic')]].map(([n,c,a,m,ct],j)=>{
-      const y=SY(j),k1=add('abs lab',n,`left:0;top:${y+62}px;font-size:42px`,s),k2=add('abs lab',c,`left:0;top:${y+62}px;font-size:42px`,s);[k1,k2].forEach(k=>k.style.left=275-wide(k)/2+'px');ev(a,'tick');ev(ct,'tick');go(a-.35,.45,275+155-26,y-62,20,60);
+      const y=SY(j),k1=add('abs lab',n,`left:0;top:${y+82}px;font-size:42px`,s),k2=add('abs lab',c,`left:0;top:${y+82}px;font-size:42px`,s);[k1,k2].forEach(k=>k.style.left=275-wide(k)/2+'px');ev(a,'tick');ev(ct,'tick');go(a-.35,.45,275+155-26,y-62,20,60);
       const cs=m.map((x,i)=>{if(!x)return;const at=B(norm(x)),f=F[i],q=add('abs '+(i==3?'':'paper'),x,`left:0;top:0;font-size:${f}px;font-weight:560;letter-spacing:-.02em;line-height:1.1;padding:${f*.3}px ${f*.55}px;border-radius:${f*.46}px;white-space:nowrap;${i==3?`background:${INK};color:#fff;box-shadow:0 18px 40px #0004`:''}`,s),w=wide(q);q.style.left=X[i]-w/2+'px';q.style.top=y-f*.85+'px';ev(at,i==3?'pop':'tick');if(i==3)go(at-.35,.5,X[i]+w/2-10,y-f*.85+6,24,150);else go(at-.25,.32,X[i]+w/2-6,y-f*.85+4,15,30);return[q,at]}).filter(Boolean);return{k1,k2,a,ct,cs}});
     const nb=B('nobody'),sml=[['S','small',2],['M','medium',1],['L','large',1]].map(([l,w,n],i)=>{const at=B(w,n);ev(at,'tick');return[add('abs mid big',l,`left:${1150+i*190}px;top:926px;width:${100+i*22}px;height:${100+i*22}px;margin-top:${-i*11}px;border-radius:50%;border:7px solid ${INK};font-size:${56+i*12}px`,s),at]}),nq=add('abs lab','Nobody thought of','left:700px;top:950px;font-size:50px',s);
     return t=>{const o=P(t,p0-.35,.35,io),u=P(t,z0,.75,io),e1=b0-.3;
@@ -39,18 +39,18 @@ chapters.push(()=>{
       show(al,t,eb-.1,e1);al.style.opacity*=.62;ot.forEach(([e,a])=>pop(e,t,a-.12,e1));
       show(mh,t,mo-.12);lp.forEach((p,i)=>{const k=P(t,br+.15+(i>>1)*.1,.4,io);p.style.strokeDashoffset=1-k;p.style.opacity=k?.8:0});
       pill.forEach((e,j)=>{const a=br-.1+j*.12;pop(e,t,a,p0-.35);const q=P(t,z0+j*.05,.75,io);if(q)e.style.transform+=` translate(${(120-MX)*q}px,${(SY(j)-68-Y(j)-20)*q}px)`});
-      show(a1,t,sm-.1,p0-.35);show(a2,t,bi-.1,p0-.35);ap.style.strokeDashoffset=1-P(t,B('cheap'),bi+.3-B('cheap'),io);ar.style.opacity=(t>B('cheap')?1:0)*(1-o);
+      show(a1,t,sm-.1,p0-.35);show(a2,t,bi-.1,p0-.35);ar.style.clipPath=`inset(0 ${1920-960-(490*P(t,B('cheap'),bi+.3-B('cheap'),io))}px 0 0)`;ar.style.opacity=(t>B('cheap')?1:0)*(1-o);
       sz.forEach(r=>{show(r.k1,t,r.a-.12,r.ct-.2);r.k1.style.opacity*=.72;show(r.k2,t,r.ct-.05,p0-.35,{dy:14});r.k2.style.opacity*=.72;r.cs.forEach(([q,a])=>pop(q,t,a-.12,p0-.35))});show(nq,t,nb-.1,p0-.35);nq.style.opacity*=.7;sml.forEach(([e,a])=>pop(e,t,a-.1,p0-.35))}});
   /* ── which one, when ──────────────────── */
-  const be=K('best'), e1=be-.35, end=j0-.35;
+  const be=K('best'), e1=be-.12, end=j0-.35;
   scene('pick',p0-.3,j0+.5,s=>{
-    const ro=[['Chat',240,add('abs bub me','How long do I boil an egg?',`left:130px;top:270px`,s),K('quick'),K('small'),['Luna','Haiku','Helium'],54],['Agent',610,add('abs tl card','<div class="abs big mid" style="inset:0;font-size:62px">Build me a web shop</div>','left:130px;top:620px;width:760px;height:220px',s),K('job'),K('big',2),['Astra','Fable','Carbon'],84]].map(([h,y,e,a,b,m,f],i)=>{
+    const ro=[['Chat',240,add('abs bub me','How long do I boil an egg?',`left:130px;top:270px`,s),K('quick'),K('small'),['Luna','Haiku','Helium'],54],['Agent',610,add('abs tl card','<div class="abs big mid" style="inset:0;font-size:62px">Build me a web shop</div>','left:130px;top:620px;width:760px;height:220px',s),K('job'),K('send')+.1,['Astra','Fable','Carbon'],84]].map(([h,y,e,a,b,m,f],i)=>{
       const l=add('abs lab',h,`left:${i?138:150}px;top:${y-(i?52:34)}px;font-size:48px`,s);let x=1090;const q=m.map((n,k)=>{const p=add('abs '+(i?'':'paper'),n,`left:${x}px;top:${340-(i?0:0)+(i?390:0)-f*.85}px;font-size:${f}px;font-weight:560;letter-spacing:-.02em;line-height:1.1;padding:${f*.3}px ${f*.42}px;border-radius:${f*.46}px;white-space:nowrap;transform-origin:0 50%;${i?`background:${INK};color:#fff;box-shadow:0 18px 40px #0004`:''}`,s);x+=wide(p)+(i?14:26);ev(b+k*.12,i?'pop':'tick');return p});if(i&&x>1880){const k=(1820-1000)/(x-1090);let xx=1000;q.forEach(p=>{p.style.fontSize=f*k+'px';p.style.padding=`${f*k*.3}px ${f*k*.42}px`;p.style.left=xx+'px';xx+=wide(p)+14})}
       ev(a,'tick');const ex=i?890:130+wide(e);go(a-.4,.45,ex+40,i?730:340,24,i?80:150);go(b-.4,.5,(i?1000:1090)-34,i?730:340,i?34:18,120);return{l,e,a:a-.3,b,q}});
     // the best of them all? it moves
     const tb=add('abs c lab','The best of them all?','top:240px;font-size:68px',s),nm=['OpenAI','Anthropic','Google'].map(n=>add('abs big',n,'left:0;top:450px;font-size:130px',s));let x=(1920-nm.reduce((a,e)=>a+wide(e),0)-2*110)/2;const nx=nm.map(e=>{e.style.left=x+'px';const c=x+wide(e)/2;x+=wide(e)+110;return c});
-    const mth=add('abs mid paper','','left:760px;top:650px;width:400px;height:104px;border-radius:52px;font-size:52px;font-weight:540',s),MN=['October','November','December','January'],hop=[0,2,0,1,2,1],st=(end-.6-be)/6,nt=add('abs c','31 December 2026: Claude Opus 5.6, says the Artificial Analysis Index.<br>This film was made with Claude, so do check.','top:836px;font-size:44px;line-height:1.4;font-weight:440;color:#17191cb8',s);
-    hop.forEach((k,i)=>{go(be-.1+i*st,.34,nx[k],400,30,110);ev(be+.2+i*st,'tick')});
+    const mth=add('abs mid paper','','left:760px;top:650px;width:400px;height:104px;border-radius:52px;font-size:52px;font-weight:540',s),MN=['October','November','December','January'],hop=[0,2,0,1,2,1],st=(end-.8-be)/6,nt=add('abs c','31 December 2026: Claude Opus 5.6, says the Artificial Analysis Index.<br>This film was made with Claude, so do check.','top:836px;font-size:44px;line-height:1.4;font-weight:440;color:#17191cb8',s);
+    hop.forEach((k,i)=>{go(be+.1+i*st,.34,nx[k],400,30,110);ev(be+.4+i*st,'tick')});
     return t=>{ro.forEach(r=>{show(r.l,t,r.a,e1);r.l.style.opacity*=.62;pop(r.e,t,r.a+.05,e1);r.q.forEach((p,k)=>pop(p,t,r.b-.12+k*.12,e1))});
-      show(tb,t,be-.1,end);tb.style.opacity*=.7;nm.forEach(e=>show(e,t,be-.05,end));pop(mth,t,be+.05,end);mth.textContent=MN[Math.min(3,Math.max(0,Math.floor((t-be)/st*.62)))];show(nt,t,be+.3,end)}});
+      show(tb,t,be+.15,end);tb.style.opacity*=.7;nm.forEach(e=>show(e,t,be+.2,end));pop(mth,t,be+.3,end);mth.textContent=MN[Math.min(3,Math.max(0,Math.floor((t-be)/st*.62)))];show(nt,t,be+.45,end)}});
 });
