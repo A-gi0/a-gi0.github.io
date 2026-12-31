@@ -1,13 +1,8 @@
 chapters.push(()=>{
   /* ── hook ─────────────────────────────── */
-  const h0=W('hook','what'), p0=S('promise'), c0=S('chat');
-  ground('white',0,0,0,0,{name:'chat',t:0,out:p0-.3,filter:'brightness(1.12)'}); hide(-1,p0-.3);
-  scene('hook',0,p0+.3,s=>{const a=add('abs c big','What is an AI actually doing?','top:178px;font-size:112px',s);return t=>show(a,t,h0-.12,p0-.35)});
-  /* ── the promise ──────────────────────── */
-  scene('promise',p0-.3,c0+.3,s=>{
-    const yk=W('promise','youll'),[,w]=word(s,'Ten minutes',{size:230,y:400,t:W('promise','ten'),b:yk-.35,arc:120});
-    const rows=[['What’s inside it',W('promise','inside')],['Who makes it',W('promise','makes')],['How to get real work out of it',W('promise','how')]].map(([x,a],i)=>{const y=286+i*180;go(a-.28,.42,330,y+62,22,i?0:120);ev(a,'tick');return[add('abs big',x,`left:410px;top:${y}px;font-size:116px`,s),a]});
-    return t=>{w(t);rows.forEach(([e,a])=>show(e,t,a-.1,c0-.42))}});
+  const h0=W('hook','what'), c0=S('chat');
+  ground('white',0,0,0,0,{name:'chat',t:0,out:c0-.3,filter:'brightness(1.12)'}); hide(-1,c0-.3);
+  scene('hook',0,c0+.3,s=>{const k=add('abs c','The only AI video you’ll ever need','top:104px;font-size:48px;font-weight:480;color:#17191cb0',s),a=add('abs c big','What is an AI actually doing?','top:184px;font-size:112px',s);return t=>{show(k,t,.35,c0-.4);show(a,t,h0-.12,c0-.4)}});
   /* ── chat ─────────────────────────────── */
   const g0=S('guess');
   scene('chat',c0-.3,g0+.3,s=>{

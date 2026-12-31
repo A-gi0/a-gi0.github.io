@@ -1,4 +1,7 @@
 chapters.push(()=>{
+  /* ── two: the settings ────────────────── */
+  const e0=S('two'); open('ink',e0-.35,1346,172,56);
+  scene('two',e0-.3,S('why')+.3,s=>{const b=S('why')-.4,[,w]=word(s,'The settings',{size:280,y:350,color:'#fff',t:W('two','settings'),b,arc:170}),l=add('abs c lab','How it behaves','top:690px;font-size:72px;color:#fff',s);ev(W('two','teach'),'tick');return t=>{w(t);show(l,t,W('two','teach')-.1,b);l.style.opacity*=.7}});
   /* ── make it yours ────────────────────── */
   const y0=S('why'), c0=S('context'), C=(w,n)=>W('context',w,n), Y=(w,n)=>W('why',w,n), put0=C('put');
   enter('white','desk',y0-.38,[947,525,45],[947,525,45],put0-.45,{map:t=>(t-Y('stranger')+.3)*24,filter:'brightness(1.05)'}); label(y0,'Make it yours');
@@ -25,32 +28,53 @@ chapters.push(()=>{
     go(m0-.2,.5,1030,212,15,100);ln.forEach(([e,a],i)=>{go(a,.5,360+670+e._w+20,120+120+i*150+36,15,0,lin);if(i<3)go(a+.5,.2,1030-8,120+120+(i+1)*150+36,15,20);for(let k=0;k<3;k++)ev(a+k*.15,'key')});
     return t=>{const o=P(t,r0-.4,.35,io),k=P(t,m0-.2,.6,back);put(bk,cl((t-m0+.2)/.2)*(1-o),0,60*(1-P(t,m0-.2,.6))-20*o,mix(.92,1,k));ln.forEach(([e,a])=>e.style.clipPath=`inset(-10px ${100-100*cl((t-a)/.5)}% -20px 0)`)}});
   /* ── house rules ──────────────────────── */
-  const R=(w,n)=>W('rules',w,n), k0=S('skill');
-  scene('rules',r0-.25,k0+.2,s=>{
+  const R=(w,n)=>W('rules',w,n), k0=S('skill'), u0=S('notepad');
+  scene('rules',r0-.25,u0+.2,s=>{
     const pw=1440,ph=720,X=(1920-pw)/2,YY=170,p=add('abs paper','',`left:${X}px;top:${YY}px;width:${pw}px;height:${ph}px;border-radius:30px`,s),cm=R('claudemd'),ag=R('agentsmd'),fi=R('first');
     add('abs','','left:0;top:0;width:430px;height:720px;border-radius:30px 0 0 30px;background:#e3e0da88',p);add('abs','bakery','left:44px;top:38px;font-size:50px;font-weight:600',p);
     const nm=add('abs row','','left:30px;top:124px;width:372px;background:#fff;font-weight:580',p);['menu.txt','photos','prices.csv'].map((n,i)=>add('abs row',n,`left:30px;top:${202+i*78}px;width:372px`,p));
     const bd=add('abs mid','read first',`left:236px;top:-30px;height:58px;padding:0 24px;border-radius:29px;background:${RED};color:#fff;font-size:34px;font-weight:560;white-space:nowrap`,p);ev(fi,'pop');
     const big=add('abs big','House rules','left:490px;top:52px;font-size:104px',p);
-    const pl=R('plain'),nb=R('noras')-.35,pt=add('abs lab','Just a plain text file','left:496px;top:176px;font-size:46px',p),fn=[['AGENTS.md','Codex, and most of the others',ag,0],['CLAUDE.md','Claude Code',cm,1]].map(([a,b,at,i])=>[add('abs',a,`left:494px;top:${300+i*190}px;font:600 100px Mono;letter-spacing:-.06em;white-space:nowrap`,p),add('abs lab',b,`left:500px;top:${412+i*190}px`,p),at]);
+    const pl=R('plain'),nb=R('noras')-.35,pt=add('abs lab','Just a plain text file','left:496px;top:176px;font-size:46px',p),fn=[['AGENTS.md','Codex, and most of the others',ag,0],['CLAUDE.md','Claude Code (AGENTS.md works there too)',cm,1]].map(([a,b,at,i])=>[add('abs',a,`left:494px;top:${300+i*190}px;font:600 100px Mono;letter-spacing:-.06em;white-space:nowrap`,p),add('abs lab',b,`left:500px;top:${412+i*190}px`,p),at]);
     const q=[['We are a bakery in Bergen.',R('noras')],['Prices in kroner.',R('prices')],['Keep it friendly.',R('friendly')],['Never write “artisanal”.',R('never')]].map(([x,a],i)=>{const e=add('abs',x,`left:560px;top:${222+i*116}px;font-size:58px;font-weight:440;white-space:nowrap`,p);ev(a,'tick');go(a-.25,.35,X+514,YY+222+i*116+38,15,i?0:60);return[e,a]});
     const w=wide(q[3][0]),st=add('abs','',`left:${560+w*.575}px;top:${222+3*116+37}px;width:${w*.4}px;height:9px;border-radius:5px;background:${RED};transform-origin:0 50%`,p),ar=R('artisanal');ev(ar+.2,'wrong');
     go(r0-.1,.5,X-6,YY+156,20,80);go(ag-.15,.2,X-6,YY+140,20,0);go(ag+.05,.2,X-6,YY+156,20,0);go(cm-.15,.2,X-6,YY+140,20,0);go(cm+.05,.2,X-6,YY+156,20,0);ev(ag,'tick');ev(cm,'tick');
-    return t=>{const o=P(t,k0-.4,.35,io),i=P(t,r0-.15,.55);put(p,cl((t-r0+.15)/.2)*(1-o),0,70*(1-i)-20*o,mix(.95,1,i));nm.textContent=t<cm-.05?'AGENTS.md':'CLAUDE.md';nm.style.color=(t>ag-.05&&t<ag+.9)||(t>cm-.05&&t<cm+.9)?RED:INK;pop(bd,t,fi-.1);show(big,t,r0+.5);show(pt,t,pl-.1,ag-.5);pt.style.opacity*=.62;fn.forEach(([a,b,at])=>{show(a,t,at-.1,nb);show(b,t,at+.15,nb);b.style.opacity*=.62});q.forEach(([e,a])=>show(e,t,a-.12,1e9,{dy:18}));st.style.transform=`scaleX(${P(t,ar+.1,.3,io)})`}});
+    return t=>{const o=P(t,u0-.4,.35,io),i=P(t,r0-.15,.55);put(p,cl((t-r0+.15)/.2)*(1-o),0,70*(1-i)-20*o,mix(.95,1,i));nm.textContent=t<cm-.05?'AGENTS.md':'CLAUDE.md';nm.style.color=(t>ag-.05&&t<ag+.9)||(t>cm-.05&&t<cm+.9)?RED:INK;pop(bd,t,fi-.1);show(big,t,r0+.5);show(pt,t,pl-.1,ag-.5);pt.style.opacity*=.62;fn.forEach(([a,b,at])=>{show(a,t,at-.1,nb);show(b,t,at+.15,nb);b.style.opacity*=.62});q.forEach(([e,a])=>show(e,t,a-.12,1e9,{dy:18}));st.style.transform=`scaleX(${P(t,ar+.1,.3,io)})`}});
+  /* ── .md is a notepad ─────────────────── */
+  const U=(w,n)=>W('notepad',w,n), L=(w,n)=>W('places',w,n), l0=S('places');
+  scene('notepad',u0-.25,l0+.2,s=>{
+    const np=U('notepad'),a=add('abs big','md','left:760px;top:250px;font-size:560px',s),sq=add('abs c lab','sounds technical','top:830px;font-size:60px',s);const ax=(1920-wide(a)-110)/2+110;a.style.left=ax+'px';go(u0-.15,.55,ax-62,250+560*.77,54,150);ev(U('md')-.1,'pop');
+    const pw=820,p=add('abs paper','',`left:${(1920-pw)/2}px;top:140px;width:${pw}px;height:800px;border-radius:20px`,s);p.innerHTML=`<div class=abs style="left:0;top:0;width:${pw}px;height:96px;border-radius:20px 20px 0 0;background:${SUN}"></div>`+Array.from({length:11},(_,i)=>`<div class=abs style="left:${44+i*70}px;top:-26px;width:16px;height:62px;border-radius:8px;background:#17191c"></div>`).join('')+Array.from({length:6},(_,i)=>`<div class=abs style="left:64px;right:64px;top:${252+i*104}px;height:3px;background:#17191c1c"></div>`).join('');
+    const ls=['Prices in kroner.','Keep it friendly.','Short sentences.','No “artisanal”.'].map((x,i)=>{const e=add('abs',x,`left:70px;top:${182+i*104}px;font-size:58px;font-weight:460;white-space:nowrap`,p),at=U('plain')+i*.42;for(let k=0;k<3;k++)ev(at+k*.12,'key');go(at-.05,.38,(1920-pw)/2+70+wide(e)+24,140+182+i*104+38,16,i?0:60,lin);return[e,at]});ev(np-.05,'pop');go(np-.35,.5,(1920-pw)/2+70,140+182+38,16,140);
+    return t=>{show(a,t,u0-.05,np-.35);show(sq,t,U('sounds')-.1,U('isnt')-.1);sq.style.opacity*=.7;const i=P(t,np-.2,.6,back),o=P(t,l0-.4,.35,io);put(p,cl((t-np+.2)/.2)*(1-o),0,80*(1-P(t,np-.2,.6))-20*o,mix(.85,1,i),-1.5*i);ls.forEach(([e,at])=>e.style.clipPath=`inset(-10px ${100-100*cl((t-at)/.38)}% -10px 0)`)}});
+  /* ── two places: every chat, or one project ── */
+  scene('places',l0-.25,k0+.2,s=>{
+    const ts=L('settings'),fw=L('follow'),ev1=L('every'),fi=L('file'),on=L('one',1),pj=L('project'),q=add('abs c big','Two places','top:430px;font-size:210px',s);
+    const p=add('abs paper card','<div class="abs big" style="left:44px;top:36px;font-size:62px">Settings</div><div class="abs" style="left:44px;right:44px;top:132px;height:104px;border-radius:22px;background:#17191c0b;font-size:46px;line-height:104px;padding-left:32px;font-weight:460">Keep it friendly.</div>','left:140px;top:240px;width:760px;height:280px',s),pl=add('abs lab','In the app','left:146px;top:164px;font-size:54px',s);
+    const cs=['Menu ideas','Trip to Bergen','Tax question'].map((x,i)=>{const e=add('abs bub me',x,`left:${140+[0,250,60][i]}px;top:${600+i*112}px;height:92px;line-height:89px;border-radius:46px;padding:0 40px;font-size:44px;transform-origin:50% 50%`,s),d=add('abs ball','','right:-14px;top:-14px;width:40px;height:40px',e),at=ev1-.45+i*.28;ev(at+.1,'tick');return[e,d,at]});
+    const fl=add('abs lab','On your computer','left:1040px;top:164px;font-size:54px',s),fs=[[1040,240,'bakery',1],[1430,240,'photos',0],[1040,600,'taxes',0],[1430,600,'misc',0]].map(([x,y,n,k])=>{const e=add('abs','',`left:${x}px;top:${y}px;width:340px;height:310px;transform-origin:50% 60%`,s);add('abs',FOLDER,`left:0;top:0;width:340px;height:267px;${k?'':'filter:grayscale(.75)'}`,e);add('abs',n,'left:0;width:340px;text-align:center;top:266px;font-size:44px;font-weight:500',e);return[e,k]}),nt=add('abs paper mid','AGENTS.md','left:1078px;top:356px;width:264px;height:96px;border-radius:14px;font:600 40px Mono;letter-spacing:-.05em',s);
+    go(l0-.2,.5,700,430,26,60);go(ts-.35,.5,900-34,256,28,140);go(fw-.2,.5,900-34,580,28,40);ev(ts-.05,'pop');go(fi-.35,.5,1360,356,28,160);ev(fi-.05,'pop');ev(on,'done');
+    return t=>{const o=k0-.4;show(q,t,l0,ts-.55);pop(p,t,ts-.2,o);show(pl,t,ts-.25,o);pl.style.opacity*=.7;cs.forEach(([e,d,at])=>{show(e,t,at-.35,o,{dy:20});pop(d,t,at+.05)});show(fl,t,fi-.25,o);fl.style.opacity*=.7;fs.forEach(([e,k],i)=>{pop(e,t,fi-.3+i*.08,o);if(!k)e.style.opacity*=1-.6*P(t,on-.2,.4,io)});pop(nt,t,fi-.02,o)}});
   /* ── a skill is a recipe ──────────────── */
-  const K=(w,n)=>W('skill',w,n), n0=S('menu');
-  scene('skill',k0-.25,n0+.2,s=>{
+  const K=(w,n)=>W('skill',w,n), n0=S('menu'), x0=S('write');
+  scene('skill',k0-.25,x0+.2,s=>{
     const one=K('skillmd'),st=K('stays'),un=K('comes'),nms=['Invoices','Newsletter','Weekly menu','Social posts','Job adverts'];
     const cs=nms.map((n,i)=>{const e=add('abs paper',`<div class="abs big" style="left:36px;top:12px;font-size:42px">${n}</div>`,`left:${250+i*26}px;top:${262+i*64}px;width:620px;height:400px;border-radius:18px;box-shadow:0 -6px 24px #0000001c`,s);return e});
     const bx=add('abs paper','','left:220px;top:600px;width:780px;height:330px;border-radius:20px;background:linear-gradient(160deg,#fbfaf8,#e9e5dd)',s);add('abs big','Skills','left:48px;top:112px;font-size:104px',bx);
     const cd=add('abs paper card','','left:1080px;top:190px;width:690px;height:700px;transform-origin:0 50%',s);cd.innerHTML='<div class="abs" style="left:52px;top:44px;font:560 40px Mono;letter-spacing:-.03em;color:#e4311f">SKILL.md</div><div class="abs big" style="left:50px;top:108px;font-size:80px">Weekly menu</div>';
     const q=['Check what’s in season','Three breads, two buns','Prices from prices.csv','Keep it to one page'].map((x,i)=>{const a=one+.75+i*.42;ev(a,'tick');return[add('abs',`<b style="color:#17191c66;font-weight:560;margin-right:26px">${i+1}</b>${x}`,`left:54px;top:${250+i*100}px;font-size:46px;font-weight:440;white-space:nowrap`,cd),a]});
     go(k0-.15,.5,560,250,30,100);go(one-.5,.35,900,455,26,60);go(one-.12,.6,1080,190,26,160);ev(one-.1,'whoosh2');go(st-.3,.5,1610,400,26,0);const back0=st+.1;go(st-.3,.55,1000,612,26,120);go(un-.2,.45,900,455,26,60);
-    return t=>{const o=P(t,n0-.4,.35,io),i=P(t,k0-.2,.55),u=P(t,one-.1,.6,io),v=P(t,st-.3,.55,io)-P(t,un-.05,.5,io);
+    return t=>{const o=P(t,x0-.4,.35,io),i=P(t,k0-.2,.55),u=P(t,one-.1,.6,io),v=P(t,st-.3,.55,io)-P(t,un-.05,.5,io);
       cs.forEach((e,j)=>{const h=j==2?150*u*(1-v):0;put(e,cl((t-k0+.2)/.2)*(1-o),0,70*(1-i)-h-20*o)});put(bx,cl((t-k0+.2)/.2)*(1-o),0,70*(1-i)-20*o);
       put(cd,cl((t-one+.1)/.2)*(1-o)*(1-v),-300*(1-u)-300*v,40*(1-u),mix(.6,1,u)-.4*v);q.forEach(([e,a])=>show(e,t,a-.1,1e9,{dy:16}))}});
+  /* ── or just ask ──────────────────────── */
+  const Z=(w,n)=>W('write',w,n);
+  scene('write',x0-.25,n0+.2,s=>{
+    const ys=Z('yourself'),ja=Z('ask'),r1=Z('put'),r2=Z('turn'),a=add('abs c big','Write it yourself','top:300px;font-size:150px',s),[,w]=word(s,'Or just ask',{size:200,y:500,t:Z('just'),b:r1-.4,arc:140});go(x0-.2,.5,960,220,26,80);ev(ys,'tick');
+    const m=[['Put that in the rules.','AGENTS.md','updated',r1,250],['Turn what we just did into a skill.','SKILL.md','created',r2,560]].map(([q,f,d,at,y],i)=>{const b=add('abs bub me',q,`right:300px;top:${y}px;transform-origin:100% 100%`,s),c=add('abs paper',`<span style="font:600 56px Mono;letter-spacing:-.05em">${f}</span><span style="font-size:48px;font-weight:460;color:#17191c99;margin:0 26px 0 30px">${d}</span>${tick(TEAL,60)}`,`left:300px;top:${y+160}px;height:124px;padding:0 44px;border-radius:32px;display:flex;align-items:center;white-space:nowrap;transform-origin:0 50%`,s),e=Z(i?'skill':'rules')+(i?.05:.1);ev(at,'pop');ev(e,'done');go(e-.35,.45,250,y+222,26,i?60:140);return[b,c,at,e]});
+    return t=>{const o=n0-.4;show(a,t,Z('write')-.1,r1-.4);a.style.opacity*=1-.6*P(t,Z('just')-.1,.3);w(t);m.forEach(([b,c,at,e])=>{pop(b,t,at-.15,o);pop(c,t,e-.15,o)})}});
   /* ── same request, two answers ────────── */
-  const N=(w,n)=>W('menu',w,n), h0=S('hands');
+  const N=(w,n)=>W('menu',w,n), h0=S('builtin');
   scene('menu',n0-.25,h0+.6,s=>{
     const sm=N('same',1),sq=N('same',2),A1=add('abs c big','Same model','top:330px;font-size:170px',s),A2=add('abs c big','Same request','top:540px;font-size:170px',s),w1=add('abs lab','Without any of that','left:240px;top:214px',s),w2=add('abs lab','With your rules','left:1010px;top:214px',s);ev(sm,'tick');ev(sq,'tick');
     const wr=N('write'),t1=N('this',2)-.05,t2=N('this',3)-.05,f1=N('first'),f2=N('second'),wl=N('wall');

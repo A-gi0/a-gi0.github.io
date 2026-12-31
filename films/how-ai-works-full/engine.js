@@ -28,7 +28,7 @@ const scene=(id,a,b,fn)=>{const e=add('scene');e.id='s_'+id;const d=fn(e)||(()=>
 const reel=(img,name,idx)=>reels.push({img,name,idx});
 const pic=(n,f)=>`frames/${n}/${String(f+1).padStart(4,'0')}.jpg`;
 // a coloured world that opens as a circle at (x,y); clip = filmed scene playing in it until clip.out
-function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};const e=add('g '+kind);let im,flat;const g={t,d,e};
+function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};const e=add('g '+kind);let im,flat;const g={t,d,e,kind};
   if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e);if(clip.filter)im.style.filter=clip.filter;im.style.transformOrigin=`${clip.at[0]}px ${clip.at[1]}px`;
     const map=clip.map||(now=>(now-clip.t)*30);reel(im,clip.name,now=>now>=t&&now<clip.out+.5?cl(Math.floor(map(now)+1e-6),0,clip.max??120):-1)}
   const prev=grounds.at(-1);if(prev)prev.end=t+d+.05;grounds.push(g);
@@ -48,6 +48,18 @@ function word(s,txt,{size=230,y=400,color=INK,t,b=1e9,arc=150,dx=0,lead=.25,pd=.
 function label(t,txt,color=INK,len=3.6){CH.push([t,txt]);const e=add('abs lb',txt,`color:${color}`);const d=now=>show(e,now,t,t+len,{dy:14,oy:0});draws.push(now=>{const on=now>=t&&now<t+len+.6;e.style.visibility=on?'visible':'hidden';if(on)d(now)});return e}
 const tick=(c='#12393b',s=50)=>`<svg width=${s} height=${s} viewBox="0 0 50 50"><circle cx=25 cy=25 r=23 fill="${c}"/><path d="M14 26l8 8 15-17" fill=none stroke="#fff" stroke-width=5 stroke-linecap=round stroke-linejoin=round /></svg>`;
 const cross=(c=RED,s=50)=>`<svg width=${s} height=${s} viewBox="0 0 50 50"><circle cx=25 cy=25 r=23 fill="${c}"/><path d="M17 17l16 16M33 17l-16 16" fill=none stroke="#fff" stroke-width=5 stroke-linecap=round /></svg>`;
+// the same four columns for every company
+const TW=396,COLS=[['App','paper'],['Model','paper'],['Coding agent','tl'],['Pictures','ik']];
+const table=(s,y,h=330)=>COLS.map(([n,c],i)=>{const x=126+i*424,e=add('abs card '+c,'',`left:${x}px;top:${y}px;width:${TW}px;height:${h}px`,s);add('abs',n,'left:36px;top:32px;font-size:44px;font-weight:560;opacity:.7;white-space:nowrap',e);return{e,x}});
+const fit=(e,w)=>{const k=wide(e)/w;if(k>1)e.style.fontSize=parseFloat(e.style.fontSize)/k+'px';return e};
+const BANANA='<svg width=220 height=220 viewBox="0 0 220 220"><path d="M34 48C40 130 96 186 184 176c10-1 14-12 5-17C132 142 88 104 62 42c-5-12-29-8-28 6Z" fill="#f2c94c"/><path d="M34 48C40 130 96 186 184 176c4 0 7-2 8-5-80 4-130-46-140-133-9-3-19 1-18 10Z" fill="#dca92c"/><path d="M36 50l-6-22 16-6 14 20Z" fill="#7a5a1e"/></svg>';
+// spoken moments -> clip frames, straight lines in between
+const track=p=>t=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<p[i][0])return mix(p[i-1][1],p[i][1],(t-p[i-1][0])/(p[i][0]-p[i-1][0]));return p.at(-1)[1]};
+const FOLDER='<svg width=100% height=100% viewBox="0 0 560 440"><path d="M20 60a28 28 0 0 1 28-28h150l50 52h264a28 28 0 0 1 28 28v280a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#e9bd59"/><path d="M20 150h520v242a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#f2cd72"/></svg>';
+// where are we? three words, top left, from a to b; starts = when each part begins
+function header(names,starts,b){const h=add('abs hd'),q=names.map((n,i)=>add('hi',`<i>${i+1}</i>${n}`,'',h));
+  draws.push(t=>{const on=t>=starts[0]&&t<b+.4;h.style.visibility=on?'visible':'hidden';if(!on)return;h.style.opacity=P(t,starts[0],.5)*(1-P(t,b,.35,io));const g=grounds.findLast(g=>t>=g.t+.25),dark=g&&(g.kind=='ink'||g.kind=='teal');h.style.color=dark?'#fff':INK;
+    const k=starts.findLastIndex(a=>t>=a);q.forEach((e,i)=>{e.style.opacity=i==k?1:.36;e.firstChild.style.background=i==k?RED:'transparent';e.firstChild.style.borderColor=i==k?RED:'currentColor';e.firstChild.style.color=i==k?'#fff':'currentColor'})})}
 const env=t=>{const i=Math.floor(t*50);return ENV[i]||0};
 const chapters=[];
 const dot=document.createElement('div');dot.id='dot';

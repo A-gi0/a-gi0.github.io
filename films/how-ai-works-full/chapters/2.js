@@ -1,38 +1,45 @@
 chapters.push(()=>{
-  /* ── who makes what ───────────────────── */
-  const M=(w,n)=>W('makers',w,n), m0=S('makers'), i0=m0-.42, a0=S('openai');
+  /* ── who makes what: one table, always in the same order ── */
+  const M=(w,n)=>W('makers',w,n), O=(w,n)=>W('openai',w,n), C=(w,n)=>W('anthropic',w,n), G=(w,n)=>W('google',w,n), Z=(w,n)=>W('sizes',w,n);
+  const m0=S('makers'), z0=S('sizes'), n3=S('others'), t0=M('same')-.35;
   label(m0+.2,'Who makes what');
-  enter('white','makers',i0,[712,879,59],[711,878,59],M('three')-.35,{filter:'brightness(1.06)'});
-  // three names for everything
-  const chip=(s,l,v,x,y,w,h,cls='paper',z=84)=>{const e=add('abs card '+cls,'',`left:${x}px;top:${y}px;width:${w}px;height:${h}px`,s);add('abs lab',l,'left:44px;top:34px',e);const n=add('abs big',v,`left:42px;top:${h/2-18}px;font-size:${z}px`,e);e._n=n;return e};
-  scene('layers',M('three')-.4,a0+.3,s=>{
-    const h=add('abs big','Three names','left:200px;top:120px;font-size:120px',s);
-    const rows=[['Company','who makes it',M('company')],['Model','the brain',M('model')],['App','where you type',M('app')]].map(([a,b,at],i)=>{
-      const e=add('abs paper card','',`left:200px;top:${310+i*220}px;width:1520px;height:190px`,s);add('abs big',a,'left:150px;top:46px;font-size:96px',e);add('abs',b,'right:60px;top:66px;font-size:52px;font-weight:420;color:#17191c99',e);ev(at-.05,'pop');go(at-.3,.42,284,310+i*220+96,28,i?0:150);return[e,at]});
-    return t=>{show(h,t,M('three')-.1,a0-.4);rows.forEach(([e,at],i)=>show(e,t,at-.15,a0-.4+i*.05,{dy:70}))}});
-
-  // one company: its name, then its products as cards
-  const maker=(id,name,next,cards,extra)=>{const q=S(id);scene(id,q-.3,next+.4,s=>{
-    const tn=W(id,norm(name)),big=add('abs big',name+'<b class=e></b>','left:150px;top:120px;font-size:230px',s),[x,y]=endOf(big,38);go(tn-.3,.55,x,y-22,22,170);ev(tn+.2,'pop');
-    const L=[150,700,1250], es=cards.map(([l,v,at,cls,wd,k,z],i)=>{const X=L[k??i],e=chip(s,l,v,X,470,wd||520,300,cls,z||96);ev(at,'pop');go(at-.3,.44,X+(wd||520)-52,470+56,20,90);return{e,at,X}});
-    const sv=add('abs','<svg width=1920 height=1080>'+es.map(c=>`<path d="M${240} 372 C ${240} 430, ${c.X+90} 400, ${c.X+90} 470" fill=none stroke="#17191c" stroke-opacity=.35 stroke-width=5 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),ps=[...sv.querySelectorAll('path')];es[0].e.before(sv);
-    const ex=extra&&extra(s,es);
-    return t=>{const o=P(t,next-.42,.35,io);show(big,t,tn-.15,next-.42);es.forEach((c,i)=>{c.y=0;c.r=0;pop(c.e,t,c.at-.12,next-.42);ps[i].style.strokeDashoffset=1-P(t,c.at-.3,.35,io);ps[i].style.opacity=t>c.at-.3?1-o:0});ex&&ex(t,o)}})};
-  const O=(w,n)=>W('openai',w,n), n1=S('anthropic'), n2=S('google'), n3=S('others');
-  maker('openai','OpenAI',n1,[['Model','GPT',O('gpt')],['App','ChatGPT',O('chatgpt')],['Coding agent','Codex',O('codex'),'tl']]);
-  const C=(w,n)=>W('anthropic',w,n);
-  maker('anthropic','Anthropic',n2,[['App','Claude',C('claude',2)],['Model','Claude',C('claude',3)],['Coding agent','Claude Code',C('claude',4),'tl',520,2,78]],(s,es)=>{
-    const z=[['Haiku',52,C('haiku')],['Sonnet',70,C('sonnet')],['Opus',92,C('opus')]];let x=704;
-    const q=z.map(([n,f,at])=>{const e=add('abs paper',n,`left:${x}px;top:${812+(92-f)*1.1}px;font-size:${f}px;font-weight:540;letter-spacing:-.02em;padding:${f*.22}px ${f*.42}px;border-radius:${f*.5}px;line-height:1.1`,s);x+=wide(e)+22;ev(at,'tick');return[e,at]});
-    const th=C('theme');return t=>{q.forEach(([e,at])=>pop(e,t,at-.1,n2-.42));es.forEach((c,i)=>{const k=cl((t-th+.35-i*.13)/.4);if(k>0&&k<1)c.e._n.style.transform=`translateY(${-26*Math.sin(k*Math.PI)}px)`;else c.e._n.style.transform='none'})}});
-  const G=(w,n)=>W('google',w,n);
-  maker('google','Google',n3,[['Model','Gemini',G('gemini')],['Coding agent','Antigravity',G('antigravity'),'tl',520,2,84]],(s,es)=>{
-    const g=es[0].e,ap=add('abs lab','App <span style="opacity:.6">and</span> model','left:44px;top:34px;opacity:0',g),l0=g.firstChild,tj=G('jules'),td=G('shut'),ta=G('antigravity');
-    const j=add('abs paper card','','left:700px;top:810px;width:360px;height:150px;transform-origin:20% 100%',s);add('abs big','Jules','left:40px;top:42px;font-size:72px',j);
-    const st=add('abs mid','closed 31 Dec 2026',`left:1080px;top:842px;height:86px;padding:0 34px;border:6px solid ${RED};color:${RED};border-radius:18px;font-size:44px;font-weight:600;white-space:nowrap`,s);go(tj-.25,.4,1000,810+75,20,60);ev(tj,'pop');ev(td+.35,'wrong');go(td+.05,.35,1130,790,20,40);
-    return t=>{const w=P(t,G('app')-.1,.5,io);g.style.width=520+550*w*(t<n3?1:1)+'px';l0.style.opacity=.62*(1-w);ap.style.opacity=.62*w;
-      const up=P(t,ta+.45,2.6,io),fl=Math.sin((t-ta)*1.6)*9*up;const o=P(t,n3-.42,.35,io);if(up>0)put(es[1].e,1-o,0,-150*up+fl-16*o,1,3.5*up);
-      const f=P(t,td-.05,.6,x=>x*x);pop(j,t,tj-.12,n3-.42,{r:-7*0});if(t>td-.05)put(j,(1-.55*f)*(1-o),0,24*f,1,9*f);pop(st,t,td+.3,n3-.42,{s:1.5,r:-5})}});
+  enter('white','makers',m0-.42,[712,879,59],[711,878,59],t0,{filter:'brightness(1.06)'});
+  scene('table',t0-.05,z0+.3,s=>{
+    const starts=[S('openai'),S('anthropic'),S('google'),z0], top=add('abs big','Company<b class=e></b>','left:146px;top:130px;font-size:210px',s), sub=add('abs lab','who makes it','left:156px;top:352px;font-size:48px',s);
+    const tb=table(s,470),say=['company','app','model','coding','pictures'].map(w=>M(w));
+    const desc=['what you open','the brain','builds things','a separate AI'].map((x,i)=>add('abs',x,`left:${tb[i].x+38}px;top:624px;font-size:46px;font-weight:440;color:${i>1?'#fffc':'#17191cb0'};white-space:nowrap`,s));
+    const [cx,cy]=endOf(top,36),lead=(at,i)=>{go(at-.32,.44,tb[i].x+TW-46,522,20,i?60:150);ev(at,'pop')};
+    go(say[0]-.35,.55,cx,cy-21,21,170);ev(say[0]+.15,'pop');[0,1,2,3].forEach(i=>lead(say[i+1],i));
+    const co=[['OpenAI',O('openai'),[['ChatGPT',O('chatgpt')],['GPT',O('gpt')],['Codex',O('codex')],['ChatGPT<br>Images',O('chatgpt',2)]]],
+      ['Anthropic',C('anthropic'),[['Claude',C('claude')],['Claude',C('claude',2)],['Claude<br>Code',C('claude',3)],null]],
+      ['Google',G('google'),[['Gemini',G('gemini')],['Gemini',G('gemini',2)],['Antigravity',G('antigravity')],['Nano<br>Banana',G('nano')]]]].map(([n,a,v],k)=>{
+      const e=add('abs big',n+'<b class=e></b>','left:146px;top:130px;font-size:210px',s),[x,y]=endOf(e,36);go(a-.32,.5,x,y-21,21,k?60:120);ev(a+.12,'pop');
+      const c=v.map((q,i)=>{if(!q)return;lead(q[1],i);return[fit(add('abs big',q[0],`left:${tb[i].x+36}px;top:596px;font-size:80px;color:${i>1?'#fff':INK}`,s),TW-72),q[1]-.12]});return{e,a:a-.12,b:starts[k+1]-.3,c}});
+    // the empty slot
+    const no=C('none'),re=C('remember'),bk=G('google')-.3,ds=add('abs','<svg width=400 height=330><rect x=4 y=4 width=392 height=322 rx=28 fill=none stroke="#17191c" stroke-opacity=.5 stroke-width=6 stroke-dasharray="20 16"/></svg>',`left:${tb[3].x}px;top:470px`,s),rc=ds.querySelector('rect'),nn=add('abs lab','none of its own',`left:${tb[3].x+38}px;top:624px;font-size:46px`,s);
+    lead(C('pictures'),3);ev(no,'wrong');go(re-.3,.5,tb[3].x+TW/2,720,26,80);ev(re,'tick');
+    // the banana
+    const ban=add('abs',BANANA,`left:${tb[3].x+214}px;top:650px;transform-origin:50% 50%`,s),sr=G('serious');
+    return t=>{const o=P(t,z0-.4,.35,io);show(top,t,say[0]-.12,starts[0]-.3);show(sub,t,say[0]+.25,starts[0]-.3);sub.style.opacity*=.62;
+      tb.forEach((c,i)=>{pop(c.e,t,say[i+1]-.15,z0-.4);if(i==3){const g=P(t,no-.1,.35,io)-P(t,bk,.4,io);c.e.style.opacity*=1-g;put(ds,g*(1-o));const q=P(t,re-.1,.3)-P(t,bk-.2,.3);rc.style.stroke=q>.5?RED:INK;rc.style.strokeOpacity=q>.5?1:.5;rc.style.strokeWidth=6+5*q*Math.abs(Math.sin((t-re)*4.2));show(nn,t,no-.05,bk);nn.style.opacity*=.62}});
+      desc.forEach((e,i)=>show(e,t,say[i+1]+.05,starts[0]-.3,{dy:16}));
+      co.forEach((k,j)=>{show(k.e,t,k.a,k.b);const th=j==1?C('theme'):1e9;k.c.forEach((q,i)=>{if(!q)return;show(q[0],t,q[1],k.b,{dy:26});const u=cl((t-th+.4-i*.16)/.45);if(u>0&&u<1)q[0].style.transform+=` translateY(${-30*Math.sin(u*Math.PI)}px)`})});
+      const w=P(t,sr-.15,2.7,io);pop(ban,t,G('banana')+.1,z0-.4,{r:-20+360*w})}});
+  /* ── sizes ────────────────────────────── */
+  scene('sizes',z0-.35,n3+.3,s=>{
+    const h=add('abs big','Every model comes in sizes','left:0;width:1920px;text-align:center;top:420px;font-size:128px',s),sm=Z('small'),bi=Z('big'),q0=Z('openai');go(z0-.2,.55,960,340,24,120);go(q0-.45,.5,330,205,20,60);
+    const a1=add('abs','quick and cheap','left:610px;top:104px;font-size:44px;font-weight:460;color:#17191cb0',s),a2=add('abs','thinks harder','right:150px;top:104px;font-size:44px;font-weight:460;color:#17191cb0',s),ar=add('abs','<svg width=1920 height=60><path d="M940 30H1470M1444 10l26 20-26 20" fill=none stroke="#17191c" stroke-opacity=.4 stroke-width=6 stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="1 1"/></svg>','left:0;top:102px',s),ap=ar.querySelector('path');ev(sm,'tick');ev(bi,'pop');
+    const X=[640,905,1210,1590],F=[46,60,78,100],rows=[['OpenAI','the night sky',q0,['Luna','Terra','Sol','Astra'],Z('night')],['Anthropic','the bookshelf',Z('anthropic'),['Haiku','Sonnet','Opus','Fable'],Z('bookshelf')],['Google','the periodic table',Z('google'),[0,'Helium','Neon','Carbon'],Z('periodic')]].map(([n,c,a,m,ct],j)=>{
+      const y=310+j*240,e=add('abs big',n,`left:150px;top:${y-52}px;font-size:84px`,s),k=add('abs lab',c,`left:154px;top:${y+46}px;font-size:42px`,s);ev(a,'tick');ev(ct,'tick');
+      const cs=m.map((x,i)=>{if(!x)return;const at=Z(norm(x)),f=F[i],q=add('abs '+(i==3?'':'paper'),x,`left:0;top:0;font-size:${f}px;font-weight:560;letter-spacing:-.02em;line-height:1.1;padding:${f*.3}px ${f*.55}px;border-radius:${f*.46}px;white-space:nowrap;${i==3?`background:${INK};color:#fff;box-shadow:0 18px 40px #0004`:''}`,s),w=wide(q);q.style.left=X[i]-w/2+'px';q.style.top=y-f*.85+'px';ev(at,i==3?'pop':'tick');if(i==3)go(at-.35,.5,X[i]+w/2-10,y-f*.85+6,24,150);else go(at-.25,.32,X[i]+w/2-6,y-f*.85+4,15,30);return[q,at]}).filter(Boolean);return{e,k,a,ct,cs}});
+    const nb=Z('nobody'),be=Z('best'),mo=Z('month'),end=be-.3,sml=[['S','small',2],['M','medium',1],['L','large',1]].map(([l,w,n],i)=>{const at=Z(w,n);ev(at,'tick');return[add('abs mid big',l,`left:${1150+i*190}px;top:912px;width:${100+i*22}px;height:${100+i*22}px;margin-top:${-i*11}px;border-radius:50%;border:7px solid ${INK};font-size:${56+i*12}px`,s),at]}),nq=add('abs lab','Nobody thought of','left:700px;top:936px;font-size:50px',s);
+    // who is best? it moves
+    const tb=add('abs c lab','The best of them all?','top:250px;font-size:64px',s),nm=['OpenAI','Anthropic','Google'].map((n,i)=>add('abs big',n,`left:0;top:470px;font-size:120px`,s));let x=(1920-nm.reduce((a,e)=>a+wide(e),0)-2*110)/2;const nx=nm.map(e=>{e.style.left=x+'px';const c=x+wide(e)/2;x+=wide(e)+110;return c});
+    const mth=add('abs mid paper','','left:760px;top:660px;width:400px;height:104px;border-radius:52px;font-size:52px;font-weight:540',s),MN=['October','November','December','January'],hop=[0,2,0,1,2,1],st=(n3-.5-be)/6.2,nt=add('abs c','31 December 2026: Claude Opus 5.6 leads one well-known ranking, the Artificial Analysis Index.<br>This film was made with Claude, so do check.','top:850px;font-size:38px;line-height:1.4;font-weight:440;color:#17191cb0',s);
+    hop.forEach((k,i)=>{go(be-.1+i*st,.34,nx[k],424,30,110);ev(be+.2+i*st,'tick')});
+    return t=>{const o=P(t,end,.35,io);show(h,t,z0-.1,sm-.35);show(a1,t,sm-.1,end);show(a2,t,bi-.1,end);ap.style.strokeDashoffset=1-P(t,Z('cheap'),bi+.4-Z('cheap'),io);ar.style.opacity=(t>Z('cheap')?1:0)*(1-o);
+      rows.forEach(r=>{show(r.e,t,r.a-.12,end);show(r.k,t,r.ct-.1,end,{dy:14});r.k.style.opacity*=.72;r.cs.forEach(([q,a])=>pop(q,t,a-.12,end))});show(nq,t,nb-.1,end);nq.style.opacity*=.7;sml.forEach(([e,a])=>pop(e,t,a-.1,end));
+      const e2=n3-.4;show(tb,t,be-.1,e2);tb.style.opacity*=.7;nm.forEach(e=>show(e,t,be-.05,e2));pop(mth,t,be+.05,e2);mth.textContent=MN[Math.min(3,Math.max(0,Math.floor((t-be)/st*.62)))];show(nt,t,be+.35,e2)}});
 
   /* ── the others ───────────────────────── */
   const Q=(w,n)=>W('others',w,n), tu=S('tuesday'), k0=S('kinds'), al=Q('but');
