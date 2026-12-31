@@ -38,11 +38,11 @@ const W=(id,w,n=1)=>{const h=sc(id).words.filter(x=>x[0]===w)[n-1];if(!h)throw E
 const ev=(t,type)=>EVENTS.push({t:+t.toFixed(3),type});
 const go=(t,d,x,y,r,arc=0,e=io)=>moves.push({t,d,x,y,r,arc,e});
 const endOf=(e,gap)=>{const q=e.querySelector('b.e').getBoundingClientRect();return[q.left+gap,q.bottom]};
-function dotAt(t){let s={x:960,y:876,r:64};for(const m of moves){if(t<m.t)break;const p=cl((t-m.t)/m.d),k=m.e(p);s={x:mix(m.f.x,m.x,k),y:mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p),r:mix(m.f.r,m.r,k)}}return s}
+function dotAt(t){let s={x:942,y:851,r:62};for(const m of moves){if(t<m.t)break;const p=cl((t-m.t)/m.d),k=m.e(p);s={x:mix(m.f.x,m.x,k),y:mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p),r:mix(m.f.r,m.r,k)}}return s}
 const scene=(id,a,b,fn)=>{const e=add('scene');draws.push(t=>{const on=t>=a&&t<b;e.style.visibility=on?'visible':'hidden';if(on)e._d(t)});e._d=fn(e)||(()=>{})};
 function ground(kind,t,d,x,y,clip){const e=add('g '+kind);let im,flat;if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e)}
   grounds.push({t,e});draws.push(now=>{const p=d?P(now,t,d,io):1;e.style.visibility=now>=t?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';
-    if(clip){const f=Math.floor((now-clip.t)*30+1e-6);e._f=now>=t&&now<clip.out+.6?cl(f,0,120):-1;im.style.filter=clip.filter||'none';flat.style.opacity=P(now,clip.out,.5,io)}});e._clip=clip&&{name:clip.name,im};return e}
+    if(clip){const f=Math.floor((now-clip.t)*30+1e-6);e._f=now>=t&&now<clip.out+.6?cl(f,0,clip.max??120):-1;im.style.filter=clip.filter||'none';flat.style.opacity=P(now,clip.out,.32,io)}});e._clip=clip&&{name:clip.name,im};return e}
 
 function build(){
   /* ── hook ─────────────────────────────── */
@@ -95,9 +95,9 @@ function build(){
     chatEnd=endOf(w,44);chatEnd[1]-=27;go(tc-.3,.6,chatEnd[0],chatEnd[1],27,150);ev(tc+.25,'pop');
     return t=>{rs.forEach(r=>{show(r.n,t,r.a,tc-.4);show(r.m,t,r.a+.12,tc-.4)});show(w,t,tc-.22)}});
   /* ── coding agent ─────────────────────── */
-  const A=(w,n)=>W('agent',w,n), as=sc('assistant').start, i1=a0-.62;
-  ground('teal',i1,1,chatEnd[0],chatEnd[1],{name:'agent',t:i1+.35,out:A('it')-.5}); ev(i1,'whoosh');
-  go(i1+.02,.62,832,852,64,40); hidden.push([i1+.66,A('it')-.5]); go(A('it')-.51,.01,836,838,64);
+  const A=(w,n)=>W('agent',w,n), as=sc('assistant').start, i1=a0-.42;
+  ground('teal',i1,1,832,851,{name:'agent',t:i1+.28,out:A('it')-.5,max:87}); ev(i1,'whoosh');
+  go(i1-.42,.46,832,851,63,170); hidden.push([i1+.3,A('it')-.5]); go(A('it')-.8,.01,831,838,62);
   const that=A("that's"), ans=A('you'), fin=A('you',2);
   scene('desk',A('it')-.4,that+.4,s=>{
     const pw=1440,ph=720,X=(1920-pw)/2,Y=170,p=add('abs paper','',`left:${X}px;top:${Y}px;width:${pw}px;height:${ph}px;border-radius:30px`,s);
@@ -143,13 +143,13 @@ function build(){
       [[web,tw,-4],[app,ta,3],[game,tg,4]].forEach(([e,a,r])=>{const k=P(t,a,.6,back);put(e,cl((t-a)/.18),0,110*(1-P(t,a,.6)),mix(.86,1,k),r*(1-k))});
       ap.forEach((e,k)=>show(e,t,ta+.12+k*.07));wd.style.transform=`translateX(${-(t-tg)*282}px)`;scr.textContent=Math.max(0,Math.floor((t-tg-.55)/hop)+1)}});
   /* ── the assistant ────────────────────── */
-  const B=(w,n)=>W('assistant',w,n), r0=sc('recap').start, i2=as-.6, tD=B('chatgpt');
-  ground('sun',i2,1,gamePos[0],gamePos[1],{name:'assistant',t:i2+.4,out:tD-.5}); ev(i2,'whoosh');
-  go(i2+.03,.66,1024,424,52,40); hidden.push([i2+.72,tD-.35]); go(tD-.45,.01,1030,400,52);
+  const B=(w,n)=>W('assistant',w,n), r0=sc('recap').start, i2=as-.4, tD=B('chatgpt');
+  ground('sun',i2,1,1024,434,{name:'assistant',t:i2+.28,out:tD-.5,max:100}); ev(i2,'whoosh');
+  go(i2-.46,.5,1024,434,51,120); hidden.push([i2+.3,tD-.5]); go(tD-.8,.01,1023,392,52);
   const goal=B('you'),keep=B('keeps'),putw=B('put');
   scene('twins',tD-.5,goal+.4,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
     const d=mk('ChatGPT','Dots',200),c=mk('Claude','Cowork',920),t1=B('dots')-.12,t2=B('claude')-.1,t3=B('co')-.12;
-    const e1=endOf(d[1],38),e2=endOf(c[1],38);go(tD-.4,.7,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');go(t3-.3,.55,e2[0],e2[1]-23,23,190);ev(t3+.15,'pop');
+    const e1=endOf(d[1],38),e2=endOf(c[1],38);go(tD-.2,.6,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');go(t3-.3,.55,e2[0],e2[1]-23,23,190);ev(t3+.15,'pop');
     return t=>{show(d[0],t,tD-.1,goal-.48);show(d[1],t,t1,goal-.48);show(c[0],t,t2,goal-.48);show(c[1],t,t3,goal-.48)}});
   scene('cloud',goal-.4,r0+.6,s=>{
     const ph=add('abs paper','',`left:250px;top:120px;width:430px;height:850px;border-radius:64px`,s);
@@ -204,8 +204,8 @@ const dot=document.createElement('div');dot.id='dot';
 const cache=new Map();
 async function seek(t){
   for(const d of draws)d(t);
-  const s=dotAt(t),hid=hidden.some(([a,b])=>t>=a&&t<b);
-  dot.style.transform=`translate(${s.x}px,${s.y}px) scale(${s.r/100})`;dot.style.opacity=hid?0:1;
+  const s=dotAt(t);let o=1;for(const[a,b]of hidden)o=Math.min(o,Math.max(1-cl((t-a)/.2),cl((t-b)/.12)));
+  dot.style.transform=`translate(${s.x}px,${s.y}px) scale(${s.r/100})`;dot.style.opacity=o;
   for(const g of grounds){const c=g.e._clip;if(!c||g.e._f<0)continue;const u=`frames/${c.name}/${String(g.e._f+1).padStart(4,'0')}.jpg`;if(c.im._u!==u){c.im._u=u;c.im.src=u;try{await c.im.decode()}catch{}}}
 }
 window.ready=init().then(()=>{stage.append(dot);return{total:T,events:EVENTS.sort((a,b)=>a.t-b.t)}});window.seek=seek;

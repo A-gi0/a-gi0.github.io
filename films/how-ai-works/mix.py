@@ -9,13 +9,13 @@ def load(p):
     return np.frombuffer(raw,np.float32).reshape(-1,2).copy()
 def T(d): return np.arange(int(d*SR))/SR
 def tone(f,d,dec,a=.004):
-    t=T(d); f=np.broadcast_to(f,t.shape) if np.ndim(f)==0 else f(t); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t/dec)*np.minimum(1,t/a)
+    t=T(d); f=f(t) if callable(f) else np.full(t.shape,float(f)); return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t/dec)*np.minimum(1,t/a)
 def noise(d,lo,hi):
     n=int(d*SR); S=np.fft.rfft(rng.standard_normal(n)); f=np.fft.rfftfreq(n,1/SR); S*=np.exp(-((np.log(f+1)-np.log((lo*hi)**.5))/np.log(hi/lo)*1.7)**2); x=np.fft.irfft(S,n); return x/np.abs(x).max()
 def whoosh(d,lo,hi): t=T(d)/d; return noise(d,lo,hi)*np.sin(np.pi*t**.7)**2
 def done():
     x=tone(988,.5,.13); y=tone(1319,.5,.16); z=np.zeros(int(.6*SR)); z[:len(x)]+=x; k=int(.075*SR); z[k:k+len(y)]+=y; return z
-fx={'tick':(lambda:tone(1250,.09,.016)+.4*tone(2500,.09,.008),.05),'pop':(lambda:tone(lambda t:380+420*np.exp(-t/.03)*-1+420,.16,.04),.085),'key':(lambda:noise(.022,1800,6000)*np.exp(-T(.022)/.005),.032),
+fx={'tick':(lambda:tone(1250,.09,.016)+.4*tone(2500,.09,.008),.05),'pop':(lambda:tone(lambda t:800-420*np.exp(-t/.03),.16,.04),.085),'key':(lambda:noise(.022,1800,6000)*np.exp(-T(.022)/.005),.032),
  'whoosh':(lambda:whoosh(1.0,250,1800),.075),'whoosh2':(lambda:whoosh(.6,300,1400),.05),'wrong':(lambda:np.concatenate([tone(247,.11,.06),tone(208,.26,.09)]),.09),'done':(done,.045)}
 s=np.zeros((N+SR,2))
 for e in ev['events']:

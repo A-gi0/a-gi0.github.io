@@ -9,7 +9,7 @@
     {"id": "chat",      "gap": 0.35, "say": "It starts with a language model. You ask, it answers. You ask again, it answers again."},
     {"id": "guess",     "gap": 0.35, "say": "Underneath, it's doing one simple thing: guessing the next word. Then the next. Then the next. It learned from so much text that its guesses usually make sense. Usually. Not always."},
     {"id": "names",     "gap": 0.70, "say": "ChatGPT, Claude and Gemini all work this way. That's chat."},
-    {"id": "agent",     "gap": 0.70, "clip": "clips/agent.mp4",     "say": "Now give that same model a folder to work in. It can open files, write code, run it, and fix its own mistakes. That's a coding agent, like Codex or Claude Code. You don't just get an answer. You get something finished: a website, an app, a game."},
+    {"id": "agent",     "gap": 1.70, "clip": "clips/agent.mp4",     "say": "Now give that same model a folder to work in. It can open files, write code, run it, and fix its own mistakes. That's a coding agent, like Codex or Claude Code. You don't just get an answer. You get something finished: a website, an app, a game."},
     {"id": "assistant", "gap": 0.50, "clip": "clips/assistant.mp4", "say": "And in between, there's an assistant that's always there. ChatGPT has Dots. Claude has Cowork. You give it a goal in plain words, and it keeps working in the cloud, even after you put your phone away."},
     {"id": "recap",     "gap": 0.40, "say": "So: chat answers. A coding agent builds. An assistant takes care of things. It's the same kind of brain every time. What changes is what it's allowed to touch."},
     {"id": "next",      "gap": 0.00, "say": "Next time: how an AI gets its hands. Tools."}
