@@ -8,12 +8,12 @@ chapters.push(()=>{
   const LINES=['Grandma, just before the seagull','We rented it for one hour','Every holiday needs one of these','Five houses, one shop, closed','“Waterproof,” they said','We packed light'];
   const site=(s,x,y,w,h,title)=>{const e=add('abs paper card','',`left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;background:#fff`,s);add('abs','','left:0;top:0;width:100%;height:58px;background:#17191c12',e);[0,1,2].forEach(i=>add('abs','',`left:${28+i*32}px;top:20px;width:18px;height:18px;border-radius:9px;background:#17191c3a`,e));add('abs big',title,'left:40px;top:84px;font-size:88px',e);return e};
   open('sun',a0-.35,960,540,60);
-  header(['Open an app','Ask','Make it a habit','Add a tool'],[A('one')-.25,b0-.2,c0-.2,d0-.2],f0-.75);
+  header(['Open an app','Say what you want','Make it a habit','Add a tool'],[A('one')-.25,b0-.2,c0-.2,d0-.2],f0-.75);
   scene('try1',a0-.3,b0+.2,s=>{
     const hb=A('holiday'),th=A('three'),nb=A('nobody'),on=A('open')-.35,cd=A('claude'),fm=A('film'),ne=A('neutral'),an=A('and'),cp=A('computer'),pc=A('photos',2),o=b0-.45;
     const [,w]=word(s,'Let’s try it',{size:240,y:400,t:A('try'),b:A('say')-.15,arc:120}),[,w0]=word(s,'Open an app',{size:210,y:410,t:A('open'),b:A('claude')-.5,arc:120});
     // three hundred photos, and nobody to look at them
-    const N=64,hp=Array.from({length:N},(_,i)=>{const n=1+(i*5+(i>>3))%6,x=170+rnd(i+2)*1340,y=950-150-(1-Math.abs(x-840)/900)*330*(i/N)-rnd(i+9)*90,q=add('abs',ph(n,'width:228px;height:171px','s'),`left:${x}px;top:${y}px;width:244px;height:187px;padding:8px;background:#fff;box-shadow:0 5px 14px #0004`,s),a=mix(hb-.25,nb-.1,(i/N)**.8);if(i%5==0)ev(a+.28,'tick');return{q,a,r:(rnd(i+4)-.5)*46,i}});
+    const N=64,hp=Array.from({length:N},(_,i)=>{const n=1+(i*5+(i>>3))%6,x=170+rnd(i+2)*1340,y=950-150-(1-Math.abs(x-840)/900)*330*(i/N)-rnd(i+9)*90,q=add('abs',ph(n,'width:228px;height:171px','s'),`left:${x}px;top:${y}px;width:244px;height:187px;padding:8px;background:#fff;box-shadow:0 5px 14px #0004`,s),a=mix(hb-.3,th+.45,(i/N)**.9);if(i%5==0)ev(a+.28,'tick');return{q,a,r:(rnd(i+4)-.5)*46,i}});
     const ct=add('abs c big','300 photos','top:150px;font-size:190px',s),cs=add('abs c lab','looked at so far: 0','top:356px;font-size:60px',s);ev(th,'pop');go(hb-.35,.5,1500,240,34,140);go(th-.3,.4,1465,300,28,60);
     // the app, reviewed by itself
     const c=add('abs paper card','<div class="abs big" style="left:0;width:760px;text-align:center;top:76px;font-size:190px">Claude</div>','left:580px;top:210px;width:760px;height:340px',s);
@@ -26,10 +26,10 @@ chapters.push(()=>{
       const x=an-.35;pop(c,t,cd-.15,x);pop(rv,t,fm-.05,x,{s:.9,r:-1.5});show(al,t,ne+.25,x,{dy:14});al.style.opacity*=.75;pop(sc_,t,an-.15,o,{s:.93});pop(wn,t,cp-.2);pop(fd,t,pc-.2)}});
   /* ── ask for something you can use ────── */
   scene('try2',b0-.25,c0+.2,s=>{
-    const gv=B('give'),mk=B('make'),of=B('off'),lt=B('looks'),dr=B('drops'),bd=B('builds'),bl=B('bigger'),tb=B('thumb'),nq=B('not'),lk=B('look')-.3,ch=B('chatting'),mg=B('making'),ws=sc('try2').words,k0=ws.findIndex(x=>x[0]=='make'),o=of-.05;
+    const gv=B('give'),mk=B('make'),of=B('off'),lt=B('looks'),dr=B('drops'),bd=B('builds'),bl=B('bigger'),tb=B('thumb'),nq=B('not'),lk=B('look')+.15,ch=B('chatting'),mg=B('making'),ws=sc('try2').words,k0=ws.findIndex(x=>x[0]=='make'),o=of-.05;
     // the folder goes in, then the wish
     const txt='Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each.'.split(' '),rq=add('abs me',txt.map(x=>`<span>${x}</span>`).join(' '),'left:110px;top:330px;width:660px;border-radius:52px;padding:40px 52px 46px;font-size:50px;line-height:1.28;font-weight:420',s),sp=[...rq.children],at=txt.map((_,i)=>ws[k0+i][1]);at.forEach((a,i)=>{if(i%2==0)ev(a,'key')});
-    const fd=add('abs',`${FOLDER}<div class=abs style="left:264px;top:30px;font-size:58px;font-weight:560;white-space:nowrap">Holiday photos</div><div class=abs style="left:266px;top:104px;font-size:44px;font-weight:440;opacity:.62;white-space:nowrap">300 of them</div>`,'left:120px;top:130px;width:220px;height:173px',s);
+    const fd=add('abs',`${FOLDER.replace('#e9bd59','#efe6d3').replace('#f2cd72','#fff')}<div class=abs style="left:264px;top:30px;font-size:58px;font-weight:560;white-space:nowrap">Holiday photos</div><div class=abs style="left:266px;top:104px;font-size:44px;font-weight:440;opacity:.62;white-space:nowrap">300 of them</div>`,'left:120px;top:130px;width:220px;height:173px',s);
     const [,w0]=word(s,'Say what you want',{size:180,y:640,t:B('say')+.1,b:mk-.4,arc:140});ev(gv,'pop');go(gv-.45,.5,960,250,40,130);
     // every photo is looked at, and the blurry ones go
     const X=850,Y=170,CW=96,gr=add('abs','','inset:0',s),bad=new Set([3,7,11,14,18,20,25,27,31,34,36,40,42,45,47,50,52,55,57,59]),g=Array.from({length:60},(_,i)=>{const e=add('abs',ph(1+(i*7+(i>>2))%6,`width:88px;height:88px;object-position:${rnd(i+1)*100}% 50%`,'s'),`left:${X+(i%10)*CW}px;top:${Y+Math.floor(i/10)*108}px;width:88px;height:88px;border-radius:12px;overflow:hidden`,gr);if(bad.has(i))e.firstChild.style.filter='blur(5px)';return{e,b:bad.has(i),i}}),cn=add('abs big','','left:850px;top:850px;font-size:72px',s),T0=lt-.35,T1=dr-.15;
@@ -37,8 +37,8 @@ chapters.push(()=>{
     // the page
     const st=site(s,850,130,960,840,'Our holiday'),im=[0,1,2,3,4,5].map(i=>{const e=add('abs','','',st),f=add('abs',ph(i+1,'width:100%;height:100%'),'left:0;top:0;width:100%;overflow:hidden;border-radius:14px',e),l=add('abs',LINES[i],'left:2px;font-weight:460;white-space:nowrap',e),t0=i==1?add('abs','','width:62%;height:64%;right:-16%;bottom:-22%;border-radius:48% 52% 40% 60%;transform:rotate(-32deg);background:radial-gradient(circle at 40% 30%,#f0b597,#d98d6c 60%,#b96a4c);filter:blur(7px)',f):0;return{e,f,l,t0}});
     ev(bd,'pop');for(let i=0;i<6;i++)ev(bd+.15+i*.1,'tick');
-    const f1=add('abs bub me','Bigger pictures','left:110px;top:760px;height:104px;line-height:100px;border-radius:52px;padding:0 46px;font-size:52px;transform-origin:0 100%',s),f2=add('abs bub me','Less of my thumb','left:110px;top:884px;height:104px;line-height:100px;border-radius:52px;padding:0 46px;font-size:52px;transform-origin:0 100%',s);ev(bl,'pop');ev(bl+.4,'whoosh2');ev(tb-.2,'pop');ev(tb+.45,'done');
-    go(bd-.35,.5,1786,148,30,150);go(nq,.45,1600,430,26,120);go(bl-.35,.45,480,776,26,150);go(tb-.5,.4,520,900,26,30);go(tb+.12,.42,1770,560,30,170);
+    const f1=add('abs bub me','Bigger pictures','left:110px;top:760px;height:104px;line-height:100px;border-radius:52px;padding:0 46px;font-size:52px;transform-origin:0 100%',s),f2=add('abs bub me','Less of my thumb','left:110px;top:884px;height:104px;line-height:100px;border-radius:52px;padding:0 46px;font-size:52px;transform-origin:0 100%',s);ev(bl,'pop');ev(bl+.4,'whoosh2');ev(tb-.2,'pop');ev(tb+.3,'done');
+    go(bd-.35,.5,1786,148,30,150);go(nq,.45,1600,430,26,120);go(bl-.35,.45,480,776,26,150);go(tb-.5,.4,520,900,26,30);go(tb-.1,.36,1740,600,30,170);
     const sm=add('abs c lab','You’re not just chatting anymore','top:290px;font-size:72px',s),[,w]=word(s,'You’re making something',{size:144,y:440,t:mg,b:c0-.45,arc:140});
     return t=>{const m=P(t,o-.2,.5,io),q=P(t,lk,.35,io),i=P(t,mk-.3,.45,back),f=P(t,mk-.45,.45,io),a=P(t,gv-.2,.5,back);
       put(fd,cl((t-gv+.2)/.15)*(1-q),mix(520,0,m),mix(mix(170,40,f),0,m)-260*(1-a),mix(mix(1.7,1,f),1,m));fd.style.transformOrigin='0 0';fd.style.left=mix(mix(60,120,f),120,m)+'px';
@@ -46,7 +46,7 @@ chapters.push(()=>{
       // photos: grey until the dot has been there
       const kk=cl((t-T0)/(T1-T0))*60,oo=P(t,bd-.3,.35,io);g.forEach(({e,b,i})=>{const r=Math.floor(i/10),c=i%10,ord=r*10+(r%2?9-c:c),sn=kk>ord,a=o+.1+i*.008,d=b?Math.max(0,t-dr-.05-rnd(i)*.45):0;put(e,P(t,a,.2)*(1-oo)*(d>1?0:1),d*(rnd(i+3)-.5)*260,d*d*1900-d*170,sn&&kk-ord<3?1.1:1,d*(rnd(i+5)-.5)*240);e.style.filter=sn?'none':'grayscale(1) opacity(.45)'});
       cn.textContent=t<dr?`${Math.round(cl((t-T0)/(T1-T0))*300)} of 300`:'Best 40';show(cn,t,T0-.1,bd-.35);
-      pop(st,t,bd-.15,lk,{s:.92});const z=P(t,bl+.3,.5,io),lt2=1-P(t,tb+.4,.45,x=>x*x);im.forEach(({e,f,l,t0},i)=>{const ax=40+(i%3)*300,ay=212+Math.floor(i/3)*310,bx=40+(i%2)*450,by=212+Math.floor(i/2)*(390),W0=mix(280,430,z),H0=mix(210,322,z);e.style.left=mix(ax,bx,z)+'px';e.style.top=mix(ay,by,z)+'px';e.style.width=W0+'px';f.style.height=H0+'px';l.style.top=H0+10+'px';l.style.fontSize=mix(0,28,z)+'px';l.style.opacity=z;e.style.opacity=P(t,bd+.1+i*.1,.3)*(i>3?1-z*.0:1);if(t0)t0.style.transform=`translate(${130*(1-lt2)}%,${110*(1-lt2)}%) rotate(-32deg)`});
+      pop(st,t,bd-.15,lk,{s:.92});const z=P(t,bl+.3,.5,io),lt2=1-P(t,tb+.2,.4,x=>x*x);im.forEach(({e,f,l,t0},i)=>{const ax=40+(i%3)*300,ay=212+Math.floor(i/3)*310,bx=40+(i%2)*450,by=212+Math.floor(i/2)*(390),W0=mix(280,430,z),H0=mix(210,322,z);e.style.left=mix(ax,bx,z)+'px';e.style.top=mix(ay,by,z)+'px';e.style.width=W0+'px';f.style.height=H0+'px';l.style.top=H0+10+'px';l.style.fontSize=mix(18.5,28,z)+'px';e.style.opacity=P(t,bd+.1+i*.1,.3)*(i>3?1-z*.0:1);if(t0)t0.style.transform=`translate(${130*(1-lt2)}%,${110*(1-lt2)}%) rotate(-32deg)`});
       pop(f1,t,bl-.12,lk);pop(f2,t,tb-.35,lk);show(sm,t,ch-.5,c0-.45);sm.style.opacity*=.62;w(t)}});
   /* ── make it a habit ──────────────────── */
   scene('try3',c0-.25,d0+.2,s=>{
