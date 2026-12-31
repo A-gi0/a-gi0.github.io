@@ -23,30 +23,30 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 6:04 Tell it directly
 6:17 House rules
 6:28 What is really going on: just notes
-7:04 Where the notes are kept
-7:29 The desk: don't overdo it
-7:45 Skills: notes, grouped by job
-8:03 Write it yourself, or just ask
-8:26 The layers
-9:02 3. The tools
-9:27 Connecting things: what API and MCP stand for
-10:14 A tool can be another AI
-10:24 Plugins
-10:35 The AI that's already inside, like Gemini in Gmail
-10:59 One AI for all your apps
-11:25 What to connect first
-11:58 A normal morning, from one place
-12:20 Just ask
-12:30 Subagents, and a skill worth making
-12:58 On a schedule
-13:14 A way back: Git and GitHub
-13:36 The whole picture
-14:03 How this film was made
-14:23 Try it: your first project, step by step
-14:44 Ask for something you can use
-15:03 Turn it into a skill
-15:15 Give it a tool
-15:27 Show us what you made
+7:04 The cloud, or your own computer?
+7:35 The desk: don't overdo it
+7:51 Skills: notes, grouped by job
+8:09 Write it yourself, or just ask
+8:32 The layers
+9:08 3. The tools
+9:33 Connecting things: what API and MCP stand for
+10:20 A tool can be another AI
+10:30 Plugins
+10:41 The AI that's already inside, like Gemini in Gmail
+11:05 One AI for all your apps
+11:31 What to connect first
+12:04 A normal morning, from one place
+12:26 Just ask
+12:36 Subagents, and a skill worth making
+13:04 On a schedule
+13:20 A way back: Git and GitHub
+13:42 The whole picture
+14:09 How this film was made
+14:29 Try it: your first project, step by step
+14:50 Ask for something you can use
+15:09 Turn it into a skill
+15:21 Give it a tool
+15:33 Show us what you made
 
 The narration, the music, the paper scenes and the bread lighthouse are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 

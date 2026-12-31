@@ -72,12 +72,12 @@ chapters.push(()=>{
     const h1=add('abs big','In the cloud','left:1136px;top:566px;font-size:98px',s),r1=[['Your settings, saved for you',G('saved')],['A borrowed computer',G('borrowed')]].map(([x,a],i)=>{ev(a,'done');return[row(x,712+i*88,TEAL),a]});ev(G('cloud'),'pop');
     const h2=add('abs big','On your own computer','left:1100px;top:566px;font-size:74px',s);ev(ow,'pop');
     // what the borrowed computer lacks, and yours has
-    const r2=[['Can look things up',G('online')],['Your browser, logged in',G('browser',2)],['Your files',G('files')],['Your programs',G('programs')]].map(([x,a],i)=>{const e=add('abs',`<span class=abs style="left:0;top:4px">${i?cross(RED,56):tick(TEAL,56)}</span><span class=abs style="left:0;top:4px">${tick(TEAL,56)}</span><span style="margin-left:78px">${x}</span>`,`left:1140px;top:${700+i*80}px;font-size:52px;font-weight:500;white-space:nowrap`,s),f=ow+.35+i*.2;ev(a,i?'wrong':'done');if(i)ev(f,'done');return{e,a,f,i}});
+    const r2=[['Can look things up',G('online')],['Your browser, logged in',G('browser',2)],['Your files',G('files')],['Your programs',G('programs')]].map(([x,a],i)=>{const e=add('abs',`<span class=abs style="left:0;top:4px">${i?cross(RED,56):tick(TEAL,56)}</span><span class=abs style="left:0;top:4px">${tick(TEAL,56)}</span><span style="margin-left:78px">${x}</span>`,`left:1140px;top:${700+i*80}px;font-size:52px;font-weight:500;white-space:nowrap`,s),f=ow+.05+i*.16;ev(a,i?'wrong':'done');if(i)ev(f,'done');return{e,a,f,i}});
     const fo2=add('abs',FOLDER,'left:1140px;top:690px;width:190px;height:150px;filter:grayscale(1) brightness(1.32)',s),fn=add('abs big','bakery','left:1366px;top:700px;font-size:66px',s),ag2=add('abs','AGENTS.md',`left:1364px;top:786px;font:600 52px Mono;letter-spacing:-.05em;color:${RED}`,s);ev(G('folder')-.1,'pop');ev(nt2,'whoosh2');
     const aw=add('abs lb','Keep it awake, and the app open',`left:auto;right:96px`,s);
     return t=>{const k=P(t,sl-.35,.7,io)-P(t,bt-.3,.45,io),e=c0-.5,q=nt2-.15;n.style.opacity=.82*k;gl.style.opacity=k*(.85+.15*Math.sin(t*3));show(ck,t,sl-.1,bt-.3);
-      show(h1,t,G('cloud')-.12,tw+.1);h1.style.color=k>.5?'#fff':INK;r1.forEach(([x,a])=>{show(x,t,a-.12,bt-.25);x.style.color=k>.5?'#fff':INK});
-      show(h2,t,ow-.12,e);r2.forEach(({e:x,a,f,i})=>{show(x,t,a-.12,q);if(i){const u=P(t,f-.1,.35,back);x.children[0].style.opacity=1-cl(u);x.children[1].style.opacity=cl(u*2);x.children[1].style.transform=`scale(${mix(.4,1,u)})`}});pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,ow+.9,e,{dy:14})}});
+      show(h1,t,G('cloud')-.12,ow-.4);h1.style.color=k>.5?'#fff':INK;r1.forEach(([x,a])=>{show(x,t,a-.12,bt-.25);x.style.color=k>.5?'#fff':INK});
+      show(h2,t,ow-.12,e);r2.forEach(({e:x,a,f,i})=>{show(x,t,a-.12,q);if(i){const u=P(t,f-.1,.35,back);x.children[0].style.opacity=1-cl(u);x.children[1].style.opacity=cl(u*2);x.children[1].style.transform=`scale(${mix(.4,1,u)})`}});pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,q+.9,e,{dy:14})}});
   /* ── the desk ─────────────────────────── */
   open('white',c0-.35,771,736,58);
   const C=(w,n)=>W('desk',w,n), put0=C('put');
