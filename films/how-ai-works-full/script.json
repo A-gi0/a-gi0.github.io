@@ -237,16 +237,14 @@
   {
    "id": "api",
    "gap": 0.5,
-   "say": "Most online services have a door for software. That door is called an API. The trouble is, every door has a different lock.",
-   "tts": "Most online services have a door for software. That door is called an A.P.I. The trouble is, every door has a different lock.",
-   "take": "api"
+   "say": "Most online services have a door for software. That door is called an API. It stands for application programming interface. Door is shorter. The trouble is, every door has a different lock.",
+   "take": "api2"
   },
   {
    "id": "mcp",
    "gap": 0.6,
-   "say": "So in 2024, Anthropic proposed a standard one, called MCP. Think of USB-C: one shape of plug, and any AI app can use it. The big rivals signed up too, which almost never happens.",
-   "take": "mcp2",
-   "tts": "So in 2024, Anthropic proposed a standard one, called M.C.P. Think of U.S.B. C: one shape of plug, and any A.I. app can use it. The big rivals signed up too, which almost never happens."
+   "say": "So in 2024, Anthropic proposed a standard one, called MCP. That's the Model Context Protocol. Think of USB-C: one shape of plug, and any AI app can use it. The big rivals signed up too, which almost never happens.",
+   "take": "mcp3"
   },
   {
    "id": "connect",
@@ -268,10 +266,22 @@
    "take": "plugin3"
   },
   {
+   "id": "inbox",
+   "take": "inbox",
+   "gap": 1.0,
+   "say": "Now, some apps come with an AI already inside. Open Gmail, and there's a little button for Gemini. That's Google's own language model, built into Google's own app. Ask it to tidy up your inbox, and it does. But you can also connect Gmail to Claude, and ask for exactly the same thing from there. Same inbox, same result. The only difference is where you type."
+  },
+  {
+   "id": "oneplace",
+   "take": "oneplace",
+   "gap": 1.3,
+   "say": "So which should you use? The one inside is right there, and for something quick, that's fine. But lately, every app has its own. Ten apps, ten little AIs, and none of them has read the others' notes. And the closest one isn't always the cleverest. So here's what I'd do. Pick one AI you like, and connect your apps to that. One place to ask, one set of rules, and it already knows you."
+  },
+  {
    "id": "team",
    "gap": 1.0,
-   "say": "Big job? One agent can call in others. They're called subagents. Often, it does that all by itself. But you can also make it a habit, with a skill. Let's call it: long task. Now, whenever you write those words, the agent recognises the skill, and follows it. Split the job up. One subagent does the research. One writes. One checks. Each at its own clean desk. And then, they all report back.",
-   "take": "team2"
+   "say": "Big job? One agent can call in others. They're called subagents. Often, it does that all by itself. But here's a skill I'd recommend to everyone. Call it: long task. Now, whenever you write those words, the agent recognises the skill, and follows it. Split the job up. One subagent does the research. One writes. One checks. Each at its own clean desk. And then, they all report back.",
+   "take": "team3"
   },
   {
    "id": "schedule",
@@ -304,6 +314,36 @@
    "take": "made2"
   },
   {
+   "id": "try1",
+   "take": "try1",
+   "gap": 0.9,
+   "say": "So let's try it, step by step. We'll make something small: a quiz, for Friday night. Step one. Open an app. I'd go with Claude. It made this film, so I'm not exactly neutral. Just trying it out? Your browser or your phone will do. Planning something bigger, with files on your own computer? Then get the desktop app."
+  },
+  {
+   "id": "try2",
+   "take": "try2",
+   "gap": 1.1,
+   "say": "Step two. Ask for something you can use. Make me a quiz about the nineties. Ten questions, big buttons, and a score at the end. And there it is. Not quite right? Just say so. Bigger letters. Harder questions. And look: you're not just chatting anymore. You're making something."
+  },
+  {
+   "id": "try3",
+   "take": "try3",
+   "gap": 1.1,
+   "say": "Step three. Make it a habit. Tell it: turn this into a skill, called quiz night. Next Friday, you don't explain a thing. You just write: quiz night."
+  },
+  {
+   "id": "try4",
+   "take": "try4",
+   "gap": 1.2,
+   "say": "Step four. Give it a tool. Connect your email, and it writes the invitations too. Or connect an AI that paints, and every question gets a picture."
+  },
+  {
+   "id": "share",
+   "take": "share",
+   "gap": 1.2,
+   "say": "An app, a skill, and a tool. That's all it takes: for a quiz, for a website, or for a film like this one. And if you make something, show us in the comments. The dot would love to see it."
+  },
+  {
    "id": "only",
    "gap": 1.0,
    "say": "And that's it. The only AI video you'll ever need. At least, until the names change again. So, until next week.",
@@ -312,8 +352,8 @@
   {
    "id": "end",
    "gap": 0.2,
-   "say": "The hard part was never the technology. It's knowing what to ask for. So start small. Pick one folder, and one boring job you never want to do again. Your turn.",
-   "take": "end"
+   "say": "The hard part was never the technology. It's knowing what to ask for. So don't just chat with it. Make something. Your turn.",
+   "take": "end2"
   }
  ]
 }
