@@ -7,46 +7,15 @@
  "scenes": [
   {
    "id": "hook",
-   "gap": 0.7,
+   "gap": 0.55,
    "say": "You've probably talked to an AI. But what is it actually doing?",
    "take": "hook"
   },
   {
-   "id": "chat",
-   "gap": 0.35,
-   "say": "It starts with a language model. You ask, it answers. You ask again, it answers again.",
-   "take": "chat"
-  },
-  {
-   "id": "guess",
-   "gap": 1.0,
-   "say": "Underneath, it's doing one simple thing: guessing the next word. Then the next. Then the next. It learned from so much text that its guesses usually make sense. Usually. Not always.",
-   "take": "guess"
-  },
-  {
-   "id": "makers",
-   "take": "makers3",
-   "say": "So who makes them? Three companies lead the way. And each of them gives you two things. A chat, to talk to. And an agent, that goes off and does the work. OpenAI has ChatGPT, and Codex. Anthropic has Claude, and Claude Code. Google has Gemini, and Antigravity. And behind them, everybody else. Grok, Meta AI, Copilot, Mistral, DeepSeek, Qwen.",
-   "gap": 0.5
-  },
-  {
-   "id": "brain",
-   "take": "brain",
-   "say": "Behind the chat, and behind the agent, sits the same brain: the model. And the model comes in sizes. Small ones are quick and cheap. Big ones think harder. OpenAI has Luna, Terra, Sol, and at the top, Astra. Anthropic has Haiku, Sonnet, Opus, and Fable. Google has Helium, Neon, and Carbon. So that's the night sky, the bookshelf, and the periodic table. Nobody thought of small, medium and large.",
-   "gap": 0.45
-  },
-  {
-   "id": "pick",
-   "take": "pick",
-   "say": "A quick question in the chat? A small one will do. A big job for the agent? Send the big one. And the best of them all? That depends on the month.",
-   "gap": 2.4
-  },
-  {
    "id": "jobs",
-   "take": "jobs",
-   "say": "But those are only the ones that talk. There are thousands of other AIs, each built for one job. So half the skill is knowing which one does what.",
-   "gap": 0.35,
-   "pause": 0.22
+   "take": "jobs2",
+   "say": "Well, that depends which one you mean. There are thousands of them, and each one is built for a job.",
+   "gap": 0.55
   },
   {
    "id": "special",
@@ -63,23 +32,64 @@
    "pause": 0.24
   },
   {
+   "id": "sum",
+   "gap": 0.8,
+   "say": "So, there are many companies, and many kinds of AI. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
+   "take": "sum",
+   "tts": "So, there are many companies, and many kinds of A.I. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine."
+  },
+  {
+   "id": "alike",
+   "take": "alike",
+   "say": "So how do you teach a machine? Mostly, by trial and error. It guesses. It finds out how wrong it was. And it tries again. Millions of times. The chess one guesses the next move. The protein one guesses the shape. And the one you talk to?",
+   "gap": 0.55,
+   "pause": 0.75
+  },
+  {
+   "id": "guess",
+   "gap": 0.9,
+   "say": "Underneath, it's doing one simple thing: guessing the next word. Then the next. Then the next. It learned from so much text that its guesses usually make sense. Usually. Not always.",
+   "take": "guess"
+  },
+  {
+   "id": "chat",
+   "take": "chat2",
+   "say": "And that's all a chat is. You ask, it answers. You ask again, it answers again. One word at a time.",
+   "gap": 0.8
+  },
+  {
+   "id": "makers",
+   "take": "makers4",
+   "say": "So who makes them? Right now, three companies lead the way. And each of them gives you two things. A chat, to talk to. And an agent, that goes off and does the work. OpenAI has ChatGPT, and Codex. Anthropic has Claude, and Claude Code. Google has Gemini, and Antigravity. And behind them, everybody else. Grok, Meta AI, Copilot, Mistral, DeepSeek, Qwen.",
+   "gap": 0.5
+  },
+  {
+   "id": "brain",
+   "take": "brain",
+   "say": "Behind the chat, and behind the agent, sits the same brain: the model. And the model comes in sizes. Small ones are quick and cheap. Big ones think harder. OpenAI has Luna, Terra, Sol, and at the top, Astra. Anthropic has Haiku, Sonnet, Opus, and Fable. Google has Helium, Neon, and Carbon. So that's the night sky, the bookshelf, and the periodic table.",
+   "gap": 1.1,
+   "cut": [
+    "",
+    "table"
+   ]
+  },
+  {
+   "id": "pick",
+   "take": "pick2",
+   "say": "A quick question in the chat? A small one will do. A big job for the agent? Send the big one. And the best of them all? That keeps changing. These are today's leaders. Next month, it could be somebody else.",
+   "gap": 1.3
+  },
+  {
    "id": "inside",
-   "take": "inside",
-   "say": "And some of them live in the same house as your chat. Ask ChatGPT for a picture, and it just walks next door.",
+   "take": "inside2",
+   "say": "And the ones that make pictures? Some of them live in the same house as your chat. Ask ChatGPT for a picture, and it just walks next door.",
    "gap": 1.5
   },
   {
    "id": "lost",
-   "take": "lost",
-   "say": "Lost track? So has everybody. So learn the jobs, not the names. The names change constantly. If one of them is wrong by the time you watch this, that's not a mistake. That's just Tuesday.",
-   "gap": 0.9
-  },
-  {
-   "id": "sum",
-   "gap": 0.9,
-   "say": "So, there are many companies, and many kinds of AI. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
-   "take": "sum",
-   "tts": "So, there are many companies, and many kinds of A.I. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine."
+   "take": "lost2",
+   "say": "Lost track? So has everybody. So learn the jobs, not the names. The names change constantly, and so does the best one. So if something's out of date by the time you watch this, sorry. It was right this morning.",
+   "gap": 1.1
   },
   {
    "id": "three",
@@ -118,22 +128,22 @@
    "take": "receipts"
   },
   {
+   "id": "code",
+   "take": "code",
+   "say": "But how can something that guesses words move your files? Because underneath, nearly everything digital is code. And code is just another language. Change the words, and the folders move. That's why it can do almost anything on a computer.",
+   "gap": 1.1
+  },
+  {
    "id": "same",
-   "gap": 1.0,
-   "say": "And the nice part is, chat and agent live in the same app. In ChatGPT, and in Claude, you mostly just ask, and it works out the rest. Only the coding agents get a corner of their own.",
-   "take": "same"
+   "take": "same2",
+   "say": "So, do you want an answer? Choose the chat. Do you want something done? Choose the agent. In ChatGPT, and in Claude, they live in the same app.",
+   "gap": 1.2
   },
   {
    "id": "assistant",
-   "gap": 1.0,
-   "say": "Then there's the assistant. ChatGPT has Dots. Claude has Duet. It isn't a new kind of brain. It's a bridge. It sits above your chats, remembers what's going on, and passes the work to the right agent, while you get on with your day.",
-   "take": "assistant"
-  },
-  {
-   "id": "where",
-   "gap": 1.0,
-   "say": "So where does the work happen? For the files on your own computer, use the desktop app. You pick a folder, and it works on the files right there, as long as the computer is awake, and the app is open. In a browser, or on your phone, it works in the cloud instead: a borrowed computer, that carries on while you sleep.",
-   "take": "where"
+   "take": "assistant2",
+   "say": "And lately, you don't even have to choose. You can ask an assistant. ChatGPT has Dots. Claude has Duet. It isn't a new kind of brain. It's a bridge. You just ask, and it decides. It sits above your chats, remembers what's going on, and passes the work to the right agent, while you get on with your day.",
+   "gap": 1.0
   },
   {
    "id": "two",
@@ -167,9 +177,15 @@
   },
   {
    "id": "under",
-   "take": "under",
-   "say": "So what's really going on underneath? Nothing mysterious. It's text. Before the AI answers you, it reads your notes. And if you work in a folder on your own computer, you can open them yourself. It's a file, usually called AGENTS.md. Claude Code has its own, CLAUDE.md. Sounds technical. It's a notepad. For Nora's bakery, it might say: prices in kroner, keep it friendly, and never, ever, write the word artisanal.",
+   "take": "under2",
+   "say": "So what's really going on underneath? Nothing mysterious. It's text. Before the AI answers you, it reads your notes. And if you work in a folder on your own computer, you can open them yourself. It's a file, usually called AGENTS.md. Claude Code has its own, CLAUDE.md. The .md just means Markdown: plain text, with a few simple marks. Sounds technical. It's a notepad. For Nora's bakery, it might say: prices in kroner, keep it friendly, and never, ever, write the word artisanal.",
    "gap": 0.8
+  },
+  {
+   "id": "where",
+   "take": "where2",
+   "say": "So where are these notes kept? Mostly, in the cloud. On your phone, or in a browser, your settings are saved for you. The work can happen there too, on a borrowed computer, that carries on while you sleep. But for a big project, you may want to use your own. For the files on it, the programs, or a powerful graphics card. Then the notes live there too, right in the project folder.",
+   "gap": 1.0
   },
   {
    "id": "desk",

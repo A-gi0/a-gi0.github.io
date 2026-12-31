@@ -16,4 +16,4 @@ Who makes what, then the three things to learn: the app, the settings and the to
 The filmed paper scenes, the bread lighthouse, the music and the narration were generated with Higgsfield and are not stored here
 (`clips/`, `frames/`, `music/`, `takes/`), so the film cannot be rendered from this folder alone.
 
-Product names were checked on 31 December 2026. They will not stay right for long, which is rather the joke about Tuesday.
+Product names were checked on 31 December 2026. They will not stay right for long, which the film says too.

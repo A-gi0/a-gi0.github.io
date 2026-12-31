@@ -1,9 +1,9 @@
 chapters.push(()=>{
   /* ── two: the settings ────────────────── */
-  const e0=S('two'); open('ink',e0-.35,1346,172,56);
+  const e0=S('two'); open('ink',e0-.35,960,486,44);
   scene('two',e0-.3,S('why')+.3,s=>{const b=S('why')-.4,[,w]=word(s,'The settings',{size:280,y:350,color:'#fff',t:W('two','settings'),b,arc:170}),l=add('abs c lab','How it behaves','top:690px;font-size:72px;color:#fff',s);ev(W('two','teach'),'tick');return t=>{w(t);show(l,t,W('two','teach')-.1,b);l.style.opacity*=.7}});
   /* ── a clever stranger ────────────────── */
-  const y0=S('why'), l0=S('learns'), d0=S('direct'), w0=S('worry'), u0=S('under'), r0=u0, c0=S('desk'), k0=S('skill'), Y=(w,n)=>W('why',w,n);
+  const y0=S('why'), l0=S('learns'), d0=S('direct'), w0=S('worry'), u0=S('under'), r0=u0, wH=S('where'), c0=S('desk'), k0=S('skill'), Y=(w,n)=>W('why',w,n);
   enter('white','desk',y0-.38,[947,525,45],[947,525,45],l0-.5,{map:t=>(t-Y('stranger')+.3)*24,filter:'brightness(1.05)'}); label(y0,'Make it yours');
   scene('why',y0+.2,l0+.3,s=>{
     const a=add('abs c big','It knows nothing about you','top:120px;font-size:118px',s),b=add('abs paper card','','left:1420px;top:300px;width:420px;height:250px;transform-origin:50% 0',s);b.innerHTML=`<div class="abs" style="left:0;top:0;width:420px;height:84px;border-radius:30px 30px 0 0;background:${RED}"></div><div class="abs" style="left:0;width:420px;top:18px;text-align:center;color:#fff;font-size:40px;font-weight:600">Hello, I’m</div><div class="abs big" style="left:0;width:420px;top:126px;text-align:center;font-size:78px">new here</div>`;ev(Y('stranger')-.05,'pop');
@@ -39,7 +39,7 @@ chapters.push(()=>{
       T.forEach(([e,a,d])=>e.style.clipPath=`inset(-10px ${100-100*cl((t-a)/d)}% -10px 0)`);
       ct.forEach(([e,n,a])=>{pop(e,t,a-.1,w0+.2);pop(n,t,a+.22,1e9,{r:8})});tk.forEach((e,i)=>pop(e,t,st+i*.14))}});
   /* ── underneath: it's just text ───────── */
-  const U=(w,n)=>W('under',w,n), fo=U('and')-.3, ag=U('agentsmd'), cm=U('claudemd'), so=U('sounds');
+  const U=(w,n)=>W('under',w,n), fo=U('and')-.3, ag=U('agentsmd'), cm=U('claudemd'), so=U('md'), sd=U('sounds');
   scene('text',u0-.35,fo+.4,s=>{
     const sx=150,sy=170,sh=add('abs paper','',`left:${sx}px;top:${sy}px;width:860px;height:760px;border-radius:22px`,s),ls=['Runs a bakery.','Likes short answers.','Prices in kroner.','Show me every email','before you send it.','Ask me before','you buy anything.'].map((x,i)=>add('abs',x,`left:60px;top:${60+i*92}px;font:500 46px Mono;letter-spacing:-.05em;white-space:nowrap`,sh));
     const lid=add('abs paper','',`left:${sx-20}px;top:${sy-20}px;width:900px;height:800px;border-radius:30px;transform-origin:50% 0`,s);add('abs big','Settings','left:56px;top:60px;font-size:80px',lid);['Custom instructions','Memory'].forEach((n,i)=>{add('abs',n,`left:58px;top:${220+i*150}px;font-size:54px;font-weight:460`,lid);add('abs','<div class=abs style="right:6px;top:6px;width:48px;height:48px;border-radius:50%;background:#fff"></div>',`right:58px;top:${222+i*150}px;width:116px;height:60px;border-radius:30px;background:#2f9e6b`,lid)});
@@ -56,13 +56,27 @@ chapters.push(()=>{
     const t0=add('abs big','On your own computer','left:620px;top:310px;font-size:76px',p),fn=[['AGENTS.md','for Codex, and most others',ag],['CLAUDE.md','for Claude Code',cm]].map(([a,b,a0],i)=>[add('abs',a,`left:618px;top:${150+i*260}px;font:600 132px Mono;letter-spacing:-.06em;white-space:nowrap`,p),add('abs lab',b,`left:626px;top:${304+i*260}px;font-size:52px`,p),a0]);
     ev(fd,'pop');ev(fi,'tick');ev(ag,'pop');ev(cm,'pop');go(fd-.4,.5,X+pw-30,YY+20,26,140);go(fi-.35,.45,X+18,YY+204,22,100);go(ag-.15,.2,X+18,YY+186,22,0);go(ag+.05,.2,X+18,YY+204,22,0);go(cm-.15,.2,X+18,YY+186,22,0);go(cm+.05,.2,X+18,YY+204,22,0);
     return t=>{const o=P(t,so-.35,.35,io),i=P(t,fo-.05,.55);put(p,cl((t-fo+.05)/.2)*(1-o),0,70*(1-i)-20*o,mix(.95,1,i));nm.textContent=t<cm-.05?'AGENTS.md':'CLAUDE.md';nm.style.color=t>fi-.05?RED:INK;show(t0,t,fd-.15,ag-.45);fn.forEach(([a,b,x])=>{show(a,t,x-.1);show(b,t,x+.15);b.style.opacity*=.62})}});
-  scene('notepad',so-.35,c0+.2,s=>{
-    const np=U('notepad'),a=add('abs big','md','left:760px;top:250px;font-size:560px',s),sq=add('abs c lab','sounds technical','top:830px;font-size:64px',s),ax=(1920-wide(a)-110)/2+110;a.style.left=ax+'px';go(so-.3,.45,ax-62,250+560*.77,54,150);ev(so-.05,'pop');
+  scene('notepad',so-.35,wH+.2,s=>{
+    const np=U('notepad'),a=add('abs big','md','left:760px;top:70px;font-size:460px',s),mw=add('abs c big','Markdown','top:580px;font-size:170px',s),mp=add('abs c lab','plain text, with a few simple marks','top:800px;font-size:64px',s),sq=add('abs c lab','sounds technical','top:800px;font-size:64px',s),mk=U('markdown'),ax=(1920-wide(a)-110)/2+110;a.style.left=ax+'px';go(so-.3,.45,ax-56,70+460*.77,46,150);ev(so-.05,'pop');ev(mk,'pop');ev(U('plain'),'tick');
     const pw=960,px=(1920-pw)/2,p=add('abs paper','',`left:${px}px;top:150px;width:${pw}px;height:790px;border-radius:20px`,s);p.innerHTML=`<div class=abs style="left:0;top:0;width:${pw}px;height:96px;border-radius:20px 20px 0 0;background:${SUN}"></div>`+Array.from({length:13},(_,i)=>`<div class=abs style="left:${44+i*71}px;top:-26px;width:16px;height:62px;border-radius:8px;background:#17191c"></div>`).join('')+[0,1,2,3].map(i=>`<div class=abs style="left:64px;right:64px;top:${308+i*140}px;height:3px;background:#17191c1c"></div>`).join('');
     const ls=[['Nora’s bakery',U('noras'),.5],['Prices in kroner.',U('prices'),.8],['Keep it friendly.',U('keep'),.7],['Never write “artisanal”.',U('never'),U('artisanal')+.3-U('never')]].map(([x,a,d],i)=>{const e=add('abs'+(i?'':' big'),x,`left:70px;top:${218+i*140}px;font-size:${i?72:80}px;${i?'font-weight:460;':''}white-space:nowrap`,p);for(let k=0;k<d/.14;k++)ev(a+k*.14,'key');go(a-.3,.28,px+70,150+218+i*140+44,18,i?60:80);go(a,d,px+70+wide(e)+30,150+218+i*140+44,18,0,lin);return[e,a,d]});
     const w=wide(ls[3][0]),st=add('abs','',`left:${70+w*.51}px;top:${218+3*140+44}px;width:${w*.45}px;height:11px;border-radius:6px;background:${RED};transform-origin:0 50%`,p),ar=U('artisanal')+.45;ev(ar+.1,'wrong');ev(np-.05,'pop');go(np-.35,.5,px+pw-40,196,26,140);
-    return t=>{show(a,t,so-.15,np-.35);show(sq,t,so-.05,np-.35);sq.style.opacity*=.7;const i=P(t,np-.2,.6,back),o=P(t,c0-.4,.35,io);put(p,cl((t-np+.2)/.2)*(1-o),0,80*(1-P(t,np-.2,.6))-20*o,mix(.85,1,i),-1.2*i);ls.forEach(([e,a,d])=>e.style.clipPath=`inset(-12px ${100-100*cl((t-a)/d)}% -14px 0)`);st.style.transform=`scaleX(${P(t,ar,.3,io)})`}});
+    return t=>{show(a,t,so-.15,np-.35);show(mw,t,mk-.12,np-.35);show(mp,t,U('plain')-.12,sd-.35);mp.style.opacity*=.7;show(sq,t,sd-.12,np-.35);sq.style.opacity*=.7;const i=P(t,np-.2,.6,back),o=P(t,wH-.55,.35,io);put(p,cl((t-np+.2)/.2)*(1-o),0,80*(1-P(t,np-.2,.6))-20*o,mix(.85,1,i),-1.2*i);ls.forEach(([e,a,d])=>e.style.clipPath=`inset(-12px ${100-100*cl((t-a)/d)}% -14px 0)`);st.style.transform=`scaleX(${P(t,ar,.3,io)})`}});
+  /* ── where the notes are kept ─────────── */
+  const G=(w,n)=>W('where',w,n), bt=G('but'), sl=G('sleep'), ow=G('own'), nt2=G('notes',2);
+  enter('sun','laptop',wH-.42,[1346,172,56],[771,736,58],c0-.42,{map:track([[bt,84],[ow+.55,0]]),arc:60,zoom:0}); label(wH,'Where the notes are kept',INK,2.2);
+  scene('where',wH,c0+.3,s=>{
+    const n=add('abs','','inset:0;background:linear-gradient(#0b1430,#141a33);mix-blend-mode:multiply;opacity:0',s),gl=add('abs','','left:946px;top:-228px;width:800px;height:800px;background:radial-gradient(circle,#ff7a4ab0 0,#ff7a4a50 22%,#ff7a4a00 62%);mix-blend-mode:screen;opacity:0',s),ck=add('abs','03:12','left:150px;top:200px;font:560 120px Mono;letter-spacing:-.06em;color:#fff;opacity:0',s);nights.push([sl-.02,bt-.15]);ev(sl+.1,'whoosh2');
+    const row=(x,y,c)=>add('abs',`${tick(c,56)}<span style="margin-left:22px">${x}</span>`,`left:1140px;top:${y}px;display:flex;align-items:center;font-size:52px;font-weight:500;white-space:nowrap`,s);
+    const h1=add('abs big','In the cloud','left:1136px;top:566px;font-size:98px',s),r1=[['Your settings, saved for you',G('saved')],['A borrowed computer',G('borrowed')]].map(([x,a],i)=>{ev(a,'done');return[row(x,712+i*88,TEAL),a]});ev(G('cloud'),'pop');
+    const h2=add('abs big','On your own computer','left:1100px;top:566px;font-size:74px',s),r2=[['Its files',G('files')],['Its programs',G('programs')],['Its graphics card',G('graphics')]].map(([x,a],i)=>{ev(a,'done');return[row(x,690+i*84,TEAL),a]});ev(ow,'pop');
+    const fo2=add('abs',FOLDER,'left:1140px;top:690px;width:190px;height:150px;filter:grayscale(1) brightness(1.32)',s),fn=add('abs big','bakery','left:1366px;top:700px;font-size:66px',s),ag2=add('abs','AGENTS.md',`left:1364px;top:786px;font:600 52px Mono;letter-spacing:-.05em;color:${RED}`,s);ev(G('folder')-.1,'pop');ev(nt2,'whoosh2');
+    const aw=add('abs lb','Keep it awake, and the app open',`left:auto;right:96px`,s);
+    return t=>{const k=P(t,sl-.35,.7,io)-P(t,bt-.3,.45,io),e=c0-.5,q=nt2-.15;n.style.opacity=.82*k;gl.style.opacity=k*(.85+.15*Math.sin(t*3));show(ck,t,sl-.1,bt-.3);
+      show(h1,t,G('cloud')-.12,bt-.25);h1.style.color=k>.5?'#fff':INK;r1.forEach(([x,a])=>{show(x,t,a-.12,bt-.25);x.style.color=k>.5?'#fff':INK});
+      show(h2,t,ow-.12,e);r2.forEach(([x,a])=>show(x,t,a-.12,q));pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,ow+.9,e,{dy:14})}});
   /* ── the desk ─────────────────────────── */
+  open('white',c0-.35,771,736,58);
   const C=(w,n)=>W('desk',w,n), put0=C('put');
   scene('context',c0-.3,put0+.2,s=>{const b=put0-.5,h=add('abs c big','Don’t overdo it','top:420px;font-size:180px',s),d=add('abs c lab','everything it can see at once','top:680px;font-size:68px',s),ct=C('context'),[,w]=word(s,'Context',{size:300,y:340,t:ct,b,arc:180});go(c0-.2,.5,960,320,32,120);ev(c0,'tick');return t=>{show(h,t,c0-.05,C('everything')-.25);show(d,t,C('everything')-.1,b);d.style.opacity*=.7;w(t)}});
   scene('papers',put0-.45,k0+.2,s=>{
