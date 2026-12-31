@@ -50,7 +50,7 @@ chapters.push(()=>{
       who.forEach((q,i)=>{pop(q.e,t,q.w-.12,f0-.45);const u=P(t,q.w,.4,io);wp[i].style.strokeDashoffset=1-u;wp[i].style.opacity=u?1-o:0})}});
 
   /* ── the whole map ────────────────────── */
-  const M=(w,n)=>W('map',w,n), m0=S('map'), d0=S('made'), e0=S('only'), X_=(w,n)=>W('end',w,n);
+  const M=(w,n)=>W('map',w,n), m0=S('map'), d0=S('made'), e0=S('try1');
   enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('model')-.55,{filter:'brightness(1.05)'}); label(m0,'The whole picture',INK,1.7);
   scene('map',M('model')-.6,d0+.3,s=>{
     const mo=M('model'),gs=M('guessing'),Y0=132,c=cabinet(s,Y0),br=add('abs ik card',`<div class="abs big" style="left:140px;top:22px;font-size:68px">A model</div>`,'left:110px;top:858px;width:1700px;height:114px',s),gt=add('abs','guesses the next word','right:56px;top:25px;font-size:52px;font-weight:440;white-space:nowrap',br),sh=add('abs c lab','Worth a screenshot','top:1000px;font-size:40px',s);
@@ -78,21 +78,4 @@ chapters.push(()=>{
       // music and voice as rings that breathe
       g.clearRect(0,0,1920,1080);if(t>mu-.1&&t<ye-.1){const a=cl((t-mu+.1)/.25)*(1-P(t,ye-.4,.3));g.lineCap='round';g.lineWidth=12;for(let i=0;i<15;i++){const h=24+150*(.25+env(t-i*.045)*.9)*(.6+.4*Math.sin(i*1.3+t*4));g.strokeStyle=i%2?`rgba(23,25,28,${.8*a})`:`rgba(228,49,31,${a})`;g.beginPath();g.moveTo(230+i*48,835-h/2);g.lineTo(230+i*48,835+h/2);g.stroke()}}
       if(t>ye){const a=1-P(t,e0-.62,.3);for(let j=1;j<4;j++){const e=env(t-j*.07);g.strokeStyle=`rgba(228,49,31,${.34*a*e/j*1.6})`;g.lineWidth=7;g.beginPath();g.arc(960,540,120+j*58+e*95,0,7);g.stroke()}}}});
-
-  /* ── until next week ──────────────────── */
-  const O=(w,n)=>W('only',w,n), n0=S('end');
-  scene('only',e0-.3,n0+.3,s=>{
-    const tu=O('until',2),a=add('abs big','The only AI video','left:0;top:290px;font-size:200px',s),b=add('abs big','you’ll ever need<b class=e></b>','left:0;top:510px;font-size:200px',s),f=add('abs c','<span style="color:#e4311f;font-weight:700">*</span> until the names change again','top:790px;font-size:72px;font-weight:500',s),f2=add('abs c','So, until next week.','top:890px;font-size:72px;font-weight:500',s);[a,b].forEach(e=>e.style.left=(1920-wide(e))/2-20+'px');const[x,y]=endOf(b,30);go(e0-.1,.5,960,200,34,60);go(O('need')-.2,.55,x+6,y-18,19,220);go(O('least')-.15,.5,x+26,540,17,80);ev(O('need')+.3,'pop');ev(O('least')+.3,'tick');ev(tu,'done');
-    return t=>{const o=n0-.4;show(a,t,O('only')-.2,o);show(b,t,O('youll')-.12,o);show(f,t,O('until')-.15,o);show(f2,t,tu-.15,o)}});
-  /* ── your turn ────────────────────────── */
-  scene('end',n0-.3,1e9,s=>{
-    const hd=X_('hard'),kn=X_('knowing'),sm=X_('small'),fo=X_('folder'),jo=X_('job'),ag=X_('again'),yt=X_('your',1);
-    const a=add('abs big','What to ask for<b class=e></b>','top:430px;font-size:190px',s),f=add('abs','<svg width=560 height=440 viewBox="0 0 560 440"><path d="M20 60a28 28 0 0 1 28-28h150l50 52h264a28 28 0 0 1 28 28v280a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#e9bd59"/><path d="M20 150h520v242a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#f2cd72"/></svg>','left:270px;top:300px',s),j=add('abs paper','<div class="abs big" style="left:54px;top:54px;font-size:70px;line-height:1.1">One boring job</div>','left:960px;top:330px;width:660px;height:360px;border-radius:26px',s);
-    const js=['Sorting receipts','Renaming photos','Monday’s report'].map((x,i)=>{const e=add('abs',x,`left:56px;top:${158+i*62}px;font-size:46px;font-weight:440;color:#17191c99`,j);return e});
-    a.style.left=(1920-wide(a)-50)/2+'px';ev(kn+.35,'pop');ev(fo-.1,'pop');ev(jo-.1,'pop');const [kx,ky]=endOf(a,30);go(n0-.35,.5,960,190,40,120);go(kn-.1,.5,kx,ky-18,18,150);go(fo-.35,.5,820,360,34,120);go(jo-.3,.45,1620,330,34,160);
-    const te=X_('technology'),hp=add('abs c lab','The hard part','top:300px;font-size:64px',s),tc=add('abs c big','The technology','top:430px;font-size:190px;color:#17191c70',s),ts=add('abs','',`left:0;top:548px;height:16px;border-radius:8px;background:${RED};transform-origin:0 50%`,s);tc.style.width='auto';const tw=wide(tc),tx=(1920-tw)/2;tc.style.left=tx+'px';ts.style.left=tx-20+'px';ts.style.width=tw+40+'px';
-    go(te-.1,.14,tx-20,556,26,0);go(te+.06,.34,tx+tw+20,556,26,0,lin);ev(te+.05,'wrong');
-    const [,w,[ex,ey,er]]=word(s,'Your turn',{size:300,y:370,t:yt,arc:260,lead:.3,pd:.65});
-    path(yt+.9,T-yt-.9,k=>({x:ex,y:ey,r:er*(1+.13*Math.sin(k*(T-yt-.9)*3.4)*cl(k*4))}));
-    return t=>{show(hp,t,hd-.1,sm-.35);hp.style.opacity*=.62;show(tc,t,X_('never')-.05,kn-.3);ts.style.transform=`scaleX(${P(t,te+.06,.34,lin)})`;ts.style.opacity=t>te?1-P(t,kn-.3,.3):0;show(a,t,kn-.1,sm-.35);pop(f,t,fo-.2,yt-.5);pop(j,t,jo-.35,yt-.5);js.forEach((e,i)=>show(e,t,jo+.35+i*.3,1e9,{dy:10}));w(t)}});
 });

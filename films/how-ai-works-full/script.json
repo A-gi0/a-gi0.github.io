@@ -278,6 +278,12 @@
    "say": "So which should you use? The one inside is right there, and for something quick, that's fine. But lately, every app has its own. Ten apps, ten little AIs, and none of them has read the others' notes. And the closest one isn't always the cleverest. So here's what I'd do. Pick one AI you like, and connect your apps to that. One place to ask, one set of rules, and it already knows you."
   },
   {
+   "id": "future",
+   "take": "future",
+   "gap": 1.5,
+   "say": "And before long, that may be how we use computers altogether. No menus. No hunting for the right button. You just ask."
+  },
+  {
    "id": "team",
    "gap": 1.0,
    "say": "Big job? One agent can call in others. They're called subagents. Often, it does that all by itself. But here's a skill I'd recommend to everyone. Call it: long task. Now, whenever you write those words, the agent recognises the skill, and follows it. Split the job up. One subagent does the research. One writes. One checks. Each at its own clean desk. And then, they all report back.",
