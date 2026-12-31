@@ -1,6 +1,8 @@
 """Tighten the narration, lay the scenes on one timeline, write timing.json + narration.wav.
-Needs: ffmpeg, numpy, faster-whisper. Input: script.json and vo/<n>.mp3 (one file per scene, in order)."""
-import difflib, json, re, subprocess, sys, wave
+Needs: ffmpeg, numpy, faster-whisper. Input: script.json and takes/<id>.mp3, one recording per scene.
+A scene can reuse another recording ("take") and only a part of it ("cut": [first word, last word]).
+standin/<id>.wav is used as long as a recording is missing."""
+import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
 SR, PAUSE = 48000, 0.36
 film = json.load(open('script.json'))
@@ -21,19 +23,40 @@ def silences(x, db=-38, least=0.25):
             s = None
     return out
 
-try:
-    words = json.load(open('words.json'))
-except FileNotFoundError:
+norm = lambda w: re.sub(r"[^a-z0-9]",'',w.lower())
+def source(sc):
+    p = f"takes/{sc.get('take',sc['id'])}.mp3"
+    return p if os.path.exists(p) else f"standin/{sc['id']}.wav"
+try: words = json.load(open('words.json'))
+except FileNotFoundError: words = {}
+key = lambda p: f"{p}:{os.path.getsize(p)}"
+todo = {source(sc) for sc in film['scenes'] if key(source(sc)) not in words}
+if todo:
     from faster_whisper import WhisperModel
-    m = WhisperModel('base.en',device='cpu',compute_type='int8',cpu_threads=4); words = {}
-    for i in range(len(film['scenes'])):
-        segs,_ = m.transcribe(f'vo/{i}.mp3',word_timestamps=True)
-        words[str(i)] = [[w.word.strip(),float(w.start),float(w.end)] for s in segs for w in s.words]
+    m = WhisperModel('base.en',device='cpu',compute_type='int8',cpu_threads=4)
+    for p in sorted(todo):
+        segs,_ = m.transcribe(p,word_timestamps=True)
+        words[key(p)] = [[w.word.strip(),float(w.start),float(w.end)] for s in segs for w in s.words]
     json.dump(words,open('words.json','w'))
+stand = [sc['id'] for sc in film['scenes'] if source(sc).startswith('standin')]
+print('stand-in voice for:',' '.join(stand) or 'nothing',file=sys.stderr)
+
+def trim(x, ws, first, last):
+    """keep the part from the word `first` to the word `last`, cut in the pauses around it"""
+    sil, a, b = silences(x), 0, len(x)/SR
+    if first:
+        w = next(w for w in ws if norm(w[0])==norm(first)); q = [s for s in sil if s[0]-.1 <= w[1] and s[1] <= w[2]]
+        a = q[-1][1]-.04 if q else w[1]-.03
+    if last:
+        w = next(w for w in ws if norm(w[0])==norm(last)); q = [s for s in sil if s[1] >= w[2]-.12 and s[0] >= w[1]]
+        b = q[0][0]+.16 if q else w[2]+.05
+    return x[int(a*SR):int(b*SR)].copy(), [[w,p-a,q-a] for w,p,q in ws if p >= a-.35 and q <= b+.35]
 
 t, parts, scenes = film['lead'], [np.zeros(int(film['lead']*SR),np.float32)], []
 for i,sc in enumerate(film['scenes']):
-    x = load(f'vo/{i}.mp3'); dur = len(x)/SR
+    x, ws = load(source(sc)), words[key(source(sc))]
+    if sc.get('cut'): x, ws = trim(x, ws, *sc['cut'])
+    dur = len(x)/SR
     cuts = []                                   # (from, to) removed, seconds in the original take
     sil = silences(x)
     for a,b in sil:
@@ -53,8 +76,7 @@ for i,sc in enumerate(film['scenes']):
             if a-0.05 <= s < b: return b
         return s
     # time the script's own words: match them to what whisper heard, spread the rest evenly in between
-    norm = lambda w: re.sub(r"[^a-z0-9]",'',w.lower())
-    heard = [(norm(w), t+m(snap(a)), t+m(b)) for w,a,b in words[str(i)] if norm(w)]
+    heard = [(norm(w), t+m(snap(a)), t+m(b)) for w,a,b in ws if norm(w)]
     mine = [norm(w) for w in sc['say'].split()]; at = [None]*len(mine)
     for bl in difflib.SequenceMatcher(None,mine,[h[0] for h in heard],autojunk=False).get_matching_blocks():
         for k in range(bl.size): at[bl.a+k] = heard[bl.b+k][1:]
@@ -70,8 +92,8 @@ for i,sc in enumerate(film['scenes']):
         for q in range(k,j): at[q] = (lo+(hi-lo)*wt[q-k], lo+(hi-lo)*wt[q-k+1])
         if j-k: print('guessed',sc['id'],mine[k:j],[h[0] for h in inside],file=sys.stderr)
         k = j
-    ws = [[w, round(float(p),3), round(float(q),3)] for w,(p,q) in zip(mine,at)]
-    scenes.append({'id':sc['id'],'start':round(t,3),'end':round(t+d,3),'words':ws})
+    out = [[w, round(float(p),3), round(float(q),3)] for w,(p,q) in zip(mine,at)]
+    scenes.append({'id':sc['id'],'start':round(t,3),'end':round(t+d,3),'words':out})
     parts += [y, np.zeros(int(sc['gap']*SR),np.float32)]
     t += d + int(sc['gap']*SR)/SR
 total = round(t+film['tail'],3)
