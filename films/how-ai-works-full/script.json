@@ -272,7 +272,7 @@
   {
    "id": "check",
    "say": "Still, double-check the things that matter. It can be wrong, and sound very sure of itself.",
-   "gap": 1.1,
+   "gap": 1.5,
    "take": "check"
   },
   {
