@@ -25,98 +25,54 @@
   },
   {
    "id": "makers",
-   "gap": 0.6,
-   "say": "So who makes these things? This is where people get lost, so we'll take it in the same order every time. The company. The app, which is what you open. The model, which is the brain inside. The coding agent, which builds things. And the one that makes pictures.",
-   "take": "makers2"
+   "take": "makers3",
+   "say": "So who makes them? Three companies lead the way. And each of them gives you two things. A chat, to talk to. And an agent, that goes off and does the work. OpenAI has ChatGPT, and Codex. Anthropic has Claude, and Claude Code. Google has Gemini, and Antigravity. And behind them, everybody else. Grok, Meta AI, Copilot, Mistral, DeepSeek, Qwen.",
+   "gap": 0.5
   },
   {
-   "id": "openai",
-   "gap": 0.6,
-   "say": "OpenAI. The app is ChatGPT. The model is GPT. The coding agent is Codex. And for pictures, there's ChatGPT Images.",
-   "take": "openai2"
+   "id": "brain",
+   "take": "brain",
+   "say": "Behind the chat, and behind the agent, sits the same brain: the model. And the model comes in sizes. Small ones are quick and cheap. Big ones think harder. OpenAI has Luna, Terra, Sol, and at the top, Astra. Anthropic has Haiku, Sonnet, Opus, and Fable. Google has Helium, Neon, and Carbon. So that's the night sky, the bookshelf, and the periodic table. Nobody thought of small, medium and large.",
+   "gap": 0.45
   },
   {
-   "id": "anthropic",
-   "gap": 0.6,
-   "say": "Anthropic. The app is Claude. The model is Claude too. The coding agent is Claude Code. You may spot a theme. And pictures? None. It can't paint. Remember that. It comes back.",
-   "take": "anthropic3"
+   "id": "pick",
+   "take": "pick",
+   "say": "A quick question in the chat? A small one will do. A big job for the agent? Send the big one. And the best of them all? That depends on the month.",
+   "gap": 0.9
   },
   {
-   "id": "google",
-   "gap": 0.7,
-   "say": "Google. The app is Gemini. The model is Gemini. The coding agent is Antigravity. And for pictures: Nano Banana. Serious company. Serious people.",
-   "take": "google2"
+   "id": "jobs",
+   "take": "jobs",
+   "say": "But those are only the ones that talk. There are thousands of other AIs, each built for one job. So half the skill is knowing which one does what.",
+   "gap": 0.35,
+   "pause": 0.22
   },
   {
-   "id": "sizes",
-   "gap": 0.8,
-   "say": "Each of those models comes in sizes. Small ones are quick and cheap. Big ones think harder. At OpenAI, it's Luna, Terra, Sol, and at the top, Astra. At Anthropic: Haiku, Sonnet, Opus, and at the top, Fable. At Google: Helium, Neon, and at the top, Carbon. So that's the night sky, the bookshelf, and the periodic table. Nobody thought of small, medium and large. And the best of them all? That depends on the month.",
-   "take": "sizes"
+   "id": "special",
+   "take": "special",
+   "say": "AlphaZero plays chess. It taught itself, and within hours, it had overtaken a champion program. AlphaFold predicts the shape of proteins, and helped win a Nobel Prize. Neither of them can write you an email.",
+   "gap": 0.35,
+   "pause": 0.22
   },
   {
-   "id": "others",
-   "gap": 0.6,
-   "say": "Those three get most of the traffic, but they're not alone. Elon Musk has Grok. Meta has Meta AI. Microsoft has Copilot, which borrows brains from the others. Mistral is the French one. And from China, DeepSeek and Qwen.",
-   "tts": "Those three get most of the traffic, but they're not alone. Elon Musk has Grok. Meta has Meta A.I. Microsoft has Copilot, which borrows brains from the others. Mistral is the French one. And from China, DeepSeek and Kwen.",
-   "take": "others"
+   "id": "ramble",
+   "take": "ramble",
+   "say": "For pictures, there's Midjourney, ChatGPT Images, and Google's Nano Banana. Serious company. Serious people. For video, Kling, Meta's Muse, and Seedance, from the company behind TikTok. For music, Suno. For voices, ElevenLabs.",
+   "gap": 0.45,
+   "pause": 0.24
   },
   {
-   "id": "tuesday",
-   "gap": 1.1,
-   "say": "I'd write these names down in pencil. They change constantly. If one of them is wrong by the time you watch this, that's not a mistake. That's just Tuesday.",
-   "take": "tuesday"
+   "id": "inside",
+   "take": "inside",
+   "say": "And some of them live in the same house as your chat. Ask ChatGPT for a picture, and it just walks next door.",
+   "gap": 0.6
   },
   {
-   "id": "kinds",
-   "gap": 0.5,
-   "say": "Now, not every AI works with words.",
-   "take": "kinds"
-  },
-  {
-   "id": "image",
-   "gap": 0.6,
-   "say": "Ask an image model for a lighthouse made of bread. Many of them begin with pure noise, and clear it away, step by step, until there's a picture.",
-   "take": "image",
-   "cut": [
-    null,
-    "picture"
-   ]
-  },
-  {
-   "id": "video",
-   "gap": 0.7,
-   "say": "Video models add time. Seedance and Kling are two of the big ones. In fact, every paper scene in this film came out of one. No paper was harmed.",
-   "take": "video"
-  },
-  {
-   "id": "sound",
-   "gap": 8.6,
-   "say": "Then, sound. Suno writes songs. ElevenLabs does voices, sound effects, and, if you ask nicely, this.",
-   "take": "sound"
-  },
-  {
-   "id": "chess",
-   "gap": 0.6,
-   "say": "And some can't talk or draw at all. In 2017, a program called AlphaZero was given the rules of chess, and nothing else. It played itself, millions of times. Within hours, it had overtaken a world champion chess program.",
-   "take": "chess2"
-  },
-  {
-   "id": "fold",
-   "gap": 0.6,
-   "say": "Its cousin, AlphaFold, predicts the shape of proteins. That one helped win a Nobel Prize. It still can't write you an email.",
-   "take": "fold"
-  },
-  {
-   "id": "trick",
-   "gap": 0.7,
-   "say": "Different brains, different jobs, same trick: practise an absurd amount, then make a very good guess.",
-   "take": "trick"
-  },
-  {
-   "id": "best",
-   "gap": 1.0,
-   "say": "So part of using AI is knowing which one is best at what. And that changes all the time. So learn the jobs, not the names.",
-   "take": "best"
+   "id": "lost",
+   "take": "lost",
+   "say": "Lost track? So has everybody. So learn the jobs, not the names. The names change constantly. If one of them is wrong by the time you watch this, that's not a mistake. That's just Tuesday.",
+   "gap": 0.9
   },
   {
    "id": "sum",

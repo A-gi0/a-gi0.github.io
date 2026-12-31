@@ -3,7 +3,7 @@ Needs: ffmpeg, numpy, faster-whisper. Input: script.json and takes/<id>.mp3, one
 A scene names its recording ("take") and can use only a part of it ("cut": [first word, last word])."""
 import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
-SR, PAUSE = 48000, 0.36
+SR, LONGEST = 48000, 0.36
 film = json.load(open('script.json'))
 
 def load(path):
@@ -53,7 +53,7 @@ for i,sc in enumerate(film['scenes']):
     if sc.get('cut'): x, ws = trim(x, ws, *sc['cut'])
     dur = len(x)/SR
     cuts = []                                   # (from, to) removed, seconds in the original take
-    sil = silences(x)
+    sil, PAUSE = silences(x), sc.get('pause',LONGEST)     # a scene can ask for a brisker pace
     for a,b in sil:
         if a < 0.02: cuts.append((0,max(0,b-0.05)))
         elif b > dur-0.06: cuts.append((a+0.18,dur))
