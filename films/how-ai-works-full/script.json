@@ -275,9 +275,9 @@
   },
   {
    "id": "team",
-   "gap": 0.6,
-   "say": "Big job? One agent can call in others. They're called subagents. Each takes one piece, works at its own clean desk, and reports back.",
-   "take": "team"
+   "gap": 1.0,
+   "say": "Big job? One agent can call in others. They're called subagents. Often, it does that all by itself. But you can also make it a habit, with a skill. Let's call it: long task. Now, whenever you write those words, the agent recognises the skill, and follows it. Split the job up. One subagent does the research. One writes. One checks. Each at its own clean desk. And then, they all report back.",
+   "take": "team2"
   },
   {
    "id": "schedule",

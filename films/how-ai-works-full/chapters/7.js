@@ -4,16 +4,21 @@ chapters.push(()=>{
   const T_=(w,n)=>W('team',w,n), z0=S('schedule'), Z=(w,n)=>W('schedule',w,n), h0=S('check');
   open('ink',t0-.35,960,300,60);
   scene('team',t0-.3,z0+.2,s=>{
-    const X=[330,750,1170,1590],Y=690,su=T_('subagents'),ea=T_('each'),rp=T_('reports'),cl2=T_('clean'),job=['Research','Write','Check','Pictures'];
-    const h=add('abs big','Subagents','left:0;width:1920px;text-align:center;top:70px;font-size:110px;color:#fff',s);ev(su,'pop');
+    const X=[450,960,1470],Y=690,su=T_('subagents'),ca=T_('call'),it=T_('itself'),bu=T_('but')-.25;
+    const h=add('abs big','Subagents','left:0;width:1920px;text-align:center;top:70px;font-size:110px;color:#fff',s),au=add('abs c lab','often, all by itself','top:900px;font-size:64px;color:#fff',s),bj=add('abs c big','One big job','top:420px;font-size:170px;color:#fff',s);ev(su,'pop');ev(it,'done');
     const ln=add('abs','<svg width=1920 height=1080>'+X.map(x=>`<path d="M960 330 C 960 480, ${x} 440, ${x} ${Y-150}" fill=none stroke="#fff" stroke-opacity=.32 stroke-width=6 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),lp=[...ln.querySelectorAll('path')];
-    const ds=X.map((x,i)=>{const e=add('abs paper card','',`left:${x-180}px;top:${Y-60}px;width:360px;height:250px`,s);const n=add('abs big',job[i],'left:0;width:360px;text-align:center;top:150px;font-size:58px',e),b=add('abs ball','',`left:-34px;top:-34px;width:68px;height:68px`,s),k=add('abs',tick('#2f9e6b',64),'left:318px;top:-24px',e);ev(T_('call')+i*.14,'tick');ev(rp+.55+i*.12,'done');
-      const br=[0,1,2].map(j=>add('abs','',`left:46px;top:${48+j*30}px;height:12px;border-radius:6px;background:#17191c2e;transform-origin:0 50%;width:${[268,220,150][j]}px`,e));return{e,n,b,k,br,x}});
-    const bj=add('abs c big','One big job','top:420px;font-size:170px;color:#fff',s);
-    return t=>{show(bj,t,T_('big')-.05,T_('call')-.35);const o=P(t,z0-.45,.35,io);show(h,t,su-.15,z0-.45);ds.forEach((d,i)=>{const a=T_('call')-.15+i*.14,u=P(t,a,.7,io),r=P(t,rp-.1+i*.12,.6,io);
-      pop(d.e,t,Math.max(a+.25,0),z0-.45);const q=u-r,x=mix(960,d.x,q),y=mix(300,Y-110,q)-60*Math.sin(Math.PI*u)*(1-r);put(d.b,u>0&&r<1?1-o:0,x,y+Math.sin(t*5+i*1.7)*4*(u>=1&&!r?1:0),mix(.6,1,u)*(1-.4*r));
-      lp[i].style.strokeDashoffset=1-u;lp[i].style.opacity=u?1-o:0;show(d.n,t,ea-.1+i*.12,1e9,{dy:14});pop(d.k,t,rp+.5+i*.12);
-      d.br.forEach((e,j)=>{const p=P(t,ea+.4+i*.15+j*.5,.7,io);e.style.transform=`scaleX(${p})`})})}});
+    const ds=X.map((x,i)=>{const e=add('abs paper card','',`left:${x-180}px;top:${Y-60}px;width:360px;height:220px`,s),b=add('abs ball','','left:-34px;top:-34px;width:68px;height:68px',s),br=[0,1,2].map(k=>add('abs','',`left:46px;top:${56+k*44}px;height:14px;border-radius:7px;background:#17191c2e;transform-origin:0 50%;width:${[268,220,150][k]}px`,e));ev(ca+i*.14,'tick');return{e,b,br,x}});
+    // a skill you make yourself: two words set it off
+    const sk=T_('skill'),lo=T_('long'),wr=T_('write'),re=T_('recognises'),fw=T_('follows'),cl_=T_('clean'),rp=T_('report'),st=[T_('split'),T_('research'),T_('writes'),T_('checks')],o0=z0-.45;
+    const cd=add('abs paper card','<div class=abs style="left:56px;top:46px;font:560 42px Mono;letter-spacing:-.03em;color:#e4311f">SKILL.md</div>','left:150px;top:150px;width:720px;height:780px',s),ti=add('abs big','Long task','left:54px;top:108px;font-size:112px',cd),wh=add('abs','Use it when I write “long task”.','left:58px;top:240px;font-size:42px;font-weight:440;color:#17191c99;white-space:nowrap',cd);
+    const q=['Split the job up','One does the research','One writes','One checks'].map((x,i)=>{ev(st[i],'tick');return add('abs',`<b style="color:#17191c66;font-weight:560;margin-right:28px">${i+1}</b>${x}`,`left:58px;top:${352+i*100}px;font-size:54px;font-weight:460;white-space:nowrap`,cd)});
+    const bb=add('abs bub paper','<span style="font-weight:600">Long task</span>: plan the summer fair','left:980px;top:170px;height:124px;line-height:120px;border-radius:62px;padding:0 46px;font-size:50px;transform-origin:100% 100%',s),key=bb.firstChild;ev(sk,'pop');ev(lo,'pop');ev(wr,'pop');ev(re+.1,'done');
+    const rw=['Research','Write','Check'].map((n,i)=>{const y=400+i*180,a=st[i+1]-.1,e=add('abs paper card',`<div class="abs big" style="left:92px;top:42px;font-size:62px">${n}</div>`,`left:1040px;top:${y}px;width:720px;height:146px`,s),tr=add('abs','','left:400px;top:66px;width:190px;height:14px;border-radius:7px;background:#17191c1c;overflow:hidden',e),f=add('abs','',`inset:0;border-radius:7px;background:${TEAL};transform-origin:0 50%`,tr),k=add('abs',tick('#2f9e6b',64),'left:622px;top:41px',e),b=add('abs ball','','left:-34px;top:-34px;width:68px;height:68px',s);ev(rp+.1+i*.14,'done');return{e,f,k,b,a,y}});
+    go(bu-.05,.5,840,164,34,-40);go(wr-.35,.45,1840,190,28,90);go(re-.15,.6,840,164,34,120);
+    return t=>{show(bj,t,T_('big')-.05,ca-.35);const o=P(t,bu,.35,io),z=P(t,o0,.35,io);show(h,t,su-.15,bu);show(au,t,it-.3,bu);au.style.opacity*=.8;
+      ds.forEach((d,i)=>{const a=ca-.15+i*.14,u=P(t,a,.7,io);pop(d.e,t,a+.25,bu);put(d.b,u>0?1-o:0,mix(960,d.x,u),mix(300,Y-110,u)-60*Math.sin(Math.PI*u)+Math.sin(t*5+i*1.7)*4*(u>=1?1:0),mix(.6,1,u));lp[i].style.strokeDashoffset=1-u;lp[i].style.opacity=u?1-o:0;d.br.forEach((e,j)=>e.style.transform=`scaleX(${P(t,su+.1+i*.15+j*.3,.7,io)})`)});
+      pop(cd,t,sk-.2,o0,{s:.9});show(ti,t,lo-.12);show(wh,t,T_('whenever')-.1);pop(bb,t,wr-.15,o0);const r=P(t,re-.1,.3,io);key.style.color=r>.5?RED:INK;cd.style.boxShadow=`0 18px 40px #0000002e,0 50px 90px #0000001f,0 0 0 ${7*r*(1-P(t,fw+.5,.5))}px ${RED}`;q.forEach((e,i)=>show(e,t,st[i]-.1,1e9,{dy:18}));
+      rw.forEach(({e,f,k,b,a,y},i)=>{pop(e,t,a+.2,o0,{s:.9});const u=P(t,a,.5,io);put(b,u>0?1-z:0,mix(870,1040,u)+(u>=1?48:48*u),y+73-50*Math.sin(Math.PI*u)+Math.sin(t*5+i*1.7)*3*(u>=1?1:0),mix(.5,.72,u));f.style.transform=`scaleX(${P(t,a+.5,rp-a-.3,lin)})`;pop(k,t,rp+.05+i*.14)})}});
   /* ── on a schedule ────────────────────── */
   scene('schedule',z0-.25,h0+.2,s=>{
     const mo=Z('monday'),sv=Z('seven'),sl=Z('sales'),rd=Z('ready'),mb=Z('more');
