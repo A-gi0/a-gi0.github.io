@@ -37,7 +37,7 @@ chapters.push(()=>{
       nm.forEach(([e,at])=>show(e,t,at-.12,tf-.15));th.forEach(([e,a0])=>pop(e,t,a0-.05,ch-.35,{s:.85}));show(pj,t,np-.12,ch-.35)}});
   /* ── chess ────────────────────────────── */
   const H=(w,n)=>W('chess',w,n), pl=H('played'), ov=H('overtaken');
-  enter('ink','chess',ch-.35,[939,521,44],[990,544,44],fo-.3,{map:t=>t<pl-.1?0:t<ov-.5?Math.min(58,(t-pl+.1)*30*Math.min(1,58/((ov-pl-.6)*30))):58+(t-ov+.5)*30,arc:180});
+  enter('ink','chess',ch-.35,[941,521,42],[988,545,40],fo-.3,{map:t=>t<pl-.1?0:t<ov-.5?Math.min(58,(t-pl+.1)*30*Math.min(1,58/((ov-pl-.6)*30))):58+(t-ov+.5)*30,arc:180});
   scene('chess',ch,fo+.2,s=>{
     const a=add('abs big','AlphaZero','left:120px;top:96px;font-size:130px;color:#fff',s),b=add('abs lab','DeepMind, 2017','left:126px;top:244px;color:#fff',s),r=add('abs lab','It knew the rules. That’s all.','left:126px;top:316px;color:#fff',s);
     const c=add('abs','','right:120px;top:800px;text-align:right;color:#fff',s);c.innerHTML='<div class=big id=cnt style="font:600 104px Mono;letter-spacing:-.05em">0</div><div class=lab style="margin-top:12px">games against itself, in training</div>';const n=c.firstChild;
