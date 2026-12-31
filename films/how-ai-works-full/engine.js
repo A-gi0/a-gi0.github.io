@@ -45,7 +45,7 @@ function word(s,txt,{size=230,y=400,color=INK,t,b=1e9,arc=150,dx=0,lead=.25,pd=.
   const e=add('abs big',txt+'<b class=e></b>',`left:0;top:${y}px;font-size:${size}px;color:${color};${css}`,s),r=Math.max(12,size*.092);e.style.left=(1920-wide(e)-r*3)/2+dx+'px';
   const[x,yy]=endOf(e,r*1.72);go(t-lead,pd,x,yy-r,r,arc);ev(t-lead+pd-.03,'pop');return[e,now=>show(e,now,t-.1,b),[x,yy-r,r]]}
 // small chapter label, bottom left
-function label(t,txt,color=INK){CH.push([t,txt]);const e=add('abs lb',txt,`color:${color}`);const d=now=>show(e,now,t,t+3.6,{dy:14,oy:0});draws.push(now=>{const on=now>=t&&now<t+4.2;e.style.visibility=on?'visible':'hidden';if(on)d(now)});return e}
+function label(t,txt,color=INK,len=3.6){CH.push([t,txt]);const e=add('abs lb',txt,`color:${color}`);const d=now=>show(e,now,t,t+len,{dy:14,oy:0});draws.push(now=>{const on=now>=t&&now<t+len+.6;e.style.visibility=on?'visible':'hidden';if(on)d(now)});return e}
 const tick=(c='#12393b',s=50)=>`<svg width=${s} height=${s} viewBox="0 0 50 50"><circle cx=25 cy=25 r=23 fill="${c}"/><path d="M14 26l8 8 15-17" fill=none stroke="#fff" stroke-width=5 stroke-linecap=round stroke-linejoin=round /></svg>`;
 const cross=(c=RED,s=50)=>`<svg width=${s} height=${s} viewBox="0 0 50 50"><circle cx=25 cy=25 r=23 fill="${c}"/><path d="M17 17l16 16M33 17l-16 16" fill=none stroke="#fff" stroke-width=5 stroke-linecap=round /></svg>`;
 const env=t=>{const i=Math.floor(t*50);return ENV[i]||0};

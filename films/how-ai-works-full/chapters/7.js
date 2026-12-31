@@ -51,11 +51,11 @@ chapters.push(()=>{
     const pl=Array.from({length:16},(_,i)=>add('abs paper','',`left:${270+rnd(i+3)*330}px;top:${230+rnd(i+8)*330}px;width:210px;height:270px;border-radius:12px;box-shadow:0 8px 22px #0002`,s));pl.forEach((e,i)=>{for(let k=0;k<5;k++)add('abs','',`left:24px;top:${30+k*38}px;width:${70+rnd(i*5+k)*90}px;height:9px;border-radius:5px;background:#17191c24`,e)});
     go(rd-.3,.45,1640,240,28,120);ev(rd,'tick');ev(wr,'tick');ev(ds,'wrong');
     // the plan
-    const pr=add('abs big','$20','left:0;width:1920px;text-align:center;top:290px;font-size:330px',s),pm=add('abs c','a month, roughly, for the main plans','top:690px;font-size:60px;font-weight:440;color:#17191cb0',s);const pw=600;go(tw-.4,.5,1300,570,34,150);go(mp-.3,.45,960,540,34,60);ev(tw,'done');
+    const pr=add('abs big','$20','left:0;width:1920px;text-align:center;top:290px;font-size:330px',s),pm=add('abs c','a month, roughly, for the main plans','top:690px;font-size:60px;font-weight:440;color:#17191cb0',s);const su=add('abs c','A subscription','top:210px;font-size:64px;font-weight:520',s);go(tw-.4,.5,1300,570,34,150);go(mp-.3,.45,960,540,34,60);ev(tw,'done');
     return t=>{w(t);const o1=P(t,rd-.45,.35,io);pc.forEach((e,i)=>{const k=P(t,bt-.15+i*.12,.45,back);put(e,cl((t-bt+.15-i*.12)/.12)*(1-o1),0,40*(1-k)-20*o1,mix(.7,1,k))});show(eq,t,th-.12,rd-.45);
       pop(mtr,t,rd-.15,mp-.4,{s:.92});const n1=Math.round(41870*P(t,rd,ds-rd+.6,x=>x*x)),n2=Math.round(312*P(t,wr,.8));l[0].textContent=n1.toLocaleString('en-US');l[1].textContent=n2;l[0].style.color=t>ds?RED:INK;
       const o2=P(t,mp-.4,.35,io);pl.forEach((e,i)=>{const a=rd-.1+i*(ds-rd)/16,k=P(t,a,.4);put(e,cl((t-a)/.1)*(1-o2),0,-200*(1-k),1,(rnd(i)-.5)*34)});
-      show(pr,t,tw-.15,d0-.4);show(pm,t,tw+.35,d0-.4)}});
+      show(su,t,mp-.05,d0-.4);show(pr,t,tw-.15,d0-.4);show(pm,t,tw+.35,d0-.4)}});
   /* ── how this film was made ───────────── */
   const D=(w,n)=>W('made',w,n), m0=S('map');
   scene('made',d0-.3,m0+.3,s=>{
@@ -76,19 +76,19 @@ chapters.push(()=>{
 
   /* ── the whole map ────────────────────── */
   const M=(w,n)=>W('map',w,n), e0=S('end'), X_=(w,n)=>W('end',w,n);
-  enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('guessing')-.75,{filter:'brightness(1.05)'}); label(m0,'The whole map');
+  enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('give')-.6,{filter:'brightness(1.05)'}); label(m0,'The whole map');
   scene('map',M('guessing')-.75,e0+.4,s=>{
     const cx=960,cy=560,a=[['Folder','Agent',M('folder'),M('agent'),325,300,TEAL],['Your rules','Yours',M('rules'),M('yours'),1595,300,INK],['Tools','Hands',M('tools'),M('hands'),325,820,TEAL],['Assistant','Comes to you',M('assistant'),M('comes'),1595,820,'#a8741d']];
     const gu=M('guessing')-.3,ct=add('abs c big','Guess the next word','top:330px;font-size:72px',s),ln=add('abs','<svg width=1920 height=1080>'+a.map(q=>`<path d="M${cx} ${cy} Q ${(cx+q[4])/2} ${cy+(q[5]<cy?-20:20)}, ${q[4]} ${q[5]}" fill=none stroke="#17191c" stroke-opacity=.28 stroke-width=8 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),lp=[...ln.querySelectorAll('path')];
     const nd=a.map(([k,v,t1,t2,x,y,c])=>{const e=add('abs paper card','',`left:${x-235}px;top:${y-120}px;width:470px;height:240px`,s);add('abs lab','+ '+k,'left:44px;top:42px;font-size:46px',e);const n=add('abs big',v,`left:42px;top:112px;font-size:${v.length>8?66:88}px;color:${c}`,e);ev(t1-.1,'pop');ev(t2,'tick');return{e,n,t1,t2}});
-    go(gu-.35,.55,cx,cy,84,60);a.forEach(q=>{path(q[2]-.3,.55,k=>{const u=Math.sin(Math.PI*k)*.28;return{x:mix(cx,q[4],u),y:mix(cy,q[5],u),r:84}})});
+    go(M('give')-.58,.45,cx,cy,84,60);a.forEach(q=>{path(q[2]-.3,.55,k=>{const u=Math.sin(Math.PI*k)*.28;return{x:mix(cx,q[4],u),y:mix(cy,q[5],u),r:84}})});
     return t=>{const o=P(t,e0-.45,.35,io);show(ct,t,gu-.05,e0-.45);nd.forEach((d,i)=>{const u=P(t,d.t1-.25,.45,io);lp[i].style.strokeDashoffset=1-u;lp[i].style.opacity=u?1-o:0;pop(d.e,t,d.t1-.1,e0-.45);show(d.n,t,d.t2-.12,1e9,{dy:16})})}});
   /* ── your turn ────────────────────────── */
   scene('end',e0-.3,1e9,s=>{
     const hd=X_('hard'),kn=X_('knowing'),sm=X_('small'),fo=X_('folder'),jo=X_('job'),ag=X_('again'),yt=X_('your',1);
-    const a=add('abs c big','What to ask for','top:430px;font-size:190px',s),f=add('abs','<svg width=560 height=440 viewBox="0 0 560 440"><path d="M20 60a28 28 0 0 1 28-28h150l50 52h264a28 28 0 0 1 28 28v280a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#e9bd59"/><path d="M20 150h520v242a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#f2cd72"/></svg>','left:270px;top:300px',s),j=add('abs paper','<div class="abs big" style="left:54px;top:54px;font-size:70px;line-height:1.1">One boring job</div>','left:960px;top:330px;width:660px;height:360px;border-radius:26px',s);
+    const a=add('abs big','What to ask for<b class=e></b>','top:430px;font-size:190px',s),f=add('abs','<svg width=560 height=440 viewBox="0 0 560 440"><path d="M20 60a28 28 0 0 1 28-28h150l50 52h264a28 28 0 0 1 28 28v280a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#e9bd59"/><path d="M20 150h520v242a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#f2cd72"/></svg>','left:270px;top:300px',s),j=add('abs paper','<div class="abs big" style="left:54px;top:54px;font-size:70px;line-height:1.1">One boring job</div>','left:960px;top:330px;width:660px;height:360px;border-radius:26px',s);
     const js=['Sorting receipts','Renaming photos','Monday’s report'].map((x,i)=>{const e=add('abs',x,`left:56px;top:${158+i*62}px;font-size:46px;font-weight:440;color:#17191c99`,j);return e});
-    ev(kn,'pop');ev(fo-.1,'pop');ev(jo-.1,'pop');go(e0-.35,.5,960,300,40,120);go(kn-.1,.5,960,350,30,-60);go(fo-.35,.5,820,360,34,120);go(jo-.3,.45,1620,330,34,160);
+    a.style.left=(1920-wide(a)-50)/2+'px';ev(kn+.35,'pop');ev(fo-.1,'pop');ev(jo-.1,'pop');const [kx,ky]=endOf(a,30);go(e0-.35,.5,960,190,40,120);go(kn-.1,.5,kx,ky-18,18,150);go(fo-.35,.5,820,360,34,120);go(jo-.3,.45,1620,330,34,160);
     const te=X_('technology'),hp=add('abs c lab','The hard part','top:300px;font-size:64px',s),tc=add('abs c big','The technology','top:430px;font-size:190px;color:#17191c70',s),ts=add('abs','',`left:0;top:548px;height:16px;border-radius:8px;background:${RED};transform-origin:0 50%`,s);tc.style.width='auto';const tw=wide(tc),tx=(1920-tw)/2;tc.style.left=tx+'px';ts.style.left=tx-20+'px';ts.style.width=tw+40+'px';
     go(te-.1,.14,tx-20,556,26,0);go(te+.06,.34,tx+tw+20,556,26,0,lin);ev(te+.05,'wrong');
     const [,w,[ex,ey,er]]=word(s,'Your turn',{size:300,y:370,t:yt,arc:260,lead:.3,pd:.65});

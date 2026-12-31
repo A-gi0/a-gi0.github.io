@@ -15,7 +15,7 @@ chapters.push(()=>{
     const cs=names.map((n,i)=>{const e=add('abs paper card','',`left:${X[i]-160}px;top:${Y-190}px;width:320px;height:380px`,s);add('abs big',n,'left:0;width:320px;text-align:center;top:42px;font-size:56px',e);
       const a=add('abs',`<svg width=180 height=180 fill="#17191c">${sh[i]}</svg>`,'left:70px;top:150px',e),b=add('abs','<svg width=180 height=180><rect x=26 y=62 width=128 height=56 rx=28 fill="#17191c"/><rect x=50 y=84 width=80 height=12 rx=6 fill="#fff"/></svg>','left:70px;top:150px;opacity:0',e);return{e,a,b}});
     const lk=A('lock');[0,1,2,3].forEach(i=>{const t0=tb+.25+i*.42;go(t0,.24,X[i],Y+50,34,20);go(t0+.24,.17,X[i]+(i<3?120:0),Y+300,34,0);ev(t0+.22,'wrong')});
-    const [,w]=word(s,'MCP',{size:250,y:60,color:'#fff',t:M('mcp'),b:lx,arc:120}), wy=M('one');
+    const [,w]=word(s,'MCP',{size:250,y:60,color:'#fff',t:M('mcp'),b:lx,arc:120}), wy=M('one',2);
     const cb=add('abs','<svg width=1920 height=1080>'+X.map(x=>`<path d="M960 930 C 960 780, ${x} 860, ${x} ${Y+262}" fill=none stroke="#e4311f" stroke-width=12 stroke-linecap=round pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),cp=[...cb.querySelectorAll('path')];
     go(us-.1,.55,960,930,52,-60);X.forEach((x,i)=>ev(wy+.1+i*.13,'tick'));ev(us+.1,'whoosh2');
     const nm=['Anthropic','OpenAI','Google','Microsoft','Amazon'].map((n,i)=>{const e=add('abs',`${tick('#8fe0b0',44)}<span style="margin-left:16px">${n}</span>`,`left:${190+i*320}px;top:988px;font-size:42px;font-weight:480;color:#fff;display:flex;align-items:center;white-space:nowrap`,s);ev(bg+.1+i*.14,'tick');return e});
@@ -45,7 +45,7 @@ chapters.push(()=>{
 
   /* ── where it runs ────────────────────── */
   const Q=(w,n)=>W('where',w,n), g0=S('git'), cs=Q('close'), sl=Q('sleep');
-  enter('sun','laptop',w0-.42,[757,738,58],[1333,173,56],g0-.4,{map:t=>(t-cs+.5)*30,arc:60,zoom:0}); label(w0,'Where it runs');
+  enter('sun','laptop',w0-.42,[757,738,58],[1333,173,56],g0-.4,{map:t=>(t-cs+.5)*30,arc:60,zoom:0}); label(w0,'Where it runs',INK,1.7);
   scene('where',w0,g0+.3,s=>{
     const a=add('abs big','Your computer','left:380px;top:950px;font-size:76px',s),b=add('abs big','The cloud','left:1180px;top:610px;font-size:76px',s),n=add('abs','','inset:0;background:linear-gradient(#0b1430,#141a33);mix-blend-mode:multiply;opacity:0',s),ck=add('abs','03:12','left:150px;top:130px;font:560 120px Mono;letter-spacing:-.06em;color:#fff;opacity:0',s),dn=add('abs',`${tick('#8fe0b0',56)}<span style="margin-left:20px">Still working</span>`,'left:1180px;top:720px;display:flex;align-items:center;font-size:52px;font-weight:480;color:#fff',s);ev(cs+1.25,'pop');ev(sl+.1,'whoosh2');
     return t=>{const k=P(t,sl-.35,.7,io)-P(t,g0-.6,.4,io);n.style.opacity=.82*k;show(ck,t,sl-.1,g0-.6);show(dn,t,sl+.15,g0-.6);show(a,t,Q('own')-.1,g0-.5);show(b,t,Q('cloud')-.15,g0-.5);b.style.color=k>.5?'#fff':INK;a.style.color=k>.5?'#ffffff90':INK}});
