@@ -183,8 +183,8 @@
   },
   {
    "id": "where",
-   "take": "where2",
-   "say": "So where are these notes kept? Mostly, in the cloud. On your phone, or in a browser, your settings are saved for you. The work can happen there too, on a borrowed computer, that carries on while you sleep. But for a big project, you may want to use your own. For the files on it, the programs, or a powerful graphics card. Then the notes live there too, right in the project folder.",
+   "take": "where3",
+   "say": "So where are these notes kept? Mostly, in the cloud. On your phone, or in a browser, your settings are saved for you. The work can happen there too, on a borrowed computer, that carries on while you sleep. But that computer isn't yours. It can look things up online. But it doesn't have your browser, where you're already logged in. Or your files. Or your programs. That's why many people do their bigger projects on their own computer. Then the notes live there too, right in the project folder.",
    "gap": 1.0
   },
   {

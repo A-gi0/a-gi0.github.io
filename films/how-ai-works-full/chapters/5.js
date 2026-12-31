@@ -64,18 +64,20 @@ chapters.push(()=>{
     const w=wide(ls[3][0]),st=add('abs','',`left:${70+w*.51}px;top:${218+3*140+44}px;width:${w*.45}px;height:11px;border-radius:6px;background:${RED};transform-origin:0 50%`,p),ar=U('artisanal')+.45;ev(ar+.1,'wrong');ev(np-.05,'pop');go(np-.35,.5,px+pw-40,196,26,140);
     return t=>{show(a,t,so-.15,np-.35);show(mw,t,mk-.12,np-.35);show(mp,t,U('plain')-.12,sd-.35);mp.style.opacity*=.7;show(sq,t,sd-.12,np-.35);sq.style.opacity*=.7;const i=P(t,np-.2,.6,back),o=P(t,wH-.55,.35,io);put(p,cl((t-np+.2)/.2)*(1-o),0,80*(1-P(t,np-.2,.6))-20*o,mix(.85,1,i),-1.2*i);ls.forEach(([e,a,d])=>e.style.clipPath=`inset(-12px ${100-100*cl((t-a)/d)}% -14px 0)`);st.style.transform=`scaleX(${P(t,ar,.3,io)})`}});
   /* ── where the notes are kept ─────────── */
-  const G=(w,n)=>W('where',w,n), bt=G('but'), sl=G('sleep'), ow=G('own'), nt2=G('notes',2);
-  enter('sun','laptop',wH-.42,[1346,172,56],[771,736,58],c0-.47,{map:track([[bt,84],[ow+.55,0]]),arc:60,zoom:0}); label(wH,'Where the notes are kept',INK,2.2);
+  const G=(w,n)=>W('where',w,n), bt=G('but'), sl=G('sleep'), tw=G("that's"), ow=G('bigger'), nt2=G('notes',2);
+  enter('sun','laptop',wH-.42,[1346,172,56],[771,736,58],c0-.47,{map:track([[tw-.15,84],[ow+.7,0]]),arc:60,zoom:0}); label(wH,'Where the notes are kept',INK,2.2);
   scene('where',wH,c0+.3,s=>{
     const n=add('abs','','inset:0;background:linear-gradient(#0b1430,#141a33);mix-blend-mode:multiply;opacity:0',s),gl=add('abs','','left:946px;top:-228px;width:800px;height:800px;background:radial-gradient(circle,#ff7a4ab0 0,#ff7a4a50 22%,#ff7a4a00 62%);mix-blend-mode:screen;opacity:0',s),ck=add('abs','03:12','left:150px;top:200px;font:560 120px Mono;letter-spacing:-.06em;color:#fff;opacity:0',s);nights.push([sl-.02,bt-.15]);ev(sl+.1,'whoosh2');
     const row=(x,y,c)=>add('abs',`${tick(c,56)}<span style="margin-left:22px">${x}</span>`,`left:1140px;top:${y}px;display:flex;align-items:center;font-size:52px;font-weight:500;white-space:nowrap`,s);
     const h1=add('abs big','In the cloud','left:1136px;top:566px;font-size:98px',s),r1=[['Your settings, saved for you',G('saved')],['A borrowed computer',G('borrowed')]].map(([x,a],i)=>{ev(a,'done');return[row(x,712+i*88,TEAL),a]});ev(G('cloud'),'pop');
-    const h2=add('abs big','On your own computer','left:1100px;top:566px;font-size:74px',s),r2=[['Its files',G('files')],['Its programs',G('programs')],['Its graphics card',G('graphics')]].map(([x,a],i)=>{ev(a,'done');return[row(x,690+i*84,TEAL),a]});ev(ow,'pop');
+    const h2=add('abs big','On your own computer','left:1100px;top:566px;font-size:74px',s);ev(ow,'pop');
+    // what the borrowed computer lacks, and yours has
+    const r2=[['Can look things up',G('online')],['Your browser, logged in',G('browser',2)],['Your files',G('files')],['Your programs',G('programs')]].map(([x,a],i)=>{const e=add('abs',`<span class=abs style="left:0;top:4px">${i?cross(RED,56):tick(TEAL,56)}</span><span class=abs style="left:0;top:4px">${tick(TEAL,56)}</span><span style="margin-left:78px">${x}</span>`,`left:1140px;top:${700+i*80}px;font-size:52px;font-weight:500;white-space:nowrap`,s),f=ow+.35+i*.2;ev(a,i?'wrong':'done');if(i)ev(f,'done');return{e,a,f,i}});
     const fo2=add('abs',FOLDER,'left:1140px;top:690px;width:190px;height:150px;filter:grayscale(1) brightness(1.32)',s),fn=add('abs big','bakery','left:1366px;top:700px;font-size:66px',s),ag2=add('abs','AGENTS.md',`left:1364px;top:786px;font:600 52px Mono;letter-spacing:-.05em;color:${RED}`,s);ev(G('folder')-.1,'pop');ev(nt2,'whoosh2');
     const aw=add('abs lb','Keep it awake, and the app open',`left:auto;right:96px`,s);
     return t=>{const k=P(t,sl-.35,.7,io)-P(t,bt-.3,.45,io),e=c0-.5,q=nt2-.15;n.style.opacity=.82*k;gl.style.opacity=k*(.85+.15*Math.sin(t*3));show(ck,t,sl-.1,bt-.3);
-      show(h1,t,G('cloud')-.12,bt-.25);h1.style.color=k>.5?'#fff':INK;r1.forEach(([x,a])=>{show(x,t,a-.12,bt-.25);x.style.color=k>.5?'#fff':INK});
-      show(h2,t,ow-.12,e);r2.forEach(([x,a])=>show(x,t,a-.12,q));pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,ow+.9,e,{dy:14})}});
+      show(h1,t,G('cloud')-.12,tw+.1);h1.style.color=k>.5?'#fff':INK;r1.forEach(([x,a])=>{show(x,t,a-.12,bt-.25);x.style.color=k>.5?'#fff':INK});
+      show(h2,t,ow-.12,e);r2.forEach(({e:x,a,f,i})=>{show(x,t,a-.12,q);if(i){const u=P(t,f-.1,.35,back);x.children[0].style.opacity=1-cl(u);x.children[1].style.cssText+=`;opacity:${cl(u*2)};transform:scale(${mix(.4,1,u)})`}});pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,ow+.9,e,{dy:14})}});
   /* ── the desk ─────────────────────────── */
   open('white',c0-.35,771,736,58);
   const C=(w,n)=>W('desk',w,n), put0=C('put');
