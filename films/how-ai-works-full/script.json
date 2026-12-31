@@ -278,6 +278,18 @@
    "say": "So which should you use? The one inside is right there, and for something quick, that's fine. But lately, every app has its own. Ten apps, ten little AIs, and none of them has read the others' notes. And the closest one isn't always the cleverest. So here's what I'd do. Pick one AI you like, and connect your apps to that. One place to ask, one set of rules, and it already knows you."
   },
   {
+   "id": "picks",
+   "take": "picks",
+   "gap": 1.5,
+   "say": "So what should you connect first? For every day: your mail, and your calendar. Whichever ones you already use. For making things: Higgsfield. It's not the cheapest, but it's simple, and it has pictures, video, voices and music in one place. For a business: your accounts, and a tool that posts to social media. And if something isn't on the list? If it has an API, your agent can often build the connection for you. The names will change, of course. The idea won't."
+  },
+  {
+   "id": "day",
+   "take": "day",
+   "gap": 1.4,
+   "say": "Because look at a normal morning. Mail in one program. The accounts in another. A hotel on Booking.com. Ten windows, and you, running between them. Now, the same morning, from one place. Answer the plumber. See who hasn't paid. Find me a hotel in Bergen. Same programs. You just never have to open them."
+  },
+  {
    "id": "future",
    "take": "future",
    "gap": 1.5,
