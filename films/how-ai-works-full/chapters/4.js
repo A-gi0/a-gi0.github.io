@@ -70,7 +70,7 @@ chapters.push(()=>{
   const l0=S('loop'), re=S('receipts'), L=(w,n)=>W('loop',w,n), ag=L('agent');
   scene('chatwaits',l0-.05,ag+.3,s=>{
     const q=add('abs bub me','How do I sort my receipts?','right:330px;top:300px;transform-origin:100% 100%',s),a=add('abs bub paper','By month. Good luck!','left:330px;top:500px;transform-origin:0 100%',s),w=L('waits');
-    go(l0+.55,.55,276,570,28,120);ev(l0+.45,'tick');ev(L('answers'),'pop');[0,1,2].forEach(i=>go(w-.05+i*.42,.36,276,570,28,30,lin));
+    go(l0+.55,.55,276,570,28,120);ev(l0+.45,'tick');ev(L('answers'),'pop');[0,1].forEach(i=>go(w-.05+i*.42,.36,276,570,28,30,lin));
     return t=>{pop(q,t,l0+.3,ag-.4);pop(a,t,L('answers')-.12,ag-.4)}});
   scene('loop',ag-.4,re+.3,s=>{
     const cx=960,cy=545,R=330,rg=add('abs','<svg width=1920 height=1080><circle cx=960 cy=545 r=330 fill=none stroke="#fff" stroke-opacity=.22 stroke-width=10 pathLength=1 stroke-dasharray="1 1" transform="rotate(-90 960 545)"/></svg>','left:0;top:0',s),rc=rg.querySelector('circle');
