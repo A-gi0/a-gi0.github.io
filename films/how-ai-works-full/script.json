@@ -39,7 +39,7 @@
    "id": "pick",
    "take": "pick",
    "say": "A quick question in the chat? A small one will do. A big job for the agent? Send the big one. And the best of them all? That depends on the month.",
-   "gap": 1.5
+   "gap": 2.4
   },
   {
    "id": "jobs",
@@ -59,7 +59,7 @@
    "id": "ramble",
    "take": "ramble",
    "say": "For pictures, there's Midjourney, ChatGPT Images, and Google's Nano Banana. Serious company. Serious people. For video, Kling, Meta's Muse, and Seedance, from the company behind TikTok. For music, Suno. For voices, ElevenLabs.",
-   "gap": 0.45,
+   "gap": 1.0,
    "pause": 0.24
   },
   {
@@ -169,7 +169,7 @@
    "id": "barrier",
    "take": "barrier",
    "say": "And does it listen? Nearly always. But a rule is a road sign. For the big things, you want a barrier. So when you connect your email, set the permission to: always ask. Now it has to stop, and wait for you.",
-   "gap": 1.9
+   "gap": 2.6
   },
   {
    "id": "under",

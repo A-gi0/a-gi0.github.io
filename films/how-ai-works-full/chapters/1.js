@@ -2,7 +2,7 @@ chapters.push(()=>{
   /* ── hook ─────────────────────────────── */
   const h0=W('hook','what'), c0=S('chat');
   ground('white',0,0,0,0,{name:'chat',t:0,out:c0-.3,filter:'brightness(1.12)'}); hide(-1,c0-.3);
-  scene('hook',0,c0+.3,s=>{const k=add('abs c','The only AI video you’ll ever need','top:104px;font-size:48px;font-weight:480;color:#17191cb0',s),a=add('abs c big','What is an AI actually doing?','top:184px;font-size:112px',s);return t=>{show(k,t,.35,c0-.4);show(a,t,h0-.12,c0-.4)}});
+  scene('hook',0,c0+.3,s=>{const a=add('abs c big','What is an AI actually doing?','top:150px;font-size:118px',s);return t=>{show(a,t,h0-.12,c0-.4)}});
   /* ── chat ─────────────────────────────── */
   const g0=S('guess');
   scene('chat',c0-.3,g0+.3,s=>{

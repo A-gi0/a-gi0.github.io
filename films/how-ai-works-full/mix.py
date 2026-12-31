@@ -23,8 +23,8 @@ for e in ev['events']:
     s[i:i+n]+=np.stack([x*(1-p),x*(1+p)],1)[:n]
 vo=load('narration.wav')[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0))); vo*=.12/np.sqrt(np.mean(vo[np.abs(vo).max(1)>.02]**2))
 # stretches of music: file, from / to (s in the film), from (s in the file); neighbours overlap by X and crossfade
-at={q['id']:q['start'] for q in tm['scenes']}; song=[q['end'] for q in tm['scenes'] if q['id']=='sound'][0]+.1; X=3.5; m=np.zeros((N,2))
-P=[('a',0,at['anthropic'],0),('b',at['anthropic'],at['kinds'],0),('c',at['kinds'],song-X,0),('c',at['chess']-1.5,at['three'],45),('e',at['three'],at['two'],0),('d',at['two'],at['builtin'],0),('e',at['builtin'],at['team'],100),('b',at['team'],at['cost'],20),('d',at['cost'],at['map'],60),('a',at['map'],ev['total']-X,None)]
+at={q['id']:q['start'] for q in tm['scenes']}; X=3.5; m=np.zeros((N,2))
+P=[('a',0,at['makers'],0),('b',at['makers'],at['jobs'],0),('c',at['jobs'],at['three'],0),('e',at['three'],at['two'],0),('d',at['two'],at['desk'],0),('b',at['desk'],at['builtin'],14),('e',at['builtin'],at['team'],100),('c',at['team'],at['cost'],70),('d',at['cost'],at['map'],100),('a',at['map'],ev['total']-X,None)]
 for f,a0,b0,fr in P:
     q=load(f'music/{f}.mp3'); n=min(int((b0+X-a0)*SR),N-int(a0*SR)); d=len(q)/SR; fr=max(0,d-n/SR-.5) if fr is None else fr; q=q[int(fr*SR):int(fr*SR)+n]; lack=n-len(q)
     q=q*.05/np.sqrt(np.mean(q**2)); k=int(X*SR); r=np.sin(np.linspace(0,np.pi/2,k))[:,None]
@@ -35,8 +35,6 @@ for f,a0,b0,fr in P:
 b=SR//100; act=np.sqrt(np.mean(vo[:N//b*b].reshape(-1,b,2)**2,axis=(1,2)))>.012; g=np.zeros(len(act)); lv=1.
 for i,a in enumerate(act): tgt=.5 if a or act[i:i+18].any() else 1.; lv+=(tgt-lv)*(.10 if tgt<lv else .018); g[i]=lv
 m*=np.interp(np.arange(N)/b,np.arange(len(g)),g)[:,None]
-# the song has the stage to itself
-q=load('music/song.mp3'); q=q[:int(8.2*SR)]; q*=.105/np.sqrt(np.mean(q**2)); k=int(.7*SR); q[-k:]*=np.linspace(1,0,k)[:,None]; m[int(song*SR):int(song*SR)+len(q)]+=q
 fade=np.ones(N); k=int(.4*SR); fade[:k]=np.linspace(0,1,k); k=int(2.2*SR); fade[-k:]=np.cos(np.linspace(0,np.pi/2,k))**1.4; m*=fade[:,None]
 x=(vo+m+s[:N])*1.0; pk=np.abs(x).max(); x*=min(1,.89/pk)
 subprocess.run('mkdir -p out',shell=True)
