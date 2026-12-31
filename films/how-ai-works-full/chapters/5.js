@@ -148,7 +148,7 @@ chapters.push(()=>{
   /* ── the same menu, twice ─────────────── */
   const N=(w,n)=>W('menu',w,n), z1=S('builtin')-.95;
   scene('menu',h0-.25,z1+.2,s=>{
-    const wo=N('without'),an=N('anybodys'),wi=N('with'),sh=N('shop'),ru=N('rules'),li=N('way'),e=z1-.4;
+    const wo=N('without'),an=N('anybodys'),wi=N('with'),sh=N('shop'),ru=N('rules'),li=N('way'),e=z1-.75;
     const h=add('abs c big','Does it make a difference?','top:430px;font-size:150px',s);go(h0-.15,.5,960,300,30,80);
     const a=add('abs paper','<div class="abs big" style="left:52px;top:56px;font-size:56px;color:#17191c99">Weekly Menu</div><div class=abs style="left:54px;top:156px;width:470px;font-size:38px;line-height:1.42;color:#17191c88">Indulge in our <u class=az style="text-decoration:none">artisanal</u> selection of lovingly curated baked delights.<br><br>Bread&nbsp; $5.99<br>Pastry&nbsp; $3.99<br>Other pastry&nbsp; $3.99</div>','left:110px;top:190px;width:570px;height:700px;border-radius:14px',s),az=a.querySelector('.az'),c1=add('abs lab','without','left:136px;top:916px;font-size:46px',s);
     const X=740,b=add('abs paper','',`left:${X}px;top:110px;width:860px;height:870px;border-radius:26px;overflow:hidden;transform-origin:50% 0`,s);
