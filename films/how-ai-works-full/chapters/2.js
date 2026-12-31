@@ -15,7 +15,7 @@ chapters.push(()=>{
   const maker=(id,name,next,cards,extra)=>{const q=S(id);scene(id,q-.3,next+.4,s=>{
     const tn=W(id,norm(name)),big=add('abs big',name+'<b class=e></b>','left:150px;top:120px;font-size:230px',s),[x,y]=endOf(big,38);go(tn-.3,.55,x,y-22,22,170);ev(tn+.2,'pop');
     const L=[150,700,1250], es=cards.map(([l,v,at,cls,wd,k,z],i)=>{const X=L[k??i],e=chip(s,l,v,X,470,wd||520,300,cls,z||96);ev(at,'pop');go(at-.3,.44,X+(wd||520)-52,470+56,20,90);return{e,at,X}});
-    const sv=add('abs','<svg width=1920 height=1080>'+es.map(c=>`<path d="M${240} 372 C ${240} 430, ${c.X+90} 400, ${c.X+90} 470" fill=none stroke="#17191c" stroke-opacity=.35 stroke-width=5 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),ps=[...sv.querySelectorAll('path')];
+    const sv=add('abs','<svg width=1920 height=1080>'+es.map(c=>`<path d="M${240} 372 C ${240} 430, ${c.X+90} 400, ${c.X+90} 470" fill=none stroke="#17191c" stroke-opacity=.35 stroke-width=5 pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),ps=[...sv.querySelectorAll('path')];es[0].e.before(sv);
     const ex=extra&&extra(s,es);
     return t=>{const o=P(t,next-.42,.35,io);show(big,t,tn-.15,next-.42);es.forEach((c,i)=>{c.y=0;c.r=0;pop(c.e,t,c.at-.12,next-.42);ps[i].style.strokeDashoffset=1-P(t,c.at-.3,.35,io);ps[i].style.opacity=t>c.at-.3?1-o:0});ex&&ex(t,o)}})};
   const O=(w,n)=>W('openai',w,n), n1=S('anthropic'), n2=S('google'), n3=S('others');
