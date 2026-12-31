@@ -1,7 +1,7 @@
 # How AI works: the full film
 
-The code behind the longer (11:50) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
-Who makes what, then the three things to learn: the app, the settings and the tools.
+The code behind the longer (12:41) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
+Many kinds of AI and what they share, who makes what, then three compartments: the app, the settings and the tools.
 
 | File | What it does |
 | --- | --- |

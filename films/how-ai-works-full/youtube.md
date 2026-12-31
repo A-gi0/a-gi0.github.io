@@ -3,38 +3,40 @@
 What is an AI actually doing, who makes it, and how do you get real work out of it? The app, the settings and the tools, explained with paper, one red dot and as few buzzwords as possible.
 
 0:00 What is an AI actually doing?
-0:12 Guessing the next word
-0:26 Who makes what: OpenAI, Anthropic, Google
-0:54 The model: one brain, several sizes
-1:36 The other AIs, and who does what
-2:00 Pictures, video, music and voices
-2:26 Lost track? So has everybody
-2:40 Why everybody talks about language models
-3:01 Three things to learn
-3:13 1. The app: phone, tablet, computer
-3:26 How to ask
-3:36 Agents: from answers to finished work
-4:21 Chat and agent in the same app
-4:35 The assistant
-4:51 On your computer, or in the cloud
-5:12 2. The settings: make it yours
-5:29 It learns while you chat
-5:44 Tell it directly
-5:57 House rules
-6:08 What is really going on: just notes
-6:39 The desk: don't overdo it
-6:54 Skills
-7:08 One idea, four places
-7:49 3. The tools
-8:10 Connecting things: APIs and MCP
-8:53 A tool can be another AI
-9:10 How much should it do on its own? Up to you
-9:35 Teams and schedules
-9:54 Double-check, and think before you paste
-10:14 A way back: Git
-10:31 The bill
-10:51 How this film was made
-11:09 The whole map
+0:12 Many kinds of AI
+0:44 Why everybody talks about language models
+1:06 How a machine learns: trial and error
+1:24 Guessing the next word
+1:47 Who makes what: OpenAI, Anthropic, Google
+2:15 The model: one brain, several sizes
+2:44 The best one keeps changing
+3:08 Lost track? So has everybody
+3:23 Three compartments: the app, the settings, the tools
+3:35 1. The app: phone, tablet, computer
+3:48 How to ask
+3:58 Agents: from answers to finished work
+4:43 Why it can do almost anything: code is a language
+4:59 Chat or agent?
+5:10 The assistant that picks for you
+5:31 2. The settings: make it yours
+5:49 It learns while you chat
+6:04 Tell it directly
+6:17 House rules
+6:28 What is really going on: just notes
+7:04 Where the notes are kept
+7:29 The desk: don't overdo it
+7:45 Skills: notes, grouped by job
+8:03 Write it yourself, or just ask
+8:26 The layers
+9:01 3. The tools
+9:27 Connecting things: APIs and MCP
+10:07 A tool can be another AI
+10:17 Plugins
+10:28 Subagents, and a skill of your own
+10:57 On a schedule
+11:13 A way back: Git
+11:30 The whole picture
+11:57 How this film was made
 
 The narration, the music, the paper scenes and the bread lighthouse are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
@@ -55,12 +57,11 @@ Names and numbers were checked on 31 December 2026:
 - Claude Duet, and where it is not available yet: https://claude.com/changelog/claude-duet-out-of-research-preview
 - Where the work runs in Claude: https://claude.com/docs/cowork/surfaces
 - Custom instructions in ChatGPT: https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions
-- When ChatGPT asks before it acts: https://help.openai.com/en/articles/11487775-connector
-- When Claude asks before it acts: https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities
 - Memory in ChatGPT: https://help.openai.com/en/articles/8590148-memory-in-chatgpt-faq
 - Memory in Claude: https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-conversations
 - AGENTS.md: https://agents.md/
-- CLAUDE.md, and why a rule is not a lock: https://code.claude.com/docs/en/memory
+- CLAUDE.md: https://code.claude.com/docs/en/memory
+- Permissions, a settings file that the app itself enforces: https://code.claude.com/docs/en/permissions
 - SKILL.md: https://agentskills.io/clients
 - MCP: https://www.anthropic.com/news/model-context-protocol
-- Prices: https://chatgpt.com/pricing/ and https://claude.com/pricing
+- Plugins, a bundle of connections and more: https://code.claude.com/docs/en/plugins
