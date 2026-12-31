@@ -82,7 +82,7 @@ chapters.push(()=>{
     return t=>{oc(t);const o=P(t,sy-.55,.35,io);show(ttl,t,ms-.15,so-.3);show(cnt,t,fr-.1,so-.3);const dim=P(t,ct-.3,.4,io)-P(t,so-.4,.4,io);
       rs.forEach((q,i)=>{const a=fr-.35+i*.013,f=P(t,a,.6),g=P(t,so-.25+(i%21)*.045,.6,io),pk=i<2?P(t,pr-.7,.5,back):0,dk2=i<2?0:P(t,pr-.7,.4)*.75;
         const tx=cx[q.c]+(q.k%2?9:-9),ty=430+Math.min(q.k*15,300);let x=mix(q.x,tx,g),y=mix(mix(q.y-700,q.y,f),ty,g),r=mix(q.r,(rnd(i)-.5)*7,g),sc2=mix(1,.98,g);if(i<2){x+=pk*(i?70:-90);y+=pk*60;sc2+=pk*.55;r=mix(r,i?5:-6,pk)}
-        put(q.e,cl((t-a)/.15)*(1-o)*(1-dim*.7)*(1-dk2),x,y,sc2,r)});
+        put(q.e,cl((t-a)/.15)*(1-o)*(1-dim*.7),x,y,sc2,r);q.e.style.filter=dk2?`brightness(${1-.8*dk2})`:'none'});
       hd.forEach((e,i)=>show(e,t,so-.2+i*.1,sy-.55));tt.forEach((e,i)=>show(e,t,ad+i*.12,i==4?pr-.8:sy-.55));pop(bb,t,ct-.12,so-.45);pop(same,t,pr-.05,sy-.55);show(cap,t,so+1.2,sy-.55)}});
 
   /* ── the assistant: a bridge ──────────── */
@@ -98,7 +98,7 @@ chapters.push(()=>{
     const ch=['Trip to Bergen','Menu ideas','Tax question'].map((n,i)=>{ev(br+.35+i*.1,'tick');return add('abs bub me',n,`left:110px;top:${330+i*165}px;height:112px;line-height:109px;border-radius:56px;padding:0 44px;font-size:46px`,s)});
     const ag=['Codex','Research agent','Booking agent'].map((n,i)=>{const e=add('abs tl card mid',n,`left:1400px;top:${330+i*165}px;width:410px;height:112px;font-size:46px;font-weight:520;border-radius:28px`,s),k=add('abs',tick('#8fe0b0',56),'left:382px;top:-22px',e);return[e,k]});
     const cl1=add('abs lab','Your chats','left:116px;top:246px',s),cl2=add('abs lab','Agents','left:1404px;top:246px',s);
-    const th=add('abs','<svg width=1920 height=1080>'+[0,1,2].map(i=>`<path d="M${[470,430,470][i]} ${386+i*165} C 640 ${386+i*165}, 760 300, 960 ${ty(960)-44}" fill=none stroke="#e4311f" stroke-width=6 stroke-linecap=round pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),pp=[...th.querySelectorAll('path')];
+    const th=add('abs','<svg width=1920 height=1080>'+[0,1,2].map(i=>`<path d="M${118+wide(ch[i])} ${386+i*165} C 640 ${386+i*165}, 760 300, 960 ${ty(960)-44}" fill=none stroke="#e4311f" stroke-width=6 stroke-linecap=round pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),pp=[...th.querySelectorAll('path')];
     go(br-.45,.35,520,ty(520)-44,44,60);path(br-.05,.75,k=>{const x=520+440*out(k);return{x,y:ty(x)-44-Math.sin(k*Math.PI)*20,r:44}});ev(br-.1,'whoosh2');
     const bl=[0,1,2].map(i=>{const t0=ps-.05+i*.42,e=add('abs paper','',`left:-24px;top:-24px;width:48px;height:48px;border-radius:10px`,s);ev(t0,'tick');ev(dy+i*.16,'done');return[e,t0]});
     return t=>{const o=P(t,wy-.65,.35,io);show(nn,t,nb-.05,br-.35);const k=P(t,br-.4,.7,back);put(sv,cl((t-br+.4)/.15)*(1-o),0,0,1);sv.style.transform=`scaleY(${mix(.1,1,k)})`;
