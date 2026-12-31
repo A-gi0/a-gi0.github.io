@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>What is an AI actually doing?</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2);font-weight:100 800}
+:root{--ink:#17191c;--red:#e4311f;--teal:#12393b;--sun:#e9bd59}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#eee;font-family:Outfit;color:var(--ink);-webkit-font-smoothing:antialiased}
+.abs,.g,.scene{position:absolute}.g,.scene{inset:0}.scene{visibility:hidden}
+.g img{width:1920px;height:1080px;display:block}
+.white{background:radial-gradient(120% 130% at 22% 82%,#fbfbfa 0,#efefed 55%,#dededb 100%)}
+.teal{background:radial-gradient(120% 130% at 18% 95%,#215556 0,#143f41 48%,#092325 100%)}
+.sun{background:radial-gradient(120% 130% at 18% 95%,#f4d487 0,#e9bd59 50%,#cf9738 100%)}
+.big{font-weight:560;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.paper{background:linear-gradient(150deg,#fff,#f1efeb);box-shadow:0 2px 3px #0001,0 18px 40px #0000002e,0 50px 90px #0000001f}
+.c{left:0;width:1920px;text-align:center}
+b.e{display:inline-block;width:0;height:0}
+#dot{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#f8604b 0,#ea3a27 38%,#d42615 72%,#b01c0d 100%)}
+.bub{height:140px;border-radius:70px;padding:0 60px;font-size:58px;line-height:137px;font-weight:420;white-space:nowrap}
+.me{background:var(--ink);color:#fff}
+.sent{font-size:104px;font-weight:480;letter-spacing:-.025em;line-height:1;white-space:pre}
+.cand{font-weight:480;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.code{font:480 40px/64px Mono;white-space:pre}
+.row{font-size:38px;line-height:64px;padding-left:28px;border-radius:14px;white-space:nowrap}
+</style></head><body><div id="stage"></div>
+<script>
+const stage=document.getElementById('stage');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,p)=>a+(b-a)*p;
+const out=x=>1-(1-x)**3, io=x=>x<.5?4*x**3:1-(-2*x+2)**3/2, back=x=>1+2.2*(x-1)**3+1.2*(x-1)**2;
+const P=(t,a,d,e=out)=>e(cl((t-a)/d));
+const add=(cls,html='',css='',par=stage)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.cssText+=css;par.append(e);return e};
+const put=(e,o,x=0,y=0,s=1,r=0)=>{e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) scale(${s}) rotate(${r}deg)`};
+// rise in at a, leave at b
+const show=(e,t,a,b=1e9,{dy=36,dx=0,s=.97,d=.55,od=.35,oy=-20}={})=>{const i=P(t,a,d),o=P(t,b,od,io);put(e,cl((t-a)/(d*.6))*(1-o),dx*(1-i),dy*(1-i)+oy*o,mix(s,1,i))};
+let F,T,draws=[],moves=[],hidden=[],grounds=[],EVENTS=[];
+const sc=id=>F.scenes.find(s=>s.id===id);
+const W=(id,w,n=1)=>{const h=sc(id).words.filter(x=>x[0]===w)[n-1];if(!h)throw Error(`no word ${w} #${n} in ${id}`);return h[1]};
+const ev=(t,type)=>EVENTS.push({t:+t.toFixed(3),type});
+const go=(t,d,x,y,r,arc=0,e=io)=>moves.push({t,d,x,y,r,arc,e});
+const endOf=(e,gap)=>{const q=e.querySelector('b.e').getBoundingClientRect();return[q.left+gap,q.bottom]};
+function dotAt(t){let s={x:960,y:876,r:64};for(const m of moves){if(t<m.t)break;const p=cl((t-m.t)/m.d),k=m.e(p);s={x:mix(m.f.x,m.x,k),y:mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p),r:mix(m.f.r,m.r,k)}}return s}
+const scene=(id,a,b,fn)=>{const e=add('scene');draws.push(t=>{const on=t>=a&&t<b;e.style.visibility=on?'visible':'hidden';if(on)e._d(t)});e._d=fn(e)||(()=>{})};
+function ground(kind,t,d,x,y,clip){const e=add('g '+kind);let im,flat;if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e)}
+  grounds.push({t,e});draws.push(now=>{const p=d?P(now,t,d,io):1;e.style.visibility=now>=t?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';
+    if(clip){const f=Math.floor((now-clip.t)*30+1e-6);e._f=now>=t&&now<clip.out+.6?cl(f,0,120):-1;im.style.filter=clip.filter||'none';flat.style.opacity=P(now,clip.out,.5,io)}});e._clip=clip&&{name:clip.name,im};return e}
+
+function build(){
+  /* ── hook ─────────────────────────────── */
+  const h0=W('hook','what'), c0=sc('chat').start;
+  ground('white',0,0,0,0,{name:'chat',t:0,out:c0-.62,filter:'brightness(1.12)'});
+  scene('hook',0,c0+.3,s=>{const a=add('abs c big','What is an AI actually doing?','top:178px;font-size:112px',s);return t=>show(a,t,h0-.12,c0-.5)});
+  hidden.push([-1,c0-.62]);
+  /* ── chat ─────────────────────────────── */
+  const g0=sc('guess').start;
+  scene('chat',c0-.3,g0+.3,s=>{
+    const lm=add('abs big','Language model<b class=e></b>','left:470px;top:440px;font-size:150px',s);
+    const w=lm.getBoundingClientRect().width; lm.style.left=(1920-w-60)/2+'px';
+    const [px,py]=endOf(lm,34); go(c0-.28,.7,px,py-17,17,190); ev(c0+.3,'tick');
+    const ask=W('chat','you'),rows=[['me','What can I cook with eggs?',ask,0],['paper','Try an omelette.',W('chat','it',2),1],['me','I have no cheese.',W('chat','you',2),0],['paper','Then add mushrooms.',W('chat','it',3),1]];
+    const L=360,R=360,bs=rows.map(([k,x,a,ai],i)=>{ev(a-.05,ai?'pop':'tick');return{a:a-.12,ai,e:add('abs bub '+k,x,`top:${172+i*186}px;${ai?`left:${L}px`:`right:${R}px`};transform-origin:${ai?'0':'100%'} 100%`,s)}});
+    go(ask-.3,.6,L-60,172+186+70,28,60);
+    go(W('chat','you',2)+.1,.55,L-60,172+186*3+70,28,0);
+    return t=>{show(lm,t,c0+.05,ask-.35,{oy:-60});bs.forEach(b=>{const i=P(t,b.a,.5,back),o=P(t,g0-.25,.35,io);put(b.e,cl((t-b.a)/.18)*(1-o),0,24*(1-out(cl((t-b.a)/.5)))-30*o,mix(.8,1,i))})}});
+  /* ── guess the next word ──────────────── */
+  const n0=sc('names').start, tw=[W('guess','word'),W('guess','next',2),W('guess','next',3)], learn=W('guess','learned'), sense=W('guess','guesses'), not=W('guess','not');
+  scene('guess',g0-.3,n0+.2,s=>{
+    const words=["I’d like a cup of",' coffee',' with',' milk'], Y=392;
+    const line=add('abs sent','',`left:0;top:${Y}px;visibility:hidden`,s), sp=words.map(w=>{const q=document.createElement('span');q.textContent=w;line.append(q);return q});
+    const total=line.getBoundingClientRect().width,X=(1920-total)/2, xs=sp.map((q,i)=>q.getBoundingClientRect().left+X+(i?26:0)), endx=sp[3].getBoundingClientRect().right+X;
+    const base=add('abs sent',words[0],`left:${xs[0]}px;top:${Y}px`,s), cy=Y+62;
+    const pick=[1,2,3].map(i=>add('abs sent',words[i].trim(),`left:${xs[i]}px;top:${Y}px;transform-origin:0 50%`,s));
+    const gravel=add('abs sent','gravel',`left:${xs[3]}px;top:${Y}px;color:var(--red)`,s);
+    const wave=add('abs','<svg width=360 height=24><path d="M4 12'+Array.from({length:13},(_,i)=>` q6 ${i%2?14:-14} 12 0`).join(' q0 0 0 0').replace(/ q0 0 0 0/g,'')+'" fill=none stroke=#e4311f stroke-width=6 stroke-linecap=round /></svg>',`left:${xs[3]+4}px;top:${Y+116}px`,s);
+    // candidates: size = how likely
+    const C=[[['coffee',96,1],['tea',74],['water',50],['sand',26]],[['with',96,1],['please',62],['and',44]],[['milk',96,1],['sugar',70],['honey',46],['gravel',24]]];
+    const from=[g0+1.35,tw[0]+.3,tw[1]+.3], cs=C.map((l,k)=>{let y=Y+178;return l.map(([w,z,win],j)=>{const e=add('abs cand',w,`left:${xs[k+1]}px;top:${y}px;font-size:${z}px;opacity:0;transform-origin:0 50%`,s),q={e,y,win,z,a:from[k]+j*.07,b:tw[k]-.02};y+=z*1.22+16;return q})});
+    go(g0-.15,.7,xs[1]+18,cy,20,120); tw.forEach((a,k)=>{go(a-.12,.42,k<2?xs[k+2]+18:endx+24,k<2?cy:Y+83,k<2?20:14,70);ev(a+.1,'pop')});
+    // learning: a wall of text pours past the dot
+    const txt=["the train leaves at nine and arrives before noon","whisk the eggs until they are light and pale","once upon a time there was a small house by the sea","dear sir, thank you for your letter of last week","water boils at one hundred degrees","she closed the door and the room went quiet","to be, or not to be, that is the question","add two spoons of sugar and stir slowly","the capital of Norway is Oslo","how do I fix a bicycle tyre at home","the cat sat on the mat and looked at the moon","if it rains tomorrow we will stay inside","in 1969 people walked on the moon for the first time","a cup of coffee with milk, please"];
+    const wall=add('abs','','inset:0',s), rows=Array.from({length:17},(_,i)=>{const l=Array.from({length:6},(_,j)=>txt[(i*5+j*3)%txt.length]).join('     ');return add('abs',l,`left:0;top:${14+i*63}px;font-size:34px;font-weight:420;white-space:pre;color:#17191c`,wall)});
+    go(learn-.3,.8,960,540,120,0); go(sense-.15,.7,endx+24,Y+83,14,0); const gx=gravel.getBoundingClientRect().right;go(not-.05,.3,gx+24,Y+83,14,40); ev(learn-.2,'whoosh'); ev(not+.05,'wrong');
+    return t=>{const dim=P(t,learn-.3,.4,io)-P(t,sense-.1,.5,io), gone=P(t,n0-.2,.35,io), i0=P(t,g0,.55);
+      put(base,cl((t-g0)/.3)*(1-dim)*(1-gone),0,30*(1-i0)-20*gone);
+      cs.forEach((l,k)=>l.forEach(q=>{const i=P(t,q.a,.45), o=P(t,q.b,.36,io); if(q.win){const z=mix(q.z/104,1,o);put(q.e,t<q.b+.36?cl((t-q.a)/.25):0,0,mix(18*(1-i),Y-q.y,o),mix(1,104/q.z,o))}else put(q.e,cl((t-q.a)/.25)*(1-o)*mix(.35,.75,q.z/100),0,18*(1-i)+14*o)}));
+      pick.forEach((e,k)=>{const sw=k==2?P(t,not-.05,.28,io):0;put(e,(t>=tw[k]+.34?1:0)*(1-dim)*(1-gone)*(1-sw),0,-70*sw)});
+      const gi=P(t,not,.42,back);put(gravel,cl((t-not)/.12)*(1-gone),0,-60*(1-gi)-20*gone);put(wave,P(t,not+.3,.3)*(1-gone));wave.style.clipPath=`inset(0 ${100-100*P(t,not+.3,.4)}% 0 0)`;
+      const wo=P(t,learn-.25,.5,io)*(1-P(t,sense-.2,.5,io)); wall.style.opacity=wo;
+      if(wo>0)rows.forEach((r,i)=>{const d=Math.abs(i-8)/8;r.style.opacity=mix(.62,.16,d);r.style.transform=`translateX(${-200-(i*137)%700-(t-learn+.3)*(150+(i*53)%170)}px)`})}});
+  /* ── the names, then "Chat." ──────────── */
+  const a0=sc('agent').start, nm=[['ChatGPT','OpenAI',W('names','chat')],['Claude','Anthropic',W('names','claude')],['Gemini','Google',W('names','gemini')]], tc=W('names','chat',2);
+  let chatEnd;
+  scene('names',n0-.3,a0+.5,s=>{
+    const L=520,rs=nm.map(([n,m,a],i)=>{const y=252+i*196;go(a-.3,.42,L-76,y+80,22,i?0:0);ev(a,'tick');return{a:a-.1,n:add('abs big',n,`left:${L}px;top:${y}px;font-size:148px`,s),m:add('abs',m,`left:1190px;top:${y+76}px;font-size:46px;color:#17191c99`,s)}});
+    const w=add('abs big','Chat<b class=e></b>','left:0;top:370px;font-size:300px',s);w.style.left=(1920-w.getBoundingClientRect().width-70)/2+'px';
+    chatEnd=endOf(w,44);chatEnd[1]-=27;go(tc-.3,.6,chatEnd[0],chatEnd[1],27,150);ev(tc+.25,'pop');
+    return t=>{rs.forEach(r=>{show(r.n,t,r.a,tc-.4);show(r.m,t,r.a+.12,tc-.4)});show(w,t,tc-.22)}});
+  /* ── coding agent ─────────────────────── */
+  const A=(w,n)=>W('agent',w,n), as=sc('assistant').start, i1=a0-.62;
+  ground('teal',i1,1,chatEnd[0],chatEnd[1],{name:'agent',t:i1+.35,out:A('it')-.5}); ev(i1,'whoosh');
+  go(i1+.02,.62,832,852,64,40); hidden.push([i1+.66,A('it')-.5]); go(A('it')-.51,.01,836,838,64);
+  const that=A("that's"), ans=A('you'), fin=A('you',2);
+  scene('desk',A('it')-.4,that+.4,s=>{
+    const pw=1440,ph=720,X=(1920-pw)/2,Y=170,p=add('abs paper','',`left:${X}px;top:${Y}px;width:${pw}px;height:${ph}px;border-radius:30px`,s);
+    add('abs','','left:0;top:0;width:400px;height:720px;border-radius:30px 0 0 30px;background:#e3e0da88',p);
+    add('abs','bakery','left:44px;top:38px;font-size:50px;font-weight:600',p);
+    const fs=['index.html','menu.txt','photos','style.css'].map((n,i)=>add('abs row',n,`left:30px;top:${124+i*78}px;width:340px`,p));
+    const o=A('open'),wr=A('write'),ru=A('run'),fx=A('fix'),mi=A('mistakes');
+    const lines=['&lt;h1&gt;Nora’s Bakery&lt;/h1&gt;','&lt;p&gt;Fresh bread from 7 am&lt;/p&gt;'].map((l,i)=>add('abs code',l,`left:460px;top:${116+i*104}px`,p));
+    const l3=add('abs code','&lt;button&gt;Order a cake&lt;/<span id=bad>buton</span>&gt;',`left:460px;top:324px`,p), good=l3.querySelector('#bad');
+    const bar=add('abs','','left:440px;top:560px;width:956px;height:112px;border-radius:20px;background:#17191c',p);
+    const msgs=[['Running…','#fff9'],['1 mistake on line 3','#ff8a78'],['It works','#8fe0b0']].map(([m,c])=>add('abs',m,`left:100px;top:0;font-size:44px;line-height:112px;color:${c};font-weight:480`,bar));
+    const row=(i)=>[X+30+8,Y+124+i*78+32], cx=X+460, ty=i=>Y+116+i*104+32;
+    go(A('it')-.2,.45,X-6,Y+124+32,20,60); go(o+.1,.3,X-6,Y+124+78+32,20,0); ev(o+.1,'tick'); go(o+.45,.3,X-6,Y+124+32,20,0);
+    go(wr-.25,.25,cx-30,ty(0),13,40); const wd=(ru-wr)*.92/3, wl=[lines[0],lines[1],l3].map(e=>e.getBoundingClientRect().width);
+    [0,1,2].forEach(i=>{go(wr+i*wd,wd*.86,cx+wl[i]+22,ty(i),13,0,x=>x);if(i<2)go(wr+(i+.86)*wd,wd*.14,cx+8,ty(i+1),13,0);for(let k=0;k<4;k++)ev(wr+(i+k/4)*wd,'key')});
+    go(ru-.12,.35,X+440+52,Y+560+56,18,30); ev(ru+.3,'wrong'); go(fx-.1,.4,cx+wl[2]+22,ty(2),13,50); go(mi+.12,.34,X+440+52,Y+560+56,18,30); ev(mi+.4,'done');
+    return t=>{const i=P(t,A('it')-.18,.55),q=P(t,that-.3,.4,io);put(p,cl((t-A('it')+.18)/.2)*(1-q),0,70*(1-i)+50*q,mix(.94,1,i)-.05*q);
+      const sel=t<o+.12?0:t<o+.5?1:0;fs.forEach((f,k)=>{f.style.background=k==sel&&t>A('it')?'#fff':'transparent';f.style.fontWeight=k==sel&&t>A('it')?560:400});
+      [...lines,l3].forEach((l,k)=>{l.style.clipPath=`inset(0 ${100-100*cl((t-wr-k*wd)/(wd*.86))}% 0 0)`});
+      const f1=t>ru+.3&&t<mi-.02;good.textContent=t<mi-.02?'buton':'button';good.style.cssText=f1?'color:#d42615;text-decoration:underline wavy #d42615 3px;text-underline-offset:9px':t>=mi-.02?`background:rgba(120,215,160,${.75*(1-P(t,mi+.7,.5))});border-radius:8px`:'';
+      put(bar,P(t,ru-.1,.35),0,30*(1-P(t,ru-.1,.4)));put(msgs[0],t>=ru&&t<ru+.3||t>=mi+.12&&t<mi+.4?1:0);put(msgs[1],t>=ru+.3&&t<mi+.12?1:0);put(msgs[2],t>=mi+.4?1:0)}});
+  scene('agentword',that-.3,ans+.4,s=>{
+    const w=add('abs big','Coding agent<b class=e></b>','left:0;top:300px;font-size:230px;color:#fff',s);w.style.left=(1920-w.getBoundingClientRect().width-60)/2+'px';
+    const[x,y]=endOf(w,38);go(A('coding')-.25,.6,x,y-22,22,150);ev(A('coding')+.3,'pop');
+    const x0=parseFloat(w.style.left)+8,mk=(n,m,l)=>[add('abs big',n,`left:${l}px;top:640px;font-size:92px;color:#fff`,s),add('abs',m,`left:${l+3}px;top:752px;font-size:42px;color:#fff9`,s)];
+    const a=mk('Codex','OpenAI',x0),b=mk('Claude Code','Anthropic',x0+560),ta=A('codecs')-.1,tb=A('cloud')-.1;ev(ta+.1,'tick');ev(tb+.1,'tick');
+    return t=>{show(w,t,that-.05,ans-.35);a.forEach((e,i)=>show(e,t,ta+i*.1,ans-.35));b.forEach((e,i)=>show(e,t,tb+i*.1,ans-.35))}});
+  let gamePos;
+  scene('made',ans-.4,as+.6,s=>{
+    const an=add('abs bub paper','First, choose a name. Then…','left:560px;top:454px;transform-origin:0 100%',s), wb=an.getBoundingClientRect();an.style.left=(1920-wb.width)/2+30+'px';
+    const bx=(1920-wb.width)/2-32;go(ans-.25,.5,bx,524,26,80);
+    const Y=250,web=add('abs paper','',`left:150px;top:${Y}px;width:720px;height:500px;border-radius:22px;overflow:hidden`,s), app=add('abs paper','',`left:940px;top:${Y-50}px;width:290px;height:600px;border-radius:44px`,s), game=add('abs paper','',`left:1300px;top:${Y}px;width:470px;height:500px;border-radius:22px;overflow:hidden`,s);
+    web.innerHTML='<div class=abs style="left:26px;top:20px;width:14px;height:14px;border-radius:9px;background:#cfccc6;box-shadow:24px 0 #cfccc6,48px 0 #cfccc6"></div><div class=abs style="left:0;top:54px;width:720px;height:446px;background:#e9bd59"></div><div class="abs big" style="left:44px;top:120px;font-size:70px">Nora’s<br>Bakery</div><div class=abs style="left:46px;top:282px;font-size:28px">Fresh bread from 7 am</div><div class=abs style="left:46px;top:352px;font-size:27px;font-weight:500;background:#17191c;color:#fff;padding:15px 28px;border-radius:40px">Order a cake</div><svg class=abs style="left:392px;top:128px" width=300 height=300 viewBox="0 0 300 300"><ellipse cx=150 cy=236 rx=128 ry=20 fill="#b98524" opacity=.5 /><path d="M30 190C20 110 80 70 150 70s130 40 120 120c-3 34-32 42-120 42S33 224 30 190Z" fill="#a8622a"/><path d="M44 176C40 116 90 86 150 86s110 30 106 90" fill="none" stroke="#c98648" stroke-width=16 stroke-linecap=round /><path d="M92 122l28 50M142 108l28 54M192 114l24 48" stroke="#f4d9ae" stroke-width=13 stroke-linecap=round /></svg>';
+    app.innerHTML='<div class=abs style="left:14px;top:14px;width:262px;height:572px;border-radius:32px;background:#12393b"></div><div class="abs" style="left:38px;top:54px;color:#fff;font-size:34px;font-weight:560">Today</div>'+[['Bread','07:00'],['Buns','08:30'],['Cakes','11:00'],['Coffee','all day']].map(([a,b],i)=>`<div class="abs paper ap" style="left:32px;top:${120+i*104}px;width:226px;height:88px;border-radius:18px;padding:14px 20px;font-size:29px;font-weight:520">${a}<div style="font-size:22px;font-weight:400;color:#17191c99">${b}</div></div>`).join('');
+    game.innerHTML='<div class=abs style="inset:14px;border-radius:14px;background:#17191c;overflow:hidden"><div id=wd class=abs style="left:0;top:0"></div><div id=scr class=abs style="right:24px;top:16px;color:#fff;font:600 34px Mono">0</div></div>';
+    const wd=game.querySelector('#wd'),scr=game.querySelector('#scr'),ap=[...app.querySelectorAll('.ap')];
+    wd.innerHTML=Array.from({length:9},(_,i)=>`<div class=abs style="left:${250+i*175}px;top:${330-(i%3)*18}px;width:46px;height:${72+(i%3)*18}px;background:#e9bd59;border-radius:8px 8px 0 0"></div>`).join('')+'<div class=abs style="left:-400px;top:402px;width:4000px;height:80px;background:#2f7a74"></div>';
+    const tw=A('website')-.15,ta=A('app')-.1,tg=A('game')-.15,gx=1300+14+96,gy=Y+14+402-21;gamePos=[gx,gy];
+    [tw,ta,tg].forEach(x=>ev(x+.15,'pop'));
+    go(fin-.1,.5,960,830,26,-40);go(tw-.1,.5,510,830,22,60);go(ta-.1,.45,1085,870,22,70);go(tg-.05,.42,gx,gy,21,150);
+    const hop=.62; for(let k=0;k<2;k++)go(tg+.42+k*hop,hop-.14,gx,gy,21,118,x=>x);
+    return t=>{const o=P(t,fin-.05,.4,io),i=P(t,ans-.1,.5,back);put(an,cl((t-ans+.1)/.2)*(1-o),0,60*o,mix(.8,1,i)-.12*o);
+      [[web,tw,-4],[app,ta,3],[game,tg,4]].forEach(([e,a,r])=>{const k=P(t,a,.6,back);put(e,cl((t-a)/.18),0,110*(1-P(t,a,.6)),mix(.86,1,k),r*(1-k))});
+      ap.forEach((e,k)=>show(e,t,ta+.12+k*.07));wd.style.transform=`translateX(${-(t-tg)*282}px)`;scr.textContent=Math.max(0,Math.floor((t-tg-.55)/hop)+1)}});
+  /* ── the assistant ────────────────────── */
+  const B=(w,n)=>W('assistant',w,n), r0=sc('recap').start, i2=as-.6, tD=B('chatgpt');
+  ground('sun',i2,1,gamePos[0],gamePos[1],{name:'assistant',t:i2+.4,out:tD-.5}); ev(i2,'whoosh');
+  go(i2+.03,.66,1024,424,52,40); hidden.push([i2+.72,tD-.35]); go(tD-.45,.01,1030,400,52);
+  const goal=B('you'),keep=B('keeps'),putw=B('put');
+  scene('twins',tD-.5,goal+.4,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
+    const d=mk('ChatGPT','Dots',200),c=mk('Claude','Cowork',920),t1=B('dots')-.12,t2=B('claude')-.1,t3=B('co')-.12;
+    const e1=endOf(d[1],38),e2=endOf(c[1],38);go(tD-.4,.7,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');go(t3-.3,.55,e2[0],e2[1]-23,23,190);ev(t3+.15,'pop');
+    return t=>{show(d[0],t,tD-.1,goal-.48);show(d[1],t,t1,goal-.48);show(c[0],t,t2,goal-.48);show(c[1],t,t3,goal-.48)}});
+  scene('cloud',goal-.4,r0+.6,s=>{
+    const ph=add('abs paper','',`left:250px;top:120px;width:430px;height:850px;border-radius:64px`,s);
+    ph.innerHTML='<div class=abs style="inset:16px;border-radius:50px;background:#17191c"></div><div class=abs style="left:165px;top:34px;width:100px;height:26px;border-radius:14px;background:#000"></div>';
+    const gt=add('abs','','left:40px;top:290px;width:350px;background:#fff;border-radius:36px 36px 8px 36px;padding:30px 32px;font-size:42px;line-height:1.26;font-weight:440',ph), full='Plan a weekend in Bergen for four. Keep it cheap.';
+    const X=880,Y=150,cd=add('abs','',`left:${X}px;top:${Y}px;width:820px;height:760px`,s);
+    cd.innerHTML='<svg width=900 height=780 viewBox="0 0 900 780" style="overflow:visible;filter:drop-shadow(0 30px 40px #7a520c55)"><defs><linearGradient id=cg x1=0 y1=0 x2=.6 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#efece6"/></linearGradient></defs><path fill="url(#cg)" d="M150 740a140 140 0 0 1-40-274 190 190 0 0 1 130-250 235 235 0 0 1 420-46 200 200 0 0 1 150 300 140 140 0 0 1-40 270Z"/></svg>';
+    const tasks=['Compare the trains','Find a place to stay','Check the weather','Write the plan'], t0=keep-.1, t1=B('away')+.35, step=(t1-t0-.5)/3.4;
+    const ts=tasks.map((n,i)=>{const y=330+i*92;return{a:t0+i*.12,dn:t0+.55+i*step,e:add('abs',n,`left:262px;top:${y}px;font-size:46px;font-weight:460;white-space:nowrap`,cd),r:add('abs','<svg width=50 height=50><circle cx=25 cy=25 r=21 fill=none stroke="#17191c33" stroke-width=4 /></svg>',`left:186px;top:${y+5}px`,cd),k:add('abs','<svg width=50 height=50><circle cx=25 cy=25 r=23 fill="#12393b"/><path d="M14 26l8 8 15-17" fill=none stroke="#fff" stroke-width=5 stroke-linecap=round stroke-linejoin=round /></svg>',`left:186px;top:${y+5}px`,cd)}});
+    go(goal-.2,.5,250+430+34,120+425,24,90); go(t0-.45,.7,X+211,Y+330+30,21,220);
+    ts.forEach((q,i)=>{ev(q.dn,'done');if(i<3)go(q.dn-.02,.34,X+211,Y+330+(i+1)*92+30,21,0)}); go(ts[3].dn-.02,.45,X+560,Y+205,34,60);
+    return t=>{const i=P(t,goal-.16,.6),o=P(t,putw-.05,.75,io);put(ph,cl((t-goal+.16)/.2),0,90*(1-i)+1050*o,1,-9*o);
+      const n=Math.floor(cl((t-goal-.05)/(W('assistant','words')-goal+.1))*full.length);gt.innerHTML=full.slice(0,n)+`<span style="color:transparent">${full.slice(n)}</span>`;gt.style.opacity=P(t,goal+.05,.3);
+      const k=P(t,t0-.3,.6,back);put(cd,cl((t-t0+.3)/.25),0,60*(1-P(t,t0-.3,.6))+Math.sin((t-t0)*1.5)*0,mix(.9,1,k));
+      ts.forEach(q=>{show(q.e,t,q.a,1e9,{dy:16});show(q.r,t,q.a,1e9,{dy:16});const c=P(t,q.dn,.35,back);put(q.k,cl((t-q.dn)/.1),0,0,mix(.4,1,c))})}});
+  /* ── recap ────────────────────────────── */
+  const R=(w,n)=>W('recap',w,n), z0=sc('next').start, cols=[['white','Chat','answers','words',R('chat'),R('answers'),92,'#17191c'],['teal','Coding agent','builds','+ a folder',R('coding'),R('builds'),150,'#fff'],['sun','Assistant','takes care of things','+ your apps',R('assistant'),R('takes'),214,'#17191c']], br=R('same'), tch=R('changes'), DY=620;
+  scene('recap',r0-.6,z0+.5,s=>{
+    const cs=cols.map(([g,a,b,l,ta,tb,rad,ink],i)=>{const e=add('abs','',`left:${i*640}px;top:0;width:640px;height:1080px;overflow:hidden;color:${ink}`,s);add('abs '+g,'',`left:${-i*0}px;top:0;width:640px;height:1080px`,e);const t0=i?ta-.35:r0-.45;ev(t0+.1,'whoosh2');
+      return{t0,ta:ta-.12,tb:tb-.08,e,a:add('abs big',a,'left:0;width:640px;text-align:center;top:168px;font-size:88px',e),b:add('abs',b,'left:0;width:640px;text-align:center;top:280px;font-size:50px;font-weight:420',e),
+        ring:add('abs','',`left:${320-rad}px;top:${DY-rad}px;width:${rad*2}px;height:${rad*2}px;border-radius:50%;background:${ink=='#fff'?'#ffffff1c':'#17191c12'};border:4px solid ${ink=='#fff'?'#ffffff70':'#17191c50'}`,e),l:add('abs',l,`left:0;width:640px;text-align:center;top:890px;font-size:50px;font-weight:520`,e),
+        d:add('abs','',`left:${320-34}px;top:${DY-34}px;width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#f8604b 0,#ea3a27 38%,#d42615 72%,#b01c0d 100%)`,e)}});
+    go(r0-.4,.7,320,DY,34,60); const mid=br-.1; go(mid,.42,960,DY,34,90);go(mid+.42,.42,1600,DY,34,90);[0,1,2].forEach(i=>ev(mid+i*.42,'tick'));go(z0-.42,.6,960,DY,34,0);
+    return t=>{cs.forEach((c,i)=>{const p=P(t,c.t0,.65,io);c.e.style.clipPath=`inset(${100-100*p}% 0 0 0)`;show(c.a,t,c.ta);show(c.b,t,c.tb);
+      const ld=mid+i*.42;put(c.d,i<2?(t>=ld+.02&&t<z0-.3?1:0):0);const pulse=t>br+.7?Math.sin(cl((t-br-.75)/.55)*Math.PI)*.16:0;c.d.style.transform+=` scale(${1+pulse})`;
+      const k=P(t,tch+i*.24,.6,back);put(c.ring,cl((t-tch-i*.24)/.15),0,0,mix(.3,1,k));show(c.l,t,tch+.12+i*.24)})}});
+  [0,1,2].forEach(i=>ev(tch+i*.24,'pop'));
+  /* ── next time ────────────────────────── */
+  const N=(w,n)=>W('next',w,n), tT=N('tools');
+  ground('white',z0-.3,.9,960,DY); ev(z0-.35,'whoosh');
+  const top=grounds.at(-1).e;
+  scene('next',z0-.2,1e9,s=>{
+    const nt=add('abs c','Next time','top:120px;font-size:60px;font-weight:460;color:#17191cb0',s);
+    const chips=[['Files',420,330],['Calendar',1500,330],['Email',380,760],['Maps',1540,760]], cx=960,cy=545;
+    const sv=add('abs','<svg width=1920 height=1080>'+chips.map(([,x,y])=>`<path d="M${cx} ${cy} C ${mix(cx,x,.45)} ${cy}, ${mix(cx,x,.55)} ${y}, ${x} ${y}" fill=none stroke="#e4311f" stroke-width=9 stroke-linecap=round pathLength=1 stroke-dasharray="1 1" />`).join('')+'</svg>','left:0;top:0',s), ps=[...sv.querySelectorAll('path')];
+    const ce=chips.map(([n,x,y])=>{const e=add('abs paper',n,`left:${x}px;top:${y-58}px;height:116px;line-height:114px;padding:0 46px;border-radius:26px;font-size:52px;font-weight:500;white-space:nowrap`,s);e.style.left=x-e.getBoundingClientRect().width/2+'px';return e});
+    const w=add('abs big','Tools<b class=e></b>','left:0;top:360px;font-size:320px',s);w.style.left=(1920-w.getBoundingClientRect().width-70)/2+'px';const[ex,ey]=endOf(w,46);
+    const g=N('gets')-.25;go(z0+.35,.6,cx,cy,64,0);go(tT-.32,.55,ex,ey-29,29,120);chips.forEach((_,i)=>ev(g+.3+i*.09,'tick'));ev(tT+.15,'pop');
+    return t=>{const o=P(t,tT-.42,.35,io);show(nt,t,N('next')-.05);ps.forEach((p,i)=>{p.style.strokeDashoffset=1-P(t,g+i*.09,.5,io)+o;p.style.opacity=t>g+i*.09&&o<1?1:0});
+      ce.forEach((e,i)=>{const k=P(t,g+.28+i*.09,.5,back);put(e,cl((t-g-.28-i*.09)/.15)*(1-o),0,0,mix(.7,1,k)-.1*o)});show(w,t,tT-.15)}});
+}
+async function init(){
+  F=await (await fetch('timing.json')).json();T=F.total;
+  await Promise.all([document.fonts.load('500 40px Outfit'),document.fonts.load('500 40px Mono')]);
+  build();
+  moves.sort((a,b)=>a.t-b.t);const all=moves;moves=[];for(const m of all){m.f=dotAt(m.t);moves.push(m)}
+  // scenes sit above every ground except the last one, which wipes the recap away
+  const nextG=grounds.at(-1).e,nextS=[...stage.children].at(-1);stage.append(nextG,nextS);
+  // recap columns are grounds too: keep them under the dot, over the clips
+}
+const dot=document.createElement('div');dot.id='dot';
+const cache=new Map();
+async function seek(t){
+  for(const d of draws)d(t);
+  const s=dotAt(t),hid=hidden.some(([a,b])=>t>=a&&t<b);
+  dot.style.transform=`translate(${s.x}px,${s.y}px) scale(${s.r/100})`;dot.style.opacity=hid?0:1;
+  for(const g of grounds){const c=g.e._clip;if(!c||g.e._f<0)continue;const u=`frames/${c.name}/${String(g.e._f+1).padStart(4,'0')}.jpg`;if(c.im._u!==u){c.im._u=u;c.im.src=u;try{await c.im.decode()}catch{}}}
+}
+window.ready=init().then(()=>{stage.append(dot);return{total:T,events:EVENTS.sort((a,b)=>a.t-b.t)}});window.seek=seek;
+// open film.html#play in a browser (through a local web server) to watch it with sound
+ready.then(()=>{if(location.hash==='#play'){const a=new Audio('narration.wav');addEventListener('click',()=>a.play(),{once:true});(function f(){seek(a.currentTime).then(()=>requestAnimationFrame(f))})()}});
+</script></body></html>
