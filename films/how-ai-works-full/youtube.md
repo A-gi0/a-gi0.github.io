@@ -40,13 +40,13 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 12:30 Subagents, and a skill worth making
 12:58 On a schedule
 13:14 A way back: Git and GitHub
-13:31 The whole picture
-13:59 How this film was made
-14:18 Try it: your first project, step by step
-14:40 Ask for something you can use
-14:59 Turn it into a skill
-15:11 Give it a tool
-15:22 Show us what you made
+13:36 The whole picture
+14:03 How this film was made
+14:23 Try it: your first project, step by step
+14:44 Ask for something you can use
+15:03 Turn it into a skill
+15:15 Give it a tool
+15:27 Show us what you made
 
 The narration, the music, the paper scenes and the bread lighthouse are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
