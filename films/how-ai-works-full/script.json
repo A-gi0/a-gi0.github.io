@@ -292,23 +292,16 @@
    "take": "git2"
   },
   {
-   "id": "cost",
-   "gap": 0.9,
-   "say": "Then, the bill. AI is measured in tokens, which are bits of words. A thousand of them is a page or two of text, and reading counts as well as writing. So that messy desk? You're paying for it. Most people start with the free version. The main paid plans are around twenty dollars a month.",
-   "take": "cost2",
-   "tts": "Then, the bill. A.I. is measured in tokens, which are bits of words. A thousand of them is a page or two of text, and reading counts as well as writing. So that messy desk? You're paying for it. Most people start with the free version. The main paid plans are around twenty dollars a month."
+   "id": "map",
+   "gap": 1.9,
+   "say": "So, here's the whole picture. It starts with a model, guessing the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it's yours. Memory, rules, skills and permissions: now it works the way you want. And give it tools, and it can do more than write. It can control other apps, sort your email, and even create videos.",
+   "take": "map4"
   },
   {
    "id": "made",
    "gap": 1.1,
-   "say": "Take this film. It began as a message typed on a phone. An agent in the cloud checked the facts, wrote the script, and drew every moving thing in code. The paper scenes, the music, and this voice came from Higgsfield. Yes. This voice. Hello.",
-   "take": "made"
-  },
-  {
-   "id": "map",
-   "gap": 2.6,
-   "say": "So, here's the whole picture. At the bottom, a model, guessing the next word. And on top of it, three compartments. The app is where you work. Want an answer? That's a chat. Give it a folder, and you have an agent. Not sure? The assistant picks for you. The settings are how it behaves. Memory, rules and skills: that's what it knows. Permissions: that's what it may do. And the tools are what it can reach. Some are built in. The rest, you connect. Or you pick up a whole box of them, called a plugin.",
-   "take": "map3"
+   "say": "Take this one. It was made with nothing but messages, sent from a phone. An agent checked the facts, wrote the script, and drew every moving thing in code. And because it was connected to Higgsfield, it could make the paper scenes, the music, and this voice. Yes. This voice. Hello.",
+   "take": "made2"
   },
   {
    "id": "only",

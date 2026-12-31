@@ -35,7 +35,7 @@ chapters.push(()=>{
     return t=>{pop(b1,t,a-.15,q0-.45);pop(b2,t,wg-.15,q0-.45);pop(st,t,z-.05,q0-.45,{s:1.6,r:-4})}});
 
   /* ── a way back ───────────────────────── */
-  const G=(w,n)=>W('git',w,n), g0=S('git'), f0=S('cost'), sv=G('save'), th=G('thursday'), we=G('wednesday'), gh=G('github');
+  const G=(w,n)=>W('git',w,n), g0=S('git'), f0=S('map'), sv=G('save'), th=G('thursday'), we=G('wednesday'), gh=G('github');
   open('sun',g0-.35,960,540,46);
   scene('git',g0-.3,f0+.3,s=>{
     const [,wb]=word(s,'A way back',{size:230,y:400,t:G('want'),b:G('git')-.3,arc:80});const wd=add('abs big','Git','left:180px;top:120px;font-size:210px',s),w2=add('abs big','GitHub','left:180px;top:120px;font-size:210px',s),X=[340,750,1160,1570],Y=700,D=['Mon','Tue','Wed','Thu'],nt=['First menu','New photos','Prices fixed','“Small tweak”'];
@@ -49,30 +49,22 @@ chapters.push(()=>{
       nd.forEach((n,i)=>{const g=i==3?bk:0;pop(n.e,t,n.a-.1);n.e.style.opacity*=(1-o)*(1-g);const k=P(t,n.a-.05,.5,back);put(n.c,cl((t-n.a+.05)/.15)*(1-o)*(1-g*.85),0,30*(1-k)+60*g,mix(.8,1,k),i==3?mix(0,7,P(t,th+.25,.4,back)):0)});pop(xx,t,th+.3,we-.1);
       who.forEach((q,i)=>{pop(q.e,t,q.w-.12,f0-.45);const u=P(t,q.w,.4,io);wp[i].style.strokeDashoffset=1-u;wp[i].style.opacity=u?1-o:0})}});
 
-  /* ── the bill ─────────────────────────── */
-  const B=(w,n)=>W('cost',w,n), d0=S('made');
-  const k0=f0; open('white',k0-.38,960,540,54); label(k0+.1,'The bill');
-  scene('cost',k0-.3,d0+.3,s=>{
-    const tk=B('tokens'),bt=B('bits'),th=B('thousand'),rd=B('reading'),wr=B('writing'),ds=B('desk'),mp=B('most'),fr=B('free'),tw=B('twenty');
-    const [,w]=word(s,'Tokens',{size:280,y:380,t:tk,b:bt-.3,arc:150});
-    const parts=[['un',0],['believ',0],['able',1],['bread',1],['prices',1]],cols=['#e4311f','#12393b','#e9bd59','#2b2f35','#b98a2a'];let x=0;
-    const row=add('abs','','left:0;top:400px;height:170px',s),pc=parts.map(([p,sp],i)=>{const e=add('abs mid',p,`left:${x}px;top:0;height:170px;padding:0 26px;border-radius:26px;background:${cols[i]};color:${i==2?INK:'#fff'};font-size:98px;font-weight:560;letter-spacing:-.02em`,row);x+=wide(e)+(sp?48:10);ev(bt-.1+i*.12,'tick');return e});row.style.left=(1920-x+48)/2+'px';
-    const eq=add('abs c big','1,000 tokens ≈ a page or two','top:660px;font-size:112px',s);ev(th,'pop');
-    go(bt-.3,.45,(1920-x+48)/2-44,485,22,80);go(th-.3,.45,(1920-x+48)/2-44,760,22,40);
-    // in and out both cost
-    const mtr=add('abs paper card','','left:960px;top:240px;width:680px;height:560px',s);add('abs big','The meter','left:56px;top:48px;font-size:72px',mtr);const l=['Reading','Writing'].map((n,i)=>{add('abs',n,`left:58px;top:${180+i*170}px;font-size:52px;font-weight:480`,mtr);const v=add('abs','0',`right:58px;top:${176+i*170}px;font:560 60px Mono;letter-spacing:-.05em`,mtr);return v});
-    const pl=Array.from({length:16},(_,i)=>add('abs paper','',`left:${270+rnd(i+3)*330}px;top:${230+rnd(i+8)*330}px;width:210px;height:270px;border-radius:12px;box-shadow:0 8px 22px #0002`,s));pl.forEach((e,i)=>{for(let k=0;k<5;k++)add('abs','',`left:24px;top:${30+k*38}px;width:${70+rnd(i*5+k)*90}px;height:9px;border-radius:5px;background:#17191c24`,e)});
-    go(rd-.3,.45,1640,240,28,120);ev(rd,'tick');ev(wr,'tick');ev(ds,'wrong');
-    // the plan
-    const pr=add('abs big','$20','left:0;width:1920px;text-align:center;top:290px;font-size:330px',s),pm=add('abs c','a month, roughly, for the main plans','top:690px;font-size:60px;font-weight:440;color:#17191cb0',s);const su=add('abs c big','Free','top:320px;font-size:330px',s),sf=add('abs c','is where most people start','top:690px;font-size:60px;font-weight:440;color:#17191cb0',s);ev(fr,'pop');go(tw-.4,.5,1300,570,34,150);go(mp-.3,.5,1330,600,34,120);ev(tw,'done');
-    return t=>{w(t);const o1=P(t,rd-.45,.35,io);pc.forEach((e,i)=>{const k=P(t,bt-.15+i*.12,.45,back);put(e,cl((t-bt+.15-i*.12)/.12)*(1-o1),0,40*(1-k)-20*o1,mix(.7,1,k))});show(eq,t,th-.12,rd-.45);
-      pop(mtr,t,rd-.15,mp-.4,{s:.92});const n1=Math.round(41870*P(t,rd,ds-rd+.6,x=>x*x)),n2=Math.round(312*P(t,wr,.8));l[0].textContent=n1.toLocaleString('en-US');l[1].textContent=n2;l[0].style.color=t>ds?RED:INK;
-      const o2=P(t,mp-.4,.35,io);pl.forEach((e,i)=>{const a=rd-.1+i*(ds-rd)/16,k=P(t,a,.4);put(e,cl((t-a)/.1)*(1-o2),0,-200*(1-k),1,(rnd(i)-.5)*34)});
-      show(su,t,fr-.15,W('cost','the',3)-.25);show(sf,t,fr+.1,W('cost','the',3)-.25);show(pr,t,tw-.15,d0-.4);show(pm,t,tw+.35,d0-.4)}});
+  /* ── the whole map ────────────────────── */
+  const M=(w,n)=>W('map',w,n), m0=S('map'), d0=S('made'), e0=S('only'), X_=(w,n)=>W('end',w,n);
+  enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('model')-.55,{filter:'brightness(1.05)'}); label(m0,'The whole picture',INK,1.7);
+  scene('map',M('model')-.6,d0+.3,s=>{
+    const mo=M('model'),gs=M('guessing'),Y0=132,c=cabinet(s,Y0),br=add('abs ik card',`<div class="abs big" style="left:140px;top:22px;font-size:68px">A model</div>`,'left:110px;top:858px;width:1700px;height:114px',s),gt=add('abs','guesses the next word','right:56px;top:25px;font-size:52px;font-weight:440;white-space:nowrap',br),sh=add('abs c lab','Worth a screenshot','top:1000px;font-size:40px',s);
+    const at=[M('app'),M('settings'),M('tools')],rw=[[M('talk'),M('folder')],[M('memory'),M('rules'),M('skills'),M('permissions')],[M('more'),M('apps'),M('create')]],lb=[M('memory'),M('permissions')],en=E('map');
+    // what you get for it
+    const get=[['It does the work',M('work')],['It works your way',M('way')],['It does more than write',M('write')]].map(([x,a],i)=>{const e=add('abs big',x,`left:${c[i].x}px;width:540px;text-align:center;top:46px;font-size:52px`,s);ev(a,'done');return[e,a]});
+    ev(mo-.1,'pop');ev(gs,'tick');c.forEach((q,i)=>{ev(at[i]-.05,'pop');rw[i].forEach(a=>ev(a,'tick'))});
+    go(mo-.5,.5,186,915,32,120);at.forEach((a,i)=>go(a-.38,.5,c[i].x+510,Y0+18,30,i?120:170));
+    return t=>{const b=d0-.5;pop(br,t,mo-.2,b,{s:.94});show(gt,t,gs-.12);gt.style.opacity*=.75;show(sh,t,en+.15,b,{dy:14});sh.style.opacity*=.62;get.forEach(([e,a])=>show(e,t,a-.12,b,{dy:16}));
+      c.forEach((q,i)=>{pop(q.e,t,at[i]-.12,b,{s:.88});show(q.l,t,at[i]+.2);q.l.style.opacity*=.7;q.r.forEach((e,j)=>show(e,t,rw[i][j]-.12,1e9,{dy:16}));q.lb.forEach((e,j)=>{show(e,t,lb[j]-.2,1e9,{dy:10});e.style.opacity*=.6})})}});
   /* ── how this film was made ───────────── */
-  const D=(w,n)=>W('made',w,n), m0=S('map');
-  scene('made',d0-.3,m0+.3,s=>{
-    const me=D('message'),fa=D('facts'),sc0=D('script'),co=D('code'),pa=D('paper'),mu=D('music'),vo=D('voice',1),ye=D('yes'),he=D('hello');
+  const D=(w,n)=>W('made',w,n);
+  scene('made',d0-.3,e0+.3,s=>{
+    const me=D('messages'),ph0=D('connected')-.25,fa=D('facts'),sc0=D('script'),co=D('code'),pa=D('paper'),mu=D('music'),vo=D('voice',1),ye=D('yes'),he=D('hello');
     const ph=add('abs','','left:250px;top:130px;width:430px;height:820px;border-radius:64px;background:#17191c;box-shadow:0 40px 90px #0004',s);add('abs','','left:16px;top:16px;width:398px;height:788px;border-radius:50px;background:#f7f5f1',ph);const mb=add('abs bub me','I’d like a video that explains AI','left:44px;top:330px;width:340px;white-space:normal;height:auto;font-size:44px;line-height:1.25;padding:28px 34px;border-radius:44px;transform-origin:100% 100%',ph),ac=add('abs lab','An agent in the cloud','left:806px;top:140px;font-size:46px',s);
     const li=[['Checked the facts',fa],['Wrote the script',sc0],['Drew it in code',co]].map(([x,a],i)=>{const e=add('abs paper',`${tick('#12393b',58)}<span style="margin-left:30px">${x}</span>`,`left:800px;top:${230+i*200}px;width:860px;height:150px;border-radius:30px;display:flex;align-items:center;padding:0 46px;font-size:64px;font-weight:540;letter-spacing:-.02em`,s);ev(a,'tick');go(a-.3,.42,1660,230+i*200,24,i?40:140);return[e,a]});
     ev(me-.1,'pop');go(d0-.2,.5,680,460,28,120);
@@ -80,23 +72,13 @@ chapters.push(()=>{
     const im=['makers','laptop','doors'].map((n,i)=>{const e=add('abs','<img style="width:100%;height:100%;display:block">',`left:${150+i*500}px;top:${190+(i==1?-60:20)}px;width:660px;height:371px;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #0004`,s);reel(e.firstChild,n,t=>t>=pa-.4&&t<ye+.3?cl(Math.floor((t-pa+.3-i*.2)*24),0,120):-1);ev(pa-.05+i*.14,'tick');return[e,pa-.15+i*.14,[-4,1,4][i]]});
     const hg=add('abs big','Higgsfield','left:1060px;top:760px;font-size:140px',s);
     const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.cssText='position:absolute;left:0;top:0';s.append(cv);const g=cv.getContext('2d');
-    ev(D('higgsfield'),'pop');go(pa-.35,.45,1780,180,40,80);go(ye-.4,.5,960,540,120,60);path(ye+.12,m0-.62-ye-.12,k=>{const t=ye+.12+k*(m0-.62-ye-.12);return{x:960,y:540,r:120+env(t)*95}});
+    ev(D('higgsfield'),'pop');go(pa-.35,.45,1780,180,40,80);go(ye-.4,.5,960,540,120,60);path(ye+.12,e0-.62-ye-.12,k=>{const t=ye+.12+k*(e0-.62-ye-.12);return{x:960,y:540,r:120+env(t)*95}});
     const hl=add('abs c big','Hello.','top:800px;font-size:150px',s);ev(he,'pop');
-    return t=>{const o=P(t,pa-.45,.35,io);pop(ph,t,d0-.15,pa-.45,{s:.92});pop(mb,t,me-.2);show(ac,t,D('agent')-.1,pa-.45);ac.style.opacity*=.62;li.forEach(([e,a])=>show(e,t,a-.12,pa-.45));im.forEach(([e,a,r])=>pop(e,t,a,ye-.35,{r}));show(hg,t,D('higgsfield')-.15,ye-.35);show(hl,t,he-.1,m0-.62);
+    return t=>{const o=P(t,ph0,.35,io);pop(ph,t,d0-.15,ph0,{s:.92});pop(mb,t,me-.2);show(ac,t,D('agent')-.1,ph0);ac.style.opacity*=.62;li.forEach(([e,a])=>show(e,t,a-.12,ph0));im.forEach(([e,a,r])=>pop(e,t,a,ye-.35,{r}));show(hg,t,D('higgsfield')-.15,ye-.35);show(hl,t,he-.1,e0-.62);
       // music and voice as rings that breathe
       g.clearRect(0,0,1920,1080);if(t>mu-.1&&t<ye-.1){const a=cl((t-mu+.1)/.25)*(1-P(t,ye-.4,.3));g.lineCap='round';g.lineWidth=12;for(let i=0;i<15;i++){const h=24+150*(.25+env(t-i*.045)*.9)*(.6+.4*Math.sin(i*1.3+t*4));g.strokeStyle=i%2?`rgba(23,25,28,${.8*a})`:`rgba(228,49,31,${a})`;g.beginPath();g.moveTo(230+i*48,835-h/2);g.lineTo(230+i*48,835+h/2);g.stroke()}}
-      if(t>ye){const a=1-P(t,m0-.62,.3);for(let j=1;j<4;j++){const e=env(t-j*.07);g.strokeStyle=`rgba(228,49,31,${.34*a*e/j*1.6})`;g.lineWidth=7;g.beginPath();g.arc(960,540,120+j*58+e*95,0,7);g.stroke()}}}});
+      if(t>ye){const a=1-P(t,e0-.62,.3);for(let j=1;j<4;j++){const e=env(t-j*.07);g.strokeStyle=`rgba(228,49,31,${.34*a*e/j*1.6})`;g.lineWidth=7;g.beginPath();g.arc(960,540,120+j*58+e*95,0,7);g.stroke()}}}});
 
-  /* ── the whole map ────────────────────── */
-  const M=(w,n)=>W('map',w,n), e0=S('only'), X_=(w,n)=>W('end',w,n);
-  enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('model')-.55,{filter:'brightness(1.05)'}); label(m0,'The whole picture',INK,1.7);
-  scene('map',M('model')-.6,e0+.4,s=>{
-    const mo=M('model'),gs=M('guessing'),th=M('three'),c=cabinet(s,96),br=add('abs ik card',`<div class="abs big" style="left:140px;top:28px;font-size:72px">A model</div>`,'left:110px;top:828px;width:1700px;height:128px',s),gt=add('abs','guesses the next word','right:56px;top:32px;font-size:52px;font-weight:440;white-space:nowrap',br),sh=add('abs c lab','Worth a screenshot','top:990px;font-size:42px',s);
-    const sb=[M('work'),M('behaves'),M('reach')],op=[M('app'),M('settings'),M('tools')],rw=[[M('chat'),M('folder'),M('assistant')],[M('memory'),M('rules'),M('skills'),M('permissions')],[M('built'),M('connect'),M('box')]],lb=[M('knows'),M('may')],en=E('map');
-    ev(mo-.1,'pop');ev(gs,'tick');c.forEach((q,i)=>{ev(th+i*.13,'pop');ev(sb[i],'tick');rw[i].forEach(a=>ev(a,'tick'))});ev(en+.35,'done');
-    go(mo-.5,.5,186,892,32,120);go(op[0]-.35,.5,c[0].x+510,114,30,170);go(op[1]-.35,.5,c[1].x+510,114,30,120);go(op[2]-.35,.5,c[2].x+510,114,30,120);
-    return t=>{const b=e0-.5,o=P(t,b,.35,io);pop(br,t,mo-.2,b,{s:.94});show(gt,t,gs-.12);gt.style.opacity*=.75;show(sh,t,en+.35,b,{dy:14});sh.style.opacity*=.62;
-      c.forEach((q,i)=>{pop(q.e,t,th-.12+i*.13,b,{s:.88});show(q.l,t,sb[i]-.12);q.l.style.opacity*=.7;q.r.forEach((e,j)=>show(e,t,rw[i][j]-.12,1e9,{dy:16}));q.lb.forEach((e,j)=>{show(e,t,lb[j]-.12,1e9,{dy:10});e.style.opacity*=.6})})}});
   /* ── until next week ──────────────────── */
   const O=(w,n)=>W('only',w,n), n0=S('end');
   scene('only',e0-.3,n0+.3,s=>{
