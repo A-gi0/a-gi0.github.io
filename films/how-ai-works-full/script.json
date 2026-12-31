@@ -121,15 +121,9 @@
   },
   {
    "id": "receipts",
-   "gap": 1.0,
+   "gap": 1.2,
    "say": "And it isn't only for code. Say you have four hundred receipts, in a folder called misc. A chat will tell you how to sort them. An agent will sort them, add them up, and mention that you bought the same printer twice.",
    "take": "receipts"
-  },
-  {
-   "id": "schedule",
-   "gap": 1.0,
-   "say": "It can also run on a schedule. Every Monday at seven, the sales figures are ready. Which is more than can be said for most of us.",
-   "take": "schedule"
   },
   {
    "id": "code",
@@ -140,7 +134,7 @@
   {
    "id": "same",
    "take": "same4",
-   "gap": 1.1,
+   "gap": 1.6,
    "say": "So, do you want an answer? Choose the chat. Do you want something done? Choose the agent. But these days, everything interesting happens with the agents. So stop using the chat! That's an order."
   },
   {
@@ -284,7 +278,7 @@
   {
    "id": "try4",
    "take": "try4c",
-   "gap": 1.4,
+   "gap": 1.8,
    "say": "Step four. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream."
   },
   {
