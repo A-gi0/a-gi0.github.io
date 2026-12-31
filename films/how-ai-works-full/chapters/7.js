@@ -32,7 +32,7 @@ chapters.push(()=>{
     const sl=add('abs','<div class=abs style="left:0;top:0;width:1520px;height:12px;border-radius:6px;background:#ffffff38"></div><div class="abs lab" style="left:0;top:40px;color:#fff">Strict</div><div class="abs lab" style="right:0;top:40px;color:#fff">Relaxed</div>','left:200px;top:850px;width:1520px;height:100px',s);go(st-.3,.45,236,856,30,60);go(lo-.1,Math.max(.8,C('earns')-lo),900,856,30,0);ev(st,'tick');ev(lo,'tick');
     return t=>{w(t);cs.forEach(([e,a])=>pop(e,t,a-.12,chk-.4));show(sl,t,st-.3,chk-.4)}});
   scene('wrong',chk-.35,q0+.4,s=>{
-    const cb=C('because'),tr=C('tremendous'),b1=add('abs bub me','What’s the capital of Australia?','right:330px;top:270px;transform-origin:100% 100%',s),b2=add('abs bub paper','Sydney. Absolutely certain.','left:330px;top:470px;transform-origin:0 100%',s),st=add('abs mid','Canberra',`left:900px;top:690px;height:120px;padding:0 50px;border:9px solid ${RED};color:#fff;background:${RED};border-radius:24px;font-size:76px;font-weight:600`,s);
+    const cb=C('because'),tr=C('tremendous'),b1=add('abs bub me','What’s the capital of Australia?','right:330px;top:270px;transform-origin:100% 100%;background:#434a53',s),b2=add('abs bub paper','Sydney. Absolutely certain.','left:330px;top:470px;transform-origin:0 100%',s),st=add('abs mid','Canberra',`left:900px;top:690px;height:120px;padding:0 50px;border:9px solid ${RED};color:#fff;background:${RED};border-radius:24px;font-size:76px;font-weight:600`,s);
     go(chk-.2,.5,276,540,28,120);ev(chk,'pop');ev(cb,'pop');ev(tr+.5,'wrong');go(tr+.35,.4,850,750,28,80);
     return t=>{pop(b1,t,chk-.15,q0-.5);pop(b2,t,cb-.15,q0-.5);pop(st,t,tr+.45,q0-.5,{s:1.6,r:-4})}});
 
