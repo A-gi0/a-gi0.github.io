@@ -29,12 +29,12 @@ chapters.push(()=>{
     const f1=add('abs bub me','Bigger letters','left:110px;top:640px;height:110px;line-height:106px;border-radius:55px;padding:0 50px;font-size:54px;transform-origin:0 100%',s),f2=add('abs bub me','Harder questions','left:110px;top:780px;height:110px;line-height:106px;border-radius:55px;padding:0 50px;font-size:54px;transform-origin:0 100%',s);
     const q=quiz(s,900,130,910,820),Q=[['How did you return a video?',['Rewound','Folded','Freshly ironed','By email']],['How much fits on a floppy disk?',['1.44 MB','144 MB','One sandwich','What’s a floppy?']]].map(([a,b])=>{const e=add('abs','','left:0;top:112px;width:910px;height:708px',q.e),h=add('abs big',a,'left:50px;top:50px;font-size:52px;transform-origin:0 0',e);return{e,h,b:b.map((x,i)=>{const e2=add('abs mid','',`left:46px;top:${166+i*132}px;width:818px;height:112px;border-radius:28px;background:#12393b;color:#fff`,e),y=add('span',x,'font-size:42px;font-weight:540;white-space:nowrap',e2);return{e:e2,y}})}});
     const hit=th+1.0,h2=hr+1.15;ev(th-.1,'pop');ev(hit+.1,'done');ev(bl,'pop');ev(hr,'pop');ev(h2+.1,'done');
-    go(mk-.5,.5,560,300,30,120);go(th-.4,.5,1775,150,30,150);go(hit-.4,.42,1690,464,34,60);go(bl-.35,.45,570,660,26,150);go(hr-.25,.4,630,800,26,40);go(h2-.45,.45,1690,464,34,150);
-    const sm=add('abs c lab','You’re not just chatting anymore','top:290px;font-size:72px',s),[,w]=word(s,'You’re making something',{size:144,y:440,t:mg,b:c0-.45,arc:140});
+    go(mk-.5,.5,560,300,30,120);go(th-.4,.5,1802,136,30,150);go(hit-.4,.42,1690,464,34,60);go(bl-.35,.45,570,660,26,150);go(hr-.25,.4,630,800,26,40);go(h2-.45,.45,1690,464,34,150);
+    const sm=add('abs c lab','You’re not just chatting anymore','top:290px;font-size:72px',s),[,w]=word(s,'You’re making something',{size:144,y:440,t:mg,b:c0-.45,arc:140}),[,w0]=word(s,'Something you can use',{size:160,y:430,t:B('ask'),b:mk-.62,arc:140});
     return t=>{const m=P(t,th-.45,.55,io),o=P(t,lk,.35,io),i=P(t,mk-.3,.45,back);put(rq,cl((t-mk+.3)/.15)*(1-o),mix(500,0,m),mix(190,0,m)+30*(1-i)-20*o,mix(1.18,1,m)*mix(.85,1,i));sp.forEach((e,j)=>e.style.opacity=P(t,at[j]-.08,.14));
       pop(f1,t,bl-.12,lk);pop(f2,t,hr-.12,lk);pop(q.e,t,th-.2,lk,{s:.9});const z=P(t,bl+.15,.45,back),n=P(t,hr+.1,.4,io);q.l.textContent=`Question ${n>.5?4:3} of 10`;q.r.textContent=`Score ${t>h2?4:t>hit?3:2}`;
       Q.forEach((k,j)=>{const on=j?n:1-n;k.e.style.opacity=on;k.e.style.transform=`translateX(${(j?1:-1)*60*(1-on)}px)`;k.h.style.transform=`scale(${mix(1,j?1.13:1.24,z)})`;k.b.forEach((b,i)=>{b.y.style.fontSize=mix(42,58,z)+'px';const g=i==0&&t>(j?h2:hit);b.e.style.background=g?'#2f9e6b':'#12393b';b.e.style.transform=`scale(${g?1+.03*Math.sin(Math.PI*cl((t-(j?h2:hit))/.3)):1})`})});
-      show(sm,t,ch-.5,c0-.45);sm.style.opacity*=.62;w(t)}});
+      show(sm,t,ch-.5,c0-.45);sm.style.opacity*=.62;w(t);w0(t)}});
   /* ── make it a habit ──────────────────── */
   scene('try3',c0-.25,d0+.2,s=>{
     const tu=C('turn'),sk=C('skill'),q1=C('quiz'),nx=C('next'),fr=C('friday'),ex=C('explain'),tg=C('thing'),ju=C('just'),q2=C('quiz',2),o=d0-.45;
