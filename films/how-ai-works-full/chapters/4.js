@@ -70,16 +70,16 @@ chapters.push(()=>{
   const R=(w,n)=>W('receipts',w,n), sy=S('assistant');
   scene('receipts',re-.3,sy+.3,s=>{
     const fr=R('four'),ms=R('misc'),so=R('sort',2),ad=R('add'),pr=R('printer'),ct=R('chat'),n=84,cat=['Flour','Rent','Fuel','Repairs','Printers'],cx=[0,1,2,3,4].map(i=>250+i*355);
-    const ttl=add('abs big','misc','left:0;width:1920px;text-align:center;top:60px;font-size:110px;color:#fff',s),cnt=add('abs lab','400 receipts','left:0;width:1920px;text-align:center;top:186px;color:#fff',s);
+    const ttl=add('abs big','misc','left:0;width:1920px;text-align:center;top:60px;font-size:110px;color:#fff',s),cnt=add('abs lab','400 receipts','left:0;width:1920px;text-align:center;top:186px;color:#fff',s),[,oc]=word(s,'Not only for code',{size:190,y:420,color:'#fff',t:R('only'),b:R('say')-.3,arc:120});
     const rs=Array.from({length:n},(_,i)=>{const c=i<2?4:[0,0,0,0,1,2,2,3][i%8],w=112,h=150+rnd(i)*50|0,e=add('abs paper',Array.from({length:4+i%3},(_,k)=>`<div class=abs style="left:14px;top:${18+k*21}px;width:${34+rnd(i*7+k)*44}px;height:7px;border-radius:4px;background:#17191c${k?'30':'70'}"></div>`).join('')+`<div class=abs style="right:14px;bottom:16px;width:36px;height:9px;border-radius:4px;background:#17191c90"></div>`,`left:-56px;top:-80px;width:${w}px;height:${h}px;border-radius:8px;box-shadow:0 8px 20px #0003`,s);
       return{e,c,x:960+(rnd(i+.3)-.5)*1300,y:600+(rnd(i+.7)-.5)*520,r:(rnd(i+.1)-.5)*110,k:0}});
     const cc=[0,0,0,0,0];rs.forEach(q=>q.k=cc[q.c]++);
-    const hd=cat.map((c,i)=>add('abs big',c,`left:${cx[i]-160}px;width:320px;text-align:center;top:250px;font-size:60px;color:#fff`,s)),tt=['18 240','42 000','9 310','6 175','2 998'].map((v,i)=>{ev(ad+.1+i*.12,'tick');return add('abs','kr '+v,`left:${cx[i]-160}px;width:320px;text-align:center;top:880px;font:600 46px Mono;letter-spacing:-.04em;color:${i==4?'#ff8a78':'#fff'}`,s)});
+    const hd=cat.map((c,i)=>add('abs big',c,`left:${cx[i]-160}px;width:320px;text-align:center;top:250px;font-size:60px;color:#fff;z-index:3`,s)),tt=['18 240','42 000','9 310','6 175','2 998'].map((v,i)=>{ev(ad+.1+i*.12,'tick');return add('abs','kr '+v,`left:${cx[i]-160}px;width:320px;text-align:center;top:880px;font:600 46px Mono;letter-spacing:-.04em;color:${i==4?'#ff8a78':'#fff'}`,s)});
     const bb=add('abs bub paper','1. Make a folder for each month…','left:0;top:470px;transform-origin:0 100%',s);bb.style.left=(1920-wide(bb))/2+20+'px';const bx=(1920-wide(bb))/2-34;
     const cap=add('abs lb','In Claude, this kind of agent is called Cowork','color:#fff',s);cap.style.left='auto';cap.style.right='96px';
-    go(re-.15,.5,960,240,24,60);go(ct-.3,.5,bx,540,26,80);[0,1,2,3,4].forEach(i=>go(so-.3+i*.24,.24,cx[i],232,24,30));go(pr-1.0,.5,cx[4]-150,560,26,60);ev(fr-.1,'whoosh2');ev(so,'whoosh');ev(ct,'pop');ev(pr+.05,'wrong');
+    go(fr-.55,.5,800,210,18,80);go(ct-.3,.5,bx,540,26,80);[0,1,2,3,4].forEach(i=>go(so-.3+i*.24,.24,cx[i],208,22,30));go(pr-1.0,.5,cx[4]-478,805,24,60);ev(fr-.1,'whoosh2');ev(so,'whoosh');ev(ct,'pop');ev(pr+.05,'wrong');
     const same=add('abs mid','Same printer. Twice.',`left:${cx[4]-430}px;top:760px;width:560px;height:90px;border-radius:45px;background:${RED};color:#fff;font-size:46px;font-weight:560`,s);
-    return t=>{const o=P(t,sy-.55,.35,io);show(ttl,t,ms-.15,so-.3);show(cnt,t,fr-.1,so-.3);const dim=P(t,ct-.3,.4,io)-P(t,so-.4,.4,io);
+    return t=>{oc(t);const o=P(t,sy-.55,.35,io);show(ttl,t,ms-.15,so-.3);show(cnt,t,fr-.1,so-.3);const dim=P(t,ct-.3,.4,io)-P(t,so-.4,.4,io);
       rs.forEach((q,i)=>{const a=fr-.35+i*.013,f=P(t,a,.6),g=P(t,so-.25+(i%21)*.045,.6,io),pk=i<2?P(t,pr-.7,.5,back):0,dk2=i<2?0:P(t,pr-.7,.4)*.75;
         const tx=cx[q.c]+(q.k%2?9:-9),ty=430+Math.min(q.k*15,300);let x=mix(q.x,tx,g),y=mix(mix(q.y-700,q.y,f),ty,g),r=mix(q.r,(rnd(i)-.5)*7,g),sc2=mix(1,.98,g);if(i<2){x+=pk*(i?70:-90);y+=pk*60;sc2+=pk*.55;r=mix(r,i?5:-6,pk)}
         put(q.e,cl((t-a)/.15)*(1-o)*(1-dim*.7)*(1-dk2),x,y,sc2,r)});

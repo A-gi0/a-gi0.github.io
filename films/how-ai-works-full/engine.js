@@ -28,15 +28,16 @@ const scene=(id,a,b,fn)=>{const e=add('scene');e.id='s_'+id;const d=fn(e)||(()=>
 const reel=(img,name,idx)=>reels.push({img,name,idx});
 const pic=(n,f)=>`frames/${n}/${String(f+1).padStart(4,'0')}.jpg`;
 // a coloured world that opens as a circle at (x,y); clip = filmed scene playing in it until clip.out
-function ground(kind,t,d,x,y,clip){const e=add('g '+kind);let im,flat;const g={t,d,e};
-  if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e);if(clip.filter)im.style.filter=clip.filter;
+function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};const e=add('g '+kind);let im,flat;const g={t,d,e};
+  if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e);if(clip.filter)im.style.filter=clip.filter;im.style.transformOrigin=`${clip.at[0]}px ${clip.at[1]}px`;
     const map=clip.map||(now=>(now-clip.t)*30);reel(im,clip.name,now=>now>=t&&now<clip.out+.5?cl(Math.floor(map(now)+1e-6),0,clip.max??120):-1)}
   const prev=grounds.at(-1);if(prev)prev.end=t+d+.05;grounds.push(g);
-  draws.push(now=>{const on=now>=t&&now<(g.end??1e9),p=d?P(now,t,d,io):1;e.style.visibility=on?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';if(clip)flat.style.opacity=P(now,clip.out,.32,io)});
+  draws.push(now=>{const on=now>=t&&now<(g.end??1e9),p=d?P(now,t,d,io):1;e.style.visibility=on?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';if(clip){flat.style.opacity=P(now,clip.out,.32,io);im.style.transform=`scale(${1+clip.zoom*cl((now-clip.t)/(clip.out-clip.t))})`}});
   return e}
 // the dot lands where the ball lies in a clip, the world opens around it, and the ball takes over until `out`
-function enter(kind,clip,t,at,end,outT,o={}){go(t-.46,.46,at[0],at[1],at[2],o.arc??130);
-  ground(kind,t,1,at[0],at[1],{name:clip,t:t+.28,out:outT,...o});hide(t+.3,outT);go(outT-.3,.01,...(end||at));ev(t,'whoosh')}
+// while it plays, the camera moves in slowly around the ball
+function enter(kind,clip,t,at,end,outT,o={}){const z=o.zoom??.06,f=end||at;go(t-.46,.46,at[0],at[1],at[2],o.arc??130);
+  ground(kind,t,1,at[0],at[1],{name:clip,t:t+.28,out:outT,at:f,zoom:z,...o});hide(t+.3,outT);go(outT-.3,.01,f[0],f[1],f[2]*(1+z));ev(t,'whoosh')}
 // a plain world opening from the dot
 function open(kind,t,x,y,r=50,o={}){go(t-.4,.42,x,y,r,o.arc??90);ground(kind,t,.95,x,y);ev(t,'whoosh')}
 // big centred word with the dot as its full stop

@@ -41,13 +41,14 @@ chapters.push(()=>{
   scene('chess',ch,fo+.2,s=>{
     const a=add('abs big','AlphaZero','left:120px;top:96px;font-size:130px;color:#fff',s),b=add('abs lab','DeepMind, 2017','left:126px;top:244px;color:#fff',s),r=add('abs lab','It knew the rules. That’s all.','left:126px;top:316px;color:#fff',s);
     const c=add('abs','','right:120px;top:800px;text-align:right;color:#fff',s);c.innerHTML='<div class=big id=cnt style="font:600 104px Mono;letter-spacing:-.05em">0</div><div class=lab style="margin-top:12px">games against itself, in training</div>';const n=c.firstChild;
+    const ta=H('talk'),al=H('all'),q1=add('abs bub paper','Hello?','left:1240px;top:150px;transform-origin:0 100%',s),q2=add('abs bub paper','Anyone?','left:1330px;top:290px;transform-origin:0 100%',s);ev(ta-.1,'pop');ev(al+.25,'pop');
     ev(H('alphazero')-.05,'pop');ev(ov+.65,'done');for(let i=0;i<3;i++)ev(pl+.2+i*.7,'tick');
-    return t=>{show(a,t,H('alphazero')-.15,fo-.35);show(b,t,H('alphazero')+.2,fo-.35);show(r,t,H('rules')-.1,fo-.35);show(c,t,pl-.1,fo-.35);const k=P(t,pl,H('hours')-pl+.4,x=>x*x*x);n.textContent=Math.round(44e6*k).toLocaleString('en-US')}});
+    return t=>{pop(q1,t,ta-.15,H('program')-.4);pop(q2,t,al+.15,H('program')-.3);show(a,t,H('alphazero')-.15,fo-.35);show(b,t,H('alphazero')+.2,fo-.35);show(r,t,H('rules')-.1,fo-.35);show(c,t,pl-.1,fo-.35);const k=P(t,pl,H('hours')-pl+.4,x=>x*x*x);n.textContent=Math.round(44e6*k).toLocaleString('en-US')}});
   /* ── proteins ─────────────────────────── */
   const L=(w,n)=>W('fold',w,n), sh=L('shape'), nb=L('nobel'), em=L('still');
   ground('ink',fo-.3,0,0,0);
   scene('fold',fo-.3,tr+.3,s=>{
-    const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.cssText='position:absolute;left:0;top:0';s.append(cv);const g=cv.getContext('2d'),N=46;
+    const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.cssText='position:absolute;left:0;top:0';s.append(cv);const g=cv.getContext('2d'),N=88;
     const pt=(i,t,p)=>{const u=i/(N-1),a=u*Math.PI*9.2,R=150+70*Math.sin(u*7),R2=120,yaw=t*.55;let x=Math.cos(a)*R+Math.cos(u*6.3)*R2,y=(Math.sin(u*Math.PI*3.1))*175+Math.sin(a)*34,z=Math.sin(a)*R+Math.sin(u*6.3)*R2;
       const X=x*Math.cos(yaw)+z*Math.sin(yaw),Z=-x*Math.sin(yaw)+z*Math.cos(yaw),f=1200/(1200+Z);
       const q=io(cl(p*1.5-u*.5)),lx=150+u*1620,ly=560+Math.sin(u*13+t*1.4)*36*(1-q);return[mix(lx,CX(t)+X*f*1.12,q),mix(ly,CY(t)+y*f*1.12,q),mix(0,Z,q),mix(1,f,q)]};
@@ -58,8 +59,8 @@ chapters.push(()=>{
     const mail=add('abs paper card','','left:930px;top:250px;width:850px;height:620px',s);mail.innerHTML='<div class=abs style="left:50px;top:44px;font-size:42px"><span style="opacity:.5">To</span>&nbsp; the landlord</div><div class=abs style="left:50px;top:114px;font-size:42px"><span style="opacity:.5">Subject</span>&nbsp; the boiler</div><div class=abs style="left:50px;right:50px;top:186px;height:3px;background:#17191c1f"></div><div class="abs code" style="left:50px;top:222px;width:760px;white-space:pre-wrap;word-break:break-all;font-size:44px;line-height:66px"></div>';
     const tx=mail.lastChild,full='Dear MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHF';ev(em-.1,'pop');for(let i=0;i<10;i++)ev(em+.35+i*.16,'key');
     return t=>{const p=P(t,sh-.3,2.2,lin),o=P(t,tr-.4,.35,io),I0=P(t,fo-.1,.7);g.clearRect(0,0,1920,1080);g.globalAlpha=1-o;const q=[];for(let i=0;i<N;i++)q.push([...pt(i,t,p),i]);
-      g.lineCap='round';g.lineWidth=13;for(let i=1;i<N;i++){if(i/N>I0)break;const d=cl(.75-q[i][2]/700,.25,1);g.strokeStyle=`rgba(255,255,255,${.42*d})`;g.beginPath();g.moveTo(q[i-1][0],q[i-1][1]);g.lineTo(q[i][0],q[i][1]);g.stroke()}
-      [...q].sort((a,b)=>b[2]-a[2]).forEach(([x,y,z,f,i])=>{if(!i||i/N>I0)return;const r=20*f,d=cl(.8-z/600,.35,1),c=Math.round(250*d);const h=g.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r);h.addColorStop(0,`rgb(${c},${c},${c})`);h.addColorStop(1,`rgb(${c*.72|0},${c*.72|0},${c*.7|0})`);g.fillStyle=h;g.beginPath();g.arc(x,y,r,0,7);g.fill()});g.globalAlpha=1;
+      g.lineCap='round';g.lineWidth=9;for(let i=1;i<N;i++){if(i/N>I0)break;const d=cl(.75-q[i][2]/700,.25,1);g.strokeStyle=`rgba(255,255,255,${.42*d})`;g.beginPath();g.moveTo(q[i-1][0],q[i-1][1]);g.lineTo(q[i][0],q[i][1]);g.stroke()}
+      [...q].sort((a,b)=>b[2]-a[2]).forEach(([x,y,z,f,i])=>{if(!i||i/N>I0)return;const r=15*f,d=cl(.8-z/600,.35,1),c=Math.round(250*d);const h=g.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r);h.addColorStop(0,`rgb(${c},${c},${c})`);h.addColorStop(1,`rgb(${c*.72|0},${c*.72|0},${c*.7|0})`);g.fillStyle=h;g.beginPath();g.arc(x,y,r,0,7);g.fill()});g.globalAlpha=1;
       show(a,t,L('alphafold')-.15,tr-.4);const mo=P(t,em-.4,.35,io),mi=P(t,nb-.2,.8,back);put(md,cl((t-nb+.2)/.1)*(1-mo),0,-440*(1-mi)-60*mo,1,Math.sin((t-nb)*2.4)*7*Math.exp(-(t-nb)*.6));show(ml,t,nb+.25,em-.4);
       show(mail,t,em-.2,tr-.4,{dy:80});tx.textContent=full.slice(0,Math.floor(cl((t-em-.3)/1.7)*full.length))}});
   /* ── the same trick ───────────────────── */
