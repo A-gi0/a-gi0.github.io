@@ -10,6 +10,7 @@ The code behind the longer (8:30) version of [the short film](../how-ai-works/).
 | `noise.py`, `env.py` | The picture that appears out of noise, and the loudness curve the dot speaks with |
 | `mix.py` | Narration, music and synthesised sound effects, plus `captions.srt` |
 | `render.mjs`, `full.sh` | Renders every frame with headless Chromium and encodes the film |
+| `youtube.md` | Title, chapters and sources, ready for the video description |
 
 The filmed paper scenes, the bread lighthouse, the music and the narration were generated with Higgsfield and are not stored here
 (`clips/`, `frames/`, `music/`, `vo/`), so the film cannot be rendered from this folder alone.
