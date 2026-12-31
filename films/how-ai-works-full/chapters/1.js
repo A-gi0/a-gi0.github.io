@@ -47,8 +47,9 @@ chapters.push(()=>{
   scene('talents',ra-.1,oR+.6,s=>{
     const V=[['Pictures',414,R('pictures'),[['Midjourney','',R('midjourney')],['ChatGPT Images','OpenAI',R('chatgpt')],['Nano Banana','Google',R('nano')]]],['Video',824,R('video'),[['Kling','Kuaishou',R('kling')],['Muse Video','Meta',R('metas')],['Seedance','ByteDance (TikTok)',R('seedance')]]],['Music',1208,R('music'),[['Suno','',R('suno')],['Udio','',R('suno')+.3]]],['Voices',1592,R('voices'),[['ElevenLabs','',R('elevenlabs')],['Cartesia','',R('elevenlabs')+.35]]]];
     const all=[];V.forEach(([n,x,a,l],c)=>{const h=add('abs big',n,'left:0;top:880px;font-size:64px;color:#fff',s);h.style.left=x-wide(h)/2+'px';ev(a,'tick');all.push([h,a-.12,1]);let y=[96,96,150,230][c];l.forEach(([m,o,at],i)=>{const e=add('abs big',m,`left:0;top:${y}px;font-size:54px;color:#fff`,s);e.style.left=x-wide(e)/2+'px';ev(at,'pop');all.push([e,at-.12,1]);y+=58;if(o){const q=add('abs',o,`left:0;top:${y}px;font-size:38px;font-weight:440;color:#fff;white-space:nowrap`,s);q.style.left=x-wide(q)/2+'px';all.push([q,at+.1,.66]);y+=52}else y+=8;y+=c>1?14:10})});
+    const sx=add('abs lab','Some examples','left:96px;top:1000px;font-size:46px;color:#fff',s),js=add('abs lab','…out of very many','right:96px;top:1000px;font-size:46px;color:#fff',s);ev(R('just'),'tick');
     const ban=add('abs',BANANA,'left:1300px;top:110px;transform-origin:50% 50%',s),se=R('serious'),pe=R('people');ban.firstChild.setAttribute('width',300);ban.firstChild.setAttribute('height',300);
-    return t=>{all.forEach(([e,a,k])=>{show(e,t,a,oR,{dy:22,d:.42});e.style.opacity*=k});const w=P(t,se-.1,pe+.5-se,io);pop(ban,t,R('banana')+.15,R('video')-.25,{r:-20+360*w})}});
+    return t=>{show(sx,t,R('some')-.12,oR);sx.style.opacity*=.75;show(js,t,R('just')-.1,oR);js.style.opacity*=.75;all.forEach(([e,a,k])=>{show(e,t,a,oR,{dy:22,d:.42});e.style.opacity*=k});const w=P(t,se-.1,pe+.5-se,io);pop(ban,t,R('banana')+.15,R('video')-.25,{r:-20+360*w})}});
   /* ── the ones that talk, and why ──────── */
   const Y=(w,n)=>W('sum',w,n), rs=Y('reason'), na=Y('naturally'), fi=Y('fine');
   scene('sum',su-.35,rs+.6,s=>{
