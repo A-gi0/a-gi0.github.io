@@ -1,6 +1,6 @@
 chapters.push(()=>{
   const M=(w,n)=>W('makers',w,n), B=(w,n)=>W('brain',w,n), K=(w,n)=>W('pick',w,n);
-  const m0=S('makers'), t0=M('things')-.05, b0=S('brain'), z0=B('sizes')-.35, p0=S('pick'), j0=S('jobs');
+  const m0=S('makers'), t0=M('chat')-.7, b0=S('brain'), z0=B('sizes')-.35, p0=S('pick'), j0=S('jobs');
   /* ── who makes them: three towers, then one table ── */
   label(m0+.2,'Who makes what');
   enter('white','towers',m0-.42,[760,873,40],[760,872,40],t0,{filter:'brightness(1.06)',map:track([[m0-.1,0],[M('three')-.15,14],[M('way')+.05,46],[M('gives'),96],[t0+.1,118]])});
