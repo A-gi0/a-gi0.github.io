@@ -19,7 +19,7 @@ chapters.push(()=>{
     const no=C('none'),re=C('remember'),bk=G('google')-.3,ds=add('abs','<svg width=400 height=330><rect x=4 y=4 width=392 height=322 rx=28 fill=none stroke="#17191c" stroke-opacity=.5 stroke-width=6 stroke-dasharray="20 16"/></svg>',`left:${tb[3].x}px;top:470px`,s),rc=ds.querySelector('rect'),nn=add('abs lab','none of its own',`left:${tb[3].x+38}px;top:624px;font-size:46px`,s);
     lead(C('pictures'),3);ev(no,'wrong');go(re-.3,.5,tb[3].x+TW/2,720,26,80);ev(re,'tick');
     // the banana
-    const ban=add('abs',BANANA,`left:${tb[3].x+214}px;top:650px;transform-origin:50% 50%`,s),sr=G('serious');
+    const ban=add('abs',BANANA,`left:${tb[3].x+226}px;top:748px;transform-origin:50% 50%`,s),sr=G('serious');
     return t=>{const o=P(t,z0-.4,.35,io);show(top,t,say[0]-.12,starts[0]-.3);show(sub,t,say[0]+.25,starts[0]-.3);sub.style.opacity*=.62;
       tb.forEach((c,i)=>{pop(c.e,t,say[i+1]-.15,z0-.4);if(i==3){const g=P(t,no-.1,.35,io)-P(t,bk,.4,io);c.e.style.opacity*=1-g;put(ds,g*(1-o));const q=P(t,re-.1,.3)-P(t,bk-.2,.3);rc.style.stroke=q>.5?RED:INK;rc.style.strokeOpacity=q>.5?1:.5;rc.style.strokeWidth=6+5*q*Math.abs(Math.sin((t-re)*4.2));show(nn,t,no-.05,bk);nn.style.opacity*=.62}});
       desc.forEach((e,i)=>show(e,t,say[i+1]+.05,starts[0]-.3,{dy:16}));
@@ -35,7 +35,7 @@ chapters.push(()=>{
     const nb=Z('nobody'),be=Z('best'),mo=Z('month'),end=be-.3,sml=[['S','small',2],['M','medium',1],['L','large',1]].map(([l,w,n],i)=>{const at=Z(w,n);ev(at,'tick');return[add('abs mid big',l,`left:${1150+i*190}px;top:912px;width:${100+i*22}px;height:${100+i*22}px;margin-top:${-i*11}px;border-radius:50%;border:7px solid ${INK};font-size:${56+i*12}px`,s),at]}),nq=add('abs lab','Nobody thought of','left:700px;top:936px;font-size:50px',s);
     // who is best? it moves
     const tb=add('abs c lab','The best of them all?','top:250px;font-size:64px',s),nm=['OpenAI','Anthropic','Google'].map((n,i)=>add('abs big',n,`left:0;top:470px;font-size:120px`,s));let x=(1920-nm.reduce((a,e)=>a+wide(e),0)-2*110)/2;const nx=nm.map(e=>{e.style.left=x+'px';const c=x+wide(e)/2;x+=wide(e)+110;return c});
-    const mth=add('abs mid paper','','left:760px;top:660px;width:400px;height:104px;border-radius:52px;font-size:52px;font-weight:540',s),MN=['October','November','December','January'],hop=[0,2,0,1,2,1],st=(n3-.5-be)/6.2,nt=add('abs c','31 December 2026: Claude Opus 5.6 leads one well-known ranking, the Artificial Analysis Index.<br>This film was made with Claude, so do check.','top:850px;font-size:38px;line-height:1.4;font-weight:440;color:#17191cb0',s);
+    const mth=add('abs mid paper','','left:760px;top:660px;width:400px;height:104px;border-radius:52px;font-size:52px;font-weight:540',s),MN=['October','November','December','January'],hop=[0,2,0,1,2,1],st=(n3-.5-be)/6.2,nt=add('abs c','31 December 2026: Claude Opus 5.6 leads one well-known ranking, the Artificial Analysis Index.<br>This film was made with Claude, so do check.','top:846px;font-size:41px;line-height:1.4;font-weight:440;color:#17191cb0',s);
     hop.forEach((k,i)=>{go(be-.1+i*st,.34,nx[k],424,30,110);ev(be+.2+i*st,'tick')});
     return t=>{const o=P(t,end,.35,io);show(h,t,z0-.1,sm-.35);show(a1,t,sm-.1,end);show(a2,t,bi-.1,end);ap.style.strokeDashoffset=1-P(t,Z('cheap'),bi+.4-Z('cheap'),io);ar.style.opacity=(t>Z('cheap')?1:0)*(1-o);
       rows.forEach(r=>{show(r.e,t,r.a-.12,end);show(r.k,t,r.ct-.1,end,{dy:14});r.k.style.opacity*=.72;r.cs.forEach(([q,a])=>pop(q,t,a-.12,end))});show(nq,t,nb-.1,end);nq.style.opacity*=.7;sml.forEach(([e,a])=>pop(e,t,a-.1,end));
