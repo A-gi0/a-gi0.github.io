@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── three: the tools ─────────────────── */
   const b0=S('builtin'), B=(w,n)=>W('builtin',w,n), hd=B('hands'), jb=B('handing');
-  open('teal',b0-1.3,881,720,56);
+  open('teal',b0-1.3,1282,324,34);
   scene('tools',b0-1.25,hd+.3,s=>{const lm=B('language'),c=cabinet(s),to=B('tools'),p=add('abs paper','','left:560px;top:190px;width:800px;height:700px;border-radius:20px',s),l=['Dear reader,','all I can do is write.','Words, and more words,','and then some words.'].map((x,i)=>{const e=add('abs',x,`left:70px;top:${100+i*130}px;font-size:62px;font-weight:460;white-space:nowrap`,p),at=lm+.15+i*.5;for(let k=0;k<3;k++)ev(at+k*.15,'key');go(at-.05,.45,560+70+wide(e)+24,190+100+i*130+40,16,i?0:60,lin);return[e,at]});go(b0-1,.45,c[1].x+510,150,28,120);go(to-.35,.5,c[2].x+518,138,32,130);ev(b0-1,'pop');ev(to+.1,'pop');filled(c,2);go(B('on')+.05,.5,630,330,16,100);
     return t=>{focus(c,t,b0-1.1,B('on')-.1,2,to-.15);show(p,t,B('on')+.3,hd-.5);l.forEach(([e,at])=>e.style.clipPath=`inset(-10px ${100-100*cl((t-at)/.45)}% -10px 0)`)}});
   const TK=[['Search the web',B('web')],['Run code',B('code')],['Build a spreadsheet',B('spreadsheet')],['Make pictures',B('pictures')]];

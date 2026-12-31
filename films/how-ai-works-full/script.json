@@ -215,13 +215,7 @@
    "id": "four",
    "take": "four3",
    "say": "If that sounds like a lot, think of it as layers. At the bottom, memory: what it picks up by itself. Then, your rules: for every chat, or for just one project. Then skills: for one kind of job, and only when that job comes up. Three layers, but just one idea: notes it reads before it answers. And on top, for the things that really matter: permissions. What it may do without asking. Underneath, that's often a text file too. But this one, the app itself enforces.",
-   "gap": 1.1
-  },
-  {
-   "id": "okay",
-   "say": "So how much should it do on its own? That's up to you. When you connect your email, the app lets you choose. Looking things up? Go ahead. Writing a draft? Go ahead. Sending it? Ask me first. And that's more than a note. The app itself waits for your yes. So it writes the email, and you press send. Later, when you know each other better, you can let it do a little more.",
-   "gap": 2.0,
-   "take": "okay"
+   "gap": 2.0
   },
   {
    "id": "builtin",
@@ -292,16 +286,10 @@
    "take": "check"
   },
   {
-   "id": "private",
-   "gap": 0.8,
-   "say": "And think before you paste. What you type leaves your computer. In the privacy settings, you can say no to your chats being used for training. And passwords? Passwords stay home.",
-   "take": "private"
-  },
-  {
    "id": "git",
    "gap": 1.0,
-   "say": "Either way, you want a way back. That's Git: a save button that remembers every save. Something breaks on Thursday? Go back to Wednesday. And GitHub is where those saves live online, so you, your colleagues and your agents can all reach them.",
-   "take": "git"
+   "say": "And on a big project, you want a way back. That's Git: a save button that remembers every save. Something breaks on Thursday? Go back to Wednesday. And GitHub is where those saves live online, so you, your colleagues and your agents can all reach them.",
+   "take": "git2"
   },
   {
    "id": "cost",

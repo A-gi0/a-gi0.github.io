@@ -28,24 +28,12 @@ chapters.push(()=>{
     go(z0-.2,.5,570,210,32,80);go(sl-.35,.45,990+670,210,32,110);ev(mo-.05,'pop');ev(sv+.25,'done');ev(sl-.05,'pop');for(let i=0;i<4;i++)ev(sv-.45+i*.17,'key');
     return t=>{pop(c,t,Z('run')-.1,h0-.4,{s:.9});const m=Math.round(mix(6*60+31,420,P(t,mo,Math.max(.3,sv+.2-mo),io)));ck.textContent=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;pop(r,t,sl-.15,h0-.4,{s:.9});b.forEach((e,i)=>e.style.transform=`scaleY(${P(t,sl+.1+i*.09,.5,back)})`);pop(y,t,mb-.1,h0-.4)}});
   /* ── still, double-check ──────────────── */
-  const C=(w,n)=>W('check',w,n), q0=S('private');
+  const C=(w,n)=>W('check',w,n), q0=S('git');
   scene('wrong',h0-.35,q0+.4,s=>{
     const a=C('doublecheck'),wg=C('wrong')-.3,su=C('sure'),b1=add('abs bub me','What’s the capital of Australia?','right:330px;top:270px;transform-origin:100% 100%;background:#434a53',s),b2=add('abs bub paper','Sydney. Absolutely certain.','left:330px;top:470px;transform-origin:0 100%',s),st=add('abs mid','Canberra',`left:900px;top:690px;height:120px;padding:0 50px;color:#fff;background:${RED};border-radius:24px;font-size:76px;font-weight:600`,s),z=E('check')+.05;
     go(a-.2,.5,276,540,28,120);ev(a,'pop');ev(wg,'pop');ev(z,'wrong');go(z-.15,.4,850,750,28,80);
     return t=>{pop(b1,t,a-.15,q0-.45);pop(b2,t,wg-.15,q0-.45);pop(st,t,z-.05,q0-.45,{s:1.6,r:-4})}});
 
-  /* ── think before you paste ───────────── */
-  const N=(w,n)=>W('private',w,n), g1=S('git');
-  scene('private',q0-.3,g1+.3,s=>{
-    const pa=N('paste'),lv=N('leaves'),se=N('settings'),no=N('no'),tr=N('training'),p1=N('passwords',1),p2=N('passwords',2),hm=N('home'),e1=N('in')-.35,e2=p1-.4;
-    const bx=add('abs paper','','left:260px;top:440px;width:900px;height:170px;border-radius:85px',s),tx=add('abs','','left:64px;top:50px;font-size:58px;font-weight:460;white-space:nowrap',bx),yc=add('abs lab','Your computer','left:320px;top:350px;color:#fff;font-size:50px',s),cc=add('abs','<svg width=420 height=260 viewBox="0 0 420 260" style="overflow:visible"><path d="M110 230a80 80 0 0 1-6-160 110 110 0 0 1 206-22 92 92 0 0 1-6 182Z" fill="#ffffff20" stroke="#fff" stroke-width=7 /></svg>','left:1330px;top:390px',s),cl1=add('abs lab','Someone else’s','left:1392px;top:680px;color:#fff;font-size:50px',s),fl=add('abs mid paper','customers.xlsx','left:320px;top:480px;height:92px;padding:0 34px;border-radius:46px;font-size:44px;font-weight:540',s);
-    go(q0-.2,.5,260+900-84,525,40,80);for(let k=0;k<4;k++)ev(pa-.2+k*.09,'key');ev(lv,'whoosh2');
-    const pn=add('abs paper card','<div class="abs big" style="left:60px;top:54px;font-size:84px">Privacy</div>','left:400px;top:250px;width:1120px;height:480px',s),rw=add('abs','<div class=abs style="left:40px;top:44px;font-size:52px;font-weight:500;white-space:nowrap">Use my chats for training</div>','left:60px;top:210px;width:1000px;height:156px;border-radius:30px;background:#17191c0b',pn),tg=add('abs','','right:40px;top:42px;width:136px;height:72px;border-radius:36px',rw),kb=add('abs','','left:8px;top:8px;width:56px;height:56px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0004',tg);ev(se-.05,'pop');ev(no+.02,'done');go(e1+.1,.5,1480,264,28,120);go(no-.3,.32,400+60+1000-40-100,250+210+78,28,40);go(no+.25,.4,1480,730,28,40);
-    const pb=add('abs paper','','left:260px;top:440px;width:900px;height:170px;border-radius:85px',s),ph=add('abs','Message','left:64px;top:50px;font-size:58px;font-weight:440;color:#17191c60',pb),pc=add('abs mid','••••••••',`left:0;top:0;width:430px;height:120px;border-radius:60px;background:${SUN};color:${INK};font-size:70px;letter-spacing:.06em`,s),hs=add('abs','<svg width=420 height=400 viewBox="0 0 420 400"><path d="M30 190L210 40l180 150" fill=none stroke="#fff" stroke-width=26 stroke-linecap=round stroke-linejoin=round /><path d="M78 176v190h264V176L210 66Z" fill="#fff"/><path d="M170 366v-92a40 40 0 0 1 80 0v92Z" fill="#17191c"/></svg>','left:1330px;top:290px',s);
-    go(p1-.3,.45,1160,525,46,120);ev(p1,'pop');ev(p1+.42,'wrong');ev(hm,'done');
-    return t=>{const full='Here is our customer list';show(bx,t,q0-.05,e1);tx.textContent=full.slice(0,Math.floor(cl((t-pa+.25)/.45)*full.length));show(yc,t,q0+.1,e1);yc.style.opacity*=.7;show(cc,t,lv-.3,e1);show(cl1,t,N('computer')-.1,e1);cl1.style.opacity*=.7;const f=P(t,lv-.05,1.0,io);put(fl,cl((t-pa)/.15)*(1-P(t,e1,.3,io)),mix(560,1070,f)-0,mix(-140,20,f)-170*Math.sin(f*Math.PI)*.6,mix(1,.72,f));
-      pop(pn,t,e1+.15,e2,{s:.92});const k=1-P(t,no-.02,.25,io);tg.style.background=k>.5?'#2f9e6b':'#17191c38';kb.style.transform=`translateX(${64*k}px)`;
-      const o=g1-.45;show(pb,t,e2+.15,o);show(hs,t,p2-.3,o);const h1=P(t,p1-.25,.65,x=>x*x),h2=P(t,p1+.42,.55),h3=P(t,p2+.05,hm-p2-.05,io);let x=mix(1500,1205,h1)+170*h2,y=465-130*Math.sin(h2*Math.PI)*.6+160*h2;x=mix(x,1325,h3);y=mix(y,480,h3)-120*Math.sin(h3*Math.PI);put(pc,cl((t-p1+.25)/.15)*(1-P(t,hm-.12,.3,io)),x,y,1-.45*h3,14*Math.sin(h2*Math.PI)-6*h2*(1-h3))}});
   /* ── a way back ───────────────────────── */
   const G=(w,n)=>W('git',w,n), g0=S('git'), f0=S('cost'), sv=G('save'), th=G('thursday'), we=G('wednesday'), gh=G('github');
   open('sun',g0-.35,960,540,46);

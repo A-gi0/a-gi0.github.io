@@ -129,7 +129,7 @@ chapters.push(()=>{
       if(t>t1+.5){az.style.textDecoration=`underline wavy ${RED} 5px`;az.style.textUnderlineOffset='9px'}else az.style.textDecoration='none'}});
   /* ── the layers ───────────────────────── */
   const Vv=(w,n)=>W('four',w,n);
-  const z1=S('okay');
+  const z1=S('builtin')-.95;
   scene('four',f0-.25,z1+.2,s=>{
     const la=Vv('layers'),me=Vv('memory'),b=me-.55,h=add('abs c big','Sounds like a lot?','top:420px;font-size:180px',s),[,w]=word(s,'Layers',{size:330,y:360,t:la,b,arc:180});go(f0-.15,.5,960,320,32,120);
     const IC=['<rect x=24 y=14 width=112 height=136 rx=12 fill="#17191c"/><rect x=46 y=14 width=90 height=136 rx=10 fill="#fff" stroke="#17191c" stroke-width=7 /><path d="M64 54h52M64 82h52M64 110h34" stroke="#17191c" stroke-width=8 stroke-linecap=round />','<path d="M14 40h132M14 82h132M14 124h132" stroke="#17191c" stroke-width=10 stroke-linecap=round /><circle cx=108 cy=40 r=17 fill="#e4311f"/><circle cx=48 cy=82 r=17 fill="#17191c"/><circle cx=88 cy=124 r=17 fill="#17191c"/>','<path d="M30 12h68l34 34v102H30Z" fill="#fff" stroke="#17191c" stroke-width=8 stroke-linejoin=round /><path d="M96 12v36h36" fill=none stroke="#17191c" stroke-width=8 stroke-linejoin=round /><path d="M50 78h60M50 102h60M50 126h36" stroke="#17191c" stroke-width=8 stroke-linecap=round />','<path d="M26 60V18h108v42" fill="#fff" stroke="#17191c" stroke-width=8 stroke-linejoin=round /><path d="M46 38h68" stroke="#e4311f" stroke-width=8 stroke-linecap=round /><rect x=12 y=58 width=136 height=90 rx=10 fill="#17191c"/><rect x=56 y=86 width=48 height=28 rx=5 fill="#fff"/>'];
@@ -141,31 +141,4 @@ chapters.push(()=>{
     const nt=Vv('idea'),en=Vv('app'),tf=Vv('text'),br=add('abs','<svg width=60 height=498><path d="M8 6h22a16 16 0 0 1 16 16v454a16 16 0 0 1-16 16H8" fill=none stroke="#17191c" stroke-opacity=.45 stroke-width=7 stroke-linecap=round /></svg>','left:1300px;top:472px',s),t1=add('abs big','One idea','left:1390px;top:636px;font-size:92px',s),t2=add('abs','notes it reads<br>before it answers','left:1392px;top:742px;font-size:48px;line-height:1.2;font-weight:440;color:#17191cb0',s),t3=add('abs','often a text file, too','left:1344px;top:252px;font-size:46px;font-weight:440;color:#17191cb0;white-space:nowrap',s),t4=add('abs big','The app enforces it','left:1342px;top:322px;font-size:56px',s);ev(nt,'done');ev(tf,'tick');ev(en,'done');go(en-.45,.5,RX+RW+2,236+88,34,60);
     return t=>{show(h,t,f0,la-.45);w(t);const e=z1-.45;rows.forEach(r=>{const o=P(t,e,.32,io),k=P(t,r.a-.12,.5,back);put(r.e,cl((t-r.a+.12)/.15)*(1-o),0,-90*(1-P(t,r.a-.12,.45))-16*o,mix(.96,1,k));if(r.q){show(r.q,t,r.a2-.1);r.q.style.opacity*=.75}});ch.forEach(([x,a])=>pop(x,t,a-.12));
       br.style.opacity=P(t,nt-.35,.35)*(1-P(t,e,.3,io));show(t1,t,nt-.12,e);show(t2,t,Vv('notes')-.12,e);show(t3,t,tf-.2,e);show(t4,t,en-.12,e)}});
-});
-// what it may do: the layer the app itself enforces
-chapters.push(()=>{
-  /* ── how much on its own? ─────────────── */
-  // where the ball lies in the clip, and its frames: at the slot, still waiting, letter gone, flag up
-  const MAIL={from:[401,813,64],to:[881,720,56],f:[34,68,95,110]};
-  const y0=S('okay'), t0=S('builtin')-.95, K=(w,n)=>W('okay',w,n), mA=K('app',2)-.2, mE=t0-.8, GO='#2f9e6b';
-  const pill=(ask,css,par)=>add('abs mid',ask?'Ask me first':`<svg width=40 height=40 viewBox="0 0 50 50" style="margin-right:16px"><path d="M8 27l12 12 23-27" fill=none stroke="#fff" stroke-width=7 stroke-linecap=round stroke-linejoin=round /></svg>Go ahead`,`height:96px;padding:0 42px;border-radius:48px;font-size:48px;font-weight:560;white-space:nowrap;background:${ask?SUN:GO};color:${ask?INK:'#fff'};${css}`,par);
-  open('white',y0-.35,960,700,50);
-  scene('okay',y0-.3,mA+.7,s=>{
-    const up=K('up'),wh=K('when'),mo=K('more'),[,w]=word(s,'Up to you',{size:290,y:370,t:up,b:wh-.4,arc:170});
-    const pn=add('abs paper card','','left:260px;top:160px;width:1400px;height:790px',s);add('abs big','Email','left:70px;top:66px;font-size:96px',pn);const qn=add('abs lab','What may it do on its own?','left:366px;top:98px;font-size:50px',pn);
-    const IC=['<circle cx=66 cy=66 r=42 fill=none stroke="#17191c" stroke-width=12 /><path d="M98 98l38 38" stroke="#17191c" stroke-width=14 stroke-linecap=round />','<path d="M28 132l8-36 70-70a14 14 0 0 1 20 0l8 8a14 14 0 0 1 0 20l-70 70Z" fill=none stroke="#17191c" stroke-width=12 stroke-linejoin=round /><path d="M92 40l28 28" stroke="#17191c" stroke-width=12 />','<path d="M16 76L146 18l-42 126-28-52Z" fill=none stroke="#17191c" stroke-width=12 stroke-linejoin=round /><path d="M76 92l70-74" stroke="#17191c" stroke-width=10 />'];
-    const R=[['Look things up',K('looking'),K('ahead')],['Write a draft',K('writing'),K('ahead',2)],['Send it',K('sending'),K('ask')]].map(([n,a,b],i)=>{const y=228+i*178,r=add('abs',`<svg class=abs style="left:44px;top:34px" width=84 height=84 viewBox="0 0 160 160">${IC[i]}</svg><div class=abs style="left:176px;top:38px;font-size:62px;font-weight:500;white-space:nowrap">${n}</div>`,`left:50px;top:${y}px;width:1300px;height:152px;border-radius:30px;background:#17191c0a`,pn),k=pill(i==2,'right:28px;top:28px',r),q=k.getBoundingClientRect();
-      ev(a,'pop');ev(b,i==2?'pop':'done');go(b-.34,.38,q.left-44,q.top+48,24,i?70:120);return[r,k,a,b]});
-    go(wh-.35,.5,1620,190,28,130);ev(wh-.1,'pop');
-    return t=>{w(t);pop(pn,t,wh-.2,mA+.35,{s:.92});show(qn,t,K('choose')-.9);qn.style.opacity*=.62;const f=P(t,mo-.15,.4,io);R.forEach(([r,k,a,b],i)=>{show(r,t,a-.12,1e9,{dy:20});r.style.opacity*=1-(i<2?.72*f:0);pop(k,t,b-.1);r.style.boxShadow=i==2?`0 0 0 ${5*f}px ${SUN}`:'none'})}});
-  // the letter waits at the mailbox until you say yes
-  const pr=K('send'); enter('white','mail',mA,MAIL.from,MAIL.to,mE,{zoom:0,filter:'brightness(1.07)',arc:60,max:MAIL.f[3],map:track([[K('itself')-.05,0],[K('waits')+.35,MAIL.f[0]],[pr,MAIL.f[1]],[pr+1.15,MAIL.f[2]],[pr+1.85,MAIL.f[3]]])});
-  scene('mail',mA+.3,t0,s=>{
-    const wa=K('waits'),wr=K('writes'),em=K('email',2),py=K('press'),li=K('little');
-    const rd=add('abs bub ik','Ready when you are.','left:250px;top:330px;height:124px;line-height:120px;border-radius:62px;padding:0 50px;font-size:54px;transform-origin:20% 100%',s);ev(wa+.3,'pop');
-    const cd=add('abs paper card','<div class=abs style="left:52px;top:42px;font-size:44px;font-weight:440;color:#17191c90;white-space:nowrap">To&ensp;<span style="color:#17191c;font-weight:560">Nora</span></div><div class=abs style="left:52px;right:52px;top:112px;height:3px;background:#17191c1c"></div>','left:180px;top:120px;width:740px;height:440px',s),ln=['Hi Nora,','Tuesday at ten is perfect.','See you then!'].map((x,i)=>{const a=wr+.05+i*.36;for(let k=0;k<3;k++)ev(a+k*.1,'key');return[add('abs',x,`left:52px;top:${138+i*66}px;font-size:50px;font-weight:460;white-space:nowrap`,cd),a]});
-    const bt=add('abs mid','Send','right:44px;bottom:34px;width:200px;height:88px;border-radius:44px;font-size:48px;font-weight:580;color:#fff',cd);ev(wr-.2,'pop');ev(py-.2,'pop');ev(pr+.02,'tick');ev(pr+.1,'whoosh2');ev(pr+1.75,'done');
-    const c2=add('abs paper card','<div class="abs big" style="left:52px;top:52px;font-size:72px">Replies to Nora</div>','left:180px;top:150px;width:640px;height:300px',s),p1=pill(1,'left:52px;top:160px',c2),p2=pill(0,'left:52px;top:160px',c2),kn=K('know');ev(kn,'pop');ev(li+.05,'done');
-    return t=>{pop(rd,t,wa+.28,wr-.45);pop(cd,t,wr-.28,pr+.75,{s:.9});ln.forEach(([e,a])=>e.style.clipPath=`inset(-10px ${100-100*cl((t-a)/.34)}% -10px 0)`);pop(bt,t,py-.25);const c=t>pr&&t<pr+.3?Math.sin((t-pr)/.3*Math.PI):0;bt.style.transform+=` scale(${1-.12*c})`;bt.style.background=t>pr+.05?GO:INK;
-      pop(c2,t,kn-.15,t0-.75,{s:.9});pop(p1,t,kn-.05,li-.05);pop(p2,t,li)}});
 });
