@@ -31,7 +31,7 @@ fade=np.ones(N); k=int(.4*SR); fade[:k]=np.linspace(0,1,k); k=int(2.2*SR); fade[
 x=(vo+m+s[:N])*1.0; pk=np.abs(x).max(); x*=min(1,.89/pk)
 subprocess.run('mkdir -p out',shell=True)
 w=wave.open('out/premix.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x*32767).astype('<i2').tobytes()); w.close()
-subprocess.run(['ffmpeg','-v','error','-y','-i','out/premix.wav','-af','alimiter=limit=0.8:level=false,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000','out/mix.wav'],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-i','out/premix.wav','-af','aformat=channel_layouts=stereo,alimiter=limit=0.8:level=false,loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-ac','2','out/mix.wav'],check=True)
 print(subprocess.run("ffmpeg -hide_banner -i out/mix.wav -af ebur128=peak=true -f null - 2>&1 | grep -E 'I:|LRA:|Peak:' | tail -3",shell=True,capture_output=True,text=True).stdout)
 # captions from the script's own wording, timed by the narration
 def ts(t): return f"{int(t//3600):02}:{int(t//60%60):02}:{int(t%60):02},{int(round(t%1*1000))%1000:03}"
@@ -41,7 +41,7 @@ for sc,tt in zip(film['scenes'],tm['scenes']):
     i=0
     while i<len(W):
         j=i
-        while j<len(W)-1 and len(' '.join(W[i:j+2]))<=42 and W[j][-1] not in '.?!:': j+=1
+        while j<len(W)-1 and len(' '.join(W[i:j+2]))<=46 and W[j][-1] not in '.?!:': j+=1
         out.append((H[idx[i]][1],' '.join(W[i:j+1]),H[idx[j]][2])); i=j+1
 with open('captions.srt','w') as f:
     for n,(a,x,b) in enumerate(out): f.write(f"{n+1}\n{ts(a)} --> {ts(min(max(b+.25,a+.8),out[n+1][0]-.02) if n+1<len(out) else b+1)}\n{x}\n\n")
