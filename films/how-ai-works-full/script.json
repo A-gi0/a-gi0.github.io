@@ -26,22 +26,32 @@
   {
    "id": "makers",
    "gap": 0.6,
-   "say": "So who makes these things? This is where people get lost, so we'll take it in the same order every time. The company. The app, which is what you open. The model, which is the brain inside. The agent, which does the work. And the one that makes pictures."
+   "say": "So who makes these things? This is where people get lost, so we'll take it in the same order every time. The company. The app, which is what you open. The model, which is the brain inside. The coding agent, which builds things. And the one that makes pictures.",
+   "take": "makers2"
   },
   {
    "id": "openai",
    "gap": 0.6,
-   "say": "OpenAI. The app is ChatGPT. The model is GPT. The agent is Codex. And for pictures, there's ChatGPT Images."
+   "say": "OpenAI. The app is ChatGPT. The model is GPT. The coding agent is Codex. And for pictures, there's ChatGPT Images.",
+   "take": "openai2"
   },
   {
    "id": "anthropic",
    "gap": 0.6,
-   "say": "Anthropic. The app is Claude. The model is Claude too, in sizes like Haiku, Sonnet and Opus. The agent is Claude Code. You may spot a theme. And pictures? None. It can't paint. Remember that. It comes back."
+   "say": "Anthropic. The app is Claude. The model is Claude too. The coding agent is Claude Code. You may spot a theme. And pictures? None. It can't paint. Remember that. It comes back.",
+   "take": "anthropic3"
   },
   {
    "id": "google",
    "gap": 0.7,
-   "say": "Google. The app is Gemini. The model is Gemini. The agent is Antigravity. And for pictures: Nano Banana. Serious company. Serious people."
+   "say": "Google. The app is Gemini. The model is Gemini. The coding agent is Antigravity. And for pictures: Nano Banana. Serious company. Serious people.",
+   "take": "google2"
+  },
+  {
+   "id": "sizes",
+   "gap": 0.8,
+   "say": "Each of those models comes in sizes. Small ones are quick and cheap. Big ones think harder. At OpenAI, it's Luna, Terra, Sol, and at the top, Astra. At Anthropic: Haiku, Sonnet, Opus, and at the top, Fable. At Google: Helium, Neon, and at the top, Carbon. So that's the night sky, the bookshelf, and the periodic table. Nobody thought of small, medium and large. And the best of them all? That depends on the month.",
+   "take": "sizes"
   },
   {
    "id": "others",
@@ -74,15 +84,21 @@
   },
   {
    "id": "video",
-   "gap": 0.9,
+   "gap": 0.7,
    "say": "Video models add time. Seedance and Kling are two of the big ones. In fact, every paper scene in this film came out of one. No paper was harmed.",
    "take": "video"
   },
   {
+   "id": "sound",
+   "gap": 8.6,
+   "say": "Then, sound. Suno writes songs. ElevenLabs does voices, sound effects, and, if you ask nicely, this.",
+   "take": "sound"
+  },
+  {
    "id": "chess",
    "gap": 0.6,
-   "say": "And some can't talk or draw at all. In 2017, a program called AlphaZero was given the rules of chess, and nothing else. It played itself, millions of times. Within hours, it had overtaken the best chess program in the world.",
-   "take": "chess"
+   "say": "And some can't talk or draw at all. In 2017, a program called AlphaZero was given the rules of chess, and nothing else. It played itself, millions of times. Within hours, it had overtaken a world champion chess program.",
+   "take": "chess2"
   },
   {
    "id": "fold",
@@ -92,25 +108,40 @@
   },
   {
    "id": "trick",
-   "gap": 1.0,
+   "gap": 0.7,
    "say": "Different brains, different jobs, same trick: practise an absurd amount, then make a very good guess.",
    "take": "trick"
+  },
+  {
+   "id": "best",
+   "gap": 1.0,
+   "say": "So part of using AI is knowing which one is best at what. And that changes all the time. So learn the jobs, not the names.",
+   "take": "best"
   },
   {
    "id": "sum",
    "gap": 0.9,
    "say": "So, there are many companies, and many kinds of AI. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
+   "take": "sum",
    "tts": "So, there are many companies, and many kinds of A.I. Some play chess, some fold proteins. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine."
   },
   {
    "id": "three",
    "gap": 0.8,
-   "say": "So how do you use one? There are only three things to learn. The app: where you work. The settings: how it behaves. And the tools: what it can do."
+   "say": "So how do you use one? There are only three things to learn. The app: where you work. The settings: how it behaves. And the tools: what it can do.",
+   "take": "three"
   },
   {
    "id": "devices",
    "gap": 0.8,
-   "say": "One. The app. Open it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them. Ask something, and you're chatting."
+   "say": "One. The app. Open it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them. Ask something, and you're chatting.",
+   "take": "devices"
+  },
+  {
+   "id": "ask",
+   "gap": 0.9,
+   "say": "How do you ask? The way you'd brief a new colleague. Say what you want, who it's for, and what good looks like. Stuck? Then ask it to interview you.",
+   "take": "ask"
   },
   {
    "id": "agent",
@@ -133,7 +164,8 @@
   {
    "id": "same",
    "gap": 1.0,
-   "say": "And the nice part is, chat and agent live in the same app. In ChatGPT, you switch between Chat, Work and Codex. In Claude, you mostly just ask, and it works out the rest."
+   "say": "And the nice part is, chat and agent live in the same app. In ChatGPT, and in Claude, you mostly just ask, and it works out the rest. Only the coding agents get a corner of their own.",
+   "take": "same"
   },
   {
    "id": "assistant",
@@ -144,12 +176,14 @@
   {
    "id": "where",
    "gap": 1.0,
-   "say": "So where does the work happen? For the files on your own computer, use the desktop app. You pick a folder, and it works right there, as long as the computer stays awake. In a browser, or on your phone, it works in the cloud instead: a borrowed computer, that carries on while you sleep."
+   "say": "So where does the work happen? For the files on your own computer, use the desktop app. You pick a folder, and it works on the files right there, as long as the computer is awake, and the app is open. In a browser, or on your phone, it works in the cloud instead: a borrowed computer, that carries on while you sleep.",
+   "take": "where"
   },
   {
    "id": "two",
    "gap": 0.7,
-   "say": "Two. The settings. This is how you teach it to behave."
+   "say": "Two. The settings. This is how you teach it to behave.",
+   "take": "two"
   },
   {
    "id": "why",
@@ -180,12 +214,14 @@
    "id": "notepad",
    "gap": 0.6,
    "say": "And if MD sounds technical, it isn't. It's a notepad. Plain text, with your instructions in it.",
+   "take": "notepad",
    "tts": "And if M.D. sounds technical, it isn't. It's a notepad. Plain text, with your instructions in it."
   },
   {
    "id": "places",
    "gap": 0.6,
-   "say": "There are two places to put them. In the app's settings, your instructions follow you into every chat. In a file, they stay in one folder, for one project."
+   "say": "There are two places to put them. In the app's settings, your instructions follow you into every chat. In a file on your computer, they stay in one folder, for one project.",
+   "take": "places"
   },
   {
    "id": "skill",
@@ -197,7 +233,8 @@
   {
    "id": "write",
    "gap": 0.8,
-   "say": "You can write all of this yourself. Or, just ask. Put that in the rules. Or: turn what we just did into a skill."
+   "say": "You can write all of this yourself. Or, just ask. Put that in the rules. Or: turn what we just did into a skill.",
+   "take": "write"
   },
   {
    "id": "menu",
@@ -208,8 +245,9 @@
   {
    "id": "builtin",
    "gap": 0.7,
-   "say": "Three. The tools. On its own, a model can only write. So the app hands it a few tools to start with. It can search the web, run code, and build a spreadsheet. In some apps it makes pictures too, by passing the job to that other AI. Everything else, you connect.",
-   "tts": "Three. The tools. On its own, a model can only write. So the app hands it a few tools to start with. It can search the web, run code, and build a spreadsheet. In some apps it makes pictures too, by passing the job to that other A.I. Everything else, you connect."
+   "say": "Three. The tools. On its own, a language model can only write. So the app hands it a few tools to start with. It can search the web, run code, and build a spreadsheet. In some apps it makes pictures too, by handing the job to that other model, the one that paints. Everything else, you connect.",
+   "take": "builtin",
+   "tts": "Three. The tools. On its own, a language model can only write. So the app hands it a few tools to start with. It can search the web, run code, and build a spreadsheet. In some apps it makes pictures too, by handing the job to that other model, the one that paints. Everything else, you connect."
   },
   {
    "id": "hands",
@@ -231,35 +269,28 @@
   {
    "id": "mcp",
    "gap": 0.6,
-   "say": "So in 2024, Anthropic proposed a standard one, called MCP. Think of USB-C: one shape of plug, and any AI can use it. The big names have all signed up, which almost never happens.",
-   "tts": "So in 2024, Anthropic proposed a standard one, called M.C.P. Think of U.S.B. C: one shape of plug, and any A.I. can use it. The big names have all signed up, which almost never happens.",
-   "take": "mcp"
+   "say": "So in 2024, Anthropic proposed a standard one, called MCP. Think of USB-C: one shape of plug, and any AI app can use it. The big rivals signed up too, which almost never happens.",
+   "take": "mcp2",
+   "tts": "So in 2024, Anthropic proposed a standard one, called M.C.P. Think of U.S.B. C: one shape of plug, and any A.I. app can use it. The big rivals signed up too, which almost never happens."
   },
   {
    "id": "connect",
    "gap": 0.6,
-   "say": "In practice, you rarely see any of this. You open the settings, pick a service, sign in, done. This film was made by an agent connected to a service called Higgsfield. After that, a lighthouse made of bread was one sentence.",
-   "take": "connect",
-   "cut": [
-    null,
-    "sentence"
-   ]
+   "say": "In practice, you rarely see any of this. You pick a service from a list, sign in, done. This film was made by an agent connected to a service called Higgsfield. After that, a lighthouse made of bread was one sentence.",
+   "take": "connect2"
   },
   {
    "id": "either",
    "gap": 0.7,
    "say": "So a tool can be an ordinary app, like your calendar. Or it can be another AI. Which is how Claude, who can't paint, ends up with a painter.",
+   "take": "either",
    "tts": "So a tool can be an ordinary app, like your calendar. Or it can be another A.I. Which is how Claude, who can't paint, ends up with a painter."
   },
   {
    "id": "plugin",
    "gap": 1.0,
-   "say": "And a plugin is simply a few of these in one box, often with the recipes to match.",
-   "take": "connect",
-   "cut": [
-    "And",
-    null
-   ]
+   "say": "And a plugin? That's just a box of these: connections, recipes, or both.",
+   "take": "plugin"
   },
   {
    "id": "team",
@@ -280,6 +311,12 @@
    "take": "charge"
   },
   {
+   "id": "private",
+   "gap": 0.8,
+   "say": "And think before you paste. What you type leaves your computer. In the privacy settings, you can say no to your chats being used for training. And passwords? Passwords stay home.",
+   "take": "private"
+  },
+  {
    "id": "git",
    "gap": 1.0,
    "say": "Either way, you want a way back. That's Git: a save button that remembers every save. Something breaks on Thursday? Go back to Wednesday. And GitHub is where those saves live online, so you, your colleagues and your agents can all reach them.",
@@ -288,8 +325,9 @@
   {
    "id": "cost",
    "gap": 0.9,
-   "say": "Then, the bill. AI is measured in tokens, which are bits of words. A thousand of them is about seven hundred and fifty words, and reading counts as well as writing. So that messy desk? You're paying for it. Most people just pay a subscription: around twenty dollars a month for the main plans.",
-   "take": "cost"
+   "say": "Then, the bill. AI is measured in tokens, which are bits of words. A thousand of them is a page or two of text, and reading counts as well as writing. So that messy desk? You're paying for it. Most people start with the free version. The main paid plans are around twenty dollars a month.",
+   "take": "cost2",
+   "tts": "Then, the bill. A.I. is measured in tokens, which are bits of words. A thousand of them is a page or two of text, and reading counts as well as writing. So that messy desk? You're paying for it. Most people start with the free version. The main paid plans are around twenty dollars a month."
   },
   {
    "id": "made",
@@ -302,6 +340,12 @@
    "gap": 0.9,
    "say": "So, the whole map. A model, guessing the next word. Give it a folder, and it's an agent. Give it your rules, and it's yours. Give it tools, and it has hands. Put an assistant on top, and it comes to you.",
    "take": "map"
+  },
+  {
+   "id": "only",
+   "gap": 0.9,
+   "say": "And that's it. The only AI video you'll ever need. At least, until Tuesday.",
+   "take": "only"
   },
   {
    "id": "end",

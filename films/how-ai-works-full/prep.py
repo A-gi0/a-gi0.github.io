@@ -1,7 +1,6 @@
 """Tighten the narration, lay the scenes on one timeline, write timing.json + narration.wav.
 Needs: ffmpeg, numpy, faster-whisper. Input: script.json and takes/<id>.mp3, one recording per scene.
-A scene can reuse another recording ("take") and only a part of it ("cut": [first word, last word]).
-standin/<id>.wav is used as long as a recording is missing."""
+A scene names its recording ("take") and can use only a part of it ("cut": [first word, last word])."""
 import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
 SR, PAUSE = 48000, 0.36
@@ -24,9 +23,7 @@ def silences(x, db=-38, least=0.25):
     return out
 
 norm = lambda w: re.sub(r"[^a-z0-9]",'',w.lower())
-def source(sc):
-    p = f"takes/{sc.get('take',sc['id'])}.mp3"
-    return p if os.path.exists(p) else f"standin/{sc['id']}.wav"
+source = lambda sc: f"takes/{sc['take']}.mp3"
 try: words = json.load(open('words.json'))
 except FileNotFoundError: words = {}
 key = lambda p: f"{p}:{os.path.getsize(p)}"
@@ -38,8 +35,6 @@ if todo:
         segs,_ = m.transcribe(p,word_timestamps=True)
         words[key(p)] = [[w.word.strip(),float(w.start),float(w.end)] for s in segs for w in s.words]
     json.dump(words,open('words.json','w'))
-stand = [sc['id'] for sc in film['scenes'] if source(sc).startswith('standin')]
-print('stand-in voice for:',' '.join(stand) or 'nothing',file=sys.stderr)
 
 def trim(x, ws, first, last):
     """keep the part from the word `first` to the word `last`, cut in the pauses around it"""
