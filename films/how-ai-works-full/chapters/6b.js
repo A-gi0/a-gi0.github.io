@@ -3,7 +3,7 @@ chapters.push(()=>{
   const Z=(w,n)=>W('soon',w,n), z0=S('soon')-.1, l0=S('letters'), mono=(fs,lh)=>`font:520 ${fs}px/${lh}px Mono;letter-spacing:-.04em;white-space:pre`, kn=(a,b)=>{for(let x=a;x<b;x+=.09)ev(x,'key')};
   label(z0+.3,'A look ahead','#fff',3);
   scene('soon',z0,l0+.3,s=>{
-    const ne=Z('need'),wr=Z('writes'),sp=Z('spot'),on=Z('once'),th=Z('throw'),aw=Z('away'),inn=Z('in'),any=Z('anything'),fi=Z('film'),to=Z('today'),li=Z('lifelike'),spc=Z('specialist'),bu=Z('but'),fo=Z('forever');
+    const ne=Z('need'),wr=Z('writes'),sp=Z('spot'),on=Z('once'),th=Z('throw'),aw=Z('away'),inn=Z('in'),any=Z('anything'),fi=Z('film'),cs=Z('scenes'),li=Z('real'),spc=Z('specialist');
     const f=add('abs paper','','left:460px;top:450px;width:1000px;height:170px;border-radius:85px',s),x=add('abs big','','left:170px;top:46px;font-size:84px',f),Q='Split this bill',UP=-330,mv=Z('programs')-.1;
     go(mv,.55,555,535+UP,34,0);kn(ne-.05,ne+Q.length/24);
     // the program: written, turned round, used, and thrown away
@@ -17,12 +17,12 @@ chapters.push(()=>{
     const g=q=>pf.querySelector(q),wv=g('.wv');wv.innerHTML=Array.from({length:26},(_,i)=>`<rect x=${rnd(i)*900} y=${hz+14+i*9} width=${30+rnd(i+3)*70} height=4 rx=2 fill="#fff" opacity=${.15+.3*rnd(i+5)} />`).join('');const wl=[...wv.children];
     const SX=PX+.179*PW,SY=PY+.425*PH;go(inn-.35,.5,800,250,28,100);go(Lt[4]-.05,.55,SX,SY,30,170);
     // the real thing
-    const rl=add('abs','<img style="width:100%;height:100%;display:block">','inset:0',pf);reel(rl.firstChild,'coast',t=>t>=li-.5&&t<l0?cl((t-li+.5)*24,0,120):-1);ev(li-.1,'whoosh');go(li-.15,.6,PX+PW-24,PY+10,30,150);
-    const tg=add('abs mid','Filmed by a specialist: Seedance',`left:${PX}px;top:${PY+PH+44}px;width:${PW}px;height:92px;border-radius:46px;background:#fff;color:${INK};font-size:46px;font-weight:540`,s);ev(spc-.1,'pop');const S2='lifelike()  # soon?';kn(bu,bu+S2.length/26);go(bu-.3,.5,800,250,28,160);ev(fo+.1,'pop');
+    const rl=add('abs','<img style="width:100%;height:100%;display:block">','inset:0',pf);reel(rl.firstChild,'coast',t=>t>=li-.5&&t<l0?cl((t-li+.5)*24,0,120):-1);ev(li-.1,'whoosh');go(cs-.45,.4,800,250,28,160);go(li-.15,.6,PX+PW-24,PY+10,30,150);
+    const tg=add('abs mid','Filmed by a specialist: Seedance',`left:${PX}px;top:${PY+PH+44}px;width:${PW}px;height:92px;border-radius:46px;background:#fff;color:${INK};font-size:46px;font-weight:540`,s);ev(spc-.1,'pop');const S2='call("a specialist")',wc=S2.length/(li-.1-cs+.1);kn(cs-.1,li-.1);
     return t=>{const e=l0-.62,u=P(t,mv,.5,io);put(f,1-P(t,o-.1,.3,io),0,UP*u-30*P(t,o-.1,.3,io));x.textContent=t<ne-.3?'Just ask':t<ne-.05?'Just ask'.slice(0,Math.ceil(8*(1-(t-ne+.3)/.25))):Q.slice(0,Math.max(0,Math.floor((t-ne+.05)*24)));
       const k=P(t,fl,.5,io),q=Math.max(.01,Math.abs(Math.cos(Math.PI*k))),c=P(t,th-.12,aw+.1-th+.12,x=>x*x*(3-2*x)),hx=(BX+150-AX-AW/2)*c,hy=(BY+90-AY-AH/2)*c-330*Math.sin(Math.PI*c)*.9;[cd,ap].forEach((e2,j)=>{pop(e2,t,wa-.1);e2.style.visibility=(k<.5)==!j&&c<1?'':'hidden';e2.style.transform=`translate(${hx}px,${hy}px) scale(${mix(1,.13,c)}) rotate(${230*c}deg) scaleX(${q})`});lns.forEach((n,i)=>{n.style.opacity=t>wa+i*(fl-.15-wa)/7?1:0});bt.style.background=t>on-.05?'#2f9e6b':INK;bt.textContent=t>on-.05?'Paid':'Pay';
       const ho=t>aw+.1?Math.sin((t-aw-.1)*24)*5*Math.exp(-(t-aw-.1)*6):0;pop(bin,t,th-.55,o-.05,{dy:60});bin.style.transform+=` rotate(${ho}deg)`;
-      pop(cc,t,inn-.3,e);pop(pf,t,inn-.18,e);const dm=P(t,li-.3,.5,io)-P(t,bu-.2,.4,io);le.forEach((n,i)=>{n.textContent=L[i][0].slice(0,Math.max(0,Math.floor((t-Lt[i])*44)));n.style.opacity=1-.65*dm-.35*P(t,bu,.4,io)});sn.textContent=S2.slice(0,Math.max(0,Math.floor((t-bu)*26)));
+      pop(cc,t,inn-.3,e);pop(pf,t,inn-.18,e);const dm=P(t,cs-.25,.4,io);le.forEach((n,i)=>{n.textContent=L[i][0].slice(0,Math.max(0,Math.floor((t-Lt[i])*44)));n.style.opacity=1-.6*dm});sn.textContent=S2.slice(0,Math.max(0,Math.floor((t-cs+.1)*wc)));
       [0,1,2,3].forEach(i=>{const a=P(t,Lt[i]+.22,.45);g('.p'+i).style.cssText=`opacity:${cl((t-Lt[i]-.22)/.15)};transform:translate(0,${[-40,40,60,46][i]*(1-a)}px)`});const w0=P(t,Lt[1]+.4,.5);wl.forEach((r,i)=>{r.style.transform=`translateX(${Math.sin(t*.9+i*1.7)*26}px)`;r.style.visibility=w0>i/26?'':'hidden'});
       const rk=P(t,li-.25,.75,io);rl.style.opacity=rk?1:0;rl.style.clipPath=`circle(${rk*1050}px at ${.179*PW}px ${.425*PH}px)`;pop(tg,t,spc-.2,e)}});
   /* ── two: letters that are alive ──────── */

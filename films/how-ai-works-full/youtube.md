@@ -29,7 +29,7 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 7:31 3. The tools
 7:55 Connecting your other programs: API and MCP
 8:21 One AI for all your programs
-8:48 Some of the most used tools
+8:48 Two kinds of tools: access and specialists
 9:11 Just ask
 9:21 A look ahead: programs you use once
 9:39 DNA is written too
@@ -39,7 +39,7 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 11:09 Try it: make one folder for your photos
 11:28 Open that folder in the app
 11:51 Say what you want: a website
-12:18 Make it a habit: a skill and a rule
+12:18 Make it a habit: a skill
 12:38 Give it a tool, and get a film
 13:00 Show us what you made
 

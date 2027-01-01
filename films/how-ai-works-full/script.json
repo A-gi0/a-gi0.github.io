@@ -417,16 +417,18 @@
   },
   {
    "id": "builtin",
-   "take": "builtin3",
+   "take": "builtin4c",
    "gap": 1.15,
    "speed": 1.04,
-   "say": "Three. The tools. So now you have a model, in an app, with your rules and your skills. But on its own, it can still only write. So a few tools come built in. It can search the web, run code, and build a spreadsheet.",
+   "say": "Three. The tools. So now you have a model, in an app, that works your way. It can write almost anything. But it can't reach your calendar, or send an email. That's what tools are for. A few come built in: it can search the web, run code, and build a spreadsheet.",
    "lead": 0.3,
    "rest": {
     "so": 0.62,
-    "but": 0.49,
-    "so#2": 0.57,
-    "it#2": 0.45
+    "it": 0.5,
+    "but": 0.5,
+    "thats": 0.5,
+    "a#2": 0.57,
+    "it#3": 0.45
    }
   },
   {
@@ -475,17 +477,18 @@
   },
   {
    "id": "picks",
-   "take": "picks3",
+   "take": "picks4c",
    "gap": 1.3,
    "speed": 1.04,
-   "say": "Some of the most used are the everyday ones: your mail, your calendar, your documents. Then there's Canva, for design. Buffer, for social media. And for pictures, video and sound, Higgsfield: one of the leaders right now, with all of it under one roof. Can't find yours on the list? Ask your agent. It can often build the connection itself.",
+   "say": "Most tools give it access: to your mail, your calendar, your documents, to Canva, or Buffer, for social media. Others are specialists: other AIs, that it calls when it needs a picture, a film, or a voice. Higgsfield has many of them under one roof, and is one of the leaders right now. Can't find yours? Ask your agent. It can often build the connection itself.",
    "lead": 0.3,
    "rest": {
-    "then": 0.46,
-    "and": 0.5,
+    "others": 0.6,
+    "other": 0.41,
+    "higgsfield": 0.5,
     "cant": 0.62,
     "ask": 0.41,
-    "it#2": 0.41
+    "it#4": 0.41
    }
   },
   {
@@ -501,18 +504,18 @@
   },
   {
    "id": "soon",
-   "take": "soon1",
+   "take": "soon2",
    "speed": 1.04,
    "gap": 1.3,
-   "say": "And maybe no programs, either. Need one? Your AI writes it on the spot, you use it once, and throw it away. In theory, that goes for anything on a screen. Even a film. Today, the lifelike scenes still need a specialist. But maybe not forever.",
+   "say": "And maybe no programs, either. Need one? Your AI writes it on the spot, you use it once, and throw it away. In theory, that goes for anything on a screen. Even a film. But for scenes that look real, it still calls a specialist. And maybe it always will.",
    "lead": 0.3,
    "rest": {
     "need": 0.5,
     "your": 0.43,
     "in": 0.64,
     "even": 0.45,
-    "today": 0.62,
-    "but": 0.49
+    "but": 0.6,
+    "and#3": 0.5
    }
   },
   {
@@ -550,9 +553,9 @@
   {
    "id": "map",
    "gap": 1.4,
-   "take": "map4",
+   "take": "map5",
    "speed": 1.04,
-   "say": "So, here's the whole picture. It starts with a model, guessing the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it's yours. Memory, rules, skills and permissions: now it works the way you want. And give it tools, and it can do more than write. It can control other apps, sort your email, and even create videos.",
+   "say": "So, here's the whole picture. It starts with a model, guessing the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it's yours. Memory, rules, skills and permissions: now it works the way you want. And give it tools, and it can reach further: your email, your calendar, and the specialists, when you want a film.",
    "lead": 0.35,
    "rest": {
     "it": 0.52,
@@ -561,23 +564,24 @@
     "give#2": 0.55,
     "memory": 0.41,
     "and#5": 0.55,
-    "it#10": 0.45
+    "your": 0.45
    }
   },
   {
    "id": "made",
    "gap": 1.3,
-   "take": "made2",
+   "take": "made3a",
    "speed": 1.04,
-   "say": "Take this one. It was made with nothing but messages, sent from a phone. An agent checked the facts, wrote the script, and drew every moving thing in code. And because it was connected to Higgsfield, it could make the paper scenes, the music, and this voice. Yes. This voice. Hello.",
+   "say": "Take this one. It was made with nothing but messages, sent from a phone. An agent checked the facts, wrote the script, and drew most of it in code. For the rest, it called the specialists, through Higgsfield: one to bring the paper scenes to life, one for the music, and one for this voice. Yes. This voice. Hello.",
    "lead": 0.3,
    "rest": {
     "it": 0.45,
     "an": 0.5,
-    "and#2": 0.59,
+    "for": 0.62,
+    "one#2": 0.5,
     "yes": 0.55,
-    "hello": 0.41,
-    "this#3": 0.41
+    "this#3": 0.41,
+    "hello": 0.41
    }
   },
   {
@@ -638,18 +642,20 @@
   },
   {
    "id": "try4",
-   "take": "try4d",
+   "take": "try4e",
    "gap": 1.35,
    "speed": 1.04,
-   "tts": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And add a rule: no thumbs. Ever. Both are just notes, and they live in the same folder. After the next trip, copy in the new photos, and just write: holiday website.",
-   "say": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And add a rule: no thumbs. Ever. Both are just notes, and they live in the same folder. After the next trip, copy in the new photos, and just write: holiday website.",
+   "tts": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And write in it: no thumbs. Ever. In the skill, not in your rules. Because rules come along to every job. And one day, you may need a thumb. After the next trip, copy in the new photos, and just write: holiday website.",
+   "say": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And write in it: no thumbs. Ever. In the skill, not in your rules. Because rules come along to every job. And one day, you may need a thumb. After the next trip, copy in the new photos, and just write: holiday website.",
    "lead": 0.45,
    "rest": {
     "make": 0.41,
     "tell": 0.5,
-    "and": 0.5,
-    "both": 0.55,
-    "after": 0.62
+    "no": 0.45,
+    "in#2": 0.5,
+    "because": 0.45,
+    "and#2": 0.5,
+    "after": 0.66
    }
   },
   {
@@ -671,16 +677,17 @@
   },
   {
    "id": "share",
-   "take": "share5",
+   "take": "share7a",
    "gap": 1.25,
    "speed": 1.04,
-   "tts": "A folder, an app, and a tool. That's all it takes: for a website, for a little shop, or for a film like this one. And if you make something, show us in the comments. The dot would love to see it.",
-   "say": "A folder, an app, and a tool. That's all it takes: for a website, for a little shop, or for a film like this one. And if you make something, show us in the comments. The dot would love to see it.",
+   "tts": "So start with one folder. And when that works, let it reach a little further: sort your mail, or plan your week. And if you make something, show us in the comments. The dot would love to see it.",
+   "say": "So start with one folder. And when that works, let it reach a little further: sort your mail, or plan your week. And if you make something, show us in the comments. The dot would love to see it.",
    "lead": 0.3,
    "rest": {
-    "thats": 0.45,
+    "and": 0.5,
+    "sort": 0.45,
     "and#2": 0.62,
-    "the#2": 0.46
+    "the": 0.46
    }
   },
   {
