@@ -43,13 +43,14 @@ if todo:
     json.dump(words,open('words.json','w'))
 
 def trim(x, ws, first, last):
-    """keep the part from the word `first` to the word `last`, cut in the pauses around it"""
+    """keep the part from the word `first` to the word `last` ("word#-1" = the last time it is said), cut in the pauses around it"""
     sil, a, b = silences(x), 0, len(x)/SR
+    nth = lambda k: [w for w in ws if norm(w[0])==norm(k.split('#')[0])][int((k.split('#')+['1'])[1]) - (not k.endswith('#-1'))]
     if first:
-        w = next(w for w in ws if norm(w[0])==norm(first)); q = [s for s in sil if s[0]-.1 <= w[1] and s[1] <= w[2]]
+        w = nth(first); q = [s for s in sil if s[0]-.1 <= w[1] and s[1] <= w[2]]
         a = q[-1][1]-.04 if q else w[1]-.03
     if last:
-        w = next(w for w in ws if norm(w[0])==norm(last)); q = [s for s in sil if s[1] >= w[2]-.12 and s[0] >= w[1]]
+        w = nth(last); q = [s for s in sil if s[1] >= w[2]-.12 and s[0] >= w[1]]
         b = q[0][0]+.16 if q else w[2]+.05
     return x[int(a*SR):int(b*SR)].copy(), [[w,p-a,q-a] for w,p,q in ws if p >= a-.35 and q <= b+.35]
 
