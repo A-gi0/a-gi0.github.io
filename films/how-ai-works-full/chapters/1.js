@@ -45,7 +45,10 @@ chapters.push(()=>{
   // the same paper podium twice: empty, and with the winner
   const TOP=[1300,642],SECOND=[1035,738],THIRD=[1560,780],seat=[SECOND[0],SECOND[1]-41,42];
   go(ra-.8,.44,640,860,44,120);ground('ink',ra-.35,1,640,860,{name:'podium',t:ra-.35,out:nn+1.1,map:()=>0,max:0});ev(ra-.35,'whoosh');
-  go(nn-.62,.5,...seat,150);ground('ink',nn-.12,.85,seat[0],seat[1],{name:'tie',t:nn-.12,out:oR,max:110,map:track([[nn-.12,0],[by+.1,19],[sr-.12,64],[pe-.05,84],[pe+.75,98],[oR+.4,108]])});ev(nn-.12,'whoosh');ev(by+.2,'whoosh2');ev(sr-.2,'pop');ev(pe+.2,'tick');
+  go(nn-.62,.5,...seat,150);ground('ink',nn-.12,.85,seat[0],seat[1],{name:'tie',t:nn-.12,out:oR,max:110,map:track([[nn-.12,0],[by+.1,19],[sr-.12,64],[pe-.05,84],[pe+.75,98],[oR+.4,108]])});ev(nn-.12,'whoosh');ev(by+.2,'whoosh2');ev(sr-.2,'pop');ev(pe+.05,'pop');
+  // serious people: the dot has dressed for it too
+  const dt=add('abs','<svg width=200 height=200 viewBox="0 0 200 200" style="overflow:visible"><path d="M86 122L114 122L128 196L100 226L72 196Z" fill="#17191c"/><path d="M84 104h32l-5 24H89Z" fill="#2c3138"/><path d="M14 92Q100 136 186 92L192 118L128 146L100 118L72 146L8 118Z" fill="#f7f5f0"/></svg>','left:0;top:0;width:200px;height:200px;transform-origin:50% 55%',dot);
+  draws.push(t=>{const on=t>pe-.15&&t<oR;dt.style.visibility=on?'visible':'hidden';if(on){const k=P(t,pe-.12,.45,back),z=P(t,oR-.3,.22,io);dt.style.opacity=cl((t-pe+.12)/.12)*(1-z);dt.style.transform=`translateY(${-50*(1-k)}px) scale(${mix(.5,1,k)})`}});
   scene('kinds',ra-.2,oR+.5,s=>{
     const fs=['Weather','Medicine','Music','Translation','Driving','Voices','Games'],f0=R('every')-.1,f1=R('like')-.2,st=(f1-f0)/fs.length,vi=R('like')-.1;
     const T=(x,a,b,z=150)=>{const e=add('abs big',x,`left:120px;top:${540-z}px;font-size:${z}px;color:#fff`,s);return[e,a,b]};

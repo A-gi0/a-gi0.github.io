@@ -58,5 +58,5 @@ chapters.push(()=>{
     // the question hangs in the air for a moment
     const qm=add('abs big','?',`left:1130px;width:200px;text-align:center;top:${y-96}px;font-size:170px`,s);ev(df+.8,'pop');go(df+.55,.4,1230,y-132,28,90);
     go(df-.3,.45,300+160,y-88,28,120);go(fo-.4,.5,1230+96,y-96,30,150);path(lp-.35,.95,k=>{const q=io(k),a=-1.9+q*6.6,r=96,e=cl(k*3);return{x:mix(1326,1640+Math.cos(a)*r,e),y:mix(y-96,y+Math.sin(a)*r,e)-(1-e)*60*Math.sin(Math.PI*e),r:26}});
-    return t=>{const o=f0-.72;pop(qm,t,df+.72,fo-.22);E.forEach(([e,a],i)=>i%2?(show(e,t,a,o),e.style.opacity*=.5):i==4?(show(e,t,a,o),e.style.opacity*=.5):pop(e,t,a,o));pop(fd,t,fo-.15,o);le.style.opacity=(t>lp-.2?1:0)*(1-P(t,o,.3,io));lr.style.strokeDashoffset=1-P(t,lp-.1,.6,io);la.style.opacity=P(t,lp+.35,.2);[[l1,fo],[l2,lp]].forEach(([e,a])=>{show(e,t,a+.05,o,{dy:14});e.style.opacity*=.7})}});
+    return t=>{const o=f0-.72;pop(qm,t,df+.72,fo-.42);E.forEach(([e,a],i)=>i%2?(show(e,t,a,o),e.style.opacity*=.5):i==4?(show(e,t,a,o),e.style.opacity*=.5):pop(e,t,a,o));pop(fd,t,fo-.15,o);le.style.opacity=(t>lp-.2?1:0)*(1-P(t,o,.3,io));lr.style.strokeDashoffset=1-P(t,lp-.1,.6,io);la.style.opacity=P(t,lp+.35,.2);[[l1,fo],[l2,lp]].forEach(([e,a])=>{show(e,t,a+.05,o,{dy:14});e.style.opacity*=.7})}});
 });
