@@ -6,39 +6,39 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 0:12 Many kinds of AI
 0:26 Pictures, video, music, voices: some examples
 0:48 Why everybody talks about language models
-1:10 How a machine learns: trial and error
-1:28 Guessing the next word
-1:51 Who makes what: OpenAI, Anthropic, Google
-2:19 The model: one brain, several sizes
-2:55 Lost track? So has everybody
-3:19 Three compartments: the app, the settings, the tools
-3:30 1. The app: phone, tablet, computer
-3:44 Agents: from answers to finished work
-4:29 Why it can do almost anything: code is a language
-4:45 Stop using the chat!
-4:59 The assistant that picks for you
-5:16 2. The settings: make it yours
-5:38 Your own rules
-5:50 Memory: what it picks up by itself
-6:03 What is really going on: just notes
-6:26 The cloud, or your own computer?
-6:50 Context: everything it has to read
-7:09 Skills: a bookshelf
-7:30 Write it yourself, or just ask
-7:39 The layers, from the bottom up
-8:02 The same menu, with and without
-8:16 3. The tools
-8:40 Connecting your other programs: API and MCP
-9:06 One AI for all your programs
-9:32 Some of the most used tools
-9:56 Just ask
-10:06 The whole picture
-10:33 How this film was made
-10:53 Try it: 300 holiday photos
-11:11 From a folder to a website
-11:36 Turn it into a skill
-11:50 Give it a tool, and get a film
-12:03 Show us what you made
+1:07 How a machine learns: trial and error
+1:25 Guessing the next word
+1:48 Who makes what: OpenAI, Anthropic, Google
+2:16 The model: one brain, several sizes
+2:52 Lost track? So has everybody
+3:15 Three compartments: the app, the settings, the tools
+3:27 1. The app: phone, tablet, computer
+3:41 Agents: from answers to finished work
+4:25 Why it can do almost anything: code is a language
+4:42 An answer, or something done?
+4:52 The assistant that picks for you
+5:08 2. The settings: make it yours
+5:31 Your own rules
+5:43 Memory: what it picks up by itself
+5:56 What is really going on: just notes
+6:19 The cloud, or your own computer?
+6:43 Context: everything it has to read
+7:01 Skills: a bookshelf
+7:22 The layers, from the bottom up
+7:45 The same menu, with and without
+8:00 3. The tools
+8:23 Connecting your other programs: API and MCP
+8:49 One AI for all your programs
+9:15 Some of the most used tools
+9:39 Just ask
+9:48 The whole picture
+10:15 How this film was made
+10:35 Try it: make one folder for your photos
+10:53 Open that folder in the app
+11:15 Say what you want: a website
+11:41 Make it a habit: a skill and a rule
+12:01 Give it a tool, and get a film
+12:22 Show us what you made
 
 The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
@@ -73,6 +73,9 @@ Names and numbers were checked on 31 December 2026:
 - Skills, opened only when the job calls for them: https://code.claude.com/docs/en/skills
 - Skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
+- Picking the Code tab and a folder in the desktop app: https://code.claude.com/docs/en/desktop-quickstart
+- Manual, the mode that asks before it changes anything: https://code.claude.com/docs/en/desktop
+- In Manual mode it also asks before it reads or writes outside the folder: https://code.claude.com/docs/en/security
 - Permissions, a settings file that the app itself enforces: https://code.claude.com/docs/en/permissions
 - SKILL.md: https://agentskills.io/clients
 - MCP: https://www.anthropic.com/news/model-context-protocol
