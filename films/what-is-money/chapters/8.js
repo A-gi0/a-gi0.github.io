@@ -42,9 +42,9 @@ chapters.push(()=>{
   const l0=S('lunch');
   scene('chair',sx-.05,l0+.25,s=>{
     const P5=['builder','teacher','you','farmer','woman'],e=P5.map(n=>sp(s,n,350*(PH[n]/345))),pl=mid(s,'paper','',1060,30,'border-radius:10px'),o=sp(s,'old',440),five=C('five')-.25,td=C('today')-.3,th=C('three')-.35,a=tx(s,'Sixty years ago',360,110,76,WHITE),b=tx(s,'Today',360,110,76,WHITE),n5=tx(s,'5',1560,90,260,WHITE),n3=tx(s,'3',1560,90,260,WHITE),ln=lab(s,'of working age',1560,350,46,WHITE),l2=lab(s,'for each one over 65',1560,408,46,WHITE);
-    go(sx,.5,...a.stop,70);go(five,.5,...n5.stop,120);go(td,.5,...b.stop,120);go(th,.5,...n3.stop,120);P5.forEach((_,i)=>ev(five-.1+i*.07,'pop'));ev(td+.35,'whoosh2');ev(th+.4,'wrong');const X=[500,730,960,1190,1420].map(x=>x-100),X3=[600,0,860,0,1120],FY=990;
-    return t=>{const z=l0-.35,k=P(t,td+.1,.7,io),sg=34*k,tl=k*1.3*Math.sin(t*2.4);show(a,t,sx,td-.1);show(b,t,td,z);show(n5,t,five,td+.15);show(n3,t,th,z);show(ln,t,five+.2,z);show(l2,t,five+.35,z);ln.style.opacity*=.75;l2.style.opacity*=.75;
-      e.forEach((q,i)=>{const gone=i%2,w=walk(t,td+.1,.9,X[i],i==1?-250:2150,5,26);if(gone)live(q,t,sx+.15+i*.06,z,t<td+.1?X[i]:w.x,FY,{up:w.up,r:w.r});else live(q,t,sx+.15+i*.06,z,mix(X[i],X3[i],k),FY,{sy:1-.06*k,up:k>.2&&k<1?Math.abs(Math.sin(t*18+i))*10:0})});
+    go(sx+.15,.5,...a.stop,70);go(five,.5,...n5.stop,120);go(td,.5,...b.stop,120);go(th,.5,...n3.stop,120);P5.forEach((_,i)=>ev(five-.1+i*.07,'pop'));ev(td+.35,'whoosh2');ev(th+.4,'wrong');const X=[500,730,960,1190,1420].map(x=>x-100),X3=[600,0,860,0,1120],FY=990;
+    return t=>{const z=l0-.35,k=P(t,td+.1,.7,io),sg=34*k,tl=k*1.3*Math.sin(t*2.4);show(a,t,sx+.22,td-.1);show(b,t,td,z);show(n5,t,five,td+.15);show(n3,t,th,z);show(ln,t,five+.2,z);show(l2,t,five+.35,z);ln.style.opacity*=.75;l2.style.opacity*=.75;
+      e.forEach((q,i)=>{const gone=i%2,w=walk(t,td+.1,.9,X[i],i==1?-250:2150,5,26);if(gone)live(q,t,sx+.25+i*.06,z,t<td+.1?X[i]:w.x,FY,{up:w.up,r:w.r});else live(q,t,sx+.25+i*.06,z,mix(X[i],X3[i],k),FY,{sy:1-.06*k,up:k>.2&&k<1?Math.abs(Math.sin(t*18+i))*10:0})});
       const py=FY-382+sg;put(pl,fade(t,sx+.3,z),860,py,1,tl);live(o,t,sx+.4,z,860+tl*6,py-12,{r:tl})}});
   /* ── an oven or lunch ─────────────────── */
   const L=(w,n)=>W('lunch',w,n), e0=S('eight');

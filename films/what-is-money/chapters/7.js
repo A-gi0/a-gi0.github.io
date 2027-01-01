@@ -24,8 +24,8 @@ chapters.push(()=>{
   scene('slow',so-.05,t0+.25,s=>{
     const L=loop(s,WHITE,.45),N=['baker','you','shoemaker'],X=[330,960,1570],P_=N.map((n,i)=>sp(s,n,[520,450,440][i])),sd=H('sends')-.2,st=H('stop')-.2,ss=H('stops')-.2,sl=H('slows')-.3,IT=[[coin(s,130),645,820,sd],[sp(s,'shoes',130,{flat:1}),1265,880,st],[sp(s,'loaf',90,{flat:1}),1745,880,ss]];
     const a=so+.05,d=sl+1.1-a;go(so-.05,.1,...L.at(0),44,0);path(so+.05,d,k=>{const[x,y]=L.at(1.86*(1-(1-k)**2.1));return{x,y,r:44}});IT.forEach(q=>ev(q[3]+.25,'wrong'));
-    return t=>{const z=t0-.35,g=[sd,st,ss];L.style.opacity=fade(t,so,z);P_.forEach((e,i)=>{live(e,t,so+.05+i*.06,z,X[i],930,{r:-5*fade(t,g[i]+.2,z)});e.style.opacity*=1-.35*P(t,i==1?sd:g[i],.5)});
-      IT.forEach(([e,x,y,b],i)=>{const k=P(t,b+.1,.55,x=>x*x);if(i)live(e,t,so+.2+i*.06,z,x,y+150*k,{r:40*k,o:1-k});else put(e,fade(t,so+.25,z)*(1-k),x,y+150*k,1,40*k)})}});
+    return t=>{const z=t0-.35,g=[sd,st,ss];L.style.opacity=fade(t,so,z);P_.forEach((e,i)=>{live(e,t,so+.24+i*.05,z,X[i],930,{r:-5*fade(t,g[i]+.2,z)});e.style.opacity*=1-.35*P(t,i==1?sd:g[i],.5)});
+      IT.forEach(([e,x,y,b],i)=>{const k=P(t,b+.1,.55,x=>x*x);if(i)live(e,t,so+.36+i*.05,z,x,y+150*k,{r:40*k,o:1-k});else put(e,fade(t,so+.36,z)*(1-k),x,y+150*k,1,40*k)})}});
   /* ── a little inflation ───────────────── */
   const ai=B('thats')-.3, ni=B('nice')-.3, o0=S('owe');
   ground('teal',t0,0,0,0);
