@@ -64,7 +64,7 @@ chapters.push(()=>{
   // typing: one letter after another from a on
   const typed=(e,x,a,t)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*22)))}, keys=(x,a)=>{for(let i=0;i<x.length;i+=2)ev(a+i/22,'key')};
   scene('inbox',o0-.35,O('but')+.2,s=>{
-    const op=O('programs')-.1,bt=O('gemini'),as=O('gmail')+.05,dz=O('handy')-.05,o=O('but')-.3,Y=130,X=560,ask='Tidy up my inbox';
+    const op=O('programs')-.1,bt=O('gemini'),as=O('gmail')+.05,dz=O('handy')-.24,o=O('but')-.3,Y=130,X=560,ask='Tidy up my inbox';
     const g=add('abs paper card','<div class="abs big" style="left:48px;top:40px;font-size:72px">Gmail</div>',`left:${X}px;top:${Y}px;width:800px;height:800px`,s),f=add('abs','','left:36px;top:690px;width:728px;height:80px;border-radius:40px;background:#fff;box-shadow:inset 0 0 0 3px #17191c2e',g),tx=add('abs','','left:84px;top:14px;font-size:44px;font-weight:460;white-space:nowrap',f);
     const btn=add('abs mid',`<svg width=40 height=40 viewBox="0 0 40 40" style="margin-right:12px"><path d="M20 2c2 11 7 16 18 18-11 2-16 7-18 18-2-11-7-16-18-18C13 18 18 13 20 2Z" fill="${TEAL}"/></svg>Gemini`,'right:36px;top:36px;height:76px;padding:0 30px;border-radius:38px;background:#12393b14;font-size:42px;font-weight:540',g);
     const TG={Bills:[SUN,INK],Family:[TEAL,'#fff'],Offers:['#17191c1c',INK]},to=[0,2,4,1,3,5];
