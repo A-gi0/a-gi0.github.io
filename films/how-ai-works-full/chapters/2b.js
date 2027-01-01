@@ -60,7 +60,7 @@ chapters.push(()=>{
   /* ── AI is written too, and mostly by AI ── */
   const I=(w,n)=>W('itself',w,n), b0=S('about');
   scene('itself',i0-.45,b0+.1,s=>{
-    const wr=I('written'),to=I('too'),an=I('anthropic'),eg=I('80'),nc=I('new'),al=I('already'),so=I('so'),he=I('helping'),re=I('replacement'),no=I('no'),o1=an-.42,o2=b0-.6;
+    const wr=I('written'),to=I('too'),an=I('anthropic'),eg=I('eighty'),nc=I('new'),al=I('already'),so=I('so'),he=I('helping'),re=I('replacement'),no=I('no'),o1=an-.42,o2=b0-.6;
     // two letters, made of code
     const cv=document.createElement('canvas');cv.width=1100;cv.height=560;cv.style.cssText='position:absolute;left:410px;top:210px';s.append(cv);const g=cv.getContext('2d'),T=['def learn(text):','    guess = model(text)','    wrong = check(guess)','    model.adjust(wrong)','    return model','for word in library:','    learn(word)','while not good_enough:','    try_again()','if better(new, old):','    old = new'];
     const wl=Array.from({length:40},(_,i)=>T[(i*7)%11]+'      '+T[(i*5+3)%11]+'      '+T[(i*3+6)%11]);go(i0-.05,.55,1470,270,40,150);ev(wr-.1,'whoosh2');
