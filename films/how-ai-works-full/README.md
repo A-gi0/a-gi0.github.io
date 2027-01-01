@@ -1,7 +1,8 @@
 # How AI works: the full film
 
-The code behind the longer (11:46) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
-Many kinds of AI and how they learn, why language is the special one (loans, laws, code and DNA are all written, and so is AI), who makes what, and how an agent differs from a chat. Then three compartments: the app, the settings (in the cloud or on your own computer, then the limits, then notes in plain words and where they live) and the tools. It ends with a first project, step by step: one folder that holds the holiday photos, the notes, the website and a little film.
+The code behind the longer (10:41) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
+Many kinds of AI, all of which learn by guessing; language models, which guess the next word; why language is the special one (loans, laws, code and DNA are all written, and so is AI); and how an agent differs from a chat.
+From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (in the cloud or on your own computer), the settings (switches, which are part of the app's code, and notes in plain words, sorted by how far they reach) and the tools. It ends with a first project, step by step: a bakery folder as the template, and next to it an empty folder for the viewer's own idea.
 
 | File | What it does |
 | --- | --- |
@@ -16,7 +17,7 @@ Many kinds of AI and how they learn, why language is the special one (loans, law
 | `chess/` | The chess scene, made with Blender's Python module: `scene.py` plays a real game, mate in four moves, with the dot as Black's queen, works out the falling pieces and draws the moving parts, `join.py` puts the pictures together, `chess.mp4` is the finished clip |
 | `youtube.md` | Title, chapters and sources, ready for the video description |
 
-The filmed paper scenes, the holiday photos, the music and the narration were generated with Higgsfield and are not stored here
+The filmed paper scenes, the bakery photos, the music and the narration were generated with Higgsfield and are not stored here
 (`clips/`, `frames/`, `music/`, `takes/`), so the film cannot be rendered from this folder alone.
 
 Product names were checked on 31 December 2026. They will not stay right for long, which the film says too.
