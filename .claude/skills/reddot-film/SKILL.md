@@ -24,7 +24,10 @@ Nothing goes public without a clear yes. Uploads to YouTube start as private.
 - **Give an overview by grouping.** Sort the topic into a few compartments that are easy to remember.
 - **Nothing may be wrong.** It doesn't have to be technically complete. Check every fact on the original page and list them with their source.
 - One chain of logic: each step solves a problem and leaves the next one open. One small example world from beginning to end, such as one village with one baker. Very little history.
-- About 3 minutes is ideal. 10 minutes is the limit for a large topic.
+- **Plain words first.** Say each idea the way you'd say it across a kitchen table, and let any technical word come after it, or not at all.
+- **The hardest steps get a second example from the viewer's own life.** The baker borrows for an oven, *and* you borrow for a house. Your mortgage, your neighbour, your monthly pay. Go slower there (voice at 1.0), and keep the first example on the same terms so that the two are easy to compare.
+- When the film comes back to its central thought, each return adds something new.
+- About 3 minutes is ideal. About 10 minutes is the limit for a large topic.
 - Say each point once. Afterwards, read the whole script again and look for lines that repeat or contradict each other.
 - Shorter means fewer words. Never squeeze the voice or the pauses.
 - The narrator doesn't announce the structure ("remember this, it comes back").
@@ -42,7 +45,7 @@ Always the same narrator: Higgsfield `generate_audio`, preset voice **Cillian**.
 | `voice_type` | `preset` |
 | `model` | `auto` |
 | `use_case` | `voiceover` |
-| Speed | 1.04, set in `prep.py` (never above 1.06) |
+| Speed | 1.04, set in `prep.py` (never above 1.06), and 1.0 for the hardest steps |
 
 - One recording per scene, 15 to 45 words.
 - Write what should be *heard*: "A.I.", "twenty twenty-two". The field `tts` in `script.json` holds that version, and `say` holds the one for captions.
@@ -68,6 +71,9 @@ Always the same narrator: Higgsfield `generate_audio`, preset voice **Cillian**.
 | --- | --- |
 | people, trades, a story | paper figures |
 | amounts, how things relate, before and after | a scene with depth (`three/`): real bread, coins, balls, holes |
+| what lies underneath something (a number, a word, a rule) | a cut through the ground that the dot digs down through (`strata`, `layers`) |
+| how your own money, time or energy is split | one bar with its parts, which grows and shrinks (`month`) |
+| something that isn't there yet, but is promised | the same thing as a dashed outline, which fills in when it's done |
 | one number or one word that matters | only large letters and the dot |
 | something everybody knows from real life (money, a keyboard, a plate) | it has to look like the real thing |
 

@@ -79,8 +79,8 @@ const kf=(v0,M)=>t=>{let v=v0;for(const[a,d,to,e=io]of M){if(t<a)break;v=mix(v,t
 // what is in each layer: the same picture at the start of the film and after the loan
 function layers(s,look,dig,o={}){const e=strata(s,look,dig),w=e.w;e.ph=phone(w,'Your account',420);put(e.ph,1,960,490);e.ph.set('$2,418.07');
   e.bank=sp(w,'bank',430);e.d1=e.T('A debt',960,190,INK);e.d2=e.T('what the bank owes you',1175,66,INK,'lab');e.gold=[...Array(6)].map(()=>disc(w,300));e.no=mid(w,'',cross(RED,150),150,150);e.g1=e.T('No gold',1760,190);e.g2=e.T('nothing you can hold',1975,66,WHITE,'lab');
-  e.p1=e.T('A promise',2400,172);e.p2=e.T('somebody bakes tomorrow',2600,62,WHITE,'lab');e.bk=sp(w,'baker',470);e.ck=clock(w,150,WHITE);e.lo=[0,1,2].map(i=>sp(w,'loafw',98,{flat:1,seed:i}));
-  e.X=[0,1,2].map(i=>1385+i*205);return e}
+  e.p1=e.T('A promise',2400,172);e.p2=e.T('somebody bakes tomorrow',2600,62,WHITE,'lab');e.bk=sp(w,'baker',470);e.ck=clock(w,150,WHITE);e.lo=[0,1,2].map(i=>sp(w,'loafw',88,{flat:1,seed:i}));
+  e.X=[0,1,2].map(i=>1366+i*186);return e}
 // a month as a bar: as long as the pay, cut into the mortgage, food and the rest. e.draw(t,pay,mortgage,food,o)
 function month(s,x0=136,y=560,h=190,px=.34){const B=[['#0a2022','#fff'],['#e9bd59',INK],['#f6f3ee',INK]].map(([b,c])=>add('abs','',`left:0;top:${y}px;height:${h}px;border-radius:22px;background:${b};color:${c};box-shadow:0 14px 30px #0004;overflow:hidden`,s)),T=B.map(b=>add('abs big','','left:30px;top:0;white-space:nowrap;font-size:52px;line-height:1.12;font-weight:520',b)),I=[sp(s,'house',185),sp(s,'loaf',96),sp(s,'shoes',100)];
   const pay=add('abs big','',`left:${x0}px;top:${y+h+44}px;font-size:76px;color:#fff;white-space:nowrap`,s),ln=svg(s,'<path fill=none stroke="#fff" stroke-width=6 stroke-linecap=round />'),p=ln.querySelector('path'),e={B,T,I,pay,ln,x0,y,h,px};

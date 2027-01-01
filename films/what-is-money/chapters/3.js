@@ -2,6 +2,10 @@ chapters.push(()=>{
   /* ── metal ────────────────────────────── */
   const m0=S('metal'), M=(w,n)=>W('metal',w,n), a0=M('silver')-.95, r0=M('rare')-.55, p0=S('paper');
   open('white',m0,960,190,40,{arc:0}); label(m0+.3,'Money');
+  // one thing that everybody says yes to: the dot, and a yes from each of them
+  scene('yes',m0-.05,M('shells')+.2,s=>{
+    const N=['you','shoemaker','baker','farmer','woman'],X=[320,640,960,1280,1600],e=N.map(n=>sp(s,n,PH[n]*1.08)),k=e.map(()=>mid(s,'',tick(OK,84),84,84)),ev_=M('everybody')-.3,o=[2,1,3,0,4];o.forEach((i,j)=>ev(ev_+j*.14+.05,'tick'));
+    return t=>{const z=M('shells')-.4;e.forEach((q,i)=>{const a=ev_+o.indexOf(i)*.14;live(q,t,m0+.1+i*.07,z,X[i],940,{up:hop(t,a,.42,1,38)});pop(k[i],t,a+.05,z,{x:X[i]+(i==2?0:0)+118,y:940-q.h+20})})}});
   scene('metal',m0-.05,a0+.3,s=>{
     const I=[['shells',280,400,'Shells',M('shells')],['salt',330,960,'Salt',M('salt')],['cow',430,1500,'Cattle',M('cattle')]].map(([n,h,x,w,t])=>({e:sp(s,n,h),x,t,l:lab(s,w,x,890,60)}));
     I.forEach(q=>ev(q.t-.1,'pop'));go(m0+.3,.5,960,250,50,120);
@@ -41,7 +45,7 @@ chapters.push(()=>{
   scene('bearer',by-.05,n0+.25,s=>{
     const o={w:1180,art:'pound10'},n=note(s,o),m=note(s,o),ho=mid(s,'mid','',1200,330,`border-radius:34px;background:linear-gradient(160deg,#f6f4f0,#d9d5cd);box-shadow:0 18px 40px #0003`),T=tx(ho,'Bank of England',600,126,80);add('abs','',`left:60px;right:60px;top:40px;height:26px;border-radius:13px;background:#17191c`,ho);
     const pr=B('promise')-.1,in_=as+.45,ou=B('another')-.35;ev(by+.1,'pop');ev(in_+.1,'whoosh2');ev(ou+.1,'whoosh2');ev(B('banknote')+.1,'done');ho.style.zIndex=4;n.style.zIndex=m.style.zIndex=3;const sx=-299,sy=-1;go(by-.05,.5,960+sx,430+sy,40,140);path(as+.02,.01,k=>({x:960+sx,y:430+sy,r:40}));path(in_,.55,k=>({x:960+sx,y:mix(330,1000,k*k)+sy,r:40}));hide(in_+.32,ou+.2);path(ou,.6,k=>({x:960+sx,y:mix(1000,330,out(k))+sy,r:40}));
-    return t=>{const z=n0-.35,h=P(t,as,.45),d=P(t,in_,.55,x=>x*x),u=P(t,ou,.6);put(ho,cl((t-as)/.15)*(1-P(t,z,.3)),960,mix(1180,900,h));
+    return t=>{const z=n0-.35,h=P(t,as,.45),d=P(t,in_,.55,x=>x*x),u=P(t,ou,.6);put(ho,cl((t-as)/.15)*(1-P(t,z,.3)),960,mix(1180,900,h)+(t>in_+.4&&t<ou+.3?4*Math.sin((t-in_)*34)*Math.min(1,(t-in_-.4)*5,(ou+.3-t)*5):0));
       const lift=mix(430,330,P(t,as,.4,io)),tilt=.7*Math.sin(t*1.2)*(1-d);put(n,cl((t-by)/.15)*(t<in_+.56?1:0),960,lift+d*670+40*(1-P(t,by,.5)),mix(mix(.94,1,P(t,by,.5)),1,d),tilt);n.style.clipPath=d?`inset(-40px -40px ${Math.max(-40,lift+d*670+253-800)}px -40px)`:'none';
       const Y=mix(1000,330,u);put(m,t>ou?1-P(t,z,.3):0,960,Y,1,.7*Math.sin(t*1.2)*u);m.style.clipPath=u<1?`inset(-40px -40px ${Math.max(-40,Y+253-800)}px -40px)`:'none'}});
   /* ── a number in a computer ───────────── */

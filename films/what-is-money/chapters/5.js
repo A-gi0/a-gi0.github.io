@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── your savings are somebody's mortgage ─ */
   const c0=S('chain'), C=(w,n)=>W('chain',w,n), th=C('and',4)-.35, x0=S('exist'), E_=(w,n)=>W('exist',w,n), t0=S('tax');
-  open('white',c0,960,660,84,{arc:0}); label(c0+.3,'Where your savings come from');
+  open('white',c0,960,660,84,{arc:0});
   scene('chain',c0-.05,th+.9,s=>{
     const X=[250,725,1200,1675],Y=860,N=['farmer','woman','builder','you'],L=['Your neighbour','The seller','The car maker','You'],H_=[500,470,470,430],P_=N.map((n,i)=>sp(s,n,H_[i])),l=L.map((a,i)=>lab(s,a,X[i],Y+36,50)),A=['$200,000','$30,000','$3,600','$500 saved'],by=C('borrows')-.3,hs=C('house')-.35,se=C('gets',2)-.35,ca=C('buys')-.15,pa=C('pays')-.3,sv=C('save')-.3,so=C('so')-.35,be=C('began')-.35,T_=[by,se,pa,sv];
     const am=A.map((a,i)=>tx(s,a,X[i],190,66)),ho=sp(s,'house',180),car=sp(s,'car',150),car2=sp(s,'car',150,{seed:3}),d=dark(s,150),dl=lab(s,'the debt',X[0],0,44),v=svg(s,`<path d="M${X[3]} 160C${X[3]-200} 10 ${X[0]+200} 10 ${X[0]} 160" fill=none stroke="#e4311f" stroke-width=9 stroke-dasharray="4 24" stroke-linecap=round /><path d="M${X[3]} 160C${X[3]-200} 10 ${X[0]+200} 10 ${X[0]} 160" fill=none stroke="#000"/>`),[p1,p2]=v.querySelectorAll('path'),w1=tx(s,'Your savings',X[3]-20,190,66),w2=tx(s,'Your neighbour’s mortgage',X[0]+190,190,66);p2.style.display='none';w1.style.left=1900-w1.w-20+'px';w2.style.left='60px';
@@ -25,7 +25,7 @@ chapters.push(()=>{
   const nt=E_('not')-.35, wy=E_('it')-.35, nn=E_('and')-.3, bu=E_('a',3)-.35;
   ground('white',x0,.9,960,300);ev(x0,'whoosh');
   scene('exist',x0-.05,bu+.9,s=>{
-    const look=kf(505,[[nt,2.5,1900,x=>x*x*(3-2*x)],[wy-.05,1.0,2560]]),dy=kf(666,[[nt,2.45,1900,x=>x*x*(3-2*x)],[wy-.05,.95,2560,x=>x*x]]),dr=kf(17.6,[[nt,.6,52]]),e=layers(s,t=>[look(t),1],()=>2560),q=e.T('Does it exist?',380,112,INK);e.p2.firstChild.textContent='somebody will work for it';
+    const look=kf(505,[[nt,2.5,1900,x=>x*x*(3-2*x)],[wy-.05,1.0,2560]]),dy=kf(666,[[nt,2.45,1900,x=>x*x*(3-2*x)],[wy-.05,.95,2560,x=>x*x]]),dr=kf(17.6,[[nt,.6,52]]),e=layers(s,t=>[look(t),1+.02*P(t,x0,bu+.9-x0,lin)],()=>2560),q=e.T('Does it exist?',380,112,INK);e.p2.firstChild.textContent='somebody will work for it';
     go(x0+.1,.5,960,666,17.6,120);path(x0+.6,bu-x0-.6,k=>{const t=x0+.6+k*(bu-x0-.6);return{...e.px(t,960,dy(t)),r:dr(t)}});ev(nt+.1,'whoosh2');ev(wy+.9,'pop');ev(nn+.2,'done');
     q.style.left='1160px';return t=>{iris(s,t,x0,.9,960,300);e.draw(t);show(q,t,x0+.3);[e.d1,e.g1,e.p1].forEach(x=>x.style.opacity=1);[e.d2,e.g2].forEach(x=>x.style.opacity=.8);show(e.p2,t,nn);at(e.bank,560,1370);e.gold.forEach((c,i)=>{put(c,.28,560+((i*37)%15-7),2010-i*c.k);c.style.zIndex=i});e.no.style.zIndex=9;put(e.no,1,560,1940);at(e.bk,560,2860,{up:hop(t,nn+.1,.45,1,40)});put(e.ck,1,1190,2790);e.lo.forEach((l,i)=>at(l,e.X[i],2850,{calm:1}))}});
   // a promise can build a house
@@ -37,12 +37,12 @@ chapters.push(()=>{
       put(ck,fade(t,as,kp+.1,.25),1680,620,mix(.8,1,P(t,as,.4,back)));put(ck2,cl((t-kp)/.15)*(1-P(t,z,.3)),1680,620,mix(.8,1,P(t,kp,.4,back)))}});
   /* ── what nobody buys alone ───────────── */
   const T=(w,n)=>W('tax',w,n), ch=T('so')-.35, j0=S('jar');
-  ground('white',t0,0,0,0);
+  open('white',t0,960,420,50,{arc:0});
   scene('together',t0-.05,ch+.3,s=>{
     const rd=mid(s,'','<svg width=520 height=330 viewBox="0 0 520 330"><path d="M190 10H330L510 320H10Z" fill="#3a4047"/><path d="M260 30V70M260 100V160M260 195V290" stroke="#fff" stroke-width=12 stroke-linecap=round /></svg>',520,330),sc_=sp(s,'school',330),sh=sp(s,'sheep',230),th=sp(s,'woman',380),mi=sp(s,'minister',390),a=T('road')-.2,b=T('school')-.2,c=T('somebody')-.1,X=[370,960],l=[['A road',370,a],['A school',960,b],['A sheep catcher',1560,c]].map(([x,X,a])=>[lab(s,x,X,880,56),a]);
     const al=sp(s,'you',520),th0=think(s,'school',170);ev(t0+.5,'pop');
-    [a,b,c].forEach(x=>ev(x+.1,'pop'));go(t0-.05,.5,600,500,40,80);go(a-.1,.5,960,170,46,80);const thf=T('thief')-.2;go(c,.5,1560,230,46,60);
-    return t=>{const z=ch-.05,k=P(t,a,.5,back);live(al,t,t0+.05,a-.25,820,930,{r:5*Math.sin(cl((t-t0-.8)/1.4)*Math.PI*3)});think_(th0,t,t0+.4,a-.25,990,400);put(rd,cl((t-a)/.12)*(1-P(t,z,.3)),X[0],650,mix(.8,1,k));live(sc_,t,b,z,X[1],830);const r=walk(t,thf-.3,.8,0,60,3,20);live(th,t,c,z,1640+r.x,830,{up:r.up,r:5});live(sh,t,c+.06,z,1760+r.x*.9,700,{r:-12+r.r*2,fx:-1});live(mi,t,c+.15,z,1395+r.x,830,{up:r.up,r:6});l.forEach(([e,a])=>show(e,t,a-.05,z))}});
+    [a,b,c].forEach(x=>ev(x+.1,'pop'));go(t0+.15,.5,600,500,40,80);go(a-.1,.5,960,170,46,80);const thf=T('thief')-.2;go(c,.5,1560,230,46,60);
+    return t=>{const z=ch-.05,k=P(t,a,.5,back);live(al,t,t0+.2,a-.25,820,930,{r:5*Math.sin(cl((t-t0-.8)/1.4)*Math.PI*3)});think_(th0,t,t0+.5,a-.25,990,400);put(rd,cl((t-a)/.12)*(1-P(t,z,.3)),X[0],650,mix(.8,1,k));live(sc_,t,b,z,X[1],830);const r=walk(t,thf-.3,.8,0,60,3,20);live(th,t,c,z,1640+r.x,830,{up:r.up,r:5});live(sh,t,c+.06,z,1760+r.x*.9,700,{r:-12+r.r*2,fx:-1});live(mi,t,c+.15,z,1395+r.x,830,{up:r.up,r:6});l.forEach(([e,a])=>show(e,t,a-.05,z))}});
   scene('tax',ch-.05,j0+.25,s=>{
     const A=['you','granny','builder','baker','teacher','shoemaker','farmer'],X=A.map((_,i)=>210+i*250),e=A.map(n=>sp(s,n,PH[n]*.94)),g=sp(s,'gov',400),K=A.map(()=>coin(s,84,'$1')),cf=T('chips')-.25,w=T('thats')-.1,tt=tx(s,'Tax',340,150,170);
     go(ch,.5,1420,250,46,60);go(w-.2,.5,...tt.stop,90);ev(w+.2,'pop');A.forEach((_,i)=>ev(cf+i*.07,'tick'));

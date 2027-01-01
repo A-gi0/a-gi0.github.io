@@ -1,37 +1,40 @@
-# What is money, really?
+# Your money isn't there. So what is money?
 
-Why does a piece of paper buy you dinner? Where does new money come from? And can a country owe more and more, for ever? One small paper village, one baker and one red dot explain money, debt and inflation, and why nobody is in a hurry to pay it all back.
+(Other title: What is money, really?)
+
+Your bank has no drawer with your name on it. The number on your screen is a debt, and under that debt there's only a promise: that somebody will get up tomorrow and go to work. One small paper village, one baker and one red dot explain what money is, where new money comes from, why prices rise, and whether a country can owe more and more, for ever.
 
 0:00 Why a piece of paper buys dinner
-0:13 Money is a story
-0:32 Trade: favours, and a sheep nobody wants
-1:10 Silver, gold and prices
-1:33 Paper money is a receipt
-1:45 "I promise to pay the bearer"
-1:56 A number in a computer
-2:07 Who gets to type in the number?
-2:22 A loan is new money, and a new debt
-2:45 A promise about tomorrow's bread
-3:00 The circle: what money does on its way round
-3:15 Your salary
-3:29 Tax, and why governments borrow
-3:58 Ten extra dollars: what inflation is
-4:37 The same ten dollars, without inflation
-5:05 What a central bank can and can't do
-5:18 Why falling prices aren't good news
-5:43 Why about two percent is the plan
-5:58 The debt that never ends
-6:24 It's a race, not a mountain
-6:52 Borrowed for an oven, or for lunch?
-7:01 Who pays when there isn't enough bread?
-7:33 When the story changes: Britain, 2022
-7:51 Can it be fixed?
-8:02 1. Lock the government's key
-8:18 2. Lock the banks' key
-8:29 3. Throw away the keyboard: gold and bitcoin
-9:08 4. Bake more bread: robots and AI
-9:26 The four ideas side by side
-9:35 Is it a problem, a debt that never ends?
+0:13 The money in your bank isn't there
+0:39 What the number on your screen is
+0:57 Trade: favours, and a sheep nobody wants
+1:27 Silver and gold
+1:45 Paper money is a receipt
+1:57 "I promise to pay the bearer"
+2:18 Who gets to type in the number?
+2:34 A loan is new money, and a new debt
+2:51 It's the same when you buy a house
+3:03 When you pay it back, the money disappears
+3:19 A promise about tomorrow
+3:38 How your savings began as somebody's loan
+4:00 So does your money exist?
+4:13 Tax, and why governments borrow
+4:35 Ten extra dollars: what inflation is
+5:15 The same ten dollars, without inflation
+5:47 What a central bank can and can't do
+6:00 Why cheap loans make houses expensive
+6:13 Why falling prices aren't good news
+6:31 Why about two percent is the plan
+6:51 The debt that never ends
+7:17 It's a race, not a mountain
+7:51 Borrowed for an oven, or for lunch?
+8:07 Who pays when there isn't enough bread?
+8:45 Can it be fixed?
+8:55 1. Lock the government's key
+9:12 2. Lock the banks' key
+9:23 3. Throw away the keyboard: gold and bitcoin
+9:55 4. Bake more bread: robots and AI
+10:22 Is it a problem, a debt that never ends?
 
 The film explains ideas. It isn't advice on what to do with your money.
 
@@ -40,14 +43,13 @@ The narration, the music and the paper sculptures are AI-generated, through Higg
 Numbers and sources:
 
 - Printing a $20 note costs about seven cents: https://www.federalreserve.gov/faqs/currency_12771.htm
-- "The most successful story ever told" is the historian Yuval Noah Harari's: https://www.imf.org/en/publications/fandd/issues/2024/12/cafe-economics-humankinds-comparative-advantage-yuval-noah-harari
 - Receipts that became banknotes: https://www.bankofengland.co.uk/museum/online-collections/blog/does-money-grow-on-trees
 - What the promise on a British banknote means today: https://www.bankofengland.co.uk/explainers/how-much-is-a-banknote-worth
+- Only 3% of the money in Britain is notes and coins: https://www.bankofengland.co.uk/explainers/how-is-money-created
 - How banks make new money when they lend: https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy
 - America's money supply in 2020 and 2021: https://www.stlouisfed.org/en/financial-crisis/data/m2-monetary-aggregate
 - What America and Japan owe, compared with what they make in a year (Japan: about 200 to 240%, depending on how it's counted): https://www.stlouisfed.org/on-the-economy/2026/dec/which-country-has-heavier-debt-burden-japan-us
 - People of working age for each older person: https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/demographic-old-age-to-working-age-ratio_25476b96.html
-- Britain in September 2022: https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study
 - Switzerland's debt brake, and its exception for emergencies: https://www.efd.admin.ch/en/the-debt-brake
 - Banks that only lend money that already exists: https://www.imf.org/en/publications/wp/issues/2016/12/31/the-chicago-plan-revisited-26178
 - Bitcoin's limit of 21 million: https://www.theblock.co/news/ecosystems/2026-03-09-bitcoin-mined-supply-hits-20-million-btc-392660
