@@ -1,7 +1,7 @@
 // node render.mjs [stills t1 t2 …] | [tween] | [from to outDir]   Renders film.html frame by frame with headless Chromium.
 import {createRequire} from 'module';import http from 'http';import fs from 'fs';import path from 'path';
 const require=createRequire(process.env.NODE_PATH?process.env.NODE_PATH+'/':import.meta.url);const {chromium}=require('playwright');
-const types={'.html':'text/html','.json':'application/json','.woff2':'font/woff2','.jpg':'image/jpeg','.js':'text/javascript'};
+const types={'.html':'text/html','.json':'application/json','.woff2':'font/woff2','.jpg':'image/jpeg','.png':'image/png','.js':'text/javascript'};
 const srv=http.createServer((q,r)=>{const f=path.join(process.cwd(),path.normalize(decodeURIComponent(q.url.split('?')[0])));fs.readFile(f,(e,d)=>{r.writeHead(e?404:200,{'content-type':types[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0);
 const port=srv.address().port,args=process.argv.slice(2);
 const b=await chromium.launch(),p=await b.newPage({viewport:{width:1920,height:1080}});
