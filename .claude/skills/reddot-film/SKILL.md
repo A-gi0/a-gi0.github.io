@@ -96,6 +96,7 @@ Start from a copy of `films/what-is-money`. Its parts:
 | `render.mjs`, `full.sh` | all frames, sound, finished file |
 | `mix.py` | voice, music, small sounds, captions |
 | `check.sh`, `look.sh` | does everything run, and how do chosen seconds look |
+| `qa_hold.py`, `qa_pauses.py` | stand-stills, hard cuts and broken frames; the length of every pause |
 
 - Everything is timed to spoken words and never to fixed seconds.
 - Things are stacked in the order they're created. Create a ground or a clip *before* the scene that stands on it, or it will cover the scene.
@@ -104,7 +105,9 @@ Start from a copy of `films/what-is-money`. Its parts:
 ## 6. Before the owner sees it
 
 - [ ] Look at every scene at its start, middle and end. Nothing overlaps, is cut off or covers a word.
-- [ ] No lag: no frame stands still for longer than three frames, and no clip repeats a picture.
+- [ ] No lag (`qa_hold.py`): nothing with people or things in it stands still, and no clip repeats a picture. Plain text may rest for half a second.
+- [ ] No hard cuts (`qa_hold.py` lists jumps): the only large changes are worlds that open from the dot.
+- [ ] One title leaves before the next one comes. Two never show on top of each other.
 - [ ] The dot doesn't jump, above all where a clip begins or ends (`qa_exits.sh`).
 - [ ] All pauses are as asked for (`qa_pauses.py`).
 - [ ] The transcript matches the script, and captions are made.
