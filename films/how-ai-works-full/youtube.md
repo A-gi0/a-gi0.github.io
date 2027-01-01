@@ -15,33 +15,33 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 3:10 Something finished, not just an answer
 3:25 The world finals in programming
 3:42 The assistant that picks for you
-3:58 How to use it, and how to use it well
-4:23 1. The app: phone, tablet, computer
-4:37 2. The settings: make it yours
-5:00 Your own rules
-5:12 Memory: what it picks up by itself
-5:26 What is really going on: just notes
-5:49 The cloud, or your own computer?
-6:13 Context: everything it has to read
-6:32 Skills: a bookshelf
-6:54 The layers, from the bottom up
-7:17 The same menu, with and without
-7:31 3. The tools
-7:55 Connecting your other programs: API and MCP
-8:21 One AI for all your programs
-8:48 Two kinds of tools: access and specialists
-9:11 Just ask
-9:21 A look ahead: programs you use once
-9:39 DNA is written too
-9:57 AI that works on AI, and a hunch
-10:22 The whole picture
-10:49 How this film was made
-11:09 Try it: make one folder for your photos
-11:28 Open that folder in the app
-11:51 Say what you want: a website
-12:18 Make it a habit: a skill
-12:38 Give it a tool, and get a film
-13:00 Show us what you made
+3:59 How to use it, and how to use it well
+4:24 1. The app: phone, tablet, computer
+4:38 2. The settings: make it yours
+5:01 Your own rules
+5:13 Memory: what it picks up by itself
+5:27 What is really going on: just notes
+5:50 The cloud, or your own computer?
+6:14 Context: everything it has to read
+6:33 Skills: a bookshelf
+6:55 The layers, from the bottom up
+7:18 The same menu, with and without
+7:32 3. The tools
+7:57 Connecting your other programs: API and MCP
+8:25 One AI for all your programs
+8:52 Two kinds of tools: access and specialists
+9:16 Just ask
+9:26 A look ahead: programs you use once
+9:44 DNA is written too
+10:02 AI that works on AI, and a hunch
+10:27 The whole picture
+10:53 How this film was made
+11:16 Try it: make one folder for your photos
+11:35 Open that folder in the app
+11:58 Say what you want: a website
+12:25 Make it a habit: a skill
+12:49 Give it a tool, and get a film
+13:11 Start with one folder, then let it reach further
 
 The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 

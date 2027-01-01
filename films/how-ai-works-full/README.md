@@ -1,13 +1,13 @@
 # How AI works: the full film
 
-The code behind the longer (13:36) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
+The code behind the longer (13:47) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
 Many kinds of AI and how they learn, why language is the special one (words move folders, because code is a language too), who makes what, and how an agent differs from a chat. Then three compartments: the app, the settings and the tools, and a look ahead. It ends with a first project, step by step: one folder that holds the holiday photos, the notes, the website and a little film.
 
 | File | What it does |
 | --- | --- |
 | `script.json` | The words, scene by scene |
 | `prep.py` | Joins the recordings in `takes/`, sets every pause (`rest`, `gap`) and how early each page may turn (`lead`, `turn`), and writes `timing.json`, the time of every spoken word |
-| `qa_pauses.py`, `qa_exits.sh`, `redo.py` | Measure the pauses, show how each filmed clip hands over to the drawn dot, redraw a few seconds |
+| `qa_pauses.py`, `qa_exits.sh`, `redo.py`, `align.py`, `shift.py` | Measure the pauses, show how each filmed clip hands over to the drawn dot, redraw a few seconds, and reuse the pictures that stay the same after new words |
 | `engine.js`, `chapters/` | The animation. Every frame is a function of the time, and movements are tied to spoken words |
 | `noise.py`, `env.py` | The picture that appears out of noise, and the loudness curve the dot speaks with |
 | `mix.py` | Narration, music and synthesised sound effects, plus `captions.srt` |
