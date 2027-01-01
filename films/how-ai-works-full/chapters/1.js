@@ -1,11 +1,10 @@
-const ICONS=['<path d="M20 30h120a14 14 0 0 1 14 14v62a14 14 0 0 1-14 14H74l-30 28v-28H20a14 14 0 0 1-14-14V44a14 14 0 0 1 14-14Z" fill="#fff"/>','<rect x=6 y=24 width=148 height=112 rx=12 fill="#fff"/><path d="M18 124l42-52 30 34 18-20 34 38Z" fill="#17191c"/><circle cx=116 cy=56 r=13 fill="#e9bd59"/>',Array.from({length:16},(_,i)=>`<rect x="${12+i%4*34}" y="${12+(i>>2)*34}" width=34 height=34 fill="${(i%4+(i>>2))%2?'#5a6068':'#fff'}"/>`).join(''),Array.from({length:9},(_,i)=>`<circle cx="${80+Math.cos(i*.95)*(18+i*5.6)}" cy="${80+Math.sin(i*.95)*(18+i*5.6)}" r=14 fill="${i%2?'#fff':'#c9c6c0'}"/>`).join('')];
 chapters.push(()=>{
   /* ── hook ─────────────────────────────── */
   const h0=W('hook','what'), c0=S('jobs')-.45;
   ground('white',0,0,0,0,{name:'chat',t:0,out:c0-.3,filter:'brightness(1.12)'}); hide(-1,c0-.3);
   scene('hook',0,c0+.3,s=>{const a=add('abs c big','What is an AI actually doing?','top:150px;font-size:118px',s);return t=>{show(a,t,h0-.12,c0-.4)}});
   /* ── there are thousands of others ────── */
-  const j0=S('jobs'), sp=S('special'), ra=S('ramble'), su=S('sum'), al=S('alike'), J=(w,n)=>W('jobs',w,n);
+  const j0=S('jobs'), sp=S('special'), ra=S('kinds'), al=S('alike'), J=(w,n)=>W('jobs',w,n);
   open('ink',j0-.35,960,400,30); label(j0+.1,'Many kinds of AI','#fff',1.6);
   scene('swarm',j0-.3,sp+.4,s=>{
     const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.cssText='position:absolute;left:0;top:0';s.append(cv);const g=cv.getContext('2d');
@@ -41,25 +40,27 @@ chapters.push(()=>{
       [...q].sort((a,b)=>b[2]-a[2]).forEach(([x,y,z,f,i])=>{if(!i||i/N>I0)return;const r=15*f,d=cl(.8-z/600,.35,1),c=Math.round(250*d);const h=g.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r);h.addColorStop(0,`rgb(${c},${c},${c})`);h.addColorStop(1,`rgb(${c*.72|0},${c*.72|0},${c*.7|0})`);g.fillStyle=h;g.beginPath();g.arc(x,y,r,0,7);g.fill()})}g.globalAlpha=1;
       show(a,t,fo-.12,em-.4);show(b,t,fo+.2,em-.4);const mi=P(t,nb-.25,.6,back);put(md,cl((t-nb+.25)/.1)*(1-o),0,-440*(1-mi)-60*o,1,Math.sin((t-nb)*2.4)*7*Math.exp(-(t-nb)*.6));show(ml,t,nb+.1,em-.4);
       ml2.forEach(m=>{show(m.e,t,m.a,ra-.6,{dy:80});m.q.textContent=m.x.slice(0,Math.floor(cl((t-m.a-.3)/1.15)*m.x.length))})}});
-  /* ── pictures, video, music, voices ───── */
-  const R=(w,n)=>W('ramble',w,n), oR=su-.6;
-  enter('ink','talents',ra-.42,[61,829,50],[1595,787,44],oR,{zoom:0,max:240,map:track([[ra+.14,0],[R('pictures')+.55,38],[R('video')-.35,62],[R('video')+.45,98],[R('music')-.4,112],[R('music')+.4,146],[R('voices')-.25,168],[R('voices')+.65,212],[oR,240]])});
-  scene('talents',ra-.1,oR+.6,s=>{
-    const V=[['Pictures',414,R('pictures'),[['Midjourney','',R('midjourney')],['ChatGPT Images','OpenAI',R('chatgpt')],['Nano Banana','Google',R('nano')]]],['Video',824,R('video'),[['Kling','Kuaishou',R('kling')],['Muse Video','Meta',R('metas')],['Seedance','ByteDance (TikTok)',R('seedance')]]],['Music',1208,R('music'),[['Suno','',R('suno')],['Udio','',R('suno')+.3]]],['Voices',1592,R('voices'),[['ElevenLabs','',R('elevenlabs')],['Cartesia','',R('elevenlabs')+.35]]]];
-    const all=[];V.forEach(([n,x,a,l],c)=>{const h=add('abs big',n,'left:0;top:880px;font-size:64px;color:#fff',s);h.style.left=x-wide(h)/2+'px';ev(a,'tick');all.push([h,a-.12,1]);let y=[96,96,150,230][c];l.forEach(([m,o,at],i)=>{const e=add('abs big',m,`left:0;top:${y}px;font-size:54px;color:#fff`,s);e.style.left=x-wide(e)/2+'px';ev(at,'pop');all.push([e,at-.12,1]);y+=58;if(o){const q=add('abs',o,`left:0;top:${y}px;font-size:38px;font-weight:440;color:#fff;white-space:nowrap`,s);q.style.left=x-wide(q)/2+'px';all.push([q,at+.1,.66]);y+=52}else y+=8;y+=c>1?14:10})});
-    const sx=add('abs lab','Some examples','left:96px;top:1000px;font-size:46px;color:#fff',s),js=add('abs lab','…out of very many','right:96px;top:1000px;font-size:46px;color:#fff',s);ev(R('just'),'tick');
-    const ban=add('abs',BANANA,'left:1300px;top:110px;transform-origin:50% 50%',s),se=R('serious'),pe=R('people');ban.firstChild.setAttribute('width',300);ban.firstChild.setAttribute('height',300);
-    return t=>{show(sx,t,R('some')-.12,oR);sx.style.opacity*=.75;show(js,t,R('just')-.1,oR);js.style.opacity*=.75;all.forEach(([e,a,k])=>{show(e,t,a,oR,{dy:22,d:.42});e.style.opacity*=k});const w=P(t,se-.1,pe+.5-se,io);pop(ban,t,R('banana')+.15,R('video')-.25,{r:-20+360*w})}});
-  /* ── the ones that talk, and why ──────── */
-  const Y=(w,n)=>W('sum',w,n), rs=Y('reason'), na=Y('naturally'), fi=Y('fine');
-  scene('sum',su-.35,rs+.6,s=>{
-    const ic=ICONS.map((x,i)=>add('abs',`<svg width=240 height=240 viewBox="0 0 160 160">${x}</svg>`,`left:${285+i*370}px;top:400px;transform-origin:50% 50%`,s)),at=[Y('companies'),Y('companies')+.3,Y('kinds'),Y('kinds')+.3],lm=Y('language')-.1;
-    at.forEach((a,i)=>{ev(a,'tick');go(a-.25,.36,[1,0,2,3].indexOf(i)>=0?405+i*370:0,360,22,i?70:140)});
-    const [,w]=word(s,'Language models',{size:190,y:430,color:'#fff',t:lm+.35,b:rs-.05,arc:190});ev(Y('everybody'),'whoosh2');
-    return t=>{const f=P(t,Y('everybody')-.2,.8,io);ic.forEach((e,i)=>{pop(e,t,at[i]-.12,i?Y('everybody')+.1:lm-.2);if(!i)e.style.transform+=` translate(${555*f}px,${-20*f}px) scale(${1+.5*f})`});w(t)}});
-  enter('ink','steps',rs+.35,[151,880,36],[1443,466,35],al-.95,{zoom:0,max:168,map:t=>(t-na+.1)*46});for(let i=0;i<5;i++)ev(na+.3+i*.42,'tick');
-  scene('steps',rs+.7,al+.2,s=>{
-    const q=[['. . .',350,560,Y('what')],['Woof.',640,462,Y('what')+.35],['Ook.',900,378,Y('what')+.7],['We have poetry.',1130,262,Y('ahead')]].map(([x,l,tp,a])=>{const e=add('abs bub paper',x,`left:${l}px;top:${tp}px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:20% 100%`,s);ev(a,'pop');return[e,a]});
-    const h=add('abs bub paper','Hello.',`left:1480px;top:316px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:0 100%`,s);ev(fi+.05,'pop');
-    return t=>{q.forEach(([e,a])=>pop(e,t,a-.12,na-.25));pop(h,t,fi-.05,al-.9)}});
+  /* ── one field after another, and everybody wants the top step ── */
+  const R=(w,n)=>W('kinds',w,n), nn=R('nano')-.12, ys=R('yes'), sr=R('serious'), oR=al-.5;
+  // the same paper podium twice: empty, and with the winner
+  const TOP=[1300,642],SECOND=[1035,738],THIRD=[1560,780],seat=[SECOND[0],SECOND[1]-41,42];
+  go(ra-.8,.44,640,860,44,120);ground('ink',ra-.35,1,640,860,{name:'podium',t:ra-.35,out:nn+1.1,map:()=>0,max:0});ev(ra-.35,'whoosh');
+  go(nn-.62,.5,...seat,150);ground('ink',nn-.12,.85,seat[0],seat[1],{name:'tie',t:nn-.12,out:oR,max:110,map:track([[nn-.12,0],[ys-.05,22],[sr-.3,64],[oR+.4,104]])});ev(nn-.12,'whoosh');ev(ys+.1,'whoosh2');ev(sr-.3,'pop');
+  scene('kinds',ra-.2,oR+.5,s=>{
+    const fs=['Weather','Medicine','Music','Translation','Driving','Voices','Games'],f0=R('every')-.1,f1=R('like')-.2,st=(f1-f0)/fs.length,vi=R('like')-.1;
+    const T=(x,a,b,z=150)=>{const e=add('abs big',x,`left:120px;top:400px;font-size:${z}px;color:#fff`,s);return[e,a,b]};
+    const ti=[...fs.map((x,i)=>T(x,f0+i*st,i<fs.length-1?f0+(i+1)*st-.06:vi-.1,132)),T('Video',vi,nn-.35,190)],im=T('Images',nn+.1,oR,190);
+    const sb=add('abs lab','Every field has its own race','left:126px;top:560px;font-size:46px;color:#fff',s),nb=add('abs lab','Nano Banana, from Google','left:130px;top:610px;font-size:48px;color:#fff',s);
+    // three cards that will not stay on their step
+    const C=[['Seedance','ByteDance'],['Kling','Kuaishou'],['Muse','Meta']].map(([n,c])=>{const e=add('abs paper','<div class=bl><div class=abs style="left:34px;top:44px;width:150px;height:24px;border-radius:12px;background:#17191c30"></div><div class=abs style="left:34px;top:88px;width:96px;height:16px;border-radius:8px;background:#17191c1c"></div></div>'+`<div class=nm><div class="abs big" style="left:0;width:236px;text-align:center;top:34px;font-size:52px">${n}</div><div class=abs style="left:0;width:236px;text-align:center;top:94px;font-size:32px;font-weight:440;opacity:.62">${c}</div></div>`,'left:-118px;top:-150px;width:236px;height:150px;border-radius:22px;transform-origin:50% 100%',s);return{e,bl:e.querySelector('.bl'),nm:e.querySelector('.nm'),k:[]}});
+    const SL=[TOP,SECOND,THIRD],say=[R('seedance'),R('kling'),R('muse')-.05];let st0=[1,0,2];const mv=(t,to)=>{C.forEach((c,i)=>{if(!c.k.length||c.k.at(-1)[1]!=to[i])c.k.push([t,to[i]])});st0=to;ev(t+.3,'tick')};
+    mv(f0-.1,[1,0,2]);const perm=[[0,1,2],[2,1,0],[2,0,1],[1,0,2],[1,2,0],[0,2,1]];for(let i=1;i<fs.length;i++)mv(f0+i*st-.12,perm[i-1]);
+    mv(say[0]-.2,[0,1,2]);mv(say[1]-.2,[1,0,2]);mv(say[2]-.2,[2,1,0]);mv(R('video')+.1,[0,2,1]);ev(nn-.1,'pop');
+    // the dot keeps an eye on it
+    [0,1,2].forEach(i=>go(f0+.5+i*1.25,.5,640+(i%2?-46:46),860,44,26));
+    const sh=add('abs','','left:-50px;top:-12px;width:100px;height:24px;border-radius:50%;background:radial-gradient(closest-side,#000000a0,#0000)',s);
+    return t=>{ti.forEach(([e,a,b],i)=>show(e,t,a,b,i<fs.length?{dy:46,d:.22,od:.16,oy:-46,s:1}:{dy:46,d:.4}));show(im[0],t,im[1],im[2],{dy:46,d:.4});show(sb,t,f0+.5,nn-.4);sb.style.opacity*=.75;show(nb,t,nn+.3,oR);nb.style.opacity*=.85;
+      C.forEach((c,i)=>{let x=SL[c.k[0][1]][0],y=SL[c.k[0][1]][1],r=0;for(const[a,to]of c.k){const k=P(t,a,.34,io);if(k<=0)break;const X=SL[to][0],Y=SL[to][1];r=(X-x)*.03*Math.sin(Math.PI*k);y=mix(y,Y,k)-(X!=x?90:0)*Math.sin(Math.PI*k);x=mix(x,X,k)}
+        const i0=P(t,f0-.1+i*.07,.45,back),o=P(t,nn-.42+i*.05,.34,io);put(c.e,cl((t-f0+.1-i*.07)/.14)*(1-o),x+(x-1300)*.6*o,y-60*(1-P(t,f0-.1+i*.07,.35))+260*o*o,mix(.8,1,i0),r+(x<1300?-24:24)*o);const n=P(t,say[i]-.1,.16);c.bl.style.opacity=1-n;c.nm.style.opacity=n});
+      const d=dotAt(t),on=d.y>840?902:SECOND[1];put(sh,(1-P(t,oR,.25))*(Math.abs(d.y+d.r-on)<80?1:0)*P(t,ra+.3,.3),d.x+10,on,1+.1*(on-d.y-d.r)/40)}});
 });

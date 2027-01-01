@@ -32,13 +32,14 @@
    "gap": 0.9,
    "speed": 1.05,
    "tts": "And in every other field, there are A.I. models competing to be the best. Like Seedance, Kling and Muse, for video. Or Nano Banana, for images. Yes. Nano Banana. Serious company.",
-   "say": "And in every other field, there are AI models competing to be the best. Like Seedance, Kling and Muse, for video. Or Nano Banana, for images. Yes. Nano Banana. Serious company."
+   "say": "And in every other field, there are AI models competing to be the best. Like Seedance, Kling and Muse, for video. Or Nano Banana, for images. Yes. Nano Banana. Serious company.",
+   "pause": 0.26
   },
   {
    "id": "alike",
    "take": "alike",
    "gap": 0.55,
-   "pause": 0.6,
+   "pause": 0.52,
    "speed": 1.07,
    "cut": [
     "",
@@ -56,21 +57,24 @@
     ""
    ],
    "tts": "So, there are many companies, and many kinds of A.I.. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
-   "say": "But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine."
+   "say": "But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
+   "pause": 0.28
   },
   {
    "id": "guess",
    "take": "guess2",
    "gap": 0.6,
    "speed": 1.05,
-   "say": "It learned the same way as the others: by guessing. Not the next move, but the next word. Then the next. Then the next. And it has seen so much text, that its guesses usually make sense. Usually. Not always. And that's all a chat is."
+   "say": "It learned the same way as the others: by guessing. Not the next move, but the next word. Then the next. Then the next. And it has seen so much text, that its guesses usually make sense. Usually. Not always. And that's all a chat is.",
+   "pause": 0.28
   },
   {
    "id": "makers",
    "take": "makers5",
    "gap": 0.4,
    "speed": 1.06,
-   "say": "So who makes them? Right now, three companies lead the way. OpenAI, with ChatGPT. Anthropic, with Claude. And Google, with Gemini."
+   "say": "So who makes them? Right now, three companies lead the way. OpenAI, with ChatGPT. Anthropic, with Claude. And Google, with Gemini.",
+   "pause": 0.24
   },
   {
    "id": "focus",
@@ -83,15 +87,17 @@
    "id": "sizes",
    "take": "sizes2",
    "gap": 0.6,
-   "speed": 1.07,
-   "say": "Behind each one sits a model, and it comes in sizes. Small ones are quick and cheap, big ones think harder. They're named after the night sky, the bookshelf, and the periodic table. But don't bother learning them: the names change constantly, and so does the best one. This was all correct this morning."
+   "speed": 1.1,
+   "say": "Behind each one sits a model, and it comes in sizes. Small ones are quick and cheap, big ones think harder. They're named after the night sky, the bookshelf, and the periodic table. But don't bother learning them: the names change constantly, and so does the best one. This was all correct this morning.",
+   "pause": 0.22
   },
   {
    "id": "ways",
    "take": "ways1",
-   "gap": 0.5,
+   "gap": 0.9,
    "speed": 1.06,
-   "say": "Now, ChatGPT and Claude both give you two things. A chat, to talk to. And an agent, like Codex or Claude Code, that goes off and does the work. So what's the difference? A folder, and a loop."
+   "say": "Now, ChatGPT and Claude both give you two things. A chat, to talk to. And an agent, like Codex or Claude Code, that goes off and does the work. So what's the difference? A folder, and a loop.",
+   "pause": 0.26
   },
   {
    "id": "folder",
@@ -112,21 +118,24 @@
    "take": "result1",
    "gap": 0.8,
    "speed": 1.04,
-   "say": "So you don't just get an answer. You get something finished. A website. An app. A game. Or four hundred receipts, sorted and added up, with a note, that you bought the same printer twice."
+   "say": "So you don't just get an answer. You get something finished. A website. An app. A game. Or four hundred receipts, sorted and added up, with a note, that you bought the same printer twice.",
+   "pause": 0.26
   },
   {
    "id": "code",
    "take": "code2",
    "gap": 0.8,
    "speed": 1.07,
-   "say": "But how can something that guesses words move your files? Because underneath, nearly everything digital is code. And code is just another language. Change the words, and the folders move. That's why it can do almost anything on a computer. And why most of the interesting things happen here, with the agents."
+   "say": "But how can something that guesses words move your files? Because underneath, nearly everything digital is code. And code is just another language. Change the words, and the folders move. That's why it can do almost anything on a computer. And why most of the interesting things happen here, with the agents.",
+   "pause": 0.26
   },
   {
    "id": "assistant",
    "take": "assistant5",
    "gap": 0.8,
    "speed": 1.06,
-   "say": "And if you'd rather not choose between the two, there's an assistant. ChatGPT has Dots. Claude has Duet. Think of it as a bridge. You just ask, and it passes the work to the right agent, while you get on with your day."
+   "say": "And if you'd rather not choose between the two, there's an assistant. ChatGPT has Dots. Claude has Duet. Think of it as a bridge. You just ask, and it passes the work to the right agent, while you get on with your day.",
+   "pause": 0.28
   },
   {
    "id": "three",

@@ -1,6 +1,6 @@
 chapters.push(()=>{
   /* ── how a machine learns: trial and error ── */
-  const A=(w,n)=>W('alike',w,n), a0=S('alike'), gA=S('guess'), mi=A('millions'), ch=A('chess'), pn=A('protein'), yo=A('talk'), putt=ch-1.3, fall=putt+.62;
+  const A=(w,n)=>W('alike',w,n), a0=S('alike'), gA=S('sum'), mi=A('millions'), ch=A('chess'), pn=A('protein'), putt=ch-1.3, fall=putt+.62;
   // points are where the ball touches the green; it looks smaller further away
   const TEE=[583,765],HOLE=[1290,600],END=[[905,745],[1535,645]],rad=y=>.0506*(y+540),ball=([x,y])=>({x,y:y-.95*rad(y),r:rad(y)}),along=(p,q,k)=>[mix(p[0],q[0],k),mix(p[1],q[1],k)];
   const roll=(t,d,p,q,e=out)=>path(t,d,k=>ball(along(p,q,e(k))));
@@ -35,14 +35,31 @@ chapters.push(()=>{
     const B0=Array.from({length:19},(_,i)=>{const a=.54-i*.62,r=205-i*6.2;return[330+Math.cos(a)*r*1.06,300+Math.sin(a)*r*.92]}),tail=(da,cv)=>{let[x,y]=B0[0],a=Math.atan2(B0[0][1]-B0[1][1],B0[0][0]-B0[1][0])+da;return Array.from({length:9},()=>{a+=cv;x+=Math.cos(a)*42;y+=Math.sin(a)*42;return[x,y]})};
     const T3=[tail(-1.2,0).slice(0,6),tail(0,.16),tail(-.9,.05).slice(0,7)],cv=document.createElement('canvas');cv.width=780;cv.height=700;cv.style.cssText='position:absolute;left:0;top:0';c2.append(cv);const g=cv.getContext('2d'),bead=(x,y,r,c,o)=>{g.globalAlpha=o;const q=g.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r);q.addColorStop(0,c[0]);q.addColorStop(1,c[1]);g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
     const best3=T3[1].map(([x,y])=>[990+x,130+y]);go(pn-.25,.45,990+B0[0][0],130+B0[0][1],24,150);go(g3-.12,.28,990+T3[0][3][0],130+T3[0][3][1],20,20);go(g3+.2,.28,990+T3[2][3][0],130+T3[2][3][1],20,20);ev(g3+.1,'tick');ev(g3+.42,'tick');go(sp-.42,.24,990+B0[0][0],130+B0[0][1],22,20);path(sp-.16,.5,k=>{const u=k*8,i=Math.min(7,Math.floor(u)),f=u-i;return{x:mix(best3[i][0],best3[i+1][0],f),y:mix(best3[i][1],best3[i+1][1],f),r:24}});ev(sp+.3,'done');
-    // the question from the very beginning
-    const bu=add('abs bub me','So what are you actually doing?','right:360px;top:300px;transform-origin:100% 100%',s);ev(yo-.1,'pop');go(yo-.45,.6,404,650,30,140);[0,1].forEach(i=>go(yo+.3+i*.4,.36,404,650,30,34,lin));
-    return t=>{const o=yo-.5;pop(c1,t,ch-.24,o);pop(c2,t,pn-.4,o);const m=P(t,mv-.02,.4,io),p0=sq(...R0),p1=sq(...best);put(rk,1,mix(p0[0],p1[0],m),mix(p0[1],p1[1],m),1);cand.forEach((e,i)=>{put(e,.34*P(t,ch+.05+i*.05,.25)*(1-P(t,mv,.3)),0,0,mix(.4,1,P(t,ch+.05+i*.05,.35,back)))});
+    go(gA-.75,.4,960,540,44,120);
+    return t=>{const o=gA-.5;pop(c1,t,ch-.24,o);pop(c2,t,pn-.4,o);const m=P(t,mv-.02,.4,io),p0=sq(...R0),p1=sq(...best);put(rk,1,mix(p0[0],p1[0],m),mix(p0[1],p1[1],m),1);cand.forEach((e,i)=>{put(e,.34*P(t,ch+.05+i*.05,.25)*(1-P(t,mv,.3)),0,0,mix(.4,1,P(t,ch+.05+i*.05,.35,back)))});
       g.clearRect(0,0,780,700);const k=P(t,pn-.2,.6);g.globalAlpha=.35*k;g.lineWidth=8;g.strokeStyle=INK;g.beginPath();B0.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();[...B0].reverse().forEach(([x,y],i)=>bead(x,y,24,['#4a5158','#15171a'],cl(k*1.6-i/19*.6)));
-      const w=P(t,sp-.16,.5,lin)*9;T3.forEach((l,j)=>l.forEach(([x,y],i)=>{const a=P(t,g3-.3+j*.06+i*.02,.3);if(j==1&&i<w)bead(x,y,24,['#4a5158','#15171a'],1);else bead(x,y,19,['#8d9298','#8d9298'],.3*a*(1-P(t,sp-.05,.3)))}));g.globalAlpha=1;
-      pop(bu,t,yo-.15,gA-.35)}});
-  const g0=S('guess'), n0=S('chat'), tw=[W('guess','word'),W('guess','next',2),W('guess','next',3)], learn=W('guess','learned'), sense=W('guess','guesses'), not=W('guess','not');
-  scene('guess',g0-.3,n0+.2,s=>{
+      const w=P(t,sp-.16,.5,lin)*9;T3.forEach((l,j)=>l.forEach(([x,y],i)=>{const a=P(t,g3-.3+j*.06+i*.02,.3);if(j==1&&i<w)bead(x,y,24,['#4a5158','#15171a'],1);else bead(x,y,19,['#8d9298','#8d9298'],.3*a*(1-P(t,sp-.05,.3)))}));g.globalAlpha=1}});
+  /* ── the one everybody talks about ────── */
+  const su=S('sum'), gu=S('guess'), Y=(w,n)=>W('sum',w,n), rs=Y('reason'), na=Y('naturally'), fi=Y('fine'), lm=Y('language')-.1;
+  open('ink',su-.33,960,540,44);label(su+.3,'The language models','#fff',2.6);
+  scene('sum',su-.3,rs+.6,s=>{
+    const q=['Have you tried it?','It wrote my speech','My nan uses it','It planned our trip','Ask it!','It fixed my CV','Is it cheating?','It does my recipes','Wait, really?','It passed the exam','It named our cat','Mine is polite'].map((x,i)=>{const e=add('abs bub '+(i%3?'paper':''),x,`left:0;top:0;height:104px;line-height:${i%3?101:104}px;border-radius:52px;padding:0 42px;font-size:46px;transform-origin:${i%2?0:100}% 100%;${i%3?'':'background:#ffffff26;color:#fff'}`,s),c=i%4,r=Math.floor(i/4);e.style.left=cl([330,760,1190,1590][c]+(r%2?70:-50)+(rnd(i)-.5)*70-wide(e)/2,50,1870-wide(e))+'px';e.style.top=[150,450,760][r]+(rnd(i+.3)-.5)*120+'px';const a=su-.02+((i*5)%12)*.115;i%2||ev(a+.05,'tick');return[e,a,e.offsetLeft+wide(e)/2,e.offsetTop+52]});
+    const [,w]=word(s,'Language models',{size:190,y:430,color:'#fff',t:lm+.1,b:rs-.05,arc:190});ev(lm-.35,'whoosh2');
+    return t=>{const f=P(t,lm-.4,.42,x=>x*x);q.forEach(([e,a,x,y])=>{pop(e,t,a,lm-.2);e.style.transform+=` translate(${(960-x)*f*.7}px,${(500-y)*f*.7}px)`});w(t)}});
+  enter('ink','steps',rs+.35,[151,880,36],[1443,466,35],gu-.95,{zoom:0,max:168,map:t=>(t-na+.1)*46});for(let i=0;i<5;i++)ev(na+.3+i*.42,'tick');
+  scene('steps',rs+.7,gu+.2,s=>{
+    const q=[['. . .',350,560,Y('what')],['Woof.',640,462,Y('what')+.35],['Ook.',900,378,Y('what')+.7],['We have poetry.',1130,262,Y('ahead')]].map(([x,l,tp,a])=>{const e=add('abs bub paper',x,`left:${l}px;top:${tp}px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:20% 100%`,s);ev(a,'pop');return[e,a]});
+    const h=add('abs bub paper','Hello.',`left:1480px;top:316px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:0 100%`,s);ev(fi+.05,'pop');
+    return t=>{q.forEach(([e,a])=>pop(e,t,a-.12,na-.25));pop(h,t,fi-.05,gu-.9)}});
+  /* ── it guesses too: the next word ────── */
+  const g0=S('guess'), n0=W('guess','thats')-.1, s0=W('guess','not')-.45, tw=[W('guess','word'),W('guess','next',3),W('guess','next',4)], learn=W('guess','seen'), sense=W('guess','guesses'), not=W('guess','not',2);
+  open('white',g0-.35,960,540,44);
+  scene('alsoguess',g0-.3,s0+.4,s=>{
+    const G=(w,n)=>W('guess',w,n),pic3=[`<path d="M38 20h24v18h16V20h22v18h16V20h24v38l-16 14v60h16v28H38v-28h16V72L38 58Z" fill="${INK}"/>`,Array.from({length:9},(_,i)=>`<circle cx="${92+Math.cos(i*.95)*(16+i*5.6)}" cy="${90+Math.sin(i*.95)*(16+i*5.6)}" r=14 fill="${i%2?'#6b7177':INK}"/>`).join(''),`<path d="M22 24h136a16 16 0 0 1 16 16v74a16 16 0 0 1-16 16H88l-36 32v-32H22a16 16 0 0 1-16-16V40a16 16 0 0 1 16-16Z" fill="${INK}"/>`];
+    const at=[g0+.12,G('way')-.1,G('others')-.05],c=['the next move','the shape','?'].map((n,i)=>{const x=400+i*560,e=add('abs',`<svg width=260 height=260 viewBox="0 0 180 180">${pic3[i]}</svg>`,`left:${x-130}px;top:280px;transform-origin:50% 60%`,s),l=add('abs big',n,`left:${x-300}px;width:600px;text-align:center;top:610px;font-size:${i>1?120:76}px`,s);ev(at[i],i>1?'pop':'tick');go(at[i]-.3,.36,x+150,300,30,i?150:100);return[e,l,at[i]]});
+    const gs=G('guessing');go(gs-.2,.34,1520+150,300,46,60);ev(gs+.1,'pop');
+    return t=>{c.forEach(([e,l,a],i)=>{pop(e,t,a-.1,s0-.1);show(l,t,a+.05,s0-.1);const k=i>1?P(t,gs-.15,.4,back)*(t>gs-.15?1:0):0;e.style.transform+=` scale(${1+.16*k})`;const d=P(t,gs-.2,.4);if(i<2){e.style.opacity*=1-.6*d;l.style.opacity*=1-.6*d}})}});
+  scene('guess',s0-.2,n0+.4,s=>{
     const words=["I’d like a cup of",' coffee',' with',' milk'], Y=392;
     const line=add('abs sent','',`left:0;top:${Y}px;visibility:hidden`,s), sp=words.map(w=>{const q=document.createElement('span');q.textContent=w;line.append(q);return q});
     const total=line.getBoundingClientRect().width,X=(1920-total)/2, xs=sp.map((q,i)=>q.getBoundingClientRect().left+X+(i?26:0)), endx=sp[3].getBoundingClientRect().right+X;
@@ -52,29 +69,20 @@ chapters.push(()=>{
     const wave=add('abs','<svg width=360 height=24><path d="M4 12'+Array.from({length:22},(_,i)=>` q6 ${i%2?14:-14} 12 0`).join(' q0 0 0 0').replace(/ q0 0 0 0/g,'')+'" fill=none stroke=#e4311f stroke-width=6 stroke-linecap=round /></svg>',`left:${xs[3]+4}px;top:${Y+116}px`,s);
     // candidates: size = how likely
     const C=[[['coffee',96,1],['tea',74],['water',50],['sand',26]],[['with',96,1],['please',62],['and',44]],[['milk',96,1],['sugar',70],['honey',46],['gravel',24]]];
-    const from=[g0+1.35,tw[0]+.3,tw[1]+.3], cs=C.map((l,k)=>{let y=Y+178;return l.map(([w,z,win],j)=>{const e=add('abs cand',w,`left:${xs[k+1]}px;top:${y}px;font-size:${z}px;opacity:0;transform-origin:0 50%`,s),q={e,y,win,z,a:from[k]+j*.07,b:tw[k]-.02};y+=z*1.22+16;return q})});
-    go(g0-.15,.7,xs[1]+18,cy,20,120); tw.forEach((a,k)=>{go(a-.12,.42,k<2?xs[k+2]+18:endx+24,k<2?cy:Y+83,k<2?20:14,70);ev(a+.1,'pop')});
+    const from=[s0+.45,tw[0]+.3,tw[1]+.3], cs=C.map((l,k)=>{let y=Y+178;return l.map(([w,z,win],j)=>{const e=add('abs cand',w,`left:${xs[k+1]}px;top:${y}px;font-size:${z}px;opacity:0;transform-origin:0 50%`,s),q={e,y,win,z,a:from[k]+j*.07,b:tw[k]-.02};y+=z*1.22+16;return q})});
+    go(s0-.1,.5,xs[1]+18,cy,20,120); tw.forEach((a,k)=>{go(a-.12,.42,k<2?xs[k+2]+18:endx+24,k<2?cy:Y+83,k<2?20:14,70);ev(a+.1,'pop')});
     // learning: a wall of text pours past the dot
     const txt=["the train leaves at nine and arrives before noon","whisk the eggs until they are light and pale","once upon a time there was a small house by the sea","dear sir, thank you for your letter of last week","water boils at one hundred degrees","she closed the door and the room went quiet","to be, or not to be, that is the question","add two spoons of sugar and stir slowly","the capital of Norway is Oslo","how do I fix a bicycle tyre at home","the cat sat on the mat and looked at the moon","if it rains tomorrow we will stay inside","in 1969 people walked on the moon for the first time","a cup of coffee with milk, please"];
     const wall=add('abs','','inset:0',s), rows=Array.from({length:17},(_,i)=>{const l=Array.from({length:6},(_,j)=>txt[(i*5+j*3)%txt.length]).join('     ');return add('abs',l,`left:0;top:${14+i*63}px;font-size:34px;font-weight:420;white-space:pre;color:#17191c`,wall)});
     go(learn-.3,.8,960,540,120,0); go(sense-.15,.7,endx+24,Y+83,14,0); const gx=gravel.getBoundingClientRect().right;go(not-.05,.3,gx+24,Y+83,14,40); ev(learn-.2,'whoosh'); ev(not+.05,'wrong');
-    return t=>{const dim=P(t,learn-.3,.4,io)-P(t,sense+.12,.4,io), gone=P(t,n0-.2,.35,io), i0=P(t,g0,.55);
-      put(base,cl((t-g0)/.3)*(1-dim)*(1-gone),0,30*(1-i0)-20*gone);
+    return t=>{const dim=P(t,learn-.3,.4,io)-P(t,sense+.12,.4,io), gone=P(t,n0-.2,.35,io), i0=P(t,s0+.05,.5);
+      put(base,cl((t-s0-.05)/.25)*(1-dim)*(1-gone),0,30*(1-i0)-20*gone);
       cs.forEach((l,k)=>l.forEach(q=>{const i=P(t,q.a,.45), o=P(t,q.b,.36,io); if(q.win){const z=mix(q.z/104,1,o);put(q.e,t<q.b+.36?cl((t-q.a)/.25):0,0,mix(18*(1-i),Y-q.y,o),mix(1,104/q.z,o))}else put(q.e,cl((t-q.a)/.25)*(1-o)*mix(.35,.75,q.z/100),0,18*(1-i)+14*o)}));
       pick.forEach((e,k)=>{const sw=k==2?P(t,not-.05,.28,io):0;put(e,(t>=tw[k]+.34?1:0)*(1-dim)*(1-gone)*(1-sw),0,-70*sw)});
       const gi=P(t,not,.42,back);put(gravel,cl((t-not)/.12)*(1-gone),0,-60*(1-gi)-20*gone);put(wave,P(t,not+.3,.3)*(1-gone));wave.style.clipPath=`inset(0 ${100-100*P(t,not+.3,.4)}% 0 0)`;
       const wo=P(t,learn-.25,.5,io)*(1-P(t,sense-.32,.42,io)); wall.style.opacity=wo;
       if(wo>0)rows.forEach((r,i)=>{const d=Math.abs(i-8)/8;r.style.opacity=mix(.62,.16,d);r.style.transform=`translateX(${-200-(i*137)%700-(t-learn+.3)*(150+(i*53)%170)}px)`})}});
-  /* ── chat ─────────────────────────────── */
-  const c0=S('chat'), m0=S('makers'), wa=[W('chat','one'),W('chat','word'),W('chat','time')];
-  scene('chat',c0-.3,m0+.3,s=>{
-    const lm=add('abs big','A chat<b class=e></b>','left:470px;top:440px;font-size:230px',s);
-    const w=lm.getBoundingClientRect().width; lm.style.left=(1920-w-60)/2+'px';
-    const [px,py]=endOf(lm,34); go(c0-.28,.7,px,py-17,17,190); ev(c0+.3,'tick');
-    const ask=W('chat','you'),rows=[['me','What can I cook with eggs?',ask,0],['paper','Try an omelette.',W('chat','it'),1],['me','I have no cheese.',W('chat','you',2),0],['paper','Then add mushrooms.',W('chat','it',2),1]];
-    const L=360,R=360,bs=rows.map(([k,x,a,ai],i)=>{ev(a-.05,ai?'pop':'tick');return{a:a-.12,ai,x,e:add('abs bub '+k,ai?x.split(' ').map(w=>`<span>${w}</span>`).join(' '):x,`top:${172+i*186}px;${ai?`left:${L}px`:`right:${R}px`};transform-origin:${ai?'0':'100%'} 100%`,s)}});
-    go(ask-.3,.6,L-60,172+186+70,28,60);
-    go(W('chat','you',2)+.1,.55,L-60,172+186*3+70,28,0);
-    const lw=[...bs[3].e.children],l1=[...bs[1].e.children],T1=W('chat','it')-.05,T2=W('chat','it',2)-.05;wa.forEach((a,i)=>ev(a+.02,'tick'));lw.forEach((e,i)=>{const r=e.getBoundingClientRect();go(wa[i]-.2,.26,r.left+r.width/2+(r.width/2)*0,172+186*3+158,20,26)});
-    return t=>{l1.forEach((e,i)=>e.style.opacity=P(t,T1+i*.16,.12));lw.forEach((e,i)=>e.style.opacity=t<wa[0]-.3?P(t,T2+i*.16,.12):Math.max(.16,P(t,wa[i]-.02,.14)));show(lm,t,c0+.05,ask-.52,{oy:-60});bs.forEach(b=>{const i=P(t,b.a,.5,back),o=P(t,m0-.45,.35,io);put(b.e,cl((t-b.a)/.18)*(1-o),0,24*(1-out(cl((t-b.a)/.5)))-30*o,mix(.8,1,i))})}});
+  /* ── and that's all a chat is ─────────── */
+  const m0=S('makers');
+  scene('chat',n0-.1,m0+.3,s=>{const[,w]=word(s,'A chat',{size:290,y:390,t:n0+.1,b:m0-.5,arc:170,lead:.1});return w});
 });
