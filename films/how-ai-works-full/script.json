@@ -149,7 +149,7 @@
   {
    "id": "about",
    "take": "about1",
-   "gap": 1.14,
+   "gap": 1.18,
    "speed": 1.04,
    "say": "Of course, the chess one is still better at chess. But chess is about chess. Language is about everything. So here's a hunch. Whatever can be written down, a machine can learn to write. New medicines. New materials. Things we don't even have a word for yet. So how did it learn to write?",
    "lead": 0.42,
