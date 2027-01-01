@@ -402,7 +402,7 @@
   {
    "id": "lock1",
    "take": "lock13",
-   "gap": 0.7,
+   "gap": 0.678,
    "speed": 1.04,
    "say": "One: lock the government's key. A law on how much it may borrow, like Switzerland has. Fewer promises. But then a bridge falls down. If the lock never opens, nobody can fix it. And if it opens too easily, it isn't a lock.",
    "lead": 0.42,
