@@ -6,7 +6,7 @@ chapters.push(()=>{
     return t=>{focus(c,t,e0-.2,b,1,se-.15);show(c[1].l,t,te-.1);c[1].l.style.opacity*=.7;q.forEach(([e,k,a,m])=>{pop(e,t,a-.15,b);pop(k,t,m)})}});
   /* ── a clever stranger ────────────────── */
   const y0=S('why'), d0=S('rules'), l0=S('memory'), u0=S('under'), r0=l0, wH=S('where'), c0=S('desk'), k0=S('skill'), Y=(w,n)=>W('why',w,n);
-  enter('white','desk',y0-.38,[947,525,45],[947,525,45],d0-.5,{map:track([[y0-.2,58],[Y('useless')-.05,84],[Y('knows')+.15,0]]),filter:'brightness(1.05)'}); label(y0,'Make it yours');
+  enter('white','desk',y0-.38,[947,525,45],[947,525,45],d0-.5,{map:track([[y0-.3,30],[Y('useless')-.05,84],[Y('knows')+.15,0]]),filter:'brightness(1.05)'}); label(y0,'Make it yours');
   scene('why',y0+.2,d0+.3,s=>{
     const a=add('abs c big','It knows nothing about you','top:120px;font-size:118px',s),b=add('abs paper card','','left:1420px;top:300px;width:420px;height:250px;transform-origin:50% 0',s);b.innerHTML=`<div class="abs" style="left:0;top:0;width:420px;height:84px;border-radius:30px 30px 0 0;background:${RED}"></div><div class="abs" style="left:0;width:420px;top:18px;text-align:center;color:#fff;font-size:40px;font-weight:600">Hello, I’m</div><div class="abs big" style="left:0;width:420px;top:126px;text-align:center;font-size:78px">new here</div>`;ev(Y('stranger')-.05,'pop');
     return t=>{show(a,t,Y('nothing')-.2,d0-.45);pop(b,t,Y('stranger')-.15,d0-.45,{r:4})}});
