@@ -16,31 +16,32 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 3:28 Every model comes in sizes
 3:41 A chat or an agent? A folder and a loop
 4:17 Something finished, not just an answer
-4:37 The assistant that picks for you
-4:53 How to use it, and how to use it well
-5:19 1. The app: phone, tablet, computer
-5:33 2. The settings: make it yours
-5:44 Permissions and notes: code, and plain words
-6:20 Where your notes live
-6:49 Memory: what it always knows
-7:10 Context: everything it has to read
-7:21 Skills: a bookshelf
-7:43 The same menu, before and after
-7:55 3. The tools
-8:14 Connecting your other programs: API and MCP
-8:41 One AI for all your programs
-9:04 The specialists: other AIs
-9:28 Blender, Photoshop, Canva, and yours
-9:46 The whole picture
-10:06 How this film was made
-10:39 Try it: make one folder for your photos
-10:58 Open that folder in the app
-11:21 Say what you want: a website
-11:48 Make it a habit: a skill
-12:13 Give it a tool, and get a film
-12:35 Start with one folder, then let it reach further
+4:41 The assistant that picks a chat or an agent for you
+4:59 How to use it, and how to use it well
+5:25 1. The app: phone, tablet, computer
+5:38 2. The settings: in the cloud, or on your own computer
+5:57 The limits: permissions
+6:16 How it should work: notes in plain words
+6:47 Where your notes live
+6:59 Memory: what it always knows
+7:20 Context: everything it has to read
+7:32 Skills: a bookshelf
+7:54 The same menu, before and after
+8:05 3. The tools
+8:24 Connecting your other programs: API and MCP
+8:51 One AI for all your programs
+9:14 The specialists: other AIs
+9:38 Blender, Photoshop, Canva, and yours
+9:56 The whole picture
+10:17 How this film was made
+10:50 Try it: make one folder for your photos
+11:09 Open that folder in the app
+11:32 Say what you want: a website
+11:59 Make it a habit: a skill
+12:24 Give it a tool, and get a film
+12:45 Start with one folder, then let it reach further
 
-The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
+The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 
 Names and numbers were checked on 31 December 2026 and 1 January 2027:
 
