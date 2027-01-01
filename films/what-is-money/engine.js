@@ -30,7 +30,7 @@ const scene=(id,a,b,fn)=>{const e=add('scene');e.id='s_'+id;const d=fn(e)||(()=>
 // moving pictures: name = folder under frames/, idx(t) = picture number (0-based) or -1 when not showing. A number between two
 // pictures uses a picture made in between them (tween.py), so a clip that is stretched to fit the voice never stutters.
 const reel=(img,name,idx)=>reels.push({img,name,idx});
-const at8=f=>Math.round(f*8)/8;
+let ROUND=8;const at8=f=>Math.round(f*ROUND)/ROUND;                  // stills use whole pictures only
 const pic=(n,f)=>{const i=Math.floor(f+1e-6),k=Math.round((f-i)*8),q=String(i+1).padStart(4,'0');return k?`tween/${n}/${q}_${k}.jpg`:`frames/${n}/${q}.jpg`};
 // a coloured world that opens as a circle at (x,y); clip = filmed scene playing in it until clip.out
 function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};const e=add('g '+kind);let im,flat;const g={t,d,e,kind};

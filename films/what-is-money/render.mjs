@@ -9,7 +9,7 @@ p.on('console',m=>m.type()==='error'&&!m.text().includes('404')&&console.error(m
 await p.goto(`http://localhost:${port}/film.html`);const info=await p.evaluate(()=>window.ready);
 fs.writeFileSync('events.json',JSON.stringify(info));fs.mkdirSync('out',{recursive:true});
 if(args[0]==='tween'){const u=await p.evaluate(T=>{const q=new Set;for(let k=0;k<T*30;k++)for(const r of reels){const f=at8(r.idx(k/30));if(f>=0){const x=pic(r.name,f);x.startsWith('tween/')&&q.add(x)}}return[...q]},info.total);fs.writeFileSync('tween.json',JSON.stringify(u));console.log(u.length,'pictures in between are needed')}
-else if(args[0]==='stills'){for(const t of args.slice(1)){await p.evaluate(t=>seek(t),+t);await p.screenshot({path:`out/s_${(+t).toFixed(2).padStart(5,'0')}.jpg`,quality:80,type:'jpeg'})}}
+else if(args[0]==='stills'){await p.evaluate(()=>{ROUND=1});for(const t of args.slice(1)){await p.evaluate(t=>seek(t),+t);await p.screenshot({path:`out/s_${(+t).toFixed(2).padStart(5,'0')}.jpg`,quality:80,type:'jpeg'})}}
 else{const a=+args[0]||0,z=Math.min(+args[1]||1e9,Math.ceil(info.total*30)),d=args[2]||'out/f';fs.mkdirSync(d,{recursive:true});
   for(let i=a;i<z;i++){const f=`${d}/${String(i).padStart(5,'0')}.jpg`;if(fs.existsSync(f))continue;await p.evaluate(t=>seek(t),i/30);await p.screenshot({path:f+'.t',quality:94,type:'jpeg'});fs.renameSync(f+'.t',f)}}
 await b.close();srv.close();

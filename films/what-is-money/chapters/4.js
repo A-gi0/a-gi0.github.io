@@ -2,7 +2,7 @@ chapters.push(()=>{
   /* ── who types in the number? ─────────── */
   const a0=S('plan'), A=(w,n)=>W('plan',w,n), bk=A('mostly')-.3, pl=A('baker')-.5, k0=S('key');
   open('teal',a0,1082,560,30,{arc:0}); label(a0+.3,'Debt',WHITE);
-  scene('who',a0-.05,pl+.3,s=>{const w=tx(s,'Who types it in?',960,120,140,WHITE),b=sp(s,'bank',560),n=sp(s,'banker',400);go(a0+.1,.5,w.getBoundingClientRect().right+50,120+140*.8,24,60);ev(bk+.2,'pop');go(bk,.5,960,990,40,60);
+  scene('who',a0-.05,pl+.3,s=>{const w=quest(s,'Who types it in?',960,120,150,WHITE),b=sp(s,'bank',560),n=sp(s,'banker',400);go(a0+.1,.5,...w.pt,60);ev(bk+.2,'pop');go(bk,.5,960,990,40,60);
     return t=>{const z=pl-.05;show(w,t,a0+.05,bk);live(b,t,bk+.05,z,960,900);live(n,t,A('bank')-.2,z,1420,920)}});
   scene('plan',pl-.05,k0+.25,s=>{
     const b=sp(s,'baker',450),o=sp(s,'oven',360),d=sp(s,'ovenw',372,{flat:1}),o2=A('second')-.2,tw=A('twice')-.1,co=A('costs')-.3,sm=A('small')-.5,no=A('hasnt')-.2,L=[...Array(10)].map(()=>sp(s,'loaf',78,{flat:1})),D=[...Array(10)].map(()=>sp(s,'loafw',82,{flat:1})),tg=tag(s,240,146,104);tg.set('$10');
