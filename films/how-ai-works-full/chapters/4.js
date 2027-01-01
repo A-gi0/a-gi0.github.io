@@ -60,7 +60,7 @@ chapters.push(()=>{
       ap.forEach((e,k)=>show(e,t,ta+.12+k*.07));wd.style.transform=`translateX(${-(t-tg)*282}px)`;scr.textContent=Math.max(0,Math.floor((t-tg-.55)/hop)+1)}});
   /* ── four hundred receipts ────────────── */
   const sy=S('best');
-  scene('receipts',fr-.2,sy+.3,s=>{s.style.isolation='isolate';
+  scene('receipts',fr-.2,sy+.4,s=>{s.style.isolation='isolate';
     const so=Q('sorted'),ad=Q('added'),pr=Q('printer'),n=84,cat=['Flour','Rent','Fuel','Repairs','Printers'],cx=[0,1,2,3,4].map(i=>250+i*355);
     const ttl=add('abs big','400 receipts','left:0;width:1920px;text-align:center;top:84px;font-size:120px;color:#fff',s);
     const rs=Array.from({length:n},(_,i)=>{const c=i<2?4:[0,0,0,0,1,2,2,3][i%8],w=112,h=150+rnd(i)*50|0,e=add('abs paper',Array.from({length:4+i%3},(_,k)=>`<div class=abs style="left:14px;top:${18+k*21}px;width:${34+rnd(i*7+k)*44}px;height:7px;border-radius:4px;background:#17191c${k?'30':'70'}"></div>`).join('')+`<div class=abs style="right:14px;bottom:16px;width:36px;height:9px;border-radius:4px;background:#17191c90"></div>`,`left:-56px;top:-80px;width:${w}px;height:${h}px;border-radius:8px;box-shadow:0 8px 20px #0003`,s);
@@ -72,27 +72,18 @@ chapters.push(()=>{
     return t=>{const o=P(t,sy-.55,.35,io);show(ttl,t,fr+.05,so-.25);
       rs.forEach((q,i)=>{const a=fr-.08+i*.006,f=P(t,a,.6),g=P(t,so-.25+(i%21)*.03,.55,io),pk=i<2?P(t,pr-.7,.5,back):0,dk2=i<2?0:P(t,pr-.7,.4)*.75;
         const tx=cx[q.c]+(q.k%2?9:-9),ty=430+Math.min(q.k*15,300);let x=mix(q.x,tx,g),y=mix(mix(q.y-700,q.y,f),ty,g),r=mix(q.r,(rnd(i)-.5)*7,g),sc2=mix(1,.98,g);if(i<2){x+=pk*(i?70:-90);y+=pk*60;sc2+=pk*.55;r=mix(r,i?5:-6,pk)}
-        put(q.e,cl((t-a)/.15)*(1-o),x,y,sc2,r);q.e.style.filter=dk2?`brightness(${1-.8*dk2})`:'none'});
+        {const u=P(t,sy-.5+(i%28)*.012,.4,x=>x*x);x=mix(x,960,u);y=mix(y,540,u);sc2*=1-.85*u;r+=u*(rnd(i)-.5)*260;put(q.e,cl((t-a)/.15)*(1-cl((u-.8)/.2)),x,y,sc2,r)}q.e.style.filter=dk2?`brightness(${1-.8*dk2})`:'none'});
       hd.forEach((e,i)=>show(e,t,so-.2+i*.07,sy-.55));tt.forEach((e,i)=>show(e,t,ad+i*.12,i==4?pr-.8:sy-.55));pop(same,t,pr-.05,sy-.55);}});
 
-  /* ── how good are they? the world finals ── */
+  /* ── where the interesting things happen ── */
   const B2=(w,n)=>W('best',w,n), sa=S('assistant');
-  scene('best',sy-.3,sa+.3,s=>{
-    const wo=B2('world'),el=B2('eleven'),pr=B2('problems'),ai=B2('ai'),t2=B2('twelve',2),mo=B2('most'),ag=B2('agents',2),X0=560,ST=106,g=add('abs','','inset:0;transform-origin:960px 540px',s);
-    const ti=add('abs big','The world finals in programming, 2025','left:150px;top:120px;font-size:84px;color:#fff',g);ev(wo-.05,'pop');
-    // twelve problems, named A to L. no team solved C
-    const row=(y,n)=>{const e=add('abs','','inset:0',g);add('abs big',n,`left:150px;top:${y-4}px;font-size:52px;color:#fff`,e);const sc=add('abs big','',`left:150px;top:${y+62}px;font-size:60px;color:${SUN}`,e);const q=[...'ABCDEFGHIJKL'].map((c,i)=>{const b=`left:${X0+i*ST}px;top:${y}px;width:90px;height:120px;border-radius:20px;font-size:48px;font-weight:560`;return[add('abs mid',c,b+';background:#ffffff1c;color:#ffffff90',e),add('abs paper mid',c+`<div class=abs style="right:-10px;top:-12px">${tick('#2f9e6b',40)}</div>`,b+';transform-origin:50% 60%',e)]});return{e,sc,q}};
-    const r1=row(350,'Best team'),r2=row(620,'An AI'),tb=B2('team')-.2,a1=tb+.35,b1=Math.max(pr,el+.9),a2=ai+.1,b2=t2+.3,ord=[0,1,3,4,5,6,7,8,9,10,11];
-    const tm1=Array(12).fill(1e9),tm2=[];ord.forEach((c,i)=>tm1[c]=mix(a1,b1,i/10));for(let i=0;i<12;i++)tm2[i]=mix(a2,b2,i/11);
-    const at=(i,y)=>[X0+i*ST+45,y-24],run=(tm,y)=>{const l=tm.map((a,i)=>[a,i]).filter(q=>q[0]<1e8);l.forEach(([a,i],j)=>{const d=j?a-l[j-1][0]:.4;go(a-d,d,...at(i,y),22,j?(i-l[j-1][1]>1?64:34):120,x=>x);ev(a,'tick')})};
-    // how good? a cup, and the dot takes its place on it
-    const gd=B2('good'),cup=add('abs',`<svg width=420 height=480 viewBox="0 0 420 480" style="filter:drop-shadow(0 24px 26px #0005)"><path d="M96 84H40c0 84 30 132 92 138M324 84h56c0 84-30 132-92 138" fill="none" stroke="#cf9738" stroke-width="26" stroke-linecap="round"/><path d="M84 40h252c0 150-34 236-126 250C118 276 84 190 84 40Z" fill="${SUN}"/><path d="M120 64c2 90 18 150 48 184" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="16" stroke-linecap="round"/><rect x="190" y="284" width="40" height="86" fill="#cf9738"/><rect x="110" y="366" width="200" height="70" rx="14" fill="#f4f1eb"/><rect x="74" y="26" width="272" height="30" rx="15" fill="#f2cd72"/></svg>`,'left:750px;top:330px;transform-origin:50% 100%',g);
-    go(sy-.1,.45,690,790,34,90);go(gd-.3,.5,960,330,42,220);ev(gd+.18,'done');ev(B2('agents')-.1,'pop');go(wo-.2,.5,150+wide(ti)+34,186,20,60);run(tm1,350);go(b1+.12,.42,...at(2,350),22,120);ev(b1+.5,'wrong');run(tm2,620);ev(b2+.06,'done');
-    const ft=add('abs','ICPC World Finals, September 2025. OpenAI’s system had the same five hours, but ran outside the ranking.','left:150px;top:930px;font-size:36px;font-weight:440;color:#fff;white-space:nowrap',g);
-    const[,aw]=word(s,'Agents',{size:300,y:380,color:'#fff',t:ag+.05,b:sa-.45,arc:90,lead:.2,pd:.5});go(mo-.35,.8,960,540,150,0);ev(mo-.15,'whoosh2');
-    return t=>{{const i=P(t,B2('agents')-.25,.5,back),q=P(t,wo-.25,.55,io),j=t>gd+.18?Math.exp(-(t-gd-.18)*7)*Math.sin((t-gd-.18)*26)*.035:0;put(cup,cl((t-B2('agents')+.25)/.15),740*q,-482*q+70*(1-P(t,B2('agents')-.25,.5)),mix(mix(.8,1,i),.34,q));cup.style.transform+=` scale(${1+j},${1-j})`}show(ti,t,wo-.15);show(r1.e,t,tb-.1);show(r2.e,t,ai-.2);show(ft,t,ai+.3);ft.style.opacity*=.6;const n=(tm)=>tm.filter(a=>t>=a).length;r1.sc.textContent=n(tm1)+' of 12';r2.sc.textContent=n(tm2)+' of 12';
-      [[r1,tm1],[r2,tm2]].forEach(([r,tm])=>r.q.forEach(([a,b],i)=>{const k=P(t,tm[i],.3,back);put(b,cl((t-tm[i])/.08),0,0,mix(.7,1,k));if(r==r1&&i==2){const m=P(t,b1+.45,.3);a.style.boxShadow=m?`inset 0 0 0 ${5*m}px #ff8a78`:'none'}}));
-      const k=P(t,mo-.35,.8,x=>x*x*(3-2*x));put(g,1-P(t,mo+.2,.25,io),0,0,mix(1,.05,k),-8*k);aw(t)}});
+  scene('best',sy-.6,sa+.3,s=>{
+    const mo=B2('most')-.1,ag=B2('agents'),z=ag-.3;
+    // all the receipts are in the dot now, and out of it come other things an agent can make
+    const ch=[['A website','paper',-560,-250],['A game','tl',-60,-360],['A film','paper',470,-290],['A budget','ik',700,-40],['An app','tl',500,240],['A report','paper',20,350],['A tidy inbox','ik',-520,230],['A song','paper',-720,-10]].map(([n,c,x,y],i)=>{const a=mo+i*.17;ev(a,'pop');return{e:add('abs mid '+c,n,'left:960px;top:540px;height:128px;padding:0 46px;border-radius:64px;font-size:58px;font-weight:540;white-space:nowrap',s),x,y,a}});ch.forEach(q=>{q.e.style.left=960-wide(q.e)/2+'px';q.e.style.top='476px'});
+    go(sy-.62,.45,960,540,60,120);path(sy-.16,.3,k=>({x:960,y:540,r:mix(60,140,back(k))}));path(mo-.05,z-mo+.05,k=>({x:960,y:540,r:140+10*Math.sin(k*(z-mo)*5)}));ev(z,'whoosh2');
+    const[,aw]=word(s,'Agents',{size:300,y:380,color:'#fff',t:ag+.05,b:sa-.45,arc:90,lead:.2,pd:.5});
+    return t=>{aw(t);ch.forEach(({e,x,y,a},i)=>{const k=P(t,a-.1,.6,back),q=P(t,z+i*.015,.36,x=>x*x),d=(1+.035*(t-a))*k*(1-q);put(e,cl((t-a+.1)/.12)*(1-cl((q-.7)/.3)),x*d,y*d,mix(.4,1,k)*(1-.7*q))})}});
   /* ── the assistant: a bridge ──────────── */
   const B=(w,n)=>W('assistant',w,n), wy=S('three'), v0=S('assistant'), tD=B('chatgpt'), br=B('bridge'), nb=B('think');
   enter('sun','assistant',v0-.8,[1024,434,51],[1023,393,51],tD-.25,{max:100}); label(v0-.2,'The assistant',INK,2.6);
@@ -116,7 +107,7 @@ chapters.push(()=>{
       bl.forEach(([e,t0],i)=>{const u=P(t,t0,.7,io),x=mix(1000,1390,u),y=mix(ty(960)-20,386+i*165,u)-90*Math.sin(u*Math.PI);put(e,u>0&&u<1?1:0,x,y,1,u*200)})}});
   /* ── three things to learn ────────────── */
   const h3=S('three'), d0=S('devices'), q0=S('two')-.3, H=(w,n)=>W('three',w,n), D=(w,n)=>W('devices',w,n);
-  header(['App','Settings','Tools'],[d0-.15,S('two')-.2,S('builtin')-1.15],S('soon')-.15);
+  header(['App','Settings','Tools'],[d0-.15,S('two')-.2,S('builtin')-1.15],S('map')-.15);
   open('white',h3-.33,960,540,46);
   // first the easy answer: open it, press new chat, type. Then the better question
   scene('three',h3-.3,d0+.5,s=>{

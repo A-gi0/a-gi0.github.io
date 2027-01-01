@@ -5,11 +5,11 @@ chapters.push(()=>{
   const M=(w,n)=>W('makers',w,n), m0=S('makers'), fc=S('focus'), z0=S('sizes'), w0=S('ways'), f0=S('folder');
   /* ── who makes them: three towers ─────── */
   label(m0+.2,'Who makes what, December 2026');
-  enter('white','towers',m0-.42,[760,873,40],[760,872,40],fc-.72,{filter:'brightness(1.06)',zoom:0,map:track([[M('right')-.3,0],[M('way')+.05,54],[M('openai')-.1,62],[M('google'),114]])});
+  enter('white','towers',m0-.42,[760,873,40],[760,872,40],fc-.72,{filter:'brightness(1.06)',zoom:0,map:track([[M('right')-.3,0],[M('way')+.05,54],[M('google')-.1,62],[M('anthropic'),114]])});
   scene('names',M('way'),fc-.2,s=>{const o=fc-.62;
-    const q=[['OpenAI','ChatGPT',650,232,M('openai'),M('chatgpt')],['Anthropic','Claude',944,186,M('anthropic'),M('claude')],['Google','Gemini',1240,160,M('google'),M('gemini')]].map(([c,n,x,y,a,b])=>{const e=add('abs big',c,`left:0;top:${y-70}px;font-size:62px`,s),k=add('abs mid',n,`left:${x-132}px;top:${y+190}px;width:264px;height:96px;border-radius:48px;background:${INK};color:#fff;font-size:54px;font-weight:560;letter-spacing:-.02em;box-shadow:0 18px 40px #0004`,s);e.style.left=x-wide(e)/2+'px';ev(a,'tick');ev(b,'pop');return[e,k,a,b]});
+    const q=[['Google','Gemini',650,232,M('google'),M('gemini')],['OpenAI','ChatGPT',944,186,M('openai'),M('chatgpt')],['Anthropic','Claude',1240,160,M('anthropic'),M('claude')]].map(([c,n,x,y,a,b])=>{const e=add('abs big',c,`left:0;top:${y-70}px;font-size:62px`,s),k=add('abs mid',n,`left:${x-132}px;top:${y+190}px;width:264px;height:96px;border-radius:48px;background:${INK};color:#fff;font-size:54px;font-weight:560;letter-spacing:-.02em;box-shadow:0 18px 40px #0004`,s);e.style.left=x-wide(e)/2+'px';ev(a,'tick');ev(b,'pop');return[e,k,a,b]});
     const r=add('abs','<div style="font-size:40px;font-weight:440;opacity:.62;margin-bottom:14px">And everybody else</div>'+['Grok','Copilot','Meta AI','Mistral','DeepSeek','Qwen'].map(n=>`<div style="font-size:46px;font-weight:500;line-height:60px">${n}</div>`).join(''),'left:1520px;top:236px;white-space:nowrap',s),rr=[...r.children];
-    return t=>{q.forEach(([e,k,a,b])=>{show(e,t,a-.12,o);pop(k,t,b-.12,o)});r.style.opacity=.8*(1-P(t,o,.3,io));rr.forEach((e,i)=>{const k=P(t,M('openai')+.5+i*.16,.4);e.style.opacity=k*(i?1:.7);e.style.transform=`translateX(${24*(1-k)}px)`})}});
+    return t=>{q.forEach(([e,k,a,b])=>{show(e,t,a-.12,o);pop(k,t,b-.12,o)});r.style.opacity=.8*(1-P(t,o,.3,io));rr.forEach((e,i)=>{const k=P(t,M('google')+.5+i*.16,.4);e.style.opacity=k*(i?1:.7);e.style.transform=`translateX(${24*(1-k)}px)`})}});
   /* ── the two we stick to ──────────────── */
   open('ink',fc-.35,960,540,46);
   scene('focus',fc-.3,z0+.3,s=>{

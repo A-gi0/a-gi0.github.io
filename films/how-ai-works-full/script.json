@@ -85,21 +85,78 @@
    }
   },
   {
-   "id": "code",
-   "take": "code3",
+   "id": "world",
+   "take": "world2",
+   "gap": 1.15,
    "speed": 1.04,
-   "gap": 1.0,
-   "say": "Now, words can't move a folder on your computer. Or can they? Underneath, nearly everything digital is code. And code is just another language. Change the words, and the folder moves. Websites, spreadsheets, games: all of it is written. Even pictures can be. This red dot? One line of code. So a machine that masters language, can learn to work almost anything with a screen.",
-   "lead": 0.3,
+   "say": "Now, look around. Almost everything we've built together runs on words. A loan is a promise, in words. A law is nothing but words. And a marriage only takes two: I do. School, science, medicine: all of it gets written down, and passed on. Take away the words, and the bank is just a nice building.",
+   "lead": 0.42,
    "rest": {
-    "or": 0.45,
-    "underneath": 0.63,
-    "change": 0.46,
-    "websites": 0.67,
-    "even": 0.57,
-    "this": 0.45,
-    "one": 0.45,
-    "so": 0.63
+    "a#1": 0.6,
+    "a#3": 0.5,
+    "and": 0.5,
+    "school": 0.58,
+    "take": 0.66
+   }
+  },
+  {
+   "id": "code",
+   "take": "code4",
+   "gap": 1.1,
+   "speed": 1.04,
+   "say": "And underneath every screen, there's one more language: code. Change the words, and the folder moves. Every website, every game, every bank account: written.",
+   "lead": 0.4,
+   "rest": {
+    "change": 0.55,
+    "every#2": 0.66
+   }
+  },
+  {
+   "id": "letters",
+   "take": "letters1",
+   "speed": 1.04,
+   "gap": 1.15,
+   "say": "And why stop at the screen? DNA is written too, with just four letters. So researchers let a model read it, and then asked it to write some. Almost three hundred tries. Sixteen of them worked: tiny bacteria hunters, that nature had never made.",
+   "lead": 0.42,
+   "rest": {
+    "dna": 0.5,
+    "so": 0.5,
+    "almost": 0.62,
+    "sixteen": 0.52
+   }
+  },
+  {
+   "id": "itself",
+   "take": "itself2",
+   "gap": 1.3,
+   "speed": 1.04,
+   "say": "And AI? That's written, too. At Anthropic, the company behind Claude, more than eighty percent of the new code is already written by Claude. So it's helping to build its own replacement. No complaints so far.",
+   "tts": "And A.I.? That's written, too. At Anthropic, the company behind Claude, more than eighty percent of the new code is already written by Claude. So it's helping to build its own replacement. No complaints so far.",
+   "lead": 0.42,
+   "rest": {
+    "thats": 0.45,
+    "at": 0.6,
+    "so": 0.62,
+    "no": 0.6
+   }
+  },
+  {
+   "id": "about",
+   "take": "about1",
+   "gap": 1.15,
+   "speed": 1.04,
+   "say": "Of course, the chess one is still better at chess. But chess is about chess. Language is about everything. Even about how to ask the chess one for help. So here's a hunch. Whatever can be written down, a machine can learn to write. New medicines. New materials. Things we don't even have a word for yet. So how did it learn to write?",
+   "lead": 0.42,
+   "rest": {
+    "but": 0.5,
+    "language": 0.5,
+    "even": 0.5,
+    "so#1": 0.66,
+    "whatever": 0.55,
+    "new#1": 0.52,
+    "new#2": 0.41,
+    "things": 0.45,
+    "so#2": 0.72
    }
   },
   {
@@ -118,14 +175,14 @@
   },
   {
    "id": "makers",
-   "take": "makers5",
+   "take": "makers6",
    "gap": 1.0,
    "speed": 1.04,
-   "say": "So who makes them? Right now, three companies lead the way. OpenAI, with ChatGPT. Anthropic, with Claude. And Google, with Gemini.",
+   "say": "So who makes them? Right now, three companies lead the way. Google, with Gemini. OpenAI, with ChatGPT. And Anthropic, with Claude.",
+   "tts": "So who makes them? Right now, three companies lead the way. Google, with Gemini. OpenA.I., with ChatGPT. And Anthropic, with Claude.",
    "lead": 0.3,
    "rest": {
-    "right": 0.45,
-    "openai": 0.45
+    "right": 0.45
    }
   },
   {
@@ -213,15 +270,14 @@
   {
    "id": "best",
    "take": "best1",
+   "gap": 1.2,
    "speed": 1.04,
-   "gap": 1.15,
-   "say": "And agents are getting very good at this. At the 2025 world finals for student programmers, the best team solved eleven of the twelve problems. An AI solved all twelve. So this is where most of the interesting things happen: with the agents.",
-   "lead": 0.3,
-   "rest": {
-    "an": 0.52,
-    "so": 0.66,
-    "at#2": 0.55
-   }
+   "say": "So this is where most of the interesting things happen: with the agents.",
+   "lead": 0.5,
+   "cut": [
+    "So",
+    ""
+   ]
   },
   {
    "id": "assistant",
@@ -274,145 +330,110 @@
   },
   {
    "id": "two",
-   "take": "two4a",
+   "take": "two5",
    "gap": 1.179,
    "speed": 1.04,
-   "say": "Two. The settings. This is where using it well begins. And it goes for chats and agents alike, so it doesn't matter where you type.",
+   "say": "Two. The settings. Left alone, every new chat begins as a very clever stranger. So this is where you tell it who you are, and how you like things done.",
    "lead": 0.6,
    "rest": {
-    "this": 0.5,
-    "and": 0.46
+    "left": 0.62,
+    "so": 0.5
    }
   },
   {
-   "id": "why",
-   "gap": 1.05,
-   "take": "why",
-   "speed": 1.04,
-   "say": "So why is AI brilliant for some people, and useless for others? Mostly, because it knows nothing about them. Left alone, every new chat begins as a very clever stranger.",
-   "lead": 0.3,
-   "rest": {
-    "mostly": 0.55,
-    "left": 0.52
-   }
-  },
-  {
-   "id": "rules",
-   "take": "rules",
-   "gap": 1.2,
-   "speed": 1.04,
-   "say": "So tell it. There's a box for that in the settings. Always answer in plain words. Always check the price list first. Those are your rules, and they come along every time.",
-   "lead": 0.3,
-   "rest": {
-    "theres": 0.45,
-    "always": 0.57,
-    "always#2": 0.45,
-    "those": 0.52
-   }
-  },
-  {
-   "id": "memory",
-   "take": "memory",
+   "id": "perm",
+   "take": "perm5",
    "gap": 1.15,
    "speed": 1.04,
-   "say": "The rest, it picks up as you go. It notices that you run a bakery, and that you like short answers, and it keeps that in a little notebook, called memory. You can open it, and cross out anything that's wrong.",
-   "lead": 0.45,
+   "say": "And you can tell it in two languages. The first is code. Those are the permissions. It may look at your bank account, but not touch it? Click: read only. You want the last word? Click: always ask. That's a switch in the app, and it works the same way every time. The second is plain words. Those are your notes. Never send an email before asking me. And it listens. But plain words can be misread. There's a famous thought experiment: a machine is told to make paper clips. Nobody says how many. And it never stops. So when you write, be exact. Ten paper clips, please.",
+   "lead": 0.42,
    "rest": {
-    "it": 0.46,
-    "you#4": 0.52
-   }
-  },
-  {
-   "id": "under",
-   "take": "under3",
-   "gap": 1.3,
-   "speed": 1.04,
-   "say": "Underneath, none of this is mysterious. It's text. Notes, that the AI reads before it answers. On your own computer, you can open them yourself: a file, that ends in dot MD. Sounds technical. It's a notepad. Prices in kroner. Keep it friendly. And never, ever, write the word artisanal.",
-   "lead": 0.3,
-   "rest": {
-    "notes": 0.38,
-    "on": 0.57,
-    "sounds": 0.46,
-    "its#2": 0.5,
-    "prices": 0.5
+    "the#1": 0.52,
+    "it#2": 0.55,
+    "you#2": 0.5,
+    "thats": 0.52,
+    "the#6": 0.66,
+    "never": 0.5,
+    "but#2": 0.5,
+    "theres": 0.57,
+    "nobody": 0.5,
+    "and#4": 0.5,
+    "so": 0.72,
+    "ten": 0.5
    }
   },
   {
    "id": "where",
-   "take": "where4",
-   "gap": 1.3,
+   "take": "where6",
+   "gap": 1.2,
    "speed": 1.04,
-   "say": "So where are the notes kept? On your phone, or in a browser: in the cloud. The work can happen there too, on a borrowed computer, while you sleep. But that one doesn't have your browser, where you're already logged in. Or your files. Or your programs. So for bigger projects, many people use their own computer. And then the notes live there too, right in the project folder.",
-   "lead": 0.3,
+   "say": "So where do those notes live? In three places. Your account is in the cloud. What you write there is about you, and it comes along to every chat, on your phone and on your computer. A folder is on your own computer, next to your files, your programs, and the browser where you're already logged in. What you write there is about one job, and only counts in there. And a chat only knows what's said in it. Start a new one, and only the notes come along.",
+   "lead": 0.42,
    "rest": {
-    "on": 0.5,
-    "but": 0.6,
-    "or#2": 0.36,
-    "or#3": 0.36,
-    "so#2": 0.6,
-    "and": 0.46,
-    "the#3": 0.5
+    "in": 0.5,
+    "your": 0.6,
+    "what": 0.49,
+    "a": 0.66,
+    "what#2": 0.49,
+    "and#6": 0.62,
+    "start": 0.52
+   }
+  },
+  {
+   "id": "memory",
+   "take": "memory5",
+   "gap": 1.25,
+   "speed": 1.04,
+   "say": "Memory: what it always knows. That you run a bakery. That prices are in kroner. And that it must never, ever, write the word artisanal. Type it into the settings yourself, or just say: remember this. Some of it, it picks up on its own. And if it got something wrong, you open the note, and cross it out.",
+   "lead": 0.42,
+   "rest": {
+    "that": 0.45,
+    "type": 0.62,
+    "some": 0.52,
+    "and#2": 0.55
    }
   },
   {
    "id": "desk",
-   "take": "desk2",
+   "take": "desk5",
    "gap": 1.25,
    "speed": 1.04,
-   "say": "Everything it has to read at once is called the context. Your rules. The memory. Your files. And the whole conversation so far. Think of it as a desk. The more it learns, and the more rules you add, the higher the pile. And at some point, it starts losing things.",
-   "lead": 0.35,
+   "say": "But it has to read all of that every single time, before it answers. That pile is called the context. And if it gets too high, it starts losing track.",
+   "lead": 0.42,
    "rest": {
-    "your": 0.55,
-    "think": 0.55,
-    "the#4": 0.5,
-    "and#3": 0.52
+    "that#2": 0.52,
+    "and": 0.5
    }
   },
   {
    "id": "skill",
-   "take": "skill4",
+   "take": "skill5",
    "gap": 1.3,
    "speed": 1.04,
-   "say": "That's why there are skills. Think of a bookshelf. One book for the invoices. One for the weekly menu. The AI only looks at the titles. Ask for this week's menu, and it recognises the job, and takes out the right book. Or write: long task, and it finds the one that says: split this up, and call in more agents.",
-   "lead": 0.3,
+   "say": "So the rest goes on a shelf. Skills: how to do one certain job. One book for the invoices. One for the weekly menu. It only looks at the titles, until you ask for this week's menu. Then it takes out the right book. And you don't need many. If you've explained the same job twice, just say: make this a skill.",
+   "lead": 0.42,
    "rest": {
-    "think": 0.55,
-    "one": 0.46,
-    "ask": 0.57,
-    "or": 0.62,
-    "the#3": 0.49
-   }
-  },
-  {
-   "id": "four",
-   "take": "four4",
-   "gap": 1.35,
-   "speed": 1.04,
-   "say": "So, from the bottom up. First, permissions: what it may do with your tools, and your computer. You set those yourself, in the app. Just writing it in the chat won't change them. Then your rules: always there. Then memory: what it picks up by itself. And on top, the skills: taken out only when they're needed.",
-   "lead": 0.3,
-   "rest": {
-    "first": 0.5,
-    "you": 0.45,
-    "then": 0.57,
-    "then#2": 0.49,
-    "and#2": 0.49
+    "skills": 0.5,
+    "one#2": 0.45,
+    "it": 0.5,
+    "then": 0.5,
+    "and": 0.72,
+    "if": 0.45
    }
   },
   {
    "id": "menu",
-   "take": "menu3",
+   "take": "menu5",
    "gap": 1.65,
    "speed": 1.04,
-   "say": "So, does it make a difference? Here's this week's menu, without any of that. It could be anybody's. And here it is with it. It knows your shop, it follows your rules, and it looks the way you like it.",
-   "lead": 0.4,
+   "say": "And then you ask the same thing again. This week's menu, please. Before, it knew nothing about you. Now it knows your shop. It looks the way you like it. And nothing is artisanal.",
+   "lead": 0.42,
    "rest": {
-    "heres": 0.6,
-    "it#2": 0.45,
-    "and": 0.59,
-    "it#5": 0.46
-   },
-   "turn": {
-    "heres#1": 0.4
+    "this": 0.46,
+    "before": 0.62,
+    "now": 0.62,
+    "it#3": 0.41,
+    "and#2": 0.46
    }
   },
   {
@@ -432,42 +453,41 @@
    }
   },
   {
-   "id": "inside",
-   "take": "inside3",
-   "gap": 1.3,
-   "speed": 1.04,
-   "say": "Ask ChatGPT for a picture, and it just walks next door, to the model that paints.",
-   "lead": 0.3
-  },
-  {
    "id": "connect",
-   "take": "connect4a",
-   "gap": 1.387,
+   "take": "connect5",
+   "gap": 1.35,
    "speed": 1.04,
-   "say": "For all your other programs, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others. This whole video needed just one such connection: Higgsfield. And a plugin? That's connections, and the skills to use them, in one box.",
-   "lead": 0.4,
+   "say": "For your mail, your calendar, or your social media, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others.",
+   "tts": "For your mail, your calendar, or your social media, it needs a way in. That's called an A.P.I., and M.C.P. is the standard that lets any A.I. use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others.",
+   "lead": 0.42,
    "rest": {
-    "thats": 0.46,
-    "and#2": 0.59,
-    "this": 0.62,
-    "higgsfield": 0.45,
-    "and#3": 0.62,
-    "thats#2": 0.49,
-    "in#2": 0.6
+    "thats": 0.5,
+    "and": 0.5,
+    "in#2": 0.66,
+    "and#2": 0.66
    }
   },
   {
-   "id": "oneplace",
-   "take": "oneplace3",
-   "gap": 1.25,
+   "id": "plugin",
+   "take": "plugin1",
+   "gap": 1.55,
    "speed": 1.04,
-   "say": "Now, some programs come with an AI already inside, like Gemini in Gmail. Handy. But lately, every program has its own. Ten programs, ten little AIs, and none of them knows what the others know. And the closest one isn't always the cleverest. So pick one AI you like, and connect your programs to that. One place to ask, one set of rules, and it already knows you.",
-   "lead": 0.45,
+   "say": "And a plugin? That's connections, and the instructions for using them, in one box.",
+   "lead": 0.42
+  },
+  {
+   "id": "oneplace",
+   "take": "oneplace4",
+   "gap": 1.45,
+   "speed": 1.04,
+   "say": "Now, some programs come with their own little AI, like Gemini in Gmail. Handy. But ten programs means ten little AIs, and none of them knows what the others know. And the closest one isn't always the cleverest. So pick one you like, and connect your programs to that. One place to ask, one memory, and it already knows you.",
+   "tts": "Now, some programs come with their own little A.I., like Gemini in Gmail. Handy. But ten programs means ten little A.I.s, and none of them knows what the others know. And the closest one isn't always the cleverest. So pick one you like, and connect your programs to that. One place to ask, one memory, and it already knows you.",
+   "lead": 0.42,
    "rest": {
     "handy": 0.41,
     "but": 0.57,
-    "ten": 0.46,
-    "and": 0.57,
+    "and": 0.46,
+    "and#2": 0.55,
     "so": 0.66,
     "one#3": 0.49
    },
@@ -476,112 +496,79 @@
    }
   },
   {
-   "id": "picks",
-   "take": "picks4c",
-   "gap": 1.253,
+   "id": "others",
+   "take": "special1",
+   "gap": 1.3,
    "speed": 1.04,
-   "say": "Most tools give it access: to your mail, your calendar, your documents, to Canva, or Buffer, for social media. Others are specialists: other AIs, that it calls when it needs a picture, a film, or a voice. Higgsfield has many of them under one roof, and is one of the leaders right now. Can't find yours? Ask your agent. It can often build the connection itself.",
-   "lead": 0.3,
-   "rest": {
-    "others": 0.6,
-    "other": 0.41,
-    "higgsfield": 0.5,
-    "cant": 0.62,
-    "ask": 0.41,
-    "it#4": 0.41
-   }
-  },
-  {
-   "id": "future",
-   "take": "future",
-   "gap": 1.05,
-   "say": "And before long, that may be how we use computers altogether. No menus. No hunting for the right button. You just ask.",
-   "lead": 0.35,
-   "rest": {
-    "no": 0.46,
-    "you": 0.55
-   }
-  },
-  {
-   "id": "soon",
-   "take": "soon2",
-   "speed": 1.04,
-   "gap": 1.296,
-   "say": "And maybe no programs, either. Need one? Your AI writes it on the spot, you use it once, and throw it away. In theory, that goes for anything on a screen. Even a film. But for scenes that look real, it still calls a specialist. And maybe it always will.",
-   "lead": 0.3,
-   "rest": {
-    "need": 0.5,
-    "your": 0.43,
-    "in": 0.64,
-    "even": 0.45,
-    "but": 0.6,
-    "and#3": 0.5
-   }
-  },
-  {
-   "id": "letters",
-   "take": "letters1",
-   "speed": 1.04,
-   "gap": 1.15,
-   "say": "And why stop at the screen? DNA is written too, with just four letters. So researchers let a model read it, and then asked it to write some. Almost three hundred tries. Sixteen of them worked: tiny bacteria hunters, that nature had never made.",
+   "say": "Some tools aren't programs at all. They're other AIs. The specialists. And some of them live right next door.",
+   "tts": "Some tools aren't programs at all. They're other A.I.s. The specialists. And some of them live right next door.",
    "lead": 0.42,
    "rest": {
-    "dna": 0.5,
-    "so": 0.5,
-    "almost": 0.62,
-    "sixteen": 0.52
+    "theyre": 0.5,
+    "the": 0.46,
+    "and": 0.55
    }
   },
   {
-   "id": "itself",
-   "take": "itself1",
+   "id": "inside",
+   "take": "inside3",
+   "gap": 1.25,
    "speed": 1.04,
-   "gap": 1.3,
-   "say": "And AI is made of code as well. So it can work on itself. One of Google's has already found a way to train Gemini a little faster. So here's a hunch. Whatever can be written down, a machine can learn to write. New medicines. New materials. Things we don't even have a word for yet. It's just a guess, of course. But then, guessing is how we got here.",
-   "lead": 0.35,
+   "say": "Ask ChatGPT for a picture, and it just walks next door, to the model that paints.",
+   "lead": 0.42
+  },
+  {
+   "id": "programs",
+   "take": "programs1",
+   "gap": 1.45,
+   "speed": 1.04,
+   "say": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And then there are the programs people already make things in. Blender, for 3D. Photoshop, for photos. Canva, for posters. Your AI can work in those, too. And if yours isn't on the list, ask your agent. It can often build the connection itself.",
+   "tts": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And then there are the programs people already make things in. Blender, for 3D. Photoshop, for photos. Canva, for posters. Your A.I. can work in those, too. And if yours isn't on the list, ask your agent. It can often build the connection itself.",
+   "lead": 0.42,
    "rest": {
-    "so": 0.41,
-    "one": 0.55,
-    "so#2": 0.66,
-    "whatever": 0.49,
-    "new": 0.52,
-    "things": 0.41,
-    "its": 0.59,
-    "but": 0.49
+    "higgsfield": 0.5,
+    "and#2": 0.72,
+    "blender": 0.5,
+    "photoshop": 0.41,
+    "canva": 0.41,
+    "your": 0.52,
+    "and#3": 0.6,
+    "it": 0.46
    }
   },
   {
    "id": "map",
-   "gap": 1.448,
-   "take": "map5",
+   "take": "map6",
+   "gap": 1.5,
    "speed": 1.04,
-   "say": "So, here's the whole picture. It starts with a model, guessing the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it's yours. Memory, rules, skills and permissions: now it works the way you want. And give it tools, and it can reach further: your email, your calendar, and the specialists, when you want a film.",
+   "say": "So, one more time. In the middle, a model that guesses the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Set its permissions, its memory and its skills, and it works the way you want. And give it tools, and it reaches further: your email, your calendar, and the specialists, when you want a film.",
    "lead": 0.35,
    "rest": {
-    "it": 0.52,
-    "put": 0.49,
-    "give": 0.44,
-    "give#2": 0.55,
-    "memory": 0.41,
-    "and#5": 0.55,
-    "your": 0.45
+    "in": 0.52,
+    "put": 0.5,
+    "give": 0.45,
+    "set": 0.55,
+    "and#5": 0.55
    }
   },
   {
    "id": "made",
-   "gap": 1.312,
-   "take": "made3a",
+   "take": "made5",
+   "gap": 1.5,
    "speed": 1.04,
-   "say": "Take this one. It was made with nothing but messages, sent from a phone. An agent checked the facts, wrote the script, and drew most of it in code. For the rest, it called the specialists, through Higgsfield: one to bring the paper scenes to life, one for the music, and one for this voice. Yes. This voice. Hello.",
-   "lead": 0.3,
+   "say": "Take this video. It was made with nothing but messages, sent from a phone. The memory held the style: plain words, one red dot, nothing scary. An agent checked the facts, wrote the script, and drew most of it in code. One connection, to Higgsfield, brought in the specialists: for the paper scenes, for the music, and for this voice. Yes. This voice. Hello. And a second connection put it on YouTube. So only words went in. And here you are, watching it.",
+   "lead": 0.35,
    "rest": {
     "it": 0.45,
-    "an": 0.5,
-    "for": 0.62,
-    "one#2": 0.5,
+    "the": 0.55,
+    "an": 0.52,
+    "one#2": 0.62,
     "yes": 0.55,
     "this#3": 0.41,
-    "hello": 0.41
+    "hello": 0.41,
+    "and#3": 0.72,
+    "so": 0.52,
+    "and#4": 0.5
    }
   },
   {
@@ -642,14 +629,12 @@
   },
   {
    "id": "try4",
-   "take": "try4e",
+   "take": "try4f",
    "gap": 1.32,
    "speed": 1.04,
-   "tts": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And write in it: no thumbs. Ever. In the skill, not in your rules. Because rules come along to every job. And one day, you may need a thumb. After the next trip, copy in the new photos, and just write: holiday website.",
-   "say": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And write in it: no thumbs. Ever. In the skill, not in your rules. Because rules come along to every job. And one day, you may need a thumb. After the next trip, copy in the new photos, and just write: holiday website.",
+   "say": "Step four: make it a habit. Tell it: turn this into a skill, called holiday website. And write in it: no thumbs. Ever. In the skill, not in the memory. Because the memory comes along to every job. And one day, you may need a thumb. After the next trip, you copy in the new photos, and write two words: holiday website.",
    "lead": 0.45,
    "rest": {
-    "make": 0.41,
     "tell": 0.5,
     "no": 0.45,
     "in#2": 0.5,
