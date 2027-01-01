@@ -226,7 +226,7 @@
   {
    "id": "assistant",
    "take": "assistant6a",
-   "gap": 1.3,
+   "gap": 1.271,
    "speed": 1.04,
    "say": "And if you'd rather not choose between the two, there's an assistant. In ChatGPT, it's called a Dot. In Claude, it's Duet. Think of it as a bridge. You just ask, and it passes the work to the right agent, while you get on with your day.",
    "lead": 0.3,
@@ -418,7 +418,7 @@
   {
    "id": "builtin",
    "take": "builtin4c",
-   "gap": 1.15,
+   "gap": 1.101,
    "speed": 1.04,
    "say": "Three. The tools. So now you have a model, in an app, that works your way. It can write almost anything. But it can't reach your calendar, or send an email. That's what tools are for. A few come built in: it can search the web, run code, and build a spreadsheet.",
    "lead": 0.3,
@@ -442,7 +442,7 @@
   {
    "id": "connect",
    "take": "connect4a",
-   "gap": 1.35,
+   "gap": 1.387,
    "speed": 1.04,
    "say": "For all your other programs, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others. This whole video needed just one such connection: Higgsfield. And a plugin? That's connections, and the skills to use them, in one box.",
    "lead": 0.4,
@@ -478,7 +478,7 @@
   {
    "id": "picks",
    "take": "picks4c",
-   "gap": 1.3,
+   "gap": 1.253,
    "speed": 1.04,
    "say": "Most tools give it access: to your mail, your calendar, your documents, to Canva, or Buffer, for social media. Others are specialists: other AIs, that it calls when it needs a picture, a film, or a voice. Higgsfield has many of them under one roof, and is one of the leaders right now. Can't find yours? Ask your agent. It can often build the connection itself.",
    "lead": 0.3,
@@ -506,7 +506,7 @@
    "id": "soon",
    "take": "soon2",
    "speed": 1.04,
-   "gap": 1.3,
+   "gap": 1.296,
    "say": "And maybe no programs, either. Need one? Your AI writes it on the spot, you use it once, and throw it away. In theory, that goes for anything on a screen. Even a film. But for scenes that look real, it still calls a specialist. And maybe it always will.",
    "lead": 0.3,
    "rest": {
@@ -552,7 +552,7 @@
   },
   {
    "id": "map",
-   "gap": 1.4,
+   "gap": 1.448,
    "take": "map5",
    "speed": 1.04,
    "say": "So, here's the whole picture. It starts with a model, guessing the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it's yours. Memory, rules, skills and permissions: now it works the way you want. And give it tools, and it can reach further: your email, your calendar, and the specialists, when you want a film.",
@@ -569,7 +569,7 @@
   },
   {
    "id": "made",
-   "gap": 1.3,
+   "gap": 1.312,
    "take": "made3a",
    "speed": 1.04,
    "say": "Take this one. It was made with nothing but messages, sent from a phone. An agent checked the facts, wrote the script, and drew most of it in code. For the rest, it called the specialists, through Higgsfield: one to bring the paper scenes to life, one for the music, and one for this voice. Yes. This voice. Hello.",
@@ -643,7 +643,7 @@
   {
    "id": "try4",
    "take": "try4e",
-   "gap": 1.35,
+   "gap": 1.32,
    "speed": 1.04,
    "tts": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And write in it: no thumbs. Ever. In the skill, not in your rules. Because rules come along to every job. And one day, you may need a thumb. After the next trip, copy in the new photos, and just write: holiday website.",
    "say": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And write in it: no thumbs. Ever. In the skill, not in your rules. Because rules come along to every job. And one day, you may need a thumb. After the next trip, copy in the new photos, and just write: holiday website.",
@@ -678,7 +678,7 @@
   {
    "id": "share",
    "take": "share7a",
-   "gap": 1.25,
+   "gap": 1.227,
    "speed": 1.04,
    "tts": "So start with one folder. And when that works, let it reach a little further: sort your mail, or plan your week. And if you make something, show us in the comments. The dot would love to see it.",
    "say": "So start with one folder. And when that works, let it reach a little further: sort your mail, or plan your week. And if you make something, show us in the comments. The dot would love to see it.",
