@@ -1,11 +1,11 @@
 ---
 name: reddot-film
-description: How to make a film for the YouTube channel RedDot Explains - the same red dot, the same voice and the same white paper style every time, from idea to finished file. Use it for every RedDot creation - ideas, scripts, films, shorts, thumbnails, channel artwork, and changes to an existing film.
+description: How to make a film for the YouTube channel RedDot Explains - the same red dot and the same voice every time, one consistent look within a film, from idea to finished file. Use it for every RedDot creation - ideas, scripts, films, shorts, thumbnails, channel artwork, and changes to an existing film.
 ---
 
 # A RedDot Explains film
 
-Three things never change: **the dot, the voice, the paper.** The topic, the jokes and the order of things are free.
+Two things never change: **the dot and the voice.** The look may vary from film to film, but inside one film it stays the same from beginning to end. White paper is the base we know works. It isn't a rule.
 
 Work in this order, and show the owner the result of each step before the next one: idea → script → voice → pictures → animation → film.
 Nothing goes public without a clear yes. Uploads to YouTube start as private.
@@ -62,7 +62,18 @@ Always the same narrator: Higgsfield `generate_audio`, preset voice **Cillian**.
 
 **The dot.** One red ball, always the same one, drawn by the code (`#dot` in `film.html`) and never part of a picture. It always has a job: it's the full stop, the point of a question mark, the coin, the finger on a key, the hand of the clock, the fire in the oven. It moves in arcs and lands softly. It's never decoration, never doubled, and never on top of a word.
 
-**The world.** Sculptures of folded, matte white paper in soft daylight from the left. They're cut out and moved by the code like a paper theatre: they hop, tilt and sway a little, and never stand completely still.
+**Consistent, but never at the cost of the explanation.** The owner likes segments to follow each other in a similar style, and dislikes pictures that don't explain. So for each idea ask: *what would a smart friend draw on a napkin?* Then make that, in the colours, lettering and light of the film. Don't give each part its own style, and don't rebuild what already works.
+
+| The idea is about | Use |
+| --- | --- |
+| people, trades, a story | paper figures |
+| amounts, how things relate, before and after | a scene with depth (`three/`): real bread, coins, balls, holes |
+| one number or one word that matters | only large letters and the dot |
+| something everybody knows from real life (money, a keyboard, a plate) | it has to look like the real thing |
+
+Test for a picture: switch the sound off. If nobody could guess the point, it's the wrong picture. Typical mistakes: rows of tiny symbols, small things on a large empty ground, a flat card with a word on it in place of the thing itself.
+
+**The paper world.** Sculptures of folded, matte white paper in soft daylight from the left. They're cut out and moved by the code like a paper theatre.
 
 | Colour | Value | Used for |
 | --- | --- | --- |
@@ -70,6 +81,8 @@ Always the same narrator: Higgsfield `generate_audio`, preset voice **Cillian**.
 | Teal | `#12393b` | how something works underneath |
 | Sun | `#e9bd59` | people, experiments, warm moments |
 | Ink | `#17191c` | night, and the hard part |
+
+**Movement.** Calm. Things glide in and settle, they don't drop and bounce. A hop is a small reaction and never the way a picture is kept alive. The best movement *is* the explanation: a ball leaves a hole its own size, a loaf splits, a coin shrinks. One long camera move through one scene is better than five new pictures.
 
 Font: Outfit, large and short. 1920×1080, 30 frames a second.
 
@@ -93,6 +106,7 @@ Start from a copy of `films/what-is-money`. Its parts:
 | `village.js` | paper people, coins, loaves, tags, keyboards, jars |
 | `chapters/*.js` | the animation itself |
 | `sprites.py`, `even.py`, `tween.py` | cut-outs, and pictures in between for clips |
+| `three/` | scenes with depth: `paths.js` (timing, camera, the words on top), `shots.js` (what stands in them), `studio.js` (light, materials, shadows), `render3.mjs` (makes the pictures), `look3.sh` (contact sheet) |
 | `render.mjs`, `full.sh` | all frames, sound, finished file |
 | `mix.py` | voice, music, small sounds, captions |
 | `check.sh`, `look.sh` | does everything run, and how do chosen seconds look |
@@ -100,11 +114,14 @@ Start from a copy of `films/what-is-money`. Its parts:
 
 - Everything is timed to spoken words and never to fixed seconds.
 - Things are stacked in the order they're created. Create a ground or a clip *before* the scene that stands on it, or it will cover the scene.
+- Scenes with depth are made first (`node three/render3.mjs <scene> <worker>/<workers>`, with `THREE` = the path of `three.module.js` and `N=12`). They land in `frames/<scene>` and the film plays them like a clip. Their empty floor has exactly the same colour as the flat grounds, so words and paper figures can lie on top, and the dot passes from the scene to the page without a jump.
+- Banknotes: `note(s,{art:'bill20'})`. The engraved pictures are `bill20`, `bill10`, `pound10` and `billiou` (invented designs, never copies of real notes).
 - Pictures and recordings don't go into the repository.
 
 ## 6. Before the owner sees it
 
 - [ ] Look at every scene at its start, middle and end. Nothing overlaps, is cut off or covers a word.
+- [ ] Look at each picture without the words: does it show the idea? Is it large enough? Does a thing from real life look like the real thing?
 - [ ] No lag (`qa_hold.py`): nothing with people or things in it stands still, and no clip repeats a picture. Plain text may rest for half a second.
 - [ ] No hard cuts (`qa_hold.py` lists jumps): the only large changes are worlds that open from the dot.
 - [ ] One title leaves before the next one comes. Two never show on top of each other.
