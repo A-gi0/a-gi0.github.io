@@ -29,7 +29,7 @@ chapters.push(()=>{
     const cd=add('abs ik card','<div class=abs style="left:52px;top:44px;font-size:42px;font-weight:460;opacity:.6">Underneath: code</div>','left:150px;top:200px;width:740px;height:660px',s),ds=add('abs paper card','<div class=abs style="left:52px;top:44px;font-size:42px;font-weight:460;opacity:.6">What you see</div>','left:1030px;top:200px;width:740px;height:660px;z-index:-1',s);s.style.isolation='isolate';
     const cl0=['folders = [','',"",'',']'].map((x,i)=>add('abs',x,`left:56px;top:${136+i*92}px;font:520 58px/80px Mono;letter-spacing:-.04em;white-space:pre;color:#ffffff90`,cd));
     const N=['Work','Photos','Recipes'],to=[1,2,0],it=N.map((n,i)=>({w:add('abs',`"${n}"<span style="color:#ffffff70">,</span>`,`left:126px;top:${228}px;font:560 58px/80px Mono;letter-spacing:-.04em;white-space:pre;color:#fff`,cd),f:add('abs',`<div class=abs style="left:0;top:0;width:150px;height:118px">${FOLDER}</div><div class="abs big" style="left:196px;top:26px;font-size:72px">${n}</div>`,'left:56px;top:132px;width:600px;height:130px',ds),i}));
-    go(k0-.02,.5,1030+700,236,26,150);ev(k0,'pop');ev(ln-.05,'whoosh2');go(ln+.1,.55,150+700,236,26,120);ev(co,'tick');
+    go(k0-.02,.5,1030+700,236,26,150);ev(k0+.2,'pop');ev(ln-.05,'whoosh2');go(ln+.1,.55,150+700,236,26,120);ev(co,'tick');
     // the dot takes the last word and puts it first
     const Xw=150+126-34,Yw=j=>200+228+92*j+40;go(cg-.45,.4,Xw,Yw(2),18,60);path(cg-.02,.55,k=>({x:Xw-46*Math.sin(Math.PI*k),y:mix(Yw(2),Yw(0),io(k)),r:18}));ev(cg+.5,'tick');go(fm-.5,.4,1030+30,200+132+59,22,70);ev(fm-.05,'whoosh2');ev(fm+.4,'done');
     // what you see, and what it is written in: every card turns round
@@ -39,7 +39,7 @@ chapters.push(()=>{
     const C=[['A website',wb,['&lt;h1&gt;Fresh bread&lt;/h1&gt;','&lt;p&gt;From 7 am&lt;/p&gt;','&lt;button&gt;','  Order a cake','&lt;/button&gt;']],['A game',K('game'),['if key == "space":','    dot.jump()','','if dot.hits(wall):','    game.over()']],['A bank account',K('account')-.25,['balance = 2410','','if rent.is_due:','    balance -= 900','    landlord += 900']]].map(([n,a,l],i)=>{const x=110+i*580,y=230,bx=`left:${x}px;top:${y}px;width:540px;height:580px`;ev(a,'pop');ev(wr+i*.12+.05,'tick');
       const A=add('abs paper card',`<svg class=abs style="left:50px;top:50px" width=440 height=320 viewBox="0 0 440 320">${PIC[i]}</svg><div class="abs big" style="left:50px;top:436px;font-size:66px">${n}</div>`,bx,s),B=add('abs ik card',l.map((c,j)=>`<div class=abs style="left:46px;top:${62+j*66}px;font:520 39px/60px Mono;letter-spacing:-.04em;white-space:pre">${c}</div>`).join('')+`<div class="abs big" style="left:50px;top:436px;font-size:66px;opacity:.55">${n}</div>`,bx,s);return[A,B,a]});
     const gx=690+82,gy=280+228;go(wb-.4,.45,600,250,30,130);go(K('game')-.35,.4,gx,gy,20,110);go(K('game')+.14,.42,gx+125,gy,20,150,x=>x);go(K('account')-.5,.45,1760,250,30,130);
-    return t=>{const v=P(t,ln-.1,.6);pop(ds,t,k0-.1,o,{s:.94});put(cd,cl((t-ln+.1)/.2)*(1-P(t,o,.3,io)),420*(1-v),0,mix(.94,1,v));cl0.forEach((c,i)=>show(c,t,ln+.3+i*.06));
+    return t=>{const v=P(t,ln-.1,.6);pop(ds,t,k0+.14,o,{s:.94});put(cd,cl((t-ln+.1)/.2)*(1-P(t,o,.3,io)),420*(1-v),0,mix(.94,1,v));cl0.forEach((c,i)=>show(c,t,ln+.3+i*.06));
       it.forEach(({w,f,i})=>{const a=P(t,cg-.02,.55,io),b=P(t,fm-.12+i*.05,.55,io),j=mix(i,to[i],a),q=mix(i,to[i],b);put(w,P(t,ln+.35+i*.08,.3),i==2?-34*Math.sin(Math.PI*a):0,92*j);w.style.color=i==2&&t>cg-.1?'#ff8a78':'#fff';put(f,P(t,k0+.15+i*.1,.3),i==2?-26*Math.sin(Math.PI*b):0,160*q);f.style.zIndex=i==2?2:1});
       C.forEach(([A,B,a],i)=>{const k=P(t,wr-.12+i*.12,.5,io),q=Math.abs(Math.cos(Math.PI*k));[A,B].forEach((c,j)=>{pop(c,t,a-.12,e+i*.05);c.style.transform+=` scaleX(${Math.max(.01,q)})`;c.style.visibility=(k<.5)==!j?'':'hidden'})})}});
   /* ── letters that are alive ───────────── */
@@ -49,12 +49,12 @@ chapters.push(()=>{
     const fo=L('four'),lt=L('letters'),re=L('read'),as=L('asked'),wr=L('write');
     const ab=[...'ACGT'].map((c,i)=>{const a=mix(fo,lt+.2,i/3);ev(a,'tick');return[add('abs big',c,`left:${960-3*120+i*240-80}px;width:160px;text-align:center;top:800px;font-size:170px;color:#fff`,s),a]});
     // it reads, and then it writes the next letter, and the next
-    const R='TTACAGGCATTCGATACCGTAGGCTAACGTTAGC',N='GATTACAGGCTACCATG',cw=40,y=835,X=1010,ol=[...R].map((c,i)=>add('abs',c,`left:${X-(R.length-i)*cw}px;top:${y}px;font:560 66px/90px Mono;color:#fff`,s)),nw=[...N].map((c,i)=>add('abs',c,`left:${X+i*cw}px;top:${y}px;font:560 66px/90px Mono;color:#ff6b57`,s)),na=i=>mix(wr-.1,hx1-.35,i/N.length);nw.forEach((_,i)=>i%2||ev(na(i),'key'));
+    const R='TTACAGGCATTCGATACCGTAGGCTAACGTTAGC',N='GATTACAGGCTACCATG',cw=40,y=835,X=1010,ol=[...R].map((c,i)=>add('abs',c,`left:${X-(R.length-i)*cw}px;top:${y}px;font:560 66px/90px Mono;color:#fff`,s)),nw=[...N].map((c,i)=>add('abs',c,`left:${X+i*cw}px;top:${y}px;font:560 66px/90px Mono;color:#ff6b57`,s)),na=i=>mix(as+.1,hx1-.45,i/N.length);nw.forEach((_,i)=>i%2||ev(na(i),'key'));
     return t=>{ab.forEach(([e,a])=>show(e,t,a-.1,re-.35));ol.forEach((e,i)=>{const a=re-.25+i*.018;put(e,cl((t-a)/.15)*(1-P(t,hx1-.15,.25,io))*mix(.95,.4,P(t,as,.4))*mix(.25,1,i/R.length),-120*(1-P(t,a,.5)))});nw.forEach((e,i)=>{const a=na(i);put(e,cl((t-a)/.06)*(1-P(t,hx1-.15,.25,io)),0,14*(1-P(t,a,.25)))})}});
-  const ph=tr-.42,hu0=L('hunters');
+  const ph=tr-.42,hu0=L('hunters'),hu1=L('made');
   enter('ink','phage',ph,[947,884,54],[947,884,54],i0-.62,{zoom:0,arc:150,max:120,map:track([[ph+.28,0],[L('tries')+.45,10],[L('worked')+.15,77],[hu0+.3,110],[i0-.7,118]])});
   scene('tries',ph,i0+.3,s=>{
-    const tri=L('tries'),wk=L('worked'),ba=L('bacteria'),o=i0-.65;
+    const tri=L('tries'),wk=L('worked'),ba=L('bacteria'),o=Math.max(hu1+.3,i0-.82);
     const c1=add('abs big','','left:0;top:150px;width:1920px;text-align:center;font-size:170px;color:#fff',s),c2=add('abs big','16 worked','left:0;top:150px;width:1920px;text-align:center;font-size:210px;color:#fff',s),ft=add('abs c','Bacteriophages: they only infect bacteria. Published in Science, 2026','top:992px;font-size:34px;font-weight:440;color:#fff',s);ev(wk+.15,'done');for(let i=0;i<6;i++)ev(tr+.05+i*.13,'tick');
     return t=>{c1.textContent='Almost '+Math.round(300*P(t,tr-.1,tri+.1-tr,io))+' tries';show(c1,t,tr-.15,tri+.45);show(c2,t,wk+.12,o);show(ft,t,ba-.1,o,{dy:10});ft.style.opacity*=.6}});
   /* ── AI is written too, and mostly by AI ── */
