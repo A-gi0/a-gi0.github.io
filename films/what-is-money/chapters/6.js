@@ -51,7 +51,7 @@ chapters.push(()=>{
   const ht=B('its')-.3, tw=B('twice')-.35, l0=S('lever');
   ground('sun',e0,0,0,0);
   scene('each',e0-.05,tw+.3,s=>{
-    const a=tx(s,'No inflation',960,400,190),C_=[...Array(5)].map(()=>coin(s,170,'$1')),l=loaves(s,5,150),b=tx(s,'How much for each loaf',960,120,120),so=B('so')-.2;go(e0,.5,...a.stop,100);ev(e0+.4,'done');go(so-.1,.5,960,160,50,60);go(ht+.1,.5,...b.stop,80);for(let i=0;i<5;i++){ev(so+i*.1,'tick');ev(ht+.2+i*.1,'pop')}
+    const a=tx(s,'No inflation',960,400,190),C_=[...Array(5)].map(()=>coin(s,170,'$1')),l=loaves(s,5,150),b=tx(s,'How much money for each loaf',960,120,112),so=B('so')-.2;go(e0,.5,...a.stop,100);ev(e0+.4,'done');go(so-.1,.5,960,160,50,60);go(ht+.1,.5,...b.stop,80);for(let i=0;i<5;i++){ev(so+i*.1,'tick');ev(ht+.2+i*.1,'pop')}
     return t=>{const z=tw;show(a,t,e0,so-.1);show(b,t,ht,z);C_.forEach((c,i)=>{const x=320+i*320,k=P(t,ht+.1+i*.1,.45,io);pop(c,t,so+i*.1,z,{x,y:mix(540,470,k)})});l.forEach((q,i)=>live(q,t,ht+.1+i*.1,z,320+i*320,800))}});
   scene('ratio',tw-.05,l0+.25,s=>{
     const or=B('half')-.35,ri=B('prices')-.2,yr=B('2020')-.25,X=[400,960,1520],H=[tx(s,'Twice the money',X[0],110,70),tx(s,'Half the bread',X[1],110,70),tx(s,'Both',X[2],110,70)],c=[2,1,2].map(n=>[...Array(n)].map(()=>coin(s,170,'$1'))),l=[0,1,2].map(i=>sp(s,'loaf',170,{flat:1,seed:i})),T_=X.map(()=>tag(s,230,140,96)),y=lab(s,'2020 and 2021, a bit of both',X[2],905,46),A_=[tw,or,yr];
