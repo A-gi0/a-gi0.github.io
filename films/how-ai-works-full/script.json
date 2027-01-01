@@ -270,7 +270,7 @@
   {
    "id": "best",
    "take": "best2a",
-   "gap": 1.2,
+   "gap": 1.238,
    "speed": 1.04,
    "say": "So if you want something done, use an agent. And that's just a chat box too. You type what you want, and it gets to work.",
    "lead": 0.5,
@@ -283,7 +283,7 @@
   {
    "id": "assistant",
    "take": "assistant7a",
-   "gap": 1.271,
+   "gap": 1.283,
    "speed": 1.04,
    "say": "And if you're too lazy to choose, both of them now have an assistant who does it for you. In ChatGPT, it's called a Dot. In Claude, it's Duet. Think of it as a bridge. You just ask, and it passes the job to a chat, or to an agent, while you get on with your day.",
    "lead": 0.3,
@@ -334,7 +334,7 @@
   {
    "id": "two",
    "take": "two6a",
-   "gap": 1.2,
+   "gap": 1.156,
    "speed": 1.04,
    "say": "Two. The settings. On a phone, or in a browser, everything sits in the cloud. It only sees what you give it. But many people use it on their own computer. Because there, it can get to the rest: your files, your programs, and the browser where you're already logged in.",
    "lead": 0.5,
@@ -375,7 +375,7 @@
   {
    "id": "plain",
    "take": "plain1a",
-   "gap": 1.2,
+   "gap": 1.176,
    "speed": 1.04,
    "say": "And a note is just plain words. Never send an email before asking me. And it listens. But words can be misread. Tell a machine to make paper clips, and forget to say how many? It never stops. So be exact. Ten paper clips, please.",
    "lead": 0.42,
@@ -391,7 +391,7 @@
   {
    "id": "where",
    "take": "where8b",
-   "gap": 1.25,
+   "gap": 1.294,
    "speed": 1.04,
    "say": "Keep a note in your account, and it comes along to every chat, on every screen. Keep it in a folder, and it's only about that job. And there are two kinds of notes.",
    "lead": 0.42,
