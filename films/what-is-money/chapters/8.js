@@ -9,8 +9,8 @@ chapters.push(()=>{
     return t=>{const z=am;live(g,t,o0+.1,z,430,930,{up:hop(t,a0,am-a0-.2,6,10)});L.forEach((e,i)=>{const a=a0+.3+i*d;at(e,X(i),Y(i),{o:.95*P(t,a,.2)*(1-P(t,z,.3)),s:mix(.8,1,P(t,a,.3,back)),calm:1})})}});
   // what a country makes in a year, and what its government owes
   scene('years',am-.05,pb+.3,s=>{
-    const ja=O('japan')-.3,XA=620,XB=1330,px=128,H1=tx(s,'Makes in a year',XA+2*px-20,90,62,WHITE),H2=tx(s,'Owes',XB+2*px-20,90,62,WHITE),row=(name,y,n,a,ao)=>{const l=tx(s,name,250,y-10,78,WHITE),S_=[...Array(10)].map((_,i)=>sp(s,'loaf',64,{flat:1,seed:i})),D=[...Array(Math.ceil(n))].map((_,i)=>sp(s,'loafw',68,{flat:1,seed:i}));S_.forEach((_,i)=>i%3||ev(a+.1+i*.03,'tick'));D.forEach((_,i)=>i%2||ev(ao+i*.05,'tick'));if(n%1)D.at(-1).b.style.clipPath=`inset(-5% ${100-100*(n%1)}% -5% -5%)`;
-      return t=>{const z=pb;show(l,t,a,z);S_.forEach((e,i)=>live(e,t,a+.05+i*.03,z,XA+(i%5)*px,y+66+Math.floor(i/5)*84));D.forEach((e,i)=>at(e,XB+(i%5)*px,y+68+Math.floor(i/5)*84,{o:P(t,ao+i*.05,.2)*(1-P(t,z,.3)),calm:1}))}};
+    const ja=O('japan')-.3,XA=590,XB=1260,px=128,H1=tx(s,'Makes in a year',XA+2*px-20,90,62,WHITE),H2=tx(s,'Owes',XB+2*px-20,90,62,WHITE),row=(name,y,n,a,ao)=>{const l=tx(s,name,250,y-10,78,WHITE),S_=[...Array(10)].map((_,i)=>sp(s,'loaf',64,{flat:1,seed:i})),D=[...Array(Math.ceil(n))].map((_,i)=>sp(s,'loafw',68,{flat:1,seed:i}));S_.forEach((_,i)=>i%3||ev(a+.1+i*.03,'tick'));D.forEach((_,i)=>i%2||ev(ao+i*.05,'tick'));if(n%1)D.at(-1).b.style.clipPath=`inset(-5% ${100-100*(n%1)}% -5% -5%)`;
+      return t=>{const z=pb;show(l,t,a,z);S_.forEach((e,i)=>at(e,XA+(i%5)*px,y+66+Math.floor(i/5)*84,{o:P(t,a+.05+i*.03,.15)*(1-P(t,z,.3)),s:mix(.7,1,P(t,a+.05+i*.03,.3,back)),calm:1}));D.forEach((e,i)=>at(e,XB+(i%5)*px,y+68+Math.floor(i/5)*84,{o:P(t,ao+i*.05,.2)*(1-P(t,z,.3)),calm:1}))}};
     const A=row('America',250,12.7,am+.1,O('owes')-.35),J=row('Japan',610,20,ja,O('owes',2)-.3);go(am-.05,.5,H2.stop[0],H2.stop[1],H2.stop[2],80);
     return t=>{show(H1,t,am+.1,pb);show(H2,t,am+.2,pb);A(t);J(t)}});
   scene('never',pb-.05,r0+.25,s=>{
@@ -20,9 +20,9 @@ chapters.push(()=>{
   const ra0=S('race'), slip=(s,txt,w=300)=>mid(s,'paper mid big',`<span>${txt}</span>`,w,150,'border-radius:18px;font-size:60px');
   ground('ink',r0,0,0,0);
   scene('retire',r0-.05,ra0+.25,s=>{
-    const y=sp(s,'you',520),o=sp(s,'old',600),sl=slip(s,'Your loan',330),ok=mid(s,'',tick(OK,84),84,84),st=R('stop')-.35,ba=R('back')-.2,co=R('a')-.3,ol=R('old')-.2,g=sp(s,'gov',470),K=[2026,2036,2046,2056].map(n=>slip(s,'Loan '+n,370)),v=svg(s,'<path d="M900 130V960" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.4 />');
-    const T_=[co+.35,ol+.35,ol+1.15,ol+1.95];go(r0-.05,.5,610,215,20,60);ev(ba+.3,'done');ev(st+.3,'whoosh2');go(co+.1,.55,1560,255,20,120);T_.slice(1).forEach(a=>{ev(a,'whoosh2');ev(a+.3,'pop')});
-    return t=>{const z=ra0-.35;live(y,t,r0+.05,st,470,940,{up:hop(t,ba+.1,.4,1,30)});live(o,t,st+.05,z,470,950);put(sl,fade(t,r0+.1,z),470,260,1,-3+1.5*Math.sin(t));pop(ok,t,ba+.2,z,{x:640,y:330});v.style.opacity=fade(t,co,z);live(g,t,co,z,1400,930);
+    const y=sp(s,'you',520),o=sp(s,'old',570),sl=slip(s,'Your loan',330),ok=mid(s,'',tick(OK,84),84,84),st=R('stop')-.35,ba=R('back')-.2,co=R('a')-.3,ol=R('old')-.2,g=sp(s,'gov',470),K=[2026,2036,2046,2056].map(n=>slip(s,'Loan '+n,370)),v=svg(s,'<path d="M900 130V960" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.4 />');
+    const T_=[co+.35,ol+.35,ol+1.15,ol+1.95];go(r0-.05,.5,606,170,20,60);ev(ba+.3,'done');ev(st+.3,'whoosh2');go(co+.1,.55,1560,255,20,120);T_.slice(1).forEach(a=>{ev(a,'whoosh2');ev(a+.3,'pop')});
+    return t=>{const z=ra0-.35;live(y,t,r0+.05,st,470,940,{up:hop(t,ba+.1,.4,1,30)});live(o,t,st+.05,z,470,950);put(sl,fade(t,r0+.1,z),470,215,1,-3+1.5*Math.sin(t));pop(ok,t,ba+.2,z,{x:640,y:285});v.style.opacity=fade(t,co,z);live(g,t,co,z,1400,930);
       K.forEach((e,i)=>{const a=T_[i],b=T_[i+1]??1e9,k=P(t,a,.45,back),u=P(t,b-.02,.45,x=>x*x);put(e,cl((t-a)/.12)*(1-u)*(1-P(t,z,.3)),1400-420*u,mix(120,300,k)+120*u,1,2-22*u);e.style.zIndex=i})}});
   /* ── not a mountain, a race ───────────── */
   const Q=(w,n)=>W('race',w,n), c0=S('chair'), C=(w,n)=>W('chair',w,n), sx=C('sixty')-.35;
@@ -31,12 +31,12 @@ chapters.push(()=>{
     const go_=Q('race')-.35,pg=Q('promises')-.2,bg=Q('bread')-.2,ke=Q('keeps')-.2,pe=Q('people')-.25,ma=Q('machines')-.35,NM=36,pw=118,D=[...Array(NM)].map((_,i)=>sp(s,'loafw',62,{flat:1,seed:i})),B=[...Array(NM)].map((_,i)=>sp(s,'loaf',58,{flat:1,seed:i})),l1=tx(s,'Promises',0,150,70,WHITE),l2=tx(s,'Bread',0,400,70,WHITE);l1.style.left=l2.style.left='110px';
     const pyr=[];for(let r=0,i=0;r<6;r++)for(let k=0;k<11-2*r;k++,i++)pyr.push([960+(k-(10-2*r)/2)*pw,930-r*96]);
     // how many loaves long each lane is at time t; both lanes roll by, so that the heads stay in the picture
-    const dn=C('down')-.9,pn=t=>mix(10,13,P(t,pg,1.2,io))+Math.max(0,t-pg-1)*.75,bn=t=>{const v=x=>mix(8.6,12.4,P(x,bg,1.2,io))+Math.max(0,x-bg-1)*.75;return t<dn?v(t):v(dn)+.5*(1-Math.exp(-(t-dn)*1.5))},off=t=>Math.max(0,pn(t)-13.6);
-    const H=(n,t)=>110+(n-off(t))*pw,PE=['farmer','you','builder','teacher','shoemaker','granny'].map(n=>sp(s,n,PH[n]*.82)),MA=[['oven',250],['press',250]].map(([n,h])=>sp(s,n,h));
-    go(ra0-.05,.5,960,300,40,60);ev(go_+.1,'whoosh2');path(go_,.6,k=>({x:mix(960,H(pn(go_+.6),0),io(k)),y:mix(300,268,io(k))-90*Math.sin(Math.PI*k),r:mix(40,24,k)}));path(go_+.6,sx-go_-.6,k=>{const t=go_+.6+k*(sx-go_-.6);return{x:H(pn(t),t),y:268,r:24}});ev(pe+.1,'pop');ev(ma+.1,'pop');ev(ma+.3,'pop');ev(dn+.5,'wrong');
-    return t=>{const z=sx,m=P(t,go_,.6,io);show(l1,t,go_+.2,z);show(l2,t,go_+.3,z);const np=pn(t),nb=bn(t),f=off(t);
-      D.forEach((e,i)=>{const X=110+(i+.5-f)*pw,x0=pyr[i],a=ra0+.15+i*.018,on=x0?cl((t-a)/.15):0,lane=cl((np-i)*3)*(X<60?0:1);at(e,x0?mix(x0[0],X,m):X,x0?mix(x0[1],300,m):300,{o:(m<1?(x0?on*(i<np?1:1-m):0):lane)*(1-P(t,z,.3)),calm:1})});
-      B.forEach((e,i)=>{const X=110+(i+.5-f)*pw;at(e,X,550,{o:P(t,go_+.35+i*.03,.2)*cl((nb-i)*3)*(X<60?0:1)*(1-P(t,z,.3)),calm:1})});
+    const dn=C('down')-.9,pn=t=>mix(10,13,P(t,pg,1.2,io))+Math.max(0,t-pg-1)*.75+Math.max(0,t-dn)*1.1,bn=t=>{const v=x=>mix(8.6,12.4,P(x,bg,1.2,io))+Math.max(0,x-bg-1)*.75;return t<dn?v(t):v(dn)+.5*(1-Math.exp(-(t-dn)*1.5))},off=t=>Math.max(0,pn(t)-13.6);
+    const yo=t=>150*(1-P(t,pe-.35,.6,io));const H=(n,t)=>110+(n-off(t))*pw,PE=['farmer','you','builder','teacher','shoemaker','granny'].map(n=>sp(s,n,PH[n]*.82)),MA=[['oven',250],['press',250]].map(([n,h])=>sp(s,n,h));
+    go(ra0-.05,.5,960,300,40,60);ev(go_+.1,'whoosh2');path(go_,.6,k=>({x:mix(960,H(pn(go_+.6),0),io(k)),y:mix(300,268+150,io(k))-90*Math.sin(Math.PI*k),r:mix(40,24,k)}));path(go_+.6,sx-go_-.6,k=>{const t=go_+.6+k*(sx-go_-.6);return{x:H(pn(t),t),y:268+yo(t),r:24}});ev(pe+.1,'pop');ev(ma+.1,'pop');ev(ma+.3,'pop');ev(dn+.5,'wrong');
+    return t=>{const z=sx,m=P(t,go_,.6,io);show(l1,t,go_+.2,z);show(l2,t,go_+.3,z);const np=pn(t),nb=bn(t),f=off(t),Y=yo(t);l1.style.top=150+Y+'px';l2.style.top=400+Y+'px';
+      D.forEach((e,i)=>{const X=110+(i+.5-f)*pw,x0=pyr[i],a=ra0+.15+i*.018,on=x0?cl((t-a)/.15):0,lane=cl((np-i)*3)*(X<60?0:1);at(e,x0?mix(x0[0],X,m):X,x0?mix(x0[1],300+Y,m):300+Y,{o:(m<1?(x0?on*(i<np?1:1-m):0):lane)*(1-P(t,z,.3)),calm:1})});
+      B.forEach((e,i)=>{const X=110+(i+.5-f)*pw;at(e,X,550+Y,{o:P(t,go_+.35+i*.03,.2)*cl((nb-i)*3)*(X<60?0:1)*(1-P(t,z,.3)),calm:1})});
       PE.forEach((e,i)=>live(e,t,pe+i*.05,z,200+i*175,960,{up:hop(t,pe+.45+i*.05,Math.max(.1,dn-pe-.6),5,14)}));MA.forEach((e,i)=>live(e,t,ma+i*.18,z,1330+i*330,960))}});
   /* ── fewer hands under the chair ──────── */
   const l0=S('lunch');
@@ -50,12 +50,12 @@ chapters.push(()=>{
   const L=(w,n)=>W('lunch',w,n), e0=S('eight');
   ground('ink',l0,0,0,0);
   scene('lunch',l0-.05,e0+.25,s=>{
-    const o=sp(s,'oven',430),d1=dark(s,170),d2=dark(s,170),lu=sp(s,'lunch',300,{flat:1}),pl=sp(s,'plate',300,{flat:1}),h1=tx(s,'Borrowed for an oven',500,110,76,WHITE),h2=tx(s,'Borrowed for lunch',1420,110,76,WHITE),v=svg(s,'<path d="M960 120V960" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.4 />'),ok=mid(s,'',tick(OK,120),120,120),ov=L('oven')-.3,it=L('itself')-.55,lo=L('lunch')-.3,ca=L('cant')-.15,de=L('deal')-.3,F=[...Array(5)].map((_,i)=>sp(s,'loaf',84,{flat:1,seed:i})),M=[...Array(7)].map((_,i)=>sp(s,'lunch',170,{flat:1,seed:i})),D=[...Array(7)].map(()=>dark(s,70)),tt=tx(s,'what you borrow for',960,440,130,WHITE);
+    const o=sp(s,'oven',430),d1=dark(s,170),d2=dark(s,170),lu=sp(s,'lunch',300,{flat:1}),pl=sp(s,'plate',300,{flat:1}),h1=tx(s,'Borrowed for an oven',500,110,76,WHITE),h2=tx(s,'Borrowed for lunch',1420,110,76,WHITE),v=svg(s,'<path d="M960 120V960" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.4 />'),ok=mid(s,'',tick(OK,120),120,120),ov=L('oven')-.3,it=L('itself')-.55,lo=L('lunch')-.3,ca=L('cant')-.15,de=L('deal')-.3,F=[...Array(5)].map((_,i)=>sp(s,'loaf',84,{flat:1,seed:i})),M=[...Array(7)].map((_,i)=>sp(s,'lunch',170,{flat:1,seed:i})),D=[...Array(7)].map(()=>dark(s,70)),tt=tx(s,'What you borrow for',960,440,130,WHITE);
     [d1,d2,...D].forEach(x=>x.style.background='radial-gradient(circle at 36% 28%,#7b848c,#434a51 60%,#2b3035)');const la=lab(s,'the loan',720,0,44,WHITE),lb=lab(s,'the loan',1660,0,44,WHITE);la.style.top=lb.style.top='420px';
     go(l0,.5,...tt.stop,60);go(ov,.5,...h1.stop,90);F.forEach((_,i)=>ev(it-.3+i*.12,'pop'));ev(it+.55,'done');go(lo,.5,...h2.stop,90);ev(ca+.05,'wrong');for(let i=0;i<7;i++)ev(de+i*.11,'pop');
     return t=>{const z=e0-.35,pay=P(t,it+.1,.6,io),dim=1-.7*P(t,de,.4);show(tt,t,l0+.05,ov);show(h1,t,ov,z);v.style.opacity=fade(t,ov,z);live(o,t,ov+.1,z,420,900);put(d1,fade(t,ov+.2,z)*(1-P(t,it+.55,.15)),720,560,1-pay);show(la,t,ov+.3,it+.2);pop(ok,t,it+.55,z,{x:720,y:560});F.forEach((e,i)=>{const a=it-.3+i*.12,[x,y]=fly(t,a,.5,420,760,690+(i%3)*84-(i>2?-40:0),i>2?830:900,160);live(e,t,a,z,x,y)});
       show(h2,t,lo,z);at(lu,1380,880,{o:cl((t-lo-.1)/.15)*(1-P(t,ca,.25)),calm:1});at(pl,1380,880,{o:P(t,ca,.25)*(1-P(t,de-.05,.25)),calm:1});put(d2,fade(t,lo+.2,z)*(1-P(t,de-.05,.25)),1660,560,1+.08*hop(t,ca+.1,.5,1,1));show(lb,t,lo+.3,de-.05);
-      M.forEach((e,i)=>{const a=de+i*.11,x=1150+(i%4)*200+(i>3?100:0),y=i>3?640:900;live(e,t,a,z,x,y);put(D[i],fade(t,a+.15,z),x+78,y-150,1)});[h1,o,ok,...F].forEach(e=>e.style.opacity*=dim)}});
+      M.forEach((e,i)=>{const a=de+i*.11,x=1150+(i%4)*200+(i>3?100:0),y=i>3?640:900;live(e,t,a,z,x,y);put(D[i],fade(t,a+.15,z),x+6,y-205,1)});[h1,o,ok,...F].forEach(e=>e.style.opacity*=dim)}});
   /* ── ten promises, eight loaves ───────── */
   const X=(w,n)=>W('eight',w,n), w0=S('who');
   ground('ink',e0,0,0,0);
@@ -69,7 +69,7 @@ chapters.push(()=>{
   const V=(w,n)=>W('who',w,n), b0=S('belief'), qt=V('or')-.35, inf=V('thats')-.3, bi=V('bill')-.35;
   ground('ink',w0,0,0,0);
   scene('who',w0-.05,qt+.3,s=>{
-    const X3=[380,960,1540],I=[['Raise the taxes','builder',V('raise')-.3,V('ones')-.15,'who work'],['Spend less','kid',V('spend')-.25,V('ones',2)-.15,'who needed the school'],['Don’t pay','woman',V('dont')-.25,V('ones',3)-.15,'who lent the money']].map(([h,n,a,b,c],i)=>({h:tx(s,h,X3[i],110,80,WHITE),e:sp(s,n,PH[n]*1.5),a,b,x:X3[i],l:sp(s,'loaf',140,{flat:1,seed:i}),d:sp(s,'loafw',146,{flat:1}),c:lab(s,c,X3[i],970,50,WHITE)}));
+    const X3=[380,960,1540],I=[['Raise the taxes','builder',V('raise')-.3,V('ones')-.15,'who work'],['Spend less','kid',V('spend')-.25,V('ones',2)-.15,'who needed the school'],['Don’t pay','woman',V('dont')-.25,V('ones',3)-.15,'who lent the money']].map(([h,n,a,b,c],i)=>({h:tx(s,h,X3[i],110,80,WHITE),e:sp(s,n,PH[n]*1.42),a,b,x:X3[i],l:sp(s,'loaf',140,{flat:1,seed:i}),d:sp(s,'loafw',146,{flat:1}),c:lab(s,c,X3[i],970,50,WHITE)}));
     I.forEach(q=>{go(q.a-.05,.5,...q.h.stop,80);ev(q.b+.25,'wrong')});
     return t=>{const z=qt;I.forEach((q,i)=>{show(q.h,t,q.a,z);const y=930-q.e.h-50,k=P(t,q.b+.2,.55,x=>x*x),nx=I[i+1],f=nx?1-.45*P(t,nx.a,.4):1;live(q.e,t,q.a+.1,z,q.x,930,{r:-6*fade(t,q.b+.3,z)});at(q.d,q.x,y,{o:fade(t,q.b+.2,z),calm:1});at(q.l,q.x+220*k,y-3+160*k,{o:fade(t,q.a+.25,z)*(1-k),r:50*k,calm:1});show(q.c,t,q.b,z);[q.h,q.e,q.d,q.c].forEach(e=>e.style.opacity*=f)})}});
   scene('quiet',qt-.05,inf+.3,s=>{
@@ -82,9 +82,9 @@ chapters.push(()=>{
   const G=(w,n)=>W('belief',w,n), wi=G('within')-.35, sa=G('same')-.35, k0=S('keys');
   ground('ink',b0,0,0,0);
   scene('tv',b0-.05,wi+.3,s=>{
-    const tv=sp(s,'tv',880),sc_=add('abs','',`left:${-tv.w/2+tv.w*.118}px;top:${-880*.668}px;width:${tv.w*.634}px;height:${880*.44}px;overflow:hidden;border-radius:46px;background:linear-gradient(#2c6468,#173f42);box-shadow:inset 0 0 50px #0009`,tv.b),m=sp(sc_,'minister',330,{flat:1}),cu=G('cuts')-.75,hw=G('how')-.3,y=add('abs big','Britain, 2022',`left:34px;top:26px;font-size:36px;color:#fff;opacity:.85`,sc_),b=add('abs paper big','Big tax cuts','left:0;right:0;bottom:0;height:84px;font-size:56px;display:flex;align-items:center;justify-content:center;border-radius:0;opacity:0',sc_),q=quest(s,'Paid for how?',1500,420,92,WHITE);
-    go(b0-.05,.5,1560,240,42,60);ev(G('2022')-.1,'pop');ev(cu+.1,'pop');go(hw-.1,.5,...q.pt,60);ev(hw+.2,'tick');
-    return t=>{const z=wi,o=P(t,G('2022')-.3,.3);live(tv,t,b0+.05,z,820,1020);y.style.opacity=.85*o;at(m,tv.w*.317,395,{o,up:hop(t,cu,.5,2,10)});b.style.opacity=P(t,cu,.25);b.style.transform=`translateY(${84*(1-P(t,cu,.4))}px)`;show(q,t,hw,z)}});
+    const tv=sp(s,'tv',880),sc_=add('abs','',`left:${tv.w*.118}px;top:${880*.338}px;width:${tv.w*.634}px;height:${880*.44}px;overflow:hidden;border-radius:46px;background:linear-gradient(#2c6468,#173f42);box-shadow:inset 0 0 50px #0009`,tv.b),m=sp(sc_,'minister',330,{flat:1}),cu=G('cuts')-.75,hw=G('how')-.3,y=add('abs big','Britain, 2022',`left:34px;top:26px;font-size:36px;color:#fff;opacity:.85`,sc_),b=add('abs paper big','Big tax cuts','left:0;right:0;bottom:0;height:84px;font-size:56px;display:flex;align-items:center;justify-content:center;border-radius:0;opacity:0',sc_),q=quest(s,'Paid for how?',1480,460,100,WHITE);
+    go(b0-.05,.5,1480,300,46,60);ev(G('2022')-.1,'pop');ev(cu+.1,'pop');go(hw-.1,.5,...q.pt,60);ev(hw+.2,'tick');
+    return t=>{const z=wi,o=P(t,G('2022')-.3,.3);live(tv,t,b0+.05,z,700,1020);y.style.opacity=.85*o;at(m,tv.w*.317,395,{o,up:hop(t,cu,.5,2,10)});b.style.opacity=P(t,cu,.25);b.style.transform=`translateY(${84*(1-P(t,cu,.4))}px)`;show(q,t,hw,z)}});
   scene('yield',wi-.05,sa+.3,s=>{
     const ex=G('expensive')-.5,stp=G('step')-.15,h=lab(s,'What Britain pays to borrow, September 2022',960,110,58,WHITE),K=[[260,760],[420,752],[600,758],[800,740],[940,600],[1080,430],[1200,290],[1260,262],[1330,420],[1440,590],[1600,640],[1700,646]],v=svg(s,`<path d="M240 880H1720" stroke="#fff" stroke-width=4 opacity=.4 /><path class=l d="${K.map((p,i)=>(i?'L':'M')+p).join(' ')}" fill=none stroke="#fff" stroke-width=12 stroke-linecap=round stroke-linejoin=round />`),p=v.querySelector('.l'),Ln=p.getTotalLength(),bk=sp(s,'bank',230);
     // along the line: slowly, then up at "so expensive", down when the central bank steps in
@@ -92,6 +92,6 @@ chapters.push(()=>{
     go(wi-.15,.45,260,760,26,60);path(wi+.3,sa-.1-wi-.3,k=>{const q=p.getPointAtLength(Ln*u(wi+.3+k*(sa-.1-wi-.3)));return{x:q.x,y:q.y,r:26}});ev(ex+.2,'whoosh2');ev(stp+.1,'done');const sl=lab(s,'the central bank steps in',1540,262,46,WHITE);
     return t=>{const z=sa;v.style.opacity=fade(t,wi,z);draw(p,u(t));show(h,t,wi,z);live(bk,t,G('central')-.25,z,1650,560);show(sl,t,stp-.1,z)}});
   scene('same',sa-.05,k0+.25,s=>{
-    const a=dark(s,260),b=dark(s,260),e=tx(s,'=',960,350,200,WHITE),l1=lab(s,'last week’s debt',520,640,60,WHITE),l2=lab(s,'this week’s debt',1400,640,60,WHITE),sw=G('story')-.35;[a,b].forEach(x=>x.style.background='radial-gradient(circle at 36% 28%,#7b848c,#434a51 60%,#2b3035)');const[,w]=word(s,'The story had changed',{size:170,y:400,t:G('changed')-.05,b:k0-.35,color:WHITE,arc:130,lead:.5});go(sa,.5,960,200,40,60);ev(sa+.2,'pop');ev(G('week')-.1,'pop');
+    const a=dark(s,260),b=dark(s,260),e=tx(s,'=',960,350,200,WHITE),l1=lab(s,'last week’s debt',520,640,60,WHITE),l2=lab(s,'this week’s debt',1400,640,60,WHITE),sw=G('story')-.35;[a,b].forEach(x=>x.style.background='radial-gradient(circle at 36% 28%,#7b848c,#434a51 60%,#2b3035)');const[,w]=word(s,'The story had changed',{size:150,y:410,t:G('changed')-.05,b:k0-.35,color:WHITE,arc:130,lead:.5});go(sa,.5,960,200,40,60);ev(sa+.2,'pop');ev(G('week')-.1,'pop');
     return t=>{const z=sw-.1;put(a,fade(t,sa,z),520,480);put(b,fade(t,G('week')-.3,z),1400,480);show(e,t,G('week')-.3,z);show(l1,t,sa+.05,z);show(l2,t,G('week')-.25,z);w(t)}});
 });

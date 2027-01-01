@@ -14,7 +14,7 @@ chapters.push(()=>{
     // at night the dot turns the press
     const p0=N('somebody')-.3,wx=845,wy=560;go(p0,.45,wx,wy,44,120);path(p0+.5,wk-p0-.9,k=>{const a=-Math.PI/2+k*Math.PI*6;return{x:wx+62*Math.cos(a)*cl(k*8),y:wy+62*Math.sin(a)*cl(k*8)+(1-cl(k*8))*0,r:44}});go(wk-.1,.5,...PIN,80);TEN.forEach((_,i)=>ev(p0+.7+i*.12,'key'));ev(wk+.2,'whoosh2');ev(N('wonderful')+.05,'done');for(let i=0;i<6;i++)ev(rn+i*.14,'tick');
     const up=R('raises')-.15,tw=R('two')-.25;ev(up+.3,'tick');ev(tw+.05,'done');go(tw-.25,.14,960,40,20,0);go(tw-.05,.2,...PIN,0);const nb=C('nobody')-.35;TEN.forEach((_,i)=>ev(nb+.25+i*.06,'pop'));
-    return t=>{const z=hf;show(qn,t,a0+.1,tr);live(bkr,t,bw,z,1725,SY+4,{up:hop(t,bw+.5,.4,1,18)+hop(t,R('raises')-.1,.5,1,30)});const dn=P(t,n0-.1,.5,io)*(1-P(t,wk,.5,io));dk.style.opacity=.9*dn;
+    return t=>{const z=hf;show(qn,t,a0+.1,tr);live(bkr,t,bw,z,1742,SY+4,{up:hop(t,bw+.5,.4,1,18)+hop(t,R('raises')-.1,.5,1,30)});const dn=P(t,n0-.1,.5,io)*(1-P(t,wk,.5,io));dk.style.opacity=.9*dn;
       put(sh,fade(t,lo-.2,z),960,SY+15);L.forEach((l,i)=>{const a=nb+i*.06,[x,y]=fly(t,a,.55,ten(i),SY,PX(i),hy(i)+34,40);live(l,t,lo+i*.05,z,x,y,{up:hop(t,N('ten',2)-.1+i*.03,.35,1,24)})});
       const run=P(t,rn,.5,io)*(1-P(t,nb-.1,.4,io)),sq=P(t,up,1.2,io);
       e.forEach((p,i)=>{live(p,t,pe+i*.06,z,mix(PX(i),960+(PX(i)-960)*.93,run),FY-34*run,{up:hop(t,N('wonderful')+(i%3)*.05,.42,1,40)+hop(t,rn,N('baker')-rn+.3,5,24)+(run>0&&t<up+.9?hop(t,N('but')+(i%2)*.14,up+.9-N('but'),6,10):0)});

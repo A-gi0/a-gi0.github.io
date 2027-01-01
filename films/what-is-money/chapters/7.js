@@ -8,7 +8,7 @@ chapters.push(()=>{
   // three coins a day, one of them is the bank's. The dot is the bank's coin
   scene('coins',as-.05,h0+.25,s=>{
     const b=sp(s,'baker',330),bk=sp(s,'bank',290),XA=840,XB=1480,Y=[560,870],e0=A('earns')-.35,g0=A('goes')-.35,n0=A('now')-.15,e1=A('earns',2)-.25,w0=A('wants')-.55;
-    const ha=lab(s,'for himself',XA,388,50,WHITE),hb=lab(s,'for the bank',XB,388,50,WHITE),r1=tx(s,'Earns $3',300,Y[0]-46,84,WHITE),r2=tx(s,'Earns $2',300,Y[1]-46,84,WHITE),v=svg(s,'<path d="M100 715H1820" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.45 /><path d="M1190 90V980" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.45 />');
+    const ha=lab(s,'for himself',XA,388,50,WHITE),hb=lab(s,'for the bank',XB,388,50,WHITE),r1=tx(s,'Earns $3',300,Y[0]-46,84,WHITE),r2=tx(s,'Earns $2',300,Y[1]-46,84,WHITE),v=svg(s,'<path d="M100 715H1820" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.45 /><path d="M1226 90V980" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.45 />');
     const C=[0,1,2].map(()=>coin(s,170)),D=[0,1].map(()=>coin(s,170)),gh=mid(s,'','',170,170,'border-radius:50%;border:5px dashed #ffffff88;box-sizing:border-box'),ar=lab(s,'prices −⅓',300,Y[1]+56,46,WHITE);
     go(as,.55,960,120,40,80);go(g0,.55,XB,Y[0],85,160);go(w0,.6,XB,Y[1],85,-60);[0,1,2].forEach(i=>ev(e0+i*.12,'pop'));[0,1].forEach(i=>ev(e1+i*.12,'pop'));ev(g0+.5,'pop');ev(w0+.55,'wrong');ev(n0+.25,'tick');
     return t=>{const z=h0-.35;live(b,t,as+.05,z,XA,380,{up:hop(t,e0+.2,.4,1,24),r:-6*fade(t,w0+.5,z)});live(bk,t,as+.15,z,XB,370);show(ha,t,g0-.1,z);show(hb,t,g0,z);show(r1,t,e0-.1,z);show(r2,t,e1-.15,z);show(ar,t,n0,z);ar.style.opacity*=.75;v.style.opacity=fade(t,e0-.1,z);
@@ -30,7 +30,7 @@ chapters.push(()=>{
   const ai=B('thats')-.3, ni=B('nice')-.3, o0=S('owe');
   ground('teal',t0,0,0,0);
   scene('creep',t0-.05,ai+.3,s=>{
-    const DK=['#59626a','#2b3035','#0c0d0f'],wa=B('wages')-.2,sy=B('stays')-.2,W_=[...Array(9)].map(()=>disc(s,330)),D_=[...Array(5)].map(()=>disc(s,330,DK)),l1=tx(s,'Wages',600,920,80,WHITE),l2=tx(s,'The old debt',1320,920,80,WHITE),ln=svg(s,`<path d="M1100 ${860-5*W_[0].k}H1540" stroke="#fff" stroke-width=5 stroke-dasharray="4 16" stroke-linecap=round opacity=.7 />`);
+    const DK=['#59626a','#2b3035','#0c0d0f'],wa=B('wages')-.2,sy=B('stays')-.2,W_=[...Array(9)].map(()=>disc(s,330)),D_=[...Array(5)].map(()=>disc(s,330,DK)),l1=tx(s,'Wages',600,960,76,WHITE),l2=tx(s,'The old debt',1320,960,76,WHITE),ln=svg(s,`<path d="M1100 ${860-5*W_[0].k}H1540" stroke="#fff" stroke-width=5 stroke-dasharray="4 16" stroke-linecap=round opacity=.7 />`);
     const top=t=>{let n=5;for(let i=5;i<9;i++)n+=P(t,wa+.15+(i-5)*.42,.35,io);return 860-n*W_[0].k-85};go(t0,.5,600,top(0),40,60);path(t0+.5,ai-t0-.6,k=>({x:600,y:top(t0+.5+k*(ai-t0-.6)),r:40}));for(let i=5;i<9;i++)ev(wa+.3+(i-5)*.42,'tick');ev(sy+.1,'pop');
     return t=>{const z=ai;W_.forEach((e,i)=>{const a=i<5?t0+.05+i*.04:wa+.15+(i-5)*.42;put(e,cl((t-a)/.12)*(1-P(t,z,.3)),600+((i*37)%11-5),860-i*e.k-120*(1-P(t,a,.35,x=>1-(1-x)**2)));e.style.zIndex=i});D_.forEach((e,i)=>{const a=t0+.15+i*.04;put(e,cl((t-a)/.12)*(1-P(t,z,.3)),1320+((i*29)%11-5),860-i*e.k);e.style.zIndex=i});show(l1,t,t0+.1,z);show(l2,t,t0+.2,z);ln.style.opacity=fade(t,sy,z)}});
   scene('two',ai-.05,ni+.3,s=>{

@@ -5,7 +5,7 @@ chapters.push(()=>{
   scene('circle',c0-.05,s0+.25,s=>{
     const L=loop(s),X=[330,960,1570],P_=[sp(s,'baker',520),sp(s,'builder',450),sp(s,'shoemaker',440)],o=sp(s,'oven',230),sh=sp(s,'shoes',130),lu=sp(s,'lunch',125,{flat:1}),k=X.map(L.stop),g1=C('pays')-.1,g2=C('buys')-.15,g3=C('buys',2)-.15,g4=C('back')-.35,ex=C('except')-.1;
     const it=[[o,590,920,C('oven',1),C('oven',2)],[sh,1215,925,C('shoes',1),C('shoes',2)],[lu,1745,930,C('bread'),C('lunch')]],l=lab(s,'$10',0,0,56);l.style.left=-l.w/2+'px';
-    go(c0+.3,.5,...L.at(0),46,0);const seg=(t,d,a,b)=>path(t,d,q=>{const[x,y]=L.at(mix(a,b,io(q)));return{x,y,r:46}});seg(g1,.75,0,k[1]);seg(g2,.75,k[1],k[2]);const tw=k[2];seg(g3,1.05,tw,tw+.28);seg(g4-.15,1.1,tw+.28,1);ev(g1+.6,'pop');ev(g2+.6,'pop');ev(g3+.8,'pop');ev(g4+.9,'done');it.forEach(q=>ev(q[4]-.05,'tick'));
+    go(c0+.3,.5,...L.at(0),46,0);const seg=(t,d,a,b)=>path(t,d,q=>{const[x,y]=L.at(mix(a,b,io(q)));return{x,y,r:44}});seg(g1,.75,0,k[1]);seg(g2,.75,k[1],k[2]);const tw=k[2];seg(g3,1.05,tw,tw+.28);seg(g4-.15,1.1,tw+.28,1);ev(g1+.6,'pop');ev(g2+.6,'pop');ev(g3+.8,'pop');ev(g4+.9,'done');it.forEach(q=>ev(q[4]-.05,'tick'));
     return t=>{const z=s0-.35;L.style.opacity=fade(t,c0+.2,z);{const q=dotAt(t);put(l,fade(t,c0+1,z),q.x+(q.y>900?0:q.x>1750?-110:q.x<150?110:0),q.y+(q.y>900?-140:q.x>1750||q.x<150?-36:62))}P_.forEach((e,i)=>live(e,t,c0+.15+i*.1,z,X[i],930,{up:hop(t,[g4+.75,g1+.6,g2+.6][i],.4,1,30)}));it.forEach(([e,x,y,a,b])=>live(e,t,a-.15,z,x,y,{up:hop(t,b-.1,.4,1,40)}))}});
   /* ── a salary ─────────────────────────── */
   const Q=(w,n)=>W('salary',w,n), g0=Q('less')-.35, t0=S('tax');
@@ -44,7 +44,7 @@ chapters.push(()=>{
     go(j0-.05,.5,560,270,46,80);const w=tx(s,'It borrows',500,140,120);go(bo-.1,.5,...w.stop,70);
     return t=>{const z=so;live(g,t,j0+.05,z,500,890);show(w,t,bo-.05,z);live(bw,t,by,L[0].a-.25,1290,900,{up:hop(t,by+.4,.4,1,26)});live(ov,t,by+.15,L[0].a-.25,1600,890);b.style.opacity=0;L.forEach(({e,l,a,y,k})=>{live(e,t,a,z,1230,y);show(l,t,a+.05,z,{dx:30,dy:0});const[x,yy,p]=fly(t,a+.4,.7,1090,y-130,560,640,60);put(k,cl((t-a-.35)/.12)*(1-P(t,a+.98,.14)),x,yy,mix(1,.7,p))});put(jr,fade(t,L[2].a+.1,z),1370,970-84)}});
   scene('same',so-.05,n0+.25,s=>{
-    const g=sp(s,'gov',330),d=dark(s,190),j=jar(s,430,540),gr=sp(s,'granny',480),me=sp(s,'you',470),a=tx(s,'one person’s debt',520,880,76),b=tx(s,'another person’s savings',1400,880,76),e=tx(s,'=',960,420,200),an=J('another')-.25,jx=1270,jy=590;
+    const g=sp(s,'gov',330),d=dark(s,190),j=jar(s,430,540),gr=sp(s,'granny',480),me=sp(s,'you',470),a=tx(s,'one person’s debt',520,880,76),b=tx(s,'another person’s savings',1400,880,76),e=tx(s,'=',960,570,200),an=J('another')-.25,jx=1270,jy=590;
     go(so,.55,jx,jy+120,95,160);ev(an+.1,'pop');ev(J('debt')+.05,'pop');ev(q0+.15,'done');
     return t=>{const z=n0-.35;live(g,t,so+.05,z,380,800);put(d,fade(t,J('debt')-.2,z),770,690,mix(.6,1,P(t,J('debt')-.2,.45,back)));show(a,t,J('debt')-.3,z);put(j,fade(t,so+.05,z),jx,jy);show(e,t,an,z);show(b,t,an,z);live(gr,t,so+.15,q0,1660,855);live(me,t,q0+.02,z,1660,855,{up:hop(t,q0+.35,.4,1,40)})}});
 });

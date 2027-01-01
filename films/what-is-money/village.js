@@ -48,7 +48,7 @@ let QM;function quest(s,str,x,y,size,color=INK,css=''){const e=add('abs big',str
   if(!QM){const c=document.createElement('canvas');c.width=c.height=400;const g=c.getContext('2d');g.font='560 300px Outfit';g.fillText('?',40,300);const d=g.getImageData(0,0,400,400).data;let n=0,sx=0,y0=1e9,y1=0;for(let j=300;j>240;j--){let m=0;for(let i=0;i<400;i++)if(d[(j*400+i)*4+3]>120){m++;n++;sx+=i;y0=Math.min(y0,j);y1=Math.max(y1,j)}if(n&&!m)break}QM=[(sx/n-40)/300,(300-(y0+y1)/2)/300,(y1-y0)/600]}
   const u=e.querySelector('u').getBoundingClientRect(),b=e.querySelector('b.e').getBoundingClientRect();e.pt=[u.left+QM[0]*size,b.bottom-QM[1]*size,QM[2]*size*1.22];return e}
 // the loop that money runs along; U = how far along each stop is (0..1)
-const LOOP='M330 190H1690Q1850 190 1850 350V885Q1850 1045 1690 1045H230Q70 1045 70 885V350Q70 190 230 190Z';
+const LOOP='M330 190H1690Q1850 190 1850 350V866Q1850 1026 1690 1026H230Q70 1026 70 866V350Q70 190 230 190Z';
 function loop(s,col=INK,o=.3){const v=svg(s,`<path d="${LOOP}" fill=none stroke="${col}" stroke-width=7 stroke-linecap=round stroke-dasharray="2 22" opacity=${o} />`),p=v.querySelector('path'),L=p.getTotalLength();v.at=k=>{const q=p.getPointAtLength(((k%1)+1)%1*L);return[q.x,q.y]};v.stop=x=>(x-330)/L;v.L=L;return v}
 // loaves in a row; solid = baked, dashed = only promised
 const loaves=(s,n,h,kind='loaf',o={flat:1})=>[...Array(n)].map((_,i)=>sp(s,kind,h,{...o,seed:i}));
