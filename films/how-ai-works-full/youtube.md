@@ -4,44 +4,44 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 
 0:00 What is an AI actually doing?
 0:12 Many kinds of AI
-0:39 How a machine learns: trial and error
-0:54 Why everybody talks about language models
-1:08 Words that move folders: code is a language too
-1:33 Guessing the next word
-1:49 Who makes what: OpenAI, Anthropic, Google
-2:09 Small, big, and names that keep changing
-2:25 A chat or an agent?
-2:40 The folder and the loop
-2:58 Something finished, not just an answer
-3:11 The world finals in programming
-3:27 The assistant that picks for you
-3:41 Three compartments: the app, the settings, the tools
-3:51 1. The app: phone, tablet, computer
-4:02 2. The settings: make it yours
-4:23 Your own rules
-4:35 Memory: what it picks up by itself
-4:47 What is really going on: just notes
-5:09 The cloud, or your own computer?
-5:31 Context: everything it has to read
-5:48 Skills: a bookshelf
-6:08 The layers, from the bottom up
-6:29 The same menu, with and without
-6:42 3. The tools
-7:04 Connecting your other programs: API and MCP
-7:28 One AI for all your programs
-7:52 Some of the most used tools
-8:14 Just ask
-8:23 A look ahead: programs you use once
-8:39 DNA is written too
-8:56 AI that works on AI, and a hunch
-9:19 The whole picture
-9:44 How this film was made
-10:04 Try it: make one folder for your photos
-10:21 Open that folder in the app
-10:42 Say what you want: a website
-11:08 Make it a habit: a skill and a rule
-11:27 Give it a tool, and get a film
-11:47 Show us what you made
+0:42 How a machine learns: trial and error
+0:58 Why everybody talks about language models
+1:13 Words that move folders: code is a language too
+1:41 Guessing the next word
+1:59 Who makes what: OpenAI, Anthropic, Google
+2:21 Every model comes in sizes
+2:34 A chat or an agent?
+2:51 The folder and the loop
+3:10 Something finished, not just an answer
+3:25 The world finals in programming
+3:42 The assistant that picks for you
+3:58 Three compartments: the app, the settings, the tools
+4:10 1. The app: phone, tablet, computer
+4:22 2. The settings: make it yours
+4:44 Your own rules
+4:57 Memory: what it picks up by itself
+5:11 What is really going on: just notes
+5:33 The cloud, or your own computer?
+5:58 Context: everything it has to read
+6:17 Skills: a bookshelf
+6:39 The layers, from the bottom up
+7:01 The same menu, with and without
+7:16 3. The tools
+7:40 Connecting your other programs: API and MCP
+8:06 One AI for all your programs
+8:32 Some of the most used tools
+8:56 Just ask
+9:05 A look ahead: programs you use once
+9:23 DNA is written too
+9:42 AI that works on AI, and a hunch
+10:07 The whole picture
+10:34 How this film was made
+10:54 Try it: make one folder for your photos
+11:13 Open that folder in the app
+11:35 Say what you want: a website
+12:03 Make it a habit: a skill and a rule
+12:23 Give it a tool, and get a film
+12:44 Show us what you made
 
 The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
