@@ -18,10 +18,13 @@ chapters.push(()=>{
       g.globalAlpha=1;w(t)}});
   /* ── chess ────────────────────────────── */
   const H=(w,n)=>W('special',w,n), pl=H('plays'), ov=H('overtaken'), fo=H('alphafold');
-  enter('ink','chess',sp-.35,[941,521,42],[988,545,40],fo-.35,{map:track([[pl-.1,0],[ov-.3,58],[ov+1.8,121]]),arc:180});
+  // a real game, drawn in 3D (chess/scene.py): the dot is Black's queen, and after eight moves it is mate. The clip runs at its own speed,
+  // and the dot hits 4.75 s in, on "overtaken"
+  const cs=Math.round((ov+.14-4.75)*30)/30, MV=[0.5, 0.86, 1.22, 1.58, 1.94, 2.32, 3.18];
+  enter('ink','chess',sp-.35,[1129.5, 389.6, 37.5],[834.5, 685.7, 43.3],fo-.35,{map:now=>Math.round((now-cs)*30),max:209,arc:180});MV.forEach(m=>ev(cs+m+.36,'tick'));ev(cs+4.75,'pop');[.3,.62,.8,1.05].forEach(d=>ev(cs+4.75+d,'tick'));
   scene('chess',sp,fo+.2,s=>{
     const a=add('abs big','AlphaZero','left:120px;top:96px;font-size:130px;color:#fff',s),b=add('abs lab','Google DeepMind, 2017','left:126px;top:244px;font-size:44px;color:#fff',s),c=add('abs','','right:120px;top:800px;text-align:right;color:#fff',s);
-    c.innerHTML='<div class=big style="font:600 104px Mono;letter-spacing:-.05em">0</div><div class=lab style="margin-top:12px;font-size:44px">games against itself, in training</div>';const n=c.firstChild;ev(sp,'pop');ev(ov+.45,'done');for(let i=0;i<4;i++)ev(pl+.3+i*.7,'tick');
+    c.innerHTML='<div class=big style="font:600 104px Mono;letter-spacing:-.05em">0</div><div class=lab style="margin-top:12px;font-size:44px">games against itself, in training</div>';const n=c.firstChild;ev(sp,'pop');ev(ov+.9,'done');
     return t=>{show(a,t,sp-.1,fo-.4);show(b,t,sp+.25,fo-.4);show(c,t,H('taught')-.15,fo-.4);n.textContent=Math.round(44e6*P(t,H('taught')-.1,ov-H('taught'),x=>x*x*x)).toLocaleString('en-US')}});
   /* ── proteins, and two terrible emails ── */
   const sh=H('shape'), nb=H('nobel'), em=H('neither');

@@ -75,36 +75,43 @@ chapters.push(()=>{
         {const u=P(t,sy-.5+(i%28)*.012,.4,x=>x*x);x=mix(x,960,u);y=mix(y,540,u);sc2*=1-.85*u;r+=u*(rnd(i)-.5)*260;put(q.e,cl((t-a)/.15)*(1-cl((u-.8)/.2)),x,y,sc2,r)}q.e.style.filter=dk2?`brightness(${1-.8*dk2})`:'none'});
       hd.forEach((e,i)=>show(e,t,so-.2+i*.07,sy-.55));tt.forEach((e,i)=>show(e,t,ad+i*.12,i==4?pr-.8:sy-.55));pop(same,t,pr-.05,sy-.55);}});
 
-  /* ── where the interesting things happen ── */
+  /* ── something done? the agent. And that is a chat box too ── */
   const B2=(w,n)=>W('best',w,n), sa=S('assistant');
   scene('best',sy-.6,sa+.3,s=>{
-    const mo=B2('most')-.1,ag=B2('agents'),z=ag-.52;
+    const mo=B2('if')-.15,us=B2('use'),ag=B2('agent'),z=us-.5,cb=B2('chat'),ty=B2('you',2),wk=B2('work'),o=sa-.5,BX=330,BY=500,BW=1260,BH=190;
     // all the receipts are in the dot now, and out of it come other things an agent can make
-    const ch=[['A website','paper',-560,-250],['A game','tl',-60,-360],['A film','paper',470,-290],['A budget','ik',700,-40],['An app','tl',500,240],['A report','paper',20,350],['A tidy inbox','ik',-520,230],['A song','paper',-720,-10]].map(([n,c,x,y],i)=>{const a=mo+i*.17;ev(a,'pop');return{e:add('abs mid '+c,n,'left:960px;top:540px;height:128px;padding:0 46px;border-radius:64px;font-size:58px;font-weight:540;white-space:nowrap',s),x,y,a}});ch.forEach(q=>{q.e.style.left=960-wide(q.e)/2+'px';q.e.style.top='476px'});
-    go(sy-.62,.45,960,540,60,120);path(sy-.16,.3,k=>({x:960,y:540,r:mix(60,140,back(k))}));path(mo-.05,z-mo+.05,k=>({x:960,y:540,r:140+10*Math.sin(k*(z-mo)*5)}));ev(z,'whoosh2');
-    const[,aw]=word(s,'Agents',{size:300,y:380,color:'#fff',t:ag+.05,b:sa-.45,arc:90,lead:.2,pd:.5});
-    return t=>{aw(t);ch.forEach(({e,x,y,a},i)=>{const k=P(t,a-.1,.6,back),q=P(t,z+i*.015,.36,x=>x*x),d=(1+.035*(t-a))*k*(1-q);put(e,cl((t-a+.1)/.12)*(1-cl((q-.7)/.3)),x*d,y*d,mix(.4,1,k)*(1-.7*q))})}});
+    const ch=[['A website','paper',-560,-250],['A game','tl',-60,-360],['A film','paper',470,-290],['A budget','ik',700,-40],['An app','tl',500,240],['A report','paper',20,350],['A tidy inbox','ik',-520,230],['A song','paper',-720,-10]].map(([n,c,x,y],i)=>{const a=mo+i*.1;ev(a,'pop');return{e:add('abs mid '+c,n,'left:960px;top:540px;height:128px;padding:0 46px;border-radius:64px;font-size:58px;font-weight:540;white-space:nowrap',s),x,y,a}});ch.forEach(q=>{q.e.style.left=960-wide(q.e)/2+'px';q.e.style.top='476px'});
+    go(sy-.62,.45,960,540,60,120);path(sy-.16,.3,k=>({x:960,y:540,r:mix(60,140,back(k))}));path(mo-.02,z-mo+.02,k=>({x:960,y:540,r:140+10*Math.sin(k*(z-mo)*5)}));ev(z,'whoosh2');
+    const[,aw]=word(s,'An agent',{size:230,y:170,color:'#fff',t:ag-.1,b:o,arc:60,lead:.3,pd:.5});
+    // the box you type in: the dot is its button, and when it has read you, it sets off and goes round and round
+    const bx=add('abs paper','',`left:${BX}px;top:${BY}px;width:${BW}px;height:${BH}px;border-radius:${BH/2}px;transform-origin:50% 50%`,s),tx=add('abs','',`left:80px;top:58px;font-size:66px;line-height:1.1;font-weight:460;white-space:nowrap`,bx),T='Build me a website',cap=add('abs c lab','Codex or Claude Code','top:740px;font-size:46px;color:#fff',s);
+    const R=BH/2+16,L=BW-BH,per=2*L+2*Math.PI*R,cx0=BX+BH/2,cx1=BX+BW-BH/2,cy=BY+BH/2,rim=d=>{d=((d%per)+per)%per;if(d<Math.PI*R){const a=-Math.PI/2+d/R;return[cx1+R*Math.cos(a),cy+R*Math.sin(a)]}d-=Math.PI*R;if(d<L)return[cx1-d,cy+R];d-=L;if(d<Math.PI*R){const a=Math.PI/2+d/R;return[cx0+R*Math.cos(a),cy+R*Math.sin(a)]}d-=Math.PI*R;return[cx0+d,cy-R]};
+    const ring=add('abs',`<svg width=1920 height=1080><path d="M${cx1} ${cy-R}A${R} ${R} 0 0 1 ${cx1} ${cy+R}H${cx0}A${R} ${R} 0 0 1 ${cx0} ${cy-R}Z" fill=none stroke="#ffffff4d" stroke-width=7 pathLength=1 stroke-dasharray="1 1"/></svg>`,'left:0;top:0',s),rp=ring.querySelector('path');
+    ev(cb-.1,'pop');go(cb-.25,.5,cx1,cy,46,150);for(let i=0;i<9;i++)ev(ty+i*.1,'key');const g1=wk-.28,g2=sa-.82;ev(g1-.05,'done');ev(g1,'whoosh2');go(g1-.12,.12,cx1,cy,38);path(g1,g2-g1,k=>{const t=k*(g2-g1),j=P(t,0,.22,io),[x,y]=rim(R*Math.PI/2*(1-j)+t*2100-.22*2100*.5*Math.min(1,t/.22));return{x:mix(cx1,x,j),y:mix(cy,y,j),r:mix(46,26,j)}});
+    return t=>{aw(t);ch.forEach(({e,x,y,a},i)=>{const k=P(t,a-.1,.6,back),q=P(t,z+i*.012,.34,x=>x*x),d=(1+.035*(t-a))*k*(1-q);put(e,cl((t-a+.1)/.12)*(1-cl((q-.7)/.3)),x*d,y*d,mix(.4,1,k)*(1-.7*q))});
+      pop(bx,t,cb-.3,o,{s:.9});const n=Math.floor((t-ty+.05)*22);tx.textContent=n>0?T.slice(0,n):'Ask anything';tx.style.opacity=n>0?1:.38;show(cap,t,cb+.25,o);cap.style.opacity*=.75;const u=P(t,g1+.1,.9,io);rp.style.strokeDashoffset=1-u;rp.style.opacity=u?1-P(t,o,.3):0}});
   /* ── the assistant: a bridge ──────────── */
   const B=(w,n)=>W('assistant',w,n), wy=S('three'), v0=S('assistant'), tD=B('chatgpt'), br=B('bridge'), nb=B('think');
-  enter('sun','assistant',v0-.8,[1024,434,51],[1023,393,51],tD-.25,{max:100}); label(v0-.2,'The assistant',INK,2.6);
+  enter('sun','assistant',v0-.8,[1024,434,51],[1023,393,51],tD-.25,{map:track([[v0-.5,0],[tD-.1,100]])}); label(v0-.2,'The assistant',INK,2.6);
   scene('twins',tD-.35,nb+.4,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
     const d=mk('ChatGPT','Dot',260),c=mk('Claude','Duet',1060),t1=B('dot')-.12,t2=B('claude')-.1,t3=B('duet')-.12,e1=endOf(d[1],38),e2=endOf(c[1],38);go(tD-.2,.5,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');go(t3-.3,.5,e2[0],e2[1]-23,23,190);ev(t3+.15,'pop');const nt=add('abs','Not yet in the EEA, the UK or Switzerland (Dec 2026)',`left:1070px;top:700px;font-size:34px;font-weight:460;color:#17191ca8;white-space:nowrap`,s);
     return t=>{show(d[0],t,tD-.1,nb-.3);show(d[1],t,t1,nb-.3);show(c[0],t,t2,nb-.3);show(c[1],t,t3,nb-.3);show(nt,t,t3+.35,nb-.3)}});
   scene('bridge',nb-.2,wy+.3,s=>{
-    const aq=B('ask'),dc=B('right'),ps=B('passes'),rm=br+.95,dy=B('day');
-    const sv=add('abs','<svg width=1920 height=1080 style="overflow:visible;filter:drop-shadow(0 26px 34px #7a520c50)"><defs><linearGradient id=bg x1=0 y1=0 x2=.3 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#ece8e0"/></linearGradient></defs><path fill="url(#bg)" d="M520 850 Q960 210 1400 850 L1290 850 Q960 420 630 850 Z"/></svg>','left:0;top:0;transform-origin:960px 850px',s);
-    const ty=x=>{const u=(x-520)/880;return (1-u)*(1-u)*850+2*u*(1-u)*210+u*u*850};
-    const ch=['Trip to Bergen','Menu ideas','Tax question'].map((n,i)=>{ev(br+.35+i*.1,'tick');return add('abs bub me',n,`left:110px;top:${330+i*165}px;height:112px;line-height:109px;border-radius:56px;padding:0 44px;font-size:46px`,s)});
-    const ag=['Codex','Research agent','Booking agent'].map((n,i)=>{const e=add('abs tl card mid',n,`left:1400px;top:${330+i*165}px;width:410px;height:112px;font-size:46px;font-weight:520;border-radius:28px`,s),k=add('abs',tick('#8fe0b0',56),'left:382px;top:-22px',e);return[e,k]});
-    const cl1=add('abs lab','Your chats','left:116px;top:246px',s),cl2=add('abs lab','Agents','left:1404px;top:246px',s);
-    const th=add('abs','<svg width=1920 height=1080>'+[0,1,2].map(i=>`<path d="M${118+wide(ch[i])} ${386+i*165} C 640 ${386+i*165}, 760 300, 960 ${ty(960)-44}" fill=none stroke="#e4311f" stroke-width=6 stroke-linecap=round pathLength=1 stroke-dasharray="1 1"/>`).join('')+'</svg>','left:0;top:0',s),pp=[...th.querySelectorAll('path')];
-    go(br-.45,.35,520,ty(520)-44,44,60);path(br-.05,.75,k=>{const x=520+440*out(k);return{x,y:ty(x)-44-Math.sin(k*Math.PI)*20,r:44}});ev(br-.1,'whoosh2');
-    const bq=add('abs bub me','Sort my receipts, please','left:0;top:86px;height:112px;line-height:109px;border-radius:56px;padding:0 48px;font-size:50px;transform-origin:50% 100%',s);bq.style.left=960-wide(bq)/2+'px';ev(aq-.05,'pop');ev(dc,'done');
-    const bl=[0,1,2].map(i=>{const t0=ps-.05+i*.42,e=add('abs paper','',`left:-24px;top:-24px;width:48px;height:48px;border-radius:10px`,s);ev(t0,'tick');ev(dy+i*.16,'done');return[e,t0]});
-    return t=>{const o=P(t,wy-.65,.35,io);const k=P(t,br-.4,.7,back);put(sv,cl((t-br+.4)/.15)*(1-o),0,0,1);sv.style.transform=`scaleY(${mix(.1,1,k)})`;
-      ch.forEach((e,i)=>pop(e,t,br+.3+i*.1,wy-.65));ag.forEach(([e,q],i)=>{pop(e,t,br+.6+i*.1,wy-.65);if(!i){const u=P(t,dc-.15,.35,back)-P(t,dy-.4,.4,io);e.style.transform+=` scale(${1+.1*u})`}pop(q,t,dy-.05+i*.16)});pop(bq,t,aq-.15,ps+.3);show(cl1,t,br+.4,wy-.65);show(cl2,t,br+.7,wy-.65);
-      pp.forEach((e,i)=>{const u=P(t,rm-.2+i*.13,.5,io);e.style.strokeDashoffset=1-u;e.style.opacity=u?1-o:0});
-      bl.forEach(([e,t0],i)=>{const u=P(t,t0,.7,io),x=mix(1000,1390,u),y=mix(ty(960)-20,386+i*165,u)-90*Math.sin(u*Math.PI);put(e,u>0&&u<1?1:0,x,y,1,u*200)})}});
+    const aq=B('ask'),ca=B('chat'),or=B('or'),ga=B('agent'),dy=B('day'),o=wy-.65;
+    const sv=add('abs','<svg width=1920 height=1080 style="overflow:visible;filter:drop-shadow(0 26px 34px #7a520c50)"><defs><linearGradient id=bg x1=0 y1=0 x2=.3 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#ece8e0"/></linearGradient></defs><path fill="url(#bg)" d="M540 870 Q960 250 1380 870 L1270 870 Q960 450 650 870 Z"/></svg>','left:0;top:0;transform-origin:960px 870px',s);
+    const ty=x=>{const u=(x-540)/840;return (1-u)*(1-u)*870+2*u*(1-u)*250+u*u*870},YY=i=>320+i*165;
+    // the same three topics twice: a question for a chat, a job for an agent
+    const ch=['How to build a website?','What to see in Bergen?','What is VAT?'].map((n,i)=>{ev(br+.3+i*.1,'tick');return add('abs bub me',n,`left:90px;top:${YY(i)}px;height:112px;line-height:109px;border-radius:56px;padding:0 44px;font-size:46px`,s)});
+    const ag=['Build me a website','Make a Bergen app','Sort my receipts'].map((n,i)=>{const e=add('abs tl card mid',n,`left:1346px;top:${YY(i)}px;width:484px;height:112px;font-size:46px;font-weight:520;border-radius:28px`,s);return e}),tk=[...ch,...ag].map((e,i)=>add('abs',tick('#2f9e6b',56),`right:-16px;top:-22px;line-height:0`,e));
+    const cl1=add('abs lab','Chats','left:96px;top:236px;font-size:46px',s),cl2=add('abs lab','Agents','left:1352px;top:236px;font-size:46px',s);
+    const X1=90+wide(ch[1])+6,X2=1340,DYt=ty(960)-44,th=add('abs',`<svg width=1920 height=1080><path d="M960 ${DYt} C 860 ${DYt+10}, 800 ${YY(1)+56}, ${X1} ${YY(1)+56}" fill=none stroke="#e4311f" stroke-width=6 stroke-linecap=round pathLength=1 stroke-dasharray="1 1"/><path d="M960 ${DYt} C 1090 ${DYt-20}, 1190 ${YY(0)+56}, ${X2} ${YY(0)+56}" fill=none stroke="#e4311f" stroke-width=6 stroke-linecap=round pathLength=1 stroke-dasharray="1 1"/></svg>`,'left:0;top:0',s),pp=[...th.querySelectorAll('path')],len=pp.map(p=>p.getTotalLength());
+    go(br-.45,.35,540,ty(540)-44,44,60);path(br-.05,.75,k=>{const x=540+420*out(k);return{x,y:ty(x)-44-Math.sin(k*Math.PI)*20,r:44}});ev(br-.1,'whoosh2');
+    // two things are asked: one goes left, one goes right
+    const bq=[['What to see in Bergen?',aq-.15,ca-.12,ca-.2],['Build me a website',or-.12,ga+.1,ga-.12]].map(([x,a,b,f],i)=>{const e=add('abs bub me',x,'left:0;top:84px;height:112px;line-height:109px;border-radius:56px;padding:0 48px;font-size:50px;transform-origin:50% 100%',s);e.style.left=960-wide(e)/2+'px';ev(a+.05,'pop');ev(f,'tick');ev(f+.55,'done');return{e,a,b,f,p:add('abs paper','','left:-24px;top:-24px;width:48px;height:48px;border-radius:10px',s)}});[0,1,2].forEach(i=>ev(dy-.1+i*.13,'done'));
+    return t=>{const z=P(t,o,.35,io),k=P(t,br-.4,.7,back);put(sv,cl((t-br+.4)/.15)*(1-z),0,0,1);sv.style.transform=`scaleY(${mix(.1,1,k)})`;
+      ch.forEach((e,i)=>pop(e,t,br+.25+i*.1,o));ag.forEach((e,i)=>pop(e,t,br+.4+i*.1,o));show(cl1,t,br+.25,o);show(cl2,t,br+.4,o);
+      bq.forEach(({e,a,b,f,p},i)=>{pop(e,t,a,b);const u=P(t,f,.6,io),q=pp[i].getPointAtLength(len[i]*u);pp[i].style.strokeDashoffset=1-u;pp[i].style.opacity=u?1-z:0;put(p,u>0&&u<1?1:0,q.x,q.y,1,u*200);const h=P(t,f+.5,.3,back),T=i?ag[0]:ch[1];T.style.transform+=` scale(${1+.07*h*(1-P(t,f+1.1,.5,io))})`});
+      tk.forEach((e,i)=>{const j=i==1?0:i==3?1:-1;pop(e,t,j>=0?bq[j].f+.55:dy-.15+(i%3)*.13)})}});
   /* ── three things to learn ────────────── */
   const h3=S('three'), d0=S('devices'), q0=S('two')-.3, H=(w,n)=>W('three',w,n), D=(w,n)=>W('devices',w,n);
   header(['App','Settings','Tools'],[d0-.15,S('two')-.2,S('builtin')-1.15],S('map')-.15);

@@ -269,28 +269,31 @@
   },
   {
    "id": "best",
-   "take": "best1",
+   "take": "best2a",
    "gap": 1.2,
    "speed": 1.04,
-   "say": "So this is where most of the interesting things happen: with the agents.",
+   "say": "So if you want something done, use an agent. And that's just a chat box too. You type what you want, and it gets to work.",
    "lead": 0.5,
-   "cut": [
-    "So",
-    ""
-   ]
+   "rest": {
+    "use": 0.3,
+    "and": 0.6,
+    "you#2": 0.5
+   }
   },
   {
    "id": "assistant",
-   "take": "assistant6a",
+   "take": "assistant7a",
    "gap": 1.271,
    "speed": 1.04,
-   "say": "And if you'd rather not choose between the two, there's an assistant. In ChatGPT, it's called a Dot. In Claude, it's Duet. Think of it as a bridge. You just ask, and it passes the work to the right agent, while you get on with your day.",
+   "say": "And if you're too lazy to choose, both of them now have an assistant who does it for you. In ChatGPT, it's called a Dot. In Claude, it's Duet. Think of it as a bridge. You just ask, and it passes the job to a chat, or to an agent, while you get on with your day.",
    "lead": 0.3,
    "rest": {
     "in": 0.5,
-    "in#2": 0.41,
-    "think": 0.5,
-    "you": 0.46
+    "in#2": 0.45,
+    "think": 0.55,
+    "you#2": 0.46,
+    "or": 0.34,
+    "while": 0.4
    }
   },
   {
@@ -330,52 +333,71 @@
   },
   {
    "id": "two",
-   "take": "two5",
-   "gap": 1.179,
+   "take": "two6a",
+   "gap": 1.2,
    "speed": 1.04,
-   "say": "Two. The settings. Left alone, every new chat begins as a very clever stranger. So this is where you tell it who you are, and how you like things done.",
-   "lead": 0.6,
+   "say": "Two. The settings. On a phone, or in a browser, everything sits in the cloud. It only sees what you give it. But many people use it on their own computer. Because there, it can get to the rest: your files, your programs, and the browser where you're already logged in.",
+   "lead": 0.5,
    "rest": {
-    "left": 0.62,
-    "so": 0.5
+    "on": 0.62,
+    "it": 0.5,
+    "but": 0.62,
+    "because": 0.45,
+    "your": 0.4
    }
   },
   {
    "id": "perm",
-   "take": "perm6",
-   "gap": 1.15,
+   "take": "perm7a",
+   "gap": 1.25,
    "speed": 1.04,
-   "say": "And you can tell it in two languages. The first is code: the permissions. It may look at your bank account, but not touch it? Click: read only. You want the last word? Click: always ask. That's a switch in the app, and it works the same way every time. The second is plain words: your notes. Never send an email before asking me. And it listens. But words can be misread. Tell a machine to make paper clips, and forget to say how many? It never stops. So be exact. Ten paper clips, please.",
+   "say": "So the first thing you set is the limits. The permissions: what it may do. It may look at your bank account, but not touch it? Click: read only. You want the last word? Click: always ask. Every click is a line of code, so it works the same way, every time.",
    "lead": 0.42,
    "rest": {
-    "the#1": 0.52,
+    "the#3": 0.55,
     "it#2": 0.52,
     "you#2": 0.5,
-    "thats": 0.5,
-    "the#6": 0.62,
-    "never": 0.46,
-    "but#2": 0.46,
-    "tell#2": 0.5,
-    "it#6": 0.5,
+    "every": 0.6
+   }
+  },
+  {
+   "id": "stranger",
+   "take": "stranger1a",
+   "gap": 1.2,
+   "speed": 1.04,
+   "say": "Next, how it should work. Left alone, every new chat begins as a very clever stranger. So you write it a note: who you are, and how you like things done.",
+   "lead": 0.42,
+   "rest": {
+    "left": 0.6,
+    "so": 0.55
+   }
+  },
+  {
+   "id": "plain",
+   "take": "plain1a",
+   "gap": 1.2,
+   "speed": 1.04,
+   "say": "And a note is just plain words. Never send an email before asking me. And it listens. But words can be misread. Tell a machine to make paper clips, and forget to say how many? It never stops. So be exact. Ten paper clips, please.",
+   "lead": 0.42,
+   "rest": {
+    "never": 0.5,
+    "but": 0.46,
+    "tell": 0.5,
+    "it#2": 0.5,
     "so": 0.72,
     "ten": 0.5
    }
   },
   {
    "id": "where",
-   "take": "where7",
-   "gap": 1.2,
+   "take": "where8a",
+   "gap": 1.25,
    "speed": 1.04,
-   "say": "So where do those notes live? In three places. Your account is in the cloud. What you write there is about you, and it comes along to every chat, on every screen. A folder is on your own computer, next to your files, your programs, and the browser where you're already logged in. What you write there is about one job, and stays there. And a chat only knows what's said in it. Start a new one, and only your notes come along.",
+   "say": "Keep a note in your account, and it comes along to every chat, on every screen. Keep it in a folder, and it's only about that job. And there are two kinds of notes.",
    "lead": 0.42,
    "rest": {
-    "in": 0.5,
-    "your": 0.6,
-    "what": 0.49,
-    "a": 0.62,
-    "what#2": 0.49,
-    "and#4": 0.6,
-    "start": 0.52
+    "keep#2": 0.6,
+    "and#3": 0.66
    }
   },
   {
