@@ -1,0 +1,1248 @@
+1
+00:00:00,500 --> 00:00:02,327
+This is a twenty-dollar note.
+
+2
+00:00:02,670 --> 00:00:04,764
+It costs about seven cents to print.
+
+3
+00:00:05,160 --> 00:00:07,114
+You can't eat it, and it makes a terrible
+
+4
+00:00:07,134 --> 00:00:07,934
+blanket.
+
+5
+00:00:08,440 --> 00:00:10,595
+And yet, hand it to a stranger, and they'll
+
+6
+00:00:10,615 --> 00:00:11,499
+cook you dinner.
+
+7
+00:00:12,010 --> 00:00:12,810
+Why?
+
+8
+00:00:13,591 --> 00:00:14,860
+Not because of the paper.
+
+9
+00:00:15,241 --> 00:00:17,193
+Because the cook believes that somebody else
+
+10
+00:00:17,213 --> 00:00:18,290
+will take it tomorrow.
+
+11
+00:00:18,891 --> 00:00:20,603
+And that's the money you can hold.
+
+12
+00:00:21,051 --> 00:00:23,389
+The money in your bank is stranger still.
+
+13
+00:00:24,051 --> 00:00:24,851
+It isn't there.
+
+14
+00:00:25,931 --> 00:00:27,921
+There's no drawer with your name on it.
+
+15
+00:00:28,291 --> 00:00:29,861
+There's just a number on a screen.
+
+16
+00:00:30,381 --> 00:00:31,621
+Your neighbour has one too.
+
+17
+00:00:32,191 --> 00:00:34,951
+In Britain, only three pounds in every hundred
+
+18
+00:00:34,971 --> 00:00:36,401
+are notes and coins.
+
+19
+00:00:37,031 --> 00:00:38,211
+All the rest is numbers.
+
+20
+00:00:39,603 --> 00:00:41,293
+So what is that number?
+
+21
+00:00:41,723 --> 00:00:42,523
+It's a debt.
+
+22
+00:00:42,903 --> 00:00:44,473
+It's what the bank owes you.
+
+23
+00:00:44,933 --> 00:00:47,273
+And if you dig all the way down, you don't
+
+24
+00:00:47,293 --> 00:00:48,143
+find gold.
+
+25
+00:00:48,583 --> 00:00:49,353
+You find a promise:
+
+26
+00:00:49,373 --> 00:00:52,063
+that somebody will get up tomorrow, and bake
+
+27
+00:00:52,083 --> 00:00:52,883
+the bread.
+
+28
+00:00:53,433 --> 00:00:56,103
+So what happens if we promise more than we can
+
+29
+00:00:56,123 --> 00:00:56,923
+bake?
+
+30
+00:00:57,773 --> 00:01:00,368
+Start with a village, long before money.
+
+31
+00:01:00,833 --> 00:01:02,581
+You help your neighbour fix his roof.
+
+32
+00:01:02,943 --> 00:01:03,894
+He owes you one.
+
+33
+00:01:04,167 --> 00:01:05,782
+Next week, he brings you fish.
+
+34
+00:01:06,313 --> 00:01:07,581
+Nobody writes it down.
+
+35
+00:01:08,069 --> 00:01:09,396
+Everybody knows everybody.
+
+36
+00:01:10,653 --> 00:01:12,711
+With strangers, that doesn't work.
+
+37
+00:01:13,044 --> 00:01:14,351
+They might never come back.
+
+38
+00:01:14,773 --> 00:01:15,774
+So you swap.
+
+39
+00:01:16,153 --> 00:01:18,000
+You have a sheep, and you need shoes.
+
+40
+00:01:18,514 --> 00:01:19,802
+But the shoemaker wants bread.
+
+41
+00:01:19,822 --> 00:01:21,969
+And the baker wants firewood.
+
+42
+00:01:22,213 --> 00:01:24,007
+By evening, you've walked through three
+
+43
+00:01:24,027 --> 00:01:24,827
+villages.
+
+44
+00:01:25,323 --> 00:01:26,621
+And you still have the sheep.
+
+45
+00:01:27,820 --> 00:01:30,069
+So people looked for one thing that everybody
+
+46
+00:01:30,089 --> 00:01:31,359
+says yes to.
+
+47
+00:01:31,690 --> 00:01:32,490
+Shells.
+
+48
+00:01:32,640 --> 00:01:33,440
+Salt.
+
+49
+00:01:33,490 --> 00:01:34,290
+Cattle.
+
+50
+00:01:34,390 --> 00:01:36,819
+But again and again, they ended up with silver
+
+51
+00:01:36,839 --> 00:01:37,685
+and gold.
+
+52
+00:01:38,125 --> 00:01:38,662
+They don't rot.
+
+53
+00:01:38,682 --> 00:01:41,471
+And they're rare, so nobody can turn up with a
+
+54
+00:01:41,491 --> 00:01:43,856
+wheelbarrow full, and buy the whole village.
+
+55
+00:01:45,153 --> 00:01:47,788
+But metal is heavy, and easy to steal.
+
+56
+00:01:48,320 --> 00:01:50,146
+So people left it with somebody who had a
+
+57
+00:01:50,166 --> 00:01:52,070
+strong door, and got a receipt.
+
+58
+00:01:52,466 --> 00:01:54,600
+And soon, they just passed on the receipt.
+
+59
+00:01:55,093 --> 00:01:56,080
+That's paper money.
+
+60
+00:01:57,243 --> 00:01:59,070
+Today, the metal is gone.
+
+61
+00:01:59,493 --> 00:02:01,366
+But British banknotes still say:
+
+62
+00:02:01,643 --> 00:02:03,258
+I promise to pay the bearer.
+
+63
+00:02:03,693 --> 00:02:05,703
+Ask the Bank of England to do that, and you'll
+
+64
+00:02:05,723 --> 00:02:07,031
+get another banknote.
+
+65
+00:02:08,103 --> 00:02:10,103
+And the number on your screen is that same
+
+66
+00:02:10,123 --> 00:02:12,054
+promise, without the paper.
+
+67
+00:02:12,533 --> 00:02:14,849
+When your salary arrives, nothing moves.
+
+68
+00:02:15,273 --> 00:02:17,922
+One number goes down, and another goes up.
+
+69
+00:02:18,911 --> 00:02:20,961
+So who gets to type in the number?
+
+70
+00:02:21,431 --> 00:02:22,771
+Mostly, your bank.
+
+71
+00:02:23,261 --> 00:02:24,651
+The baker has a plan.
+
+72
+00:02:25,001 --> 00:02:27,301
+With a second oven, he could bake twice as
+
+73
+00:02:27,321 --> 00:02:28,121
+much bread.
+
+74
+00:02:28,361 --> 00:02:30,731
+But an oven costs ten dollars.
+
+75
+00:02:30,751 --> 00:02:31,441
+It's a small village.
+
+76
+00:02:31,461 --> 00:02:33,241
+And he hasn't got ten dollars.
+
+77
+00:02:34,398 --> 00:02:35,748
+So he borrows them.
+
+78
+00:02:36,038 --> 00:02:37,368
+And here's the strange part.
+
+79
+00:02:37,858 --> 00:02:39,958
+You'd think the bank takes ten dollars from
+
+80
+00:02:39,978 --> 00:02:41,988
+somebody else, and hands them over.
+
+81
+00:02:42,478 --> 00:02:43,278
+It doesn't.
+
+82
+00:02:43,818 --> 00:02:44,878
+It types them in.
+
+83
+00:02:45,368 --> 00:02:46,698
+Ten new dollars.
+
+84
+00:02:47,148 --> 00:02:49,478
+And in the same second, a new debt of ten
+
+85
+00:02:49,498 --> 00:02:50,298
+dollars.
+
+86
+00:02:51,438 --> 00:02:53,248
+It's the same when you buy a house.
+
+87
+00:02:53,748 --> 00:02:55,958
+The bank types three hundred thousand into
+
+88
+00:02:55,978 --> 00:02:56,778
+your account.
+
+89
+00:02:57,248 --> 00:02:59,098
+Nobody else's account goes down.
+
+90
+00:02:59,638 --> 00:03:00,878
+That money is new.
+
+91
+00:03:01,228 --> 00:03:02,478
+And so is your mortgage.
+
+92
+00:03:03,661 --> 00:03:06,241
+And when you pay it back, it works in reverse.
+
+93
+00:03:06,961 --> 00:03:09,171
+The debt disappears, and the money disappears
+
+94
+00:03:09,191 --> 00:03:10,101
+with it.
+
+95
+00:03:10,661 --> 00:03:13,121
+So most of our money is somebody's loan.
+
+96
+00:03:13,691 --> 00:03:15,991
+If everybody paid back everything tomorrow,
+
+97
+00:03:16,281 --> 00:03:17,961
+we'd hardly have any money left.
+
+98
+00:03:19,057 --> 00:03:20,467
+It sounds like a trick.
+
+99
+00:03:20,807 --> 00:03:22,387
+But there's something behind it.
+
+100
+00:03:22,827 --> 00:03:25,267
+The baker gets his oven today, and pays with
+
+101
+00:03:25,287 --> 00:03:27,037
+bread he hasn't baked yet.
+
+102
+00:03:27,577 --> 00:03:29,837
+You get your house today, and pay with work
+
+103
+00:03:29,857 --> 00:03:31,127
+you haven't done yet.
+
+104
+00:03:31,577 --> 00:03:33,337
+If you don't, the bank loses.
+
+105
+00:03:34,137 --> 00:03:35,827
+So that's what new money is:
+
+106
+00:03:36,087 --> 00:03:37,507
+a promise about tomorrow.
+
+107
+00:03:38,777 --> 00:03:40,727
+And that promise gets passed on.
+
+108
+00:03:41,187 --> 00:03:43,337
+Your neighbour borrows to buy a house.
+
+109
+00:03:43,717 --> 00:03:46,037
+The seller gets the money, and buys a car.
+
+110
+00:03:46,467 --> 00:03:48,787
+The car maker pays you a salary, and you save
+
+111
+00:03:48,807 --> 00:03:49,607
+some of it.
+
+112
+00:03:50,147 --> 00:03:52,797
+So the savings in your account began as your
+
+113
+00:03:52,817 --> 00:03:53,807
+neighbour's mortgage.
+
+114
+00:03:54,497 --> 00:03:56,637
+And behind that mortgage, there's nothing but
+
+115
+00:03:56,657 --> 00:03:59,027
+thirty years of getting up in the morning.
+
+116
+00:04:00,131 --> 00:04:02,001
+So does your money exist?
+
+117
+00:04:02,761 --> 00:04:04,831
+Not as a thing you could ever find.
+
+118
+00:04:05,331 --> 00:04:07,341
+It exists the way a promise does.
+
+119
+00:04:07,791 --> 00:04:08,991
+And that's not nothing.
+
+120
+00:04:09,391 --> 00:04:11,511
+A promise can build a house, as long as
+
+121
+00:04:11,531 --> 00:04:12,661
+somebody keeps it.
+
+122
+00:04:13,659 --> 00:04:16,029
+Some things, nobody buys alone.
+
+123
+00:04:16,449 --> 00:04:17,249
+A road.
+
+124
+00:04:17,339 --> 00:04:18,139
+A school.
+
+125
+00:04:18,559 --> 00:04:19,949
+Somebody to catch the sheep thief.
+
+126
+00:04:20,449 --> 00:04:22,129
+So everybody chips in.
+
+127
+00:04:22,449 --> 00:04:23,249
+That's tax.
+
+128
+00:04:24,429 --> 00:04:26,619
+And when the tax isn't enough, the government
+
+129
+00:04:26,639 --> 00:04:28,189
+does what the baker did.
+
+130
+00:04:28,419 --> 00:04:29,389
+It borrows.
+
+131
+00:04:29,559 --> 00:04:32,039
+From banks, from other countries, and from
+
+132
+00:04:32,059 --> 00:04:34,009
+people saving for their old age.
+
+133
+00:04:35,099 --> 00:04:37,169
+So why not just make more money?
+
+134
+00:04:37,459 --> 00:04:38,259
+Let's try it.
+
+135
+00:04:38,399 --> 00:04:40,459
+Ten people, with one dollar each.
+
+136
+00:04:40,859 --> 00:04:41,969
+Ten loaves of bread.
+
+137
+00:04:42,309 --> 00:04:44,099
+So a loaf costs one dollar.
+
+138
+00:04:45,162 --> 00:04:47,172
+In the night, somebody prints ten dollars
+
+139
+00:04:47,192 --> 00:04:48,042
+more.
+
+140
+00:04:48,562 --> 00:04:50,162
+Everybody wakes up with two.
+
+141
+00:04:51,622 --> 00:04:51,662
+Wonderful.
+
+142
+00:04:51,682 --> 00:04:53,192
+They all run to the baker.
+
+143
+00:04:53,572 --> 00:04:55,782
+But there are still only ten loaves.
+
+144
+00:04:56,625 --> 00:04:59,245
+So the baker can ask two dollars for a loaf,
+
+145
+00:04:59,265 --> 00:05:01,265
+and still sell every one.
+
+146
+00:05:02,578 --> 00:05:04,848
+Nobody has more bread than yesterday.
+
+147
+00:05:05,298 --> 00:05:07,328
+Each dollar just buys half as much.
+
+148
+00:05:07,788 --> 00:05:08,798
+That's inflation.
+
+149
+00:05:09,478 --> 00:05:11,518
+It looks as if bread has become expensive.
+
+150
+00:05:12,078 --> 00:05:14,068
+Really, money has become cheap.
+
+151
+00:05:15,276 --> 00:05:16,426
+Now try it again.
+
+152
+00:05:16,746 --> 00:05:19,196
+But this time, the ten new dollars go to the
+
+153
+00:05:19,216 --> 00:05:21,096
+baker, for his second oven.
+
+154
+00:05:21,376 --> 00:05:23,606
+Twenty dollars, and twenty loaves.
+
+155
+00:05:23,906 --> 00:05:25,576
+So what does a loaf cost?
+
+156
+00:05:25,986 --> 00:05:26,786
+One dollar.
+
+157
+00:05:27,500 --> 00:05:28,310
+No inflation.
+
+158
+00:05:29,080 --> 00:05:31,550
+So it isn't about how much money there is.
+
+159
+00:05:31,930 --> 00:05:34,430
+It's how much there is for each loaf of bread.
+
+160
+00:05:34,970 --> 00:05:37,630
+Twice the money, or half the bread, and prices
+
+161
+00:05:37,650 --> 00:05:38,450
+rise.
+
+162
+00:05:39,030 --> 00:05:42,430
+In 2020 and 2021, we got a bit of both.
+
+163
+00:05:42,950 --> 00:05:44,890
+Governments handed out money, while many
+
+164
+00:05:44,910 --> 00:05:46,400
+factories stood still.
+
+165
+00:05:47,594 --> 00:05:49,584
+Somebody has to watch that balance.
+
+166
+00:05:50,224 --> 00:05:51,354
+That's the central bank.
+
+167
+00:05:51,684 --> 00:05:52,954
+It can't bake bread.
+
+168
+00:05:53,264 --> 00:05:55,354
+But it can steer the price of borrowing.
+
+169
+00:05:55,674 --> 00:05:57,434
+Cheap loans, more money.
+
+170
+00:05:57,644 --> 00:05:59,354
+Expensive loans, less.
+
+171
+00:06:00,653 --> 00:06:02,043
+You may have felt this yourself.
+
+172
+00:06:02,763 --> 00:06:05,193
+When loans get cheap, you can borrow more for
+
+173
+00:06:05,213 --> 00:06:06,013
+a house.
+
+174
+00:06:06,423 --> 00:06:07,973
+But so can everybody else.
+
+175
+00:06:08,473 --> 00:06:09,943
+And it's still the same houses.
+
+176
+00:06:10,633 --> 00:06:12,153
+So the price goes up.
+
+177
+00:06:13,216 --> 00:06:15,746
+So wouldn't it be best if prices fell?
+
+178
+00:06:16,326 --> 00:06:17,346
+Think of your own month.
+
+179
+00:06:17,866 --> 00:06:18,996
+Food costs less.
+
+180
+00:06:19,606 --> 00:06:22,086
+But sooner or later, your pay is lower too.
+
+181
+00:06:22,526 --> 00:06:23,996
+And the mortgage hasn't moved.
+
+182
+00:06:24,716 --> 00:06:26,476
+So you stop buying shoes.
+
+183
+00:06:26,946 --> 00:06:28,436
+The shoemaker stops buying bread.
+
+184
+00:06:28,456 --> 00:06:30,616
+And everything slows down.
+
+185
+00:06:31,706 --> 00:06:33,716
+A little inflation does the opposite.
+
+186
+00:06:34,326 --> 00:06:36,556
+Your pay creeps up, and the mortgage stays
+
+187
+00:06:36,576 --> 00:06:37,546
+where it is.
+
+188
+00:06:37,936 --> 00:06:40,236
+So every year, it gets a bit lighter.
+
+189
+00:06:40,946 --> 00:06:43,356
+That's one reason most big central banks aim
+
+190
+00:06:43,376 --> 00:06:45,266
+for about two percent a year.
+
+191
+00:06:45,756 --> 00:06:47,236
+Nice, if you owe money.
+
+192
+00:06:47,706 --> 00:06:49,956
+Less nice, if you keep yours in a jar.
+
+193
+00:06:51,186 --> 00:06:52,676
+So that's the machine.
+
+194
+00:06:53,116 --> 00:06:54,736
+And it never stops borrowing.
+
+195
+00:06:55,256 --> 00:06:57,406
+America's government owes more than the whole
+
+196
+00:06:57,426 --> 00:06:59,056
+country makes in a year.
+
+197
+00:06:59,606 --> 00:07:01,456
+Japan owes about two years' worth.
+
+198
+00:07:01,916 --> 00:07:04,006
+So when does it all get paid back?
+
+199
+00:07:04,246 --> 00:07:05,216
+Probably never.
+
+200
+00:07:05,586 --> 00:07:06,536
+And that might be fine.
+
+201
+00:07:07,716 --> 00:07:10,086
+You have to pay back your loan, because one
+
+202
+00:07:10,106 --> 00:07:11,856
+day, you'll stop working.
+
+203
+00:07:12,126 --> 00:07:13,726
+A country never retires.
+
+204
+00:07:14,096 --> 00:07:16,296
+It pays an old loan with a new one.
+
+205
+00:07:17,345 --> 00:07:19,875
+So it isn't a mountain that has to come down.
+
+206
+00:07:20,345 --> 00:07:23,185
+It's a race, between promises and bread.
+
+207
+00:07:23,755 --> 00:07:26,015
+And bread means everything we make.
+
+208
+00:07:26,445 --> 00:07:28,835
+Houses, haircuts, hospital beds.
+
+209
+00:07:29,545 --> 00:07:31,845
+As long as the bread keeps up, it can go on
+
+210
+00:07:31,865 --> 00:07:32,665
+for ever.
+
+211
+00:07:33,175 --> 00:07:35,125
+And for a couple of hundred years, it mostly
+
+212
+00:07:35,145 --> 00:07:35,945
+did.
+
+213
+00:07:36,175 --> 00:07:38,025
+More people, and better machines.
+
+214
+00:07:39,202 --> 00:07:41,772
+But now, the bread is slowing down.
+
+215
+00:07:42,172 --> 00:07:44,762
+Sixty years ago, America had more than five
+
+216
+00:07:44,782 --> 00:07:47,282
+people of working age for each person over
+
+217
+00:07:47,302 --> 00:07:48,592
+sixty-five.
+
+218
+00:07:48,612 --> 00:07:50,472
+Today, it has about three.
+
+219
+00:07:51,552 --> 00:07:53,582
+And it matters what you borrow for.
+
+220
+00:07:54,022 --> 00:07:56,272
+A loan for an oven can pay for itself.
+
+221
+00:07:56,802 --> 00:07:58,092
+So can a student loan.
+
+222
+00:07:58,702 --> 00:08:00,352
+A loan for lunch can't.
+
+223
+00:08:00,632 --> 00:08:02,712
+Neither can a holiday on the credit card.
+
+224
+00:08:03,252 --> 00:08:05,422
+And a good deal of what countries borrow is
+
+225
+00:08:05,442 --> 00:08:06,242
+for lunch.
+
+226
+00:08:07,312 --> 00:08:09,932
+Your savings and your pension aren't bread in
+
+227
+00:08:09,952 --> 00:08:10,752
+a cupboard.
+
+228
+00:08:10,982 --> 00:08:13,232
+They're tickets, for bread that somebody still
+
+229
+00:08:13,252 --> 00:08:14,162
+has to bake.
+
+230
+00:08:14,752 --> 00:08:17,012
+Say there are ten tickets out there, and only
+
+231
+00:08:17,032 --> 00:08:18,142
+eight loaves.
+
+232
+00:08:18,622 --> 00:08:20,592
+Somebody gets less than they were promised.
+
+233
+00:08:21,142 --> 00:08:22,732
+The only question is who.
+
+234
+00:08:23,872 --> 00:08:26,662
+Raise the taxes, and it's the ones who work.
+
+235
+00:08:26,982 --> 00:08:29,332
+Spend less, and it's the ones who needed the
+
+236
+00:08:29,352 --> 00:08:30,152
+school.
+
+237
+00:08:30,202 --> 00:08:32,392
+Don't pay, and it's the ones who lent you the
+
+238
+00:08:32,412 --> 00:08:33,212
+money.
+
+239
+00:08:33,292 --> 00:08:34,622
+Or do it quietly.
+
+240
+00:08:35,292 --> 00:08:37,642
+Keep every promise, in money that buys a
+
+241
+00:08:37,662 --> 00:08:38,462
+little less.
+
+242
+00:08:38,922 --> 00:08:39,722
+That's inflation.
+
+243
+00:08:40,452 --> 00:08:41,862
+Nobody has to vote for it.
+
+244
+00:08:42,022 --> 00:08:43,972
+And the bill goes to the one who saved.
+
+245
+00:08:45,136 --> 00:08:46,752
+So can it be fixed?
+
+246
+00:08:47,254 --> 00:08:49,158
+Governments make promises when they borrow.
+
+247
+00:08:49,506 --> 00:08:51,066
+Banks make them when they lend.
+
+248
+00:08:51,541 --> 00:08:54,098
+So the first ideas are all about who gets to
+
+249
+00:08:54,118 --> 00:08:55,003
+press the key.
+
+250
+00:08:55,855 --> 00:08:56,645
+One:
+
+251
+00:08:56,665 --> 00:08:58,042
+lock the government's key.
+
+252
+00:08:58,411 --> 00:09:00,621
+A law on how much it may borrow, like
+
+253
+00:09:00,641 --> 00:09:01,661
+Switzerland has.
+
+254
+00:09:02,088 --> 00:09:02,888
+Fewer promises.
+
+255
+00:09:03,515 --> 00:09:05,398
+But then a bridge falls down.
+
+256
+00:09:06,005 --> 00:09:08,894
+If the lock never opens, nobody can fix it.
+
+257
+00:09:09,115 --> 00:09:11,584
+And if it opens too easily, it isn't a lock.
+
+258
+00:09:12,425 --> 00:09:13,185
+Two:
+
+259
+00:09:13,205 --> 00:09:14,459
+lock the banks' key.
+
+260
+00:09:14,827 --> 00:09:16,557
+They may only lend out money that already
+
+261
+00:09:16,577 --> 00:09:17,377
+exists.
+
+262
+00:09:17,981 --> 00:09:19,385
+No more money from nothing.
+
+263
+00:09:19,835 --> 00:09:21,647
+But that's the key that got the baker his
+
+264
+00:09:21,667 --> 00:09:22,467
+oven.
+
+265
+00:09:23,015 --> 00:09:23,805
+Three:
+
+266
+00:09:23,825 --> 00:09:25,040
+throw away the keyboard.
+
+267
+00:09:25,615 --> 00:09:28,203
+Use money that nobody can just make more of.
+
+268
+00:09:28,425 --> 00:09:29,845
+That was the point of gold.
+
+269
+00:09:30,263 --> 00:09:31,860
+And it's the idea behind bitcoin.
+
+270
+00:09:32,435 --> 00:09:34,623
+By its own rules, there will never be more
+
+271
+00:09:34,643 --> 00:09:36,047
+than twenty-one million.
+
+272
+00:09:36,435 --> 00:09:38,506
+So nobody can water down your savings.
+
+273
+00:09:39,583 --> 00:09:40,948
+It's a logical idea.
+
+274
+00:09:41,333 --> 00:09:42,217
+It isn't proven.
+
+275
+00:09:42,883 --> 00:09:44,933
+The price still jumps about like a startled
+
+276
+00:09:44,953 --> 00:09:45,753
+cat.
+
+277
+00:09:46,203 --> 00:09:48,052
+And if the village bakes twice the bread with
+
+278
+00:09:48,072 --> 00:09:50,604
+the same money, prices fall.
+
+279
+00:09:50,624 --> 00:09:51,759
+Lovely, if you save.
+
+280
+00:09:52,265 --> 00:09:53,957
+Hard on the baker, and his loan.
+
+281
+00:09:55,221 --> 00:09:58,181
+So number four leaves the keys alone, and goes
+
+282
+00:09:58,201 --> 00:09:59,163
+after the bread.
+
+283
+00:09:59,621 --> 00:10:01,319
+Robots, and AI.
+
+284
+00:10:01,781 --> 00:10:03,541
+A baker that never sleeps.
+
+285
+00:10:04,211 --> 00:10:06,434
+Some people think it could bake so much that
+
+286
+00:10:06,454 --> 00:10:08,647
+the old promises can be kept after all.
+
+287
+00:10:08,971 --> 00:10:10,164
+If it comes in time.
+
+288
+00:10:10,461 --> 00:10:12,139
+And if everybody gets a slice.
+
+289
+00:10:13,419 --> 00:10:15,092
+Three ways to promise less.
+
+290
+00:10:15,669 --> 00:10:16,919
+One way to bake more.
+
+291
+00:10:17,489 --> 00:10:19,162
+Nobody has proven which one works.
+
+292
+00:10:19,539 --> 00:10:21,804
+And nobody says you can only pick one.
+
+293
+00:10:22,919 --> 00:10:26,259
+So is it a problem, a debt that never ends?
+
+294
+00:10:26,719 --> 00:10:28,854
+Picture a village where nobody owes anybody
+
+295
+00:10:28,874 --> 00:10:29,778
+anything.
+
+296
+00:10:30,119 --> 00:10:30,973
+It sounds peaceful.
+
+297
+00:10:31,599 --> 00:10:33,675
+But nobody there is building an oven.
+
+298
+00:10:34,159 --> 00:10:36,742
+Because every debt is a bet that tomorrow will
+
+299
+00:10:36,762 --> 00:10:38,032
+be bigger than today.
+
+300
+00:10:39,187 --> 00:10:41,629
+A favour, a coin, a number.
+
+301
+00:10:42,007 --> 00:10:43,330
+It's still the same story.
+
+302
+00:10:43,857 --> 00:10:46,134
+I do something for you today, because I trust
+
+303
+00:10:46,154 --> 00:10:47,981
+there'll be something for me tomorrow.
+
+304
+00:10:48,921 --> 00:10:51,267
+So when you hear that a country is drowning in
+
+305
+00:10:51,287 --> 00:10:53,839
+debt, don't just ask how big it is.
+
+306
+00:10:54,171 --> 00:10:55,197
+Ask what it's for.
+
+307
+00:10:55,691 --> 00:10:56,934
+Are we baking more bread?
+
+308
+00:10:57,351 --> 00:10:58,760
+Or just making more promises?
+
+309
+00:11:00,077 --> 00:11:01,424
+And the twenty-dollar note?
+
+310
+00:11:01,937 --> 00:11:03,591
+Still a terrible blanket.
+
+311
+00:11:04,307 --> 00:11:05,598
+But a pretty good promise.
+
+312
+00:11:06,137 --> 00:11:08,254
+As long as somebody's baking.
+
