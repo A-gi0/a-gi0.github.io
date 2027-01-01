@@ -64,7 +64,7 @@ chapters.push(()=>{
       pop(ap,t,on-.18,e1,{s:.94});const k=t>co+.1;tb.forEach((e,i)=>{const a=i==(k?1:0);e.style.background=a?INK:'transparent';e.style.color=a?'#fff':'#17191c99'});show(hd[0],t,on-.2,co+.02);show(hd[1],t,co+.12);[c1,c2,c3].forEach((e,i)=>pop(e,t,co+.2+i*.08));
       show(nc,t,dw-.1,op-.15,{dy:14});nc.style.opacity*=.7;show(pd,t,co+.3,op-.15,{dy:14});pd.style.opacity*=.7;pop(p2,t,op,fo+.1,{s:.9});pop(p3,t,cm,ma+.35,{s:.9});r2[1].style.background=`rgba(233,189,89,${.62*P(t,ho-.02,.12)})`;r3[0].style.background=`rgba(233,189,89,${.62*P(t,ma-.02,.12)})`;
       const a=P(t,fo+.05,.25),b=P(t,ma+.3,.25);c2.firstChild.style.opacity=1-a;c2b.style.opacity=a;c2.style.background=a?`rgba(233,189,89,${.05+.3*a})`:'#17191c0d';c3.firstChild.style.opacity=1-b;c3b.style.opacity=b;
-      out_.forEach((e,i)=>{show(e,t,nw+.25+i*.07,o);e.style.opacity*=.62;if(!i)e.style.opacity=Math.max(e.style.opacity,P(t,lo-.1,.3)*(1-P(t,o,.35,io))*.95)});show(cp,t,f2-.12,as-.3);pop(q[0],t,as-.12,or-.06,{s:.9});pop(q[1],t,or+.1,o,{s:.9})}});
+      out_.forEach((e,i)=>{show(e,t,nw+.25+i*.07,o);e.style.opacity*=.62;if(!i)e.style.opacity=Math.max(e.style.opacity,P(t,lo-.1,.3)*(1-P(t,o,.35,io))*.95)});show(cp,t,f2-.12,as-.46);pop(q[0],t,as-.12,or-.06,{s:.9});pop(q[1],t,or+.1,o,{s:.9})}});
 
   /* ── the two folders: they stay for the rest of the guide, and fill up ── */
   const SLOT={},BUMP={menu:[C('menu'),C('files')-.2],prices:[C('prices'),C('files')+.02],photos:[C('photos'),C('files')+.24]},M0=s4-.35,MQ={};
