@@ -5,7 +5,7 @@ chapters.push(()=>{
   const SX=i=>190+i*140,SY=450;
   const shelf=(s)=>{const sh=mid(s,'paper','',1760,26,'border-radius:10px'),D=loaves(s,12,76,'loafo'),L=loaves(s,12,70);return{sh,D,L}};
   const KX=960,KY=845,KW=500,KH=180;
-  const br=A('but')-.25, bk=A('the',2)-.3, th=N('throw')-.35, us=N('use')-.3;
+  const br=A('but')-.25, bk=A('if',1)-.05, th=N('throw')-.35, us=N('use')-.3;
   header(['Lock the government','Lock the banks','No keyboard','Bake more'],[a1,a2,a3,a4],f0-.1);quiet.push([br-.1,bk+.3],[C('the')-.2,C('and',1)+.1],[R('robots')-.35,R('some')]);
   open('white',k0,960,300,50,{arc:0}); label(k0+.3,'Four ideas');
   // the lock is on, and the bridge falls
@@ -20,8 +20,10 @@ chapters.push(()=>{
     const press=(t,x)=>{go(t-.5,.34,x,KT-110,46,70);go(t-.16,.15,x,KT-44,46,0,x=>x*x);ev(t,'key');go(t+.05,.3,x,KT-110,46,0)};
     go(k0+.3,.5,...q.pt,80);press(hg,GX);ev(hg+.35,'pop');press(hb,BX);ev(hb+.35,'pop');path(wh,a1-wh-.2,k=>({x:KX-(GX-KX)*Math.cos(k*Math.PI*3),y:KT-110-40*Math.abs(Math.sin(k*Math.PI*3)),r:46}));
     // one: the government's key
-    const lk=A('lock')-.25,fw=A('fewer')-.3,sl=A('still')-.35;go(a1-.05,.5,...T1.stop,120);ev(lk+.3,'tick');ev(fw+.1,'whoosh2');ev(fw+.3,'whoosh2');
+    const lk=A('lock')-.25,fw=A('fewer')-.3,sl=A('opens',1)-.2,oe=A('if',2)+.15,o1=A('easily')+.1,o2=Math.max(o1+.75,A('isnt')+.3);go(a1-.05,.5,...T1.stop,120);ev(lk+.3,'tick');ev(fw+.1,'whoosh2');ev(fw+.3,'whoosh2');
     go(bk+.45,.3,GX,KT-250,46,60);[sl,sl+.5].forEach(x=>{go(x-.02,.16,GX,KT-196,46,0,x=>x*x);go(x+.16,.25,GX,KT-270,46,0);ev(x+.14,'wrong')});
+    // … and a lock that opens too easily: it springs off, and the promises come back
+    ev(oe+.1,'pop');press(o1,GX);press(o2,GX);ev(o1+.25,'pop');ev(o2+.25,'pop');
     // two: the banks' key
     const mv=B('lock')-.35,ex=B('only')-.3,no=B('no')-.25,ot=B('but')-.2,ov=B('oven')-.35,gr=sp(g,'granny',350),jr=jar(g,130,160,'#c3bdb1','#d9d4ca'),C_=[...Array(3)].map(()=>coin(g,62,'$')),ba=sp(g,'baker',400),on=sp(g,'oven',205),od=sp(g,'oveno',212,{flat:1}),nc=mid(g,'big mid','+$',120,120,`border-radius:50%;border:5px dashed ${INK};box-sizing:border-box;font-size:52px`),nx=mid(g,'',cross(RED,84),84,84);
     go(a2-.32,.5,...T2.stop,120);ev(mv+.5,'tick');[0,1,2].forEach(i=>ev(ex+.5+i*.3,'tick'));ev(no+.2,'pop');ev(no+.75,'wrong');ev(ov+.3,'wrong');go(ov-.1,.55,1802,700,34,60);
@@ -29,14 +31,14 @@ chapters.push(()=>{
     go(a3-.05,.5,...T3.stop,120);ev(th+.1,'whoosh');ev(th+.55,'whoosh2');
     return t=>{const out=P(t,br-.05,.3)*(1-P(t,bk+.35,.35)),z=us;g.style.opacity=(1-out)*(1-P(t,z-.05,.3));
       show(q,t,k0+.2,gv-.05);put(sh,fade(t,k0+.15,z),960,SY+13);
-      const gone=i=>i==11?P(t,fw+.1,.4)-P(t,a2-.1,.4)+P(t,no+.6,.4)-P(t,a3-.1,.4):i==10?P(t,fw+.3,.4)-P(t,a2-.1,.4):0;
+      const gone=i=>i==11?P(t,fw+.1,.4)-P(t,o2+.1,.4)+P(t,no+.6,.4)-P(t,a3-.1,.4):i==10?P(t,fw+.3,.4)-P(t,o1+.1,.4):0;
       D.forEach((e,i)=>{const a=i<10?k0+.2+i*.03:i==10?hg+.1:hb+.1,k=P(t,a,.4,back),y=i<10?0:(1-P(t,a,.45,io))*260,x=i<10?0:(1-P(t,a,.45,io))*((i==10?GX:BX)-SX(i));at(e,SX(i)+x,SY+2+y-gone(i)*60,{o:cl((t-a)/.12)*(1-gone(i)),s:i<10?1:mix(.5,1,k),calm:1})});
       const lost=i=>i==7||i==6?P(t,ov+.25+(7-i)*.15,.45,x=>x*x)-P(t,a3-.1,.4):0;L.forEach((e,i)=>{const o=i<8?lost(i):1;at(e,SX(i),SY+130*o*(o<1?1:0),{o:cl((t-k0-.3-i*.04)/.12)*(1-o),calm:1})});
       const lg=fade(t,k0+.6,gv+.2);at(i1,760,560,{o:lg,calm:1});l1.style.left='830px';l1.style.top='512px';l1.style.opacity=lg;at(i2,1130,558,{o:lg,calm:1});l2.style.left='1200px';l2.style.top='512px';l2.style.opacity=lg;
-      const kk=P(t,gv,.5,back),fl=P(t,th+.15,.75,x=>x*x),wi=-4*P(t,th-.1,.25,io);put(kb,cl((t-gv)/.15),KX+1500*fl,KY+70*(1-kk)-620*Math.sin(Math.PI*.55*fl),1,(wi+80*fl));gk.press(t,hg);bq.press(t,hb);
+      const kk=P(t,gv,.5,back),fl=P(t,th+.15,.75,x=>x*x),wi=-4*P(t,th-.1,.25,io);put(kb,cl((t-gv)/.15),KX+1500*fl,KY+70*(1-kk)-620*Math.sin(Math.PI*.55*fl),1,(wi+80*fl));gk.press(t,hg,o1,o2);bq.press(t,hb);
       show(T1,t,a1,br-.1);show(T2,t,a2,a3-.2);show(T3,t,a3,z);
       // the padlock drops on one key, then moves to the other
-      const dp=P(t,lk,.4,x=>x<.6?(x/.6)**2:1-.16*Math.sin((x-.6)/.4*Math.PI)),m=P(t,mv,.6,io),sh_=[sl,sl+.5].reduce((a,x)=>a+sway(t,x+.14,.3,4,7),0),pa=cl((t-lk)/.08)*(1-P(t,th-.1,.2));at(pad,mix(GX,BX,m)+204+fl*900,mix(KT-360,KY+62,dp)-170*Math.sin(Math.PI*m),{o:pa,r:sh_,calm:1});
+      const dp=P(t,lk,.4,x=>x<.6?(x/.6)**2:1-.16*Math.sin((x-.6)/.4*Math.PI)),m=P(t,mv,.6,io),sh_=[sl,sl+.5].reduce((a,x)=>a+sway(t,x+.14,.3,4,7),0),lo_=P(t,oe,.45,back)*(1-P(t,mv,.5,io)),pa=cl((t-lk)/.08)*(1-P(t,th-.1,.2));at(pad,mix(GX,BX,m)+204+fl*900,mix(KT-360,KY+62,dp)-170*Math.sin(Math.PI*m)-165*lo_,{o:pa,r:sh_+(20+5*Math.sin(t*3))*lo_,calm:1});
       const z2=a3-.25;live(gr,t,ex,z2,110,1000);put(jr,fade(t,ex+.1,z2),265,925);C_.forEach((e,i)=>{const a=ex+.45+i*.3,[x,y]=fly(t,a,.8,265,900,1622,660,250);put(e,(t<a?fade(t,ex+.15,z2):1-P(t,a+.72,.1)),t<a?265+(i-1)*36:x,t<a?955-(i==1?40:0):y,1)});
       live(ba,t,ex+.35,z2,1622,1000,{up:hop(t,ex+1.2,.9,3,16),r:-6*fade(t,ov+.2,z2)});const go_=P(t,ov,.5);live(on,t,ot,z2,1802,985,{o:1-go_});at(od,1802,989,{o:fade(t,ov,z2),calm:1});
       pop(nc,t,no,ot,{x:BX,y:KT-180});pop(nx,t,no+.7,ot,{x:BX+66,y:KT-230})}});
@@ -101,7 +103,7 @@ chapters.push(()=>{
   const X=(w,n)=>W('four',w,n);
   ground('white',f0,0,0,0);
   scene('cards',f0-.05,pe0+.25,s=>{
-    const Cw=420,cx=i=>96+i*436,I=[['Lock the<br>government','padlock','fewer promises','stuck in a crisis'],['Lock the<br>banks','padlock','no new money','fewer ovens'],['Gold or<br>bitcoin','btc','fixed amount','heavier loans'],['Robots<br>and AI','robot','far more bread','in time? for all?']],on=X('one',1)-.25,no=X('nobody')-.3,pk=X('only')-.35;
+    const Cw=420,cx=i=>96+i*436,I=[['Lock the<br>government','padlock','fewer promises','how tight a lock?'],['Lock the<br>banks','padlock','no new money','fewer ovens'],['Gold or<br>bitcoin','btc','fixed amount','heavier loans'],['Robots<br>and AI','robot','far more bread','in time? for all?']],on=X('one',1)-.25,no=X('nobody')-.3,pk=X('only')-.35;
     const E=I.map(([h,n,a,b],i)=>{const e=add('abs paper card',`<div class="abs big" style="left:40px;top:38px;font-size:60px;line-height:1.05">${h}</div><div class="abs" style="left:40px;top:500px;width:${Cw-60}px;font-size:37px;font-weight:480;line-height:1.15;display:flex;gap:14px">${tick(OK,40)}<span style="white-space:nowrap;font-size:37px">${a}</span></div><div class="abs" style="left:40px;top:568px;width:${Cw-60}px;font-size:37px;font-weight:480;line-height:1.15;display:flex;gap:14px">${cross('#17191c',40)}<span style="white-space:nowrap;font-size:37px">${b}</span></div>`,`left:${cx(i)}px;top:270px;width:${Cw}px;height:660px`,s);e.querySelectorAll('.abs>svg').forEach(q=>q.style.flex='none');e.querySelectorAll('span').forEach(q=>fit(q,Cw-126));const ic=n=='btc'?mid(e,'big mid','₿',210,210,'border-radius:50%;font-size:130px;color:#fff;background:linear-gradient(150deg,#f7c56b,#e58f1c 60%,#b96c0c);box-shadow:inset 0 0 0 9px #ffffff55,0 14px 24px #0002'):sp(e,n,n=='robot'?290:260);if(n=='btc')put(ic,1,Cw/2,350);return{e,ic,n}});
     const g1=tx(s,'Promise less',96+436+Cw/2,130,92),g2=tx(s,'Bake more',cx(3)+Cw/2-10,130,92),l=svg(s,`<path d="M100 250H1384M1408 250H1820" stroke="${INK}" stroke-width=6 stroke-linecap=round />`),[p1]=l.querySelectorAll('path'),q=tx(s,'Nobody knows which one works',960,130,92);
     go(f0,.5,...g1.stop,60);go(on,.5,...g2.stop,100);go(no,.5,...q.stop,100);[0,1,2].forEach(i=>ev(f0+.1+i*.12,'pop'));ev(on+.15,'pop');const J=.3;path(pk,J*4,k=>{const u=k*3.999,i=Math.floor(u),p=io(cl((u-i)*1.25)),x0=i?cx(i-1)+Cw-50:q.stop[0];return{x:mix(x0,cx(i)+Cw-50,p),y:(i?mix(312,312,p):mix(q.stop[1],312,p))-80*Math.sin(Math.PI*p),r:mix(i?24:q.stop[2],24,p)}});[0,1,2,3].forEach(i=>ev(pk+i*J+.24,'pop'));

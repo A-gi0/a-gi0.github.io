@@ -401,13 +401,13 @@
   },
   {
    "id": "lock1",
-   "take": "lock12",
+   "take": "lock13",
    "gap": 0.7,
    "speed": 1.04,
-   "say": "One: lock the government's key. A law on how much it may borrow, like Switzerland has. Fewer promises. But when a crisis comes, or a bridge falls down, the key is still locked.",
+   "say": "One: lock the government's key. A law on how much it may borrow, like Switzerland has. Fewer promises. But then a bridge falls down. If the lock never opens, nobody can fix it. And if it opens too easily, it isn't a lock.",
    "lead": 0.42,
    "rest": {
-    "but": 0.55
+    "but": 0.55, "if": 0.7
    }
   },
   {

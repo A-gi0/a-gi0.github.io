@@ -41,13 +41,13 @@ Numbers and sources:
 
 - Printing a $20 note costs about seven cents: https://www.federalreserve.gov/faqs/currency_12771.htm
 - "The most successful story ever told" is the historian Yuval Noah Harari's: https://www.imf.org/en/publications/fandd/issues/2024/12/cafe-economics-humankinds-comparative-advantage-yuval-noah-harari
-- Receipts that became money, China, about 1,000 years ago: https://www.worldhistory.org/article/3002/paper-money-in-song-china/
+- Receipts that became banknotes: https://www.bankofengland.co.uk/museum/online-collections/blog/does-money-grow-on-trees
 - What the promise on a British banknote means today: https://www.bankofengland.co.uk/explainers/how-much-is-a-banknote-worth
 - How banks make new money when they lend: https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy
 - America's money supply in 2020 and 2021: https://www.stlouisfed.org/en/financial-crisis/data/m2-monetary-aggregate
-- What countries owe, 2026 (America 127%, Japan 199% of a year's economy): https://www.imf.org/external/datamapper/GGXWDG_NGDP@WEO/OEMDC/ADVEC/WEOWORLD
+- What America and Japan owe, compared with what they make in a year (Japan: about 200 to 240%, depending on how it's counted): https://www.stlouisfed.org/on-the-economy/2026/dec/which-country-has-heavier-debt-burden-japan-us
 - People of working age for each older person: https://www.oecd.org/en/publications/pensions-at-a-glance-2025_e40274c1-en/full-report/demographic-old-age-to-working-age-ratio_25476b96.html
 - Britain in September 2022: https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study
-- Switzerland's debt brake: https://www.efd.admin.ch/en/the-debt-brake
+- Switzerland's debt brake, and its exception for emergencies: https://www.efd.admin.ch/en/the-debt-brake
 - Banks that only lend money that already exists: https://www.imf.org/en/publications/wp/issues/2016/12/31/the-chicago-plan-revisited-26178
 - Bitcoin's limit of 21 million: https://www.theblock.co/news/ecosystems/2026-03-09-bitcoin-mined-supply-hits-20-million-btc-392660
