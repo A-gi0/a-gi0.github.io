@@ -14,7 +14,7 @@ chapters.push(()=>{
   /* ── how this film was made ───────────── */
   const D=(w,n)=>W('made',w,n);
   scene('made',d0-.3,e0+.3,s=>{
-    const me=D('messages'),ph0=D('for')-.25,sp=D('specialists'),lf=D('life')-.3,fa=D('facts'),sc0=D('script'),co=D('code'),pa=D('paper'),mu=D('music'),vo=D('voice',1),ye=D('yes'),he=D('hello');
+    const me=D('messages'),ph0=D('called')-.35,sp=D('specialists'),lf=D('life')-.3,fa=D('facts'),sc0=D('script'),co=D('code'),pa=D('paper'),mu=D('music'),vo=D('voice',1),ye=D('yes'),he=D('hello');
     const ph=add('abs','','left:250px;top:130px;width:430px;height:820px;border-radius:64px;background:#17191c;box-shadow:0 40px 90px #0004',s);add('abs','','left:16px;top:16px;width:398px;height:788px;border-radius:50px;background:#f7f5f1',ph);const mb=add('abs bub me','I’d like a video that explains AI','left:44px;top:330px;width:340px;white-space:normal;height:auto;font-size:44px;line-height:1.25;padding:28px 34px;border-radius:44px;transform-origin:100% 100%',ph),ac=add('abs lab','An agent in the cloud','left:806px;top:140px;font-size:46px',s);
     const li=[['Checked the facts',fa],['Wrote the script',sc0],['Drew most of it in code',co]].map(([x,a],i)=>{const e=add('abs paper',`${tick('#12393b',58)}<span style="margin-left:30px">${x}</span>`,`left:800px;top:${230+i*200}px;width:960px;height:150px;border-radius:30px;display:flex;align-items:center;padding:0 46px;font-size:64px;font-weight:540;letter-spacing:-.02em`,s);ev(a,'tick');go(a-.3,.42,1760,230+i*200,24,i?40:140);return[e,a]});
     ev(me-.1,'pop');go(d0-.2,.5,680,460,28,120);

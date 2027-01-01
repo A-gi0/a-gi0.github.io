@@ -129,7 +129,7 @@ chapters.push(()=>{
     const nx=add('abs big','After the next trip','left:120px;top:150px;font-size:104px',s),pf=[5,6,5,6].map((n,i)=>{const a=cp-.02+i*.13,a0=ne_-.1+i*.1;ev(a0+.05,'tick');ev(a+.45,'tick');return{e:add('abs',ph(n,'width:340px;height:240px'),'left:0;top:0;width:364px;height:264px;padding:12px;background:#fff;border-radius:10px;box-shadow:0 12px 30px #0003',s),a,a0,i}});
     const b3=add('abs bub me','Holiday website','left:120px;top:330px;height:140px;line-height:134px;border-radius:70px;padding:0 60px;font-size:76px;transform-origin:0 100%',s),qz=site(s,980,130,820,700,'Camping');[5,6,6,5].forEach((n,i)=>add('abs',ph(n,`width:355px;height:${i>1?240:230}px;border-radius:14px;${i>1?'object-position:20% 50%':''}`),`left:${40+(i%2)*385}px;top:${196+(i>>1)*250}px`,qz));
     ev(wr+.05,'pop');ev(h2+.5,'done');go(af-.2,.5,1130,214,28,150);go(cp-.1,.55,SLOT.photos+90,888,30,160);go(wr-.35,.45,120+wide(b3)-18,350,28,150);go(h2+.3,.45,1786,148,30,90);
-    return t=>{w(t);pop(b1,t,tu-.12,o1);pop(b2,t,ad-.12,o1);li.forEach(([e,a])=>show(e,t,a-.1,1e9,{dy:16}));const z=P(t,no-.1,.35,io),g=P(t,s2-.15,.25,io)*(1-P(t,s2+.15,.35,io));hl.style.opacity=z;hl.style.transform=`scaleX(${z})`;n1.style.zIndex=2;
+    return t=>{w(t);pop(b1,t,tu-.12,o1);pop(b2,t,ad-.12,o1);li.forEach(([e,a])=>show(e,t,a-.1,1e9,{dy:16}));const z=P(t,no-.1,.35,io),g=P(t,s2-.15,.25,io)*(1-P(t,s2+.15,.35,io));hl.style.opacity=z;hl.style.transform=`scaleX(${z})`;
       pop(n2,t,nr-.05,dy-.1);n2.style.opacity*=1-P(t,dy-.1,.2);show(sb,t,cm-.15,1e9,{dy:14});sb.style.opacity*=.62;jb.forEach((e,i)=>pop(e,t,ej-.12+i*.13));pop(po,t,dy-.22,o1,{s:.9});{const k=P(t,th-.16,.5,back);tm.style.opacity=cl((t-th+.16)/.1);tm.style.transform=`translateY(${240*(1-k)}px) rotate(${Math.sin((t-th)*5)*5*Math.exp(-Math.max(0,t-th)*1.2)+4}deg)`}
       // the note ends up in the folder
       {const k=P(t,sk-.15,.5,back),q=P(t,o1,.5,io);n1.style.transformOrigin='50% 50%';put(n1,cl((t-sk+.15)/.15)*cl((1-q)*6),(SLOT['SKILL.md']-520)*q,368*q,mix(.93,1,k)*mix(1,.2,q)*(1+.025*g))}
@@ -153,7 +153,7 @@ chapters.push(()=>{
   /* ── show us ──────────────────────────── */
   open('white',f0-.35,960,540,50);
   scene('share',f0-.3,e0+.2,s=>{
-    const fo=H('folder'),wo=H('works'),re=H('reach'),fu=H('further'),so=H('sort'),pl=H('plan'),mk=H('make')-.45,cm=H('comments'),sh=H('show'),dt=H('dot'),lv=H('love'),o=e0-.45;
+    const fo=H('start'),wo=H('works'),re=H('reach'),fu=H('further'),so=H('sort'),pl=H('plan'),mk=H('show')-.72,cm=H('comments'),sh=H('show'),dt=H('dot'),lv=H('love'),o=e0-.45;
     // its reach: first one folder, then a little more
     const CX=960,CY=560,R=t=>mix(232,486,P(t,re-.1,Math.max(.7,fu-re+.35),io))*P(t,fo-.15,.55,back),rg=add('abs',`<svg width=1920 height=1080 style="overflow:visible"><circle cx=${CX} cy=${CY} r=100 fill="#e4311f0f" stroke="${RED}" stroke-width=7 stroke-dasharray="20 16" stroke-linecap=round /></svg>`,'left:0;top:0',s),cr=rg.querySelector('circle');
     const fd=add('abs',fold(290),`left:${CX-145}px;top:${CY-142}px`,s);add('abs big','Holiday',`left:0;width:290px;text-align:center;top:236px;font-size:58px`,fd);
