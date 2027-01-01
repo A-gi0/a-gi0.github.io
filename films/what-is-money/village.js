@@ -18,8 +18,12 @@ const walk=(t,a,d,x0,x1,n=4,h=34)=>({x:mix(x0,x1,P(t,a,d,x=>x<.5?2*x*x:1-2*(1-x)
 const mid=(s,cls,html,w,h,css='')=>{const e=add('abs '+cls,html,`width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;${css}`,s);e.w=w;e.h=h;return e};
 const fly=(t,a,d,x0,y0,x1,y1,arc=120,e=io)=>{const p=e(cl((t-a)/d));return[mix(x0,x1,p),mix(y0,y1,p)-arc*Math.sin(Math.PI*p),p]};
 const coin=(s,d=84,txt='$1',bg='linear-gradient(150deg,#fff,#eeebe5)',col=INK)=>mid(s,'mid big',`<div class="abs" style="inset:${d*.07}px;border-radius:50%;border:${Math.max(2,d*.03)}px solid ${col}33"></div><span style="position:relative">${txt}</span>`,d,d,`border-radius:50%;background:${bg};color:${col};font-size:${d*(txt.length>2?.34:.42)}px;box-shadow:0 2px 3px #0002,0 10px 18px #0003`);
+// a metal coin lying down, seen from the side; many of them make a stack. i = its place in the stack
+const GOLD=['#f8e3a0','#e0b036','#a87716'],SILV=['#ffffff','#cfd4d8','#8d949b'],PAPER=['#ffffff','#eeebe5','#bdb7ac'];let _g=0;
+function disc(s,d,c=GOLD){const h=d*.38,k=d*.13,id='d'+_g++;const e=mid(s,'',`<svg width=${d} height=${h+k} viewBox="0 0 ${d} ${h+k}" style="display:block;overflow:visible"><defs><linearGradient id=${id} x1=0 x2=1><stop offset=0 stop-color="${c[1]}"/><stop offset=.25 stop-color="${c[0]}"/><stop offset=1 stop-color="${c[2]}"/></linearGradient><linearGradient id=${id}t x1=0 x2=1 y1=0 y2=1><stop offset=0 stop-color="${c[0]}"/><stop offset=1 stop-color="${c[1]}"/></linearGradient></defs><path d="M1 ${h/2}v${k}a${d/2-1} ${h/2-1} 0 0 0 ${d-2} 0v${-k}Z" fill="url(#${id})"/><ellipse cx=${d/2} cy=${h/2} rx=${d/2-1} ry=${h/2-1} fill="url(#${id}t)"/><ellipse cx=${d/2} cy=${h/2} rx=${d*.39} ry=${h*.37} fill=none stroke="${c[2]}" stroke-width=${d*.014} opacity=.55 /></svg>`,d,h+k);e.k=k*1.06;return e}
 // centred text at x; y is its top
-function tx(s,str,x,y,size,color=INK,css=''){const e=add('abs big',str,`left:0;top:${y}px;font-size:${size}px;color:${color};${css}`,s);e.w=wide(e);e.style.left=x-e.w/2+'px';return e}
+// e.stop = where the dot goes when it is the full stop
+function tx(s,str,x,y,size,color=INK,css=''){const e=add('abs big',str+'<b class=e></b>',`left:0;top:${y}px;font-size:${size}px;color:${color};${css}`,s);e.w=wide(e);e.style.left=x-e.w/2+'px';const b=e.querySelector('b.e').getBoundingClientRect(),r=Math.max(9,size*.085);e.stop=[b.left+r*1.55,b.bottom-r,r];return e}
 const lab=(s,str,x,y,size=42,color=INK,css='')=>tx(s,str,x,y,size,color,`font-weight:460;letter-spacing:0;${css}`);
 // a price tag on a string, hole at the top; x,y is the hole
 function tag(s,w=250,h=150,size=100){const e=add('abs paper mid big','<span></span>',`width:${w}px;height:${h}px;left:${-w/2}px;top:0;border-radius:26px;font-size:${size}px;transform-origin:50% 0;padding-top:${h*.1}px`,s);e.n=e.firstChild;e.set=x=>{if(e._x!==x){e._x=x;e.n.textContent=x}};return e}
@@ -43,3 +47,10 @@ function keys(s,names,w=620,h=300){const W=names.length*w+(names.length+1)*44,H=
 let QM;function quest(s,str,x,y,size,color=INK,css=''){const e=add('abs big',str.replace('?','')+'<u style="text-decoration:none">?</u><b class=e></b>',`left:0;top:${y}px;font-size:${size}px;color:${color};${css}`,s);e.w=wide(e);e.style.left=x-e.w/2+'px';
   if(!QM){const c=document.createElement('canvas');c.width=c.height=400;const g=c.getContext('2d');g.font='560 300px Outfit';g.fillText('?',40,300);const d=g.getImageData(0,0,400,400).data;let n=0,sx=0,y0=1e9,y1=0;for(let j=300;j>240;j--){let m=0;for(let i=0;i<400;i++)if(d[(j*400+i)*4+3]>120){m++;n++;sx+=i;y0=Math.min(y0,j);y1=Math.max(y1,j)}if(n&&!m)break}QM=[(sx/n-40)/300,(300-(y0+y1)/2)/300,(y1-y0)/600]}
   const u=e.querySelector('u').getBoundingClientRect(),b=e.querySelector('b.e').getBoundingClientRect();e.pt=[u.left+QM[0]*size,b.bottom-QM[1]*size,QM[2]*size*1.22];return e}
+// the loop that money runs along; U = how far along each stop is (0..1)
+const LOOP='M330 190H1690Q1850 190 1850 350V850Q1850 1010 1690 1010H230Q70 1010 70 850V350Q70 190 230 190Z';
+function loop(s,col=INK,o=.3){const v=svg(s,`<path d="${LOOP}" fill=none stroke="${col}" stroke-width=7 stroke-linecap=round stroke-dasharray="2 22" opacity=${o} />`),p=v.querySelector('path'),L=p.getTotalLength();v.at=k=>{const q=p.getPointAtLength(((k%1)+1)%1*L);return[q.x,q.y]};v.stop=x=>(x-330)/L;v.L=L;return v}
+// loaves in a row; solid = baked, dashed = only promised
+const loaves=(s,n,h,kind='loaf',o={flat:1})=>[...Array(n)].map((_,i)=>sp(s,kind,h,{...o,seed:i}));
+const ten=(i,x0=285,dx=150)=>x0+i*dx;
+const dark=(s,d)=>mid(s,'','',d,d,'border-radius:50%;background:radial-gradient(circle at 36% 28%,#3a4047,#15171a 60%,#08090a);box-shadow:0 20px 50px #0004');

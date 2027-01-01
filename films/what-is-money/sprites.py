@@ -2,7 +2,7 @@
 A solid loaf is baked, a dashed one is only promised."""
 import glob, json, os, sys
 import cv2, numpy as np
-H = dict(loaf=300, oven=640, fish=300, shoes=300, wood=300, lunch=420, shells=420, cow=560, sheep=560, offended=560, barrow=560, counter=420, press=600, old=760, bakery=800, house=700, shop=800, bank=800, gov=700, school=600, tv=640, plate=700, padlock=700)
+H = dict(loaf=300, salt=420, oven=640, fish=300, shoes=300, wood=300, lunch=420, shells=420, cow=560, sheep=560, offended=560, barrow=560, counter=420, press=600, old=760, bakery=800, house=700, shop=800, bank=800, gov=700, school=600, tv=640, plate=700, padlock=700)
 SKIP = {'people', 'village', 'bed', 'lever', 'cat', 'bridge', 'robotbake'}
 os.makedirs('art', exist_ok=True); S = {}
 def outline(a, name, col, dash, thick):
