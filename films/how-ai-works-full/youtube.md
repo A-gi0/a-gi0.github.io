@@ -5,56 +5,52 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 0:00 What is an AI actually doing?
 0:12 Many kinds of AI
 0:42 How a machine learns: trial and error
-0:58 Why everybody talks about language models
-1:13 Words that move folders: code is a language too
-1:41 Guessing the next word
-1:59 Who makes what: OpenAI, Anthropic, Google
-2:21 Every model comes in sizes
-2:34 A chat or an agent?
-2:51 The folder and the loop
-3:10 Something finished, not just an answer
-3:25 The world finals in programming
-3:42 The assistant that picks for you
-3:59 How to use it, and how to use it well
-4:24 1. The app: phone, tablet, computer
-4:38 2. The settings: make it yours
-5:01 Your own rules
-5:13 Memory: what it picks up by itself
-5:27 What is really going on: just notes
-5:50 The cloud, or your own computer?
-6:14 Context: everything it has to read
-6:33 Skills: a bookshelf
-6:55 The layers, from the bottom up
-7:18 The same menu, with and without
-7:32 3. The tools
-7:57 Connecting your other programs: API and MCP
-8:25 One AI for all your programs
-8:52 Two kinds of tools: access and specialists
-9:16 Just ask
-9:26 A look ahead: programs you use once
-9:44 DNA is written too
-10:02 AI that works on AI, and a hunch
-10:27 The whole picture
-10:53 How this film was made
-11:16 Try it: make one folder for your photos
-11:35 Open that folder in the app
-11:58 Say what you want: a website
-12:25 Make it a habit: a skill
-12:49 Give it a tool, and get a film
-13:11 Start with one folder, then let it reach further
+0:59 Why everybody talks about language models
+1:14 A world made of words
+1:37 Code is a language too
+1:50 So is DNA
+2:08 AI, written by AI
+2:24 Language is about everything, and a hunch
+2:48 Guessing the next word
+3:06 Who makes what: Google, OpenAI, Anthropic
+3:28 Every model comes in sizes
+3:41 A chat or an agent? A folder and a loop
+4:17 Something finished, not just an answer
+4:37 The assistant that picks for you
+4:53 How to use it, and how to use it well
+5:19 1. The app: phone, tablet, computer
+5:33 2. The settings: make it yours
+5:44 Permissions and notes: code, and plain words
+6:20 Where your notes live
+6:49 Memory: what it always knows
+7:10 Context: everything it has to read
+7:21 Skills: a bookshelf
+7:43 The same menu, before and after
+7:55 3. The tools
+8:14 Connecting your other programs: API and MCP
+8:41 One AI for all your programs
+9:04 The specialists: other AIs
+9:28 Blender, Photoshop, Canva, and yours
+9:46 The whole picture
+10:06 How this film was made
+10:39 Try it: make one folder for your photos
+10:58 Open that folder in the app
+11:21 Say what you want: a website
+11:48 Make it a habit: a skill
+12:13 Give it a tool, and get a film
+12:35 Start with one folder, then let it reach further
 
 The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
-Names and numbers were checked on 31 December 2026:
+Names and numbers were checked on 31 December 2026 and 1 January 2027:
 
 - Models and sizes, OpenAI: https://developers.openai.com/api/docs/models
 - Models and sizes, Anthropic: https://platform.claude.com/docs/en/models/overview
 - "The best" on that date, by one independent index: https://artificialanalysis.ai/
 - Kling belongs to Kuaishou: https://www.scmp.com/tech/article/3353214/kuaishou-stock-surges-reports-kling-ai-unit-spin
 - Seedance belongs to ByteDance, the company behind TikTok: https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/
-- World finals in programming 2025, best team 11 of 12, OpenAI's system 12 of 12 outside the ranking: https://venturebeat.com/ai/google-and-openais-coding-wins-at-university-competition-show-enterprise-ai and https://the-decoder.com/openai-outperforms-humans-and-google-at-the-worlds-top-collegiate-programming-contest/
 - Bacteriophages written by a model trained on DNA, 16 of almost 300 worked (Science, 2026): https://www.science.org/doi/10.1126/science.aec2657
-- AlphaEvolve, built on Gemini, cut Gemini's training time by 1% (2025): https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
+- More than 80% of the new code at Anthropic was written by Claude, as of May 2026: https://www.anthropic.com/institute/recursive-self-improvement
 - AlphaZero: https://arxiv.org/abs/1712.01815
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
 - Dots in ChatGPT, one for each person: https://openai.com/index/introducing-dots/ and https://help.openai.com/en/articles/20001530-getting-started-with-your-dot
@@ -79,7 +75,10 @@ Names and numbers were checked on 31 December 2026:
 - Picking the Code tab and a folder in the desktop app: https://code.claude.com/docs/en/desktop-quickstart
 - Manual, the mode that asks before it changes anything: https://code.claude.com/docs/en/desktop
 - In Manual mode it also asks before it reads or writes outside the folder: https://code.claude.com/docs/en/security
-- Permissions, a settings file that the app itself enforces: https://code.claude.com/docs/en/permissions
+- Permissions are checked by the app, not by the model: https://code.claude.com/docs/en/permissions
+- Notes are read by the model, and clear, short ones are followed more reliably: https://code.claude.com/docs/en/memory
+- The paper clip thought experiment, Nick Bostrom, 2003: https://nickbostrom.com/ethics/ai
+- Blender, Photoshop and other creative programs as connections in Claude: https://www.anthropic.com/news/claude-for-creative-work
 - SKILL.md: https://agentskills.io/clients
 - MCP: https://www.anthropic.com/news/model-context-protocol
-- Plugins, connections and skills in one package: https://claude.com/docs/plugins/overview and https://developers.openai.com/codex/plugins
+- Plugins, connections and the instructions (skills) for using them in one package: https://claude.com/docs/plugins/overview and https://developers.openai.com/codex/plugins

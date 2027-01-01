@@ -1,7 +1,7 @@
 # How AI works: the full film
 
-The code behind the longer (13:47) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
-Many kinds of AI and how they learn, why language is the special one (words move folders, because code is a language too), who makes what, and how an agent differs from a chat. Then three compartments: the app, the settings and the tools, and a look ahead. It ends with a first project, step by step: one folder that holds the holiday photos, the notes, the website and a little film.
+The code behind the longer (13:10) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
+Many kinds of AI and how they learn, why language is the special one (loans, laws, code and DNA are all written, and so is AI), who makes what, and how an agent differs from a chat. Then three compartments: the app, the settings (permissions in code, notes in plain words, and where they live) and the tools. It ends with a first project, step by step: one folder that holds the holiday photos, the notes, the website and a little film.
 
 | File | What it does |
 | --- | --- |
