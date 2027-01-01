@@ -11,7 +11,7 @@ const put=(e,o,x=0,y=0,s=1,r=0)=>{e.style.opacity=o;e.style.transform=`translate
 const show=(e,t,a,b=1e9,{dy=36,dx=0,s=.97,d=.55,od=.35,oy=-20,r=0}={})=>{const i=P(t,a,d),o=P(t,b,od,io);put(e,cl((t-a)/(d*.6))*(1-o),dx*(1-i),dy*(1-i)+oy*o,mix(s,1,i),r)};
 // pop in at a, leave at b
 const pop=(e,t,a,b=1e9,{s=.7,r=0,dy=0,x=0,y=0,end=1}={})=>{const k=P(t,a,.5,back),o=P(t,b,.32,io);put(e,cl((t-a)/.15)*(1-o),x,y+dy*(1-P(t,a,.5))-16*o,mix(s,1,k)*end,r)};
-let F,T,ENV=[],draws=[],moves=[],hidden=[],grounds=[],reels=[],EVENTS=[],CH=[];
+let F,T,ENV=[],draws=[],moves=[],hidden=[],grounds=[],reels=[],EVENTS=[],CH=[],EXITS=[];
 const norm=w=>w.toLowerCase().replace(/[^a-z0-9]/g,'');
 const sc=id=>{const s=F.scenes.find(s=>s.id===id);if(!s)throw Error('no scene '+id);return s};
 // when the pictures may move: a scene, or a word after a rest, lets them start a little before the voice does
@@ -37,12 +37,13 @@ function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};co
   if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e);if(clip.filter)im.style.filter=clip.filter;im.style.transformOrigin=`${clip.at[0]}px ${clip.at[1]}px`;
     const map=clip.map||(now=>Math.floor((now-clip.t)*30+1e-6));reel(im,clip.name,now=>now>=t&&now<clip.out+.5?cl(map(now),0,clip.max??120):-1)}
   const prev=grounds.at(-1);if(prev)prev.end=t+d+.05;grounds.push(g);
-  draws.push(now=>{const on=now>=t&&now<(g.end??1e9),p=d?P(now,t,d,io):1;e.style.visibility=on?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';if(clip){flat.style.opacity=P(now,clip.out,.22,io);im.style.transform=`scale(${1+clip.zoom*cl((now-clip.t)/(clip.out-clip.t))})`}});
+  draws.push(now=>{const on=now>=t&&now<(g.end??1e9),p=d?P(now,t,d,io):1;e.style.visibility=on?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';if(clip){flat.style.opacity=P(now,clip.out-(clip.early||0),.22,io);im.style.transform=`scale(${1+clip.zoom*cl((now-clip.t)/(clip.out-clip.t))})`}});
   return e}
 // the dot lands where the ball lies in a clip, the world opens around it, and the ball takes over until `out`
-// while it plays, the camera moves in slowly around the ball
+// while it plays, the camera moves in slowly around the ball; at the end the dot first covers the filmed ball, then the clip fades,
+// and only then does the dot move on, so that there are never two
 function enter(kind,clip,t,at,end,outT,o={}){const z=o.zoom??.06,f=end||at;go(t-.46,.46,at[0],at[1],at[2],o.arc??130);
-  ground(kind,t,1,at[0],at[1],{name:clip,t:t+.28,out:outT,at:f,zoom:z,...o});hide(t+.3,outT);go(outT-.3,.01,f[0],f[1],f[2]*(1+z));ev(t,'whoosh')}
+  ground(kind,t,1,at[0],at[1],{name:clip,t:t+.28,out:outT,early:.26,at:f,zoom:z,...o});hide(t+.3,outT-.4);EXITS.push([clip,outT]);go(outT-.42,.01,f[0],f[1],f[2]*(1+z));ev(t,'whoosh')}
 // a plain world opening from the dot
 function open(kind,t,x,y,r=50,o={}){go(t-.4,.42,x,y,r,o.arc??90);ground(kind,t,.95,x,y);ev(t,'whoosh')}
 // big centred word with the dot as its full stop
@@ -97,6 +98,6 @@ function start(){window.seek=seek;window.ready=(async()=>{
     // a hop never leaves the top of the picture
     if(!m.fn)for(let q=0;q<40&&m.arc>0&&[.2,.3,.4,.5,.6,.7,.8,.9].some(p=>{const k=m.e(p);return mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p)-mix(m.f.r,m.r,k)<14});q++)m.arc*=.88;
     moves.push(m)}
-  stage.append(dot);await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode().catch(()=>console.error('missing',i.src))));return{total:T,chapters:CH,events:EVENTS.sort((a,b)=>a.t-b.t)}})();
+  stage.append(dot);await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode().catch(()=>console.error('missing',i.src))));return{total:T,chapters:CH,exits:EXITS,events:EVENTS.sort((a,b)=>a.t-b.t)}})();
   // film.html#play in a browser, through a local web server, plays it with sound
   ready.then(()=>{if(location.hash==='#play'){const a=new Audio('out/mix.wav');addEventListener('click',()=>a.play(),{once:true});(function f(){seek(a.currentTime).then(()=>requestAnimationFrame(f))})()}})}
