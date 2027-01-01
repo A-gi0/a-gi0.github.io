@@ -41,26 +41,26 @@ chapters.push(()=>{
       show(a,t,fo-.12,em-.4);show(b,t,fo+.2,em-.4);const mi=P(t,nb-.25,.6,back);put(md,cl((t-nb+.25)/.1)*(1-o),0,-440*(1-mi)-60*o,1,Math.sin((t-nb)*2.4)*7*Math.exp(-(t-nb)*.6));show(ml,t,nb+.1,em-.4);
       ml2.forEach(m=>{show(m.e,t,m.a,ra-.6,{dy:80});m.q.textContent=m.x.slice(0,Math.floor(cl((t-m.a-.3)/1.15)*m.x.length))})}});
   /* ── one field after another, and everybody wants the top step ── */
-  const R=(w,n)=>W('kinds',w,n), nn=R('nano')-.12, ys=R('yes'), sr=R('serious'), oR=al-.5;
+  const R=(w,n)=>W('kinds',w,n), nn=R('googles')-.12, im0=R('images')-.1, by=R('banana'), sr=R('serious'), pe=R('serious',2), oR=al-.45;
   // the same paper podium twice: empty, and with the winner
   const TOP=[1300,642],SECOND=[1035,738],THIRD=[1560,780],seat=[SECOND[0],SECOND[1]-41,42];
   go(ra-.8,.44,640,860,44,120);ground('ink',ra-.35,1,640,860,{name:'podium',t:ra-.35,out:nn+1.1,map:()=>0,max:0});ev(ra-.35,'whoosh');
-  go(nn-.62,.5,...seat,150);ground('ink',nn-.12,.85,seat[0],seat[1],{name:'tie',t:nn-.12,out:oR,max:110,map:track([[nn-.12,0],[ys-.05,22],[sr-.3,64],[oR+.4,104]])});ev(nn-.12,'whoosh');ev(ys+.1,'whoosh2');ev(sr-.3,'pop');
+  go(nn-.62,.5,...seat,150);ground('ink',nn-.12,.85,seat[0],seat[1],{name:'tie',t:nn-.12,out:oR,max:110,map:track([[nn-.12,0],[by+.1,19],[sr-.12,64],[pe-.05,84],[pe+.75,98],[oR+.4,108]])});ev(nn-.12,'whoosh');ev(by+.2,'whoosh2');ev(sr-.2,'pop');ev(pe+.2,'tick');
   scene('kinds',ra-.2,oR+.5,s=>{
     const fs=['Weather','Medicine','Music','Translation','Driving','Voices','Games'],f0=R('every')-.1,f1=R('like')-.2,st=(f1-f0)/fs.length,vi=R('like')-.1;
     const T=(x,a,b,z=150)=>{const e=add('abs big',x,`left:120px;top:${540-z}px;font-size:${z}px;color:#fff`,s);return[e,a,b]};
-    const ti=[...fs.map((x,i)=>T(x,f0+i*st,i<fs.length-1?f0+(i+1)*st-.06:vi-.1,132)),T('Video',vi,nn-.35,190)],im=T('Images',nn+.1,oR,190);
+    const ti=[...fs.map((x,i)=>T(x,f0+i*st,i<fs.length-1?f0+(i+1)*st-.06:vi-.1,132)),T('Video',vi,im0-.25,190)],im=T('Images',im0,oR,190);
     const sb=add('abs lab','Every field has its own race','left:126px;top:560px;font-size:46px;color:#fff',s),nb=add('abs lab','Nano Banana, from Google','left:130px;top:560px;font-size:48px;color:#fff',s);
     // three cards that will not stay on their step
     const C=[['Seedance','ByteDance'],['Kling','Kuaishou'],['Muse','Meta']].map(([n,c])=>{const e=add('abs paper','<div class=bl><div class=abs style="left:34px;top:44px;width:150px;height:24px;border-radius:12px;background:#17191c30"></div><div class=abs style="left:34px;top:88px;width:96px;height:16px;border-radius:8px;background:#17191c1c"></div></div>'+`<div class=nm><div class="abs big" style="left:0;width:236px;text-align:center;top:34px;font-size:52px">${n}</div><div class=abs style="left:0;width:236px;text-align:center;top:94px;font-size:32px;font-weight:440;opacity:.62">${c}</div></div>`,'left:-118px;top:-150px;width:236px;height:150px;border-radius:22px;transform-origin:50% 100%',s);return{e,bl:e.querySelector('.bl'),nm:e.querySelector('.nm'),k:[]}});
     const SL=[TOP,SECOND,THIRD],say=[R('seedance'),R('kling'),R('muse')-.05];let st0=[1,0,2];const mv=(t,to)=>{C.forEach((c,i)=>{if(!c.k.length||c.k.at(-1)[1]!=to[i])c.k.push([t,to[i]])});st0=to;ev(t+.3,'tick')};
     mv(f0-.1,[1,0,2]);const perm=[[0,1,2],[2,1,0],[2,0,1],[1,0,2],[1,2,0],[0,2,1]];for(let i=1;i<fs.length;i++)mv(f0+i*st-.12,perm[i-1]);
-    mv(say[0]-.2,[0,1,2]);mv(say[1]-.2,[1,0,2]);mv(say[2]-.2,[2,1,0]);mv(R('video')+.1,[0,2,1]);ev(nn-.1,'pop');
+    mv(say[0]-.2,[0,1,2]);mv(say[1]-.2,[1,0,2]);mv(say[2]-.2,[2,1,0]);mv(R('video')+.1,[0,2,1]);ev(im0,'pop');
     // the dot keeps an eye on it
     [0,1,2].forEach(i=>go(f0+.5+i*1.25,.5,640+(i%2?-46:46),860,44,26));
     const sh=add('abs','','left:-50px;top:-12px;width:100px;height:24px;border-radius:50%;background:radial-gradient(closest-side,#000000a0,#0000)',s);
-    return t=>{ti.forEach(([e,a,b],i)=>show(e,t,a,b,i<fs.length?{dy:46,d:.22,od:.16,oy:-46,s:1}:{dy:46,d:.4}));show(im[0],t,im[1],im[2],{dy:46,d:.4});show(sb,t,f0+.5,nn-.4);sb.style.opacity*=.75;show(nb,t,nn+.3,oR);nb.style.opacity*=.85;
+    return t=>{ti.forEach(([e,a,b],i)=>show(e,t,a,b,i<fs.length?{dy:46,d:.22,od:.16,oy:-46,s:1}:{dy:46,d:.4}));show(im[0],t,im[1],im[2],{dy:46,d:.4});show(sb,t,f0+.5,im0-.25);sb.style.opacity*=.75;show(nb,t,nn+.3,oR);nb.style.opacity*=.85;
       C.forEach((c,i)=>{let x=SL[c.k[0][1]][0],y=SL[c.k[0][1]][1],r=0;for(const[a,to]of c.k){const k=P(t,a,.34,io);if(k<=0)break;const X=SL[to][0],Y=SL[to][1];r=(X-x)*.03*Math.sin(Math.PI*k);y=mix(y,Y,k)-(X!=x?90:0)*Math.sin(Math.PI*k);x=mix(x,X,k)}
-        const i0=P(t,f0-.1+i*.07,.45,back),o=P(t,nn-.42+i*.05,.34,io);put(c.e,cl((t-f0+.1-i*.07)/.14)*(1-o),x+(x-1300)*.6*o,y-60*(1-P(t,f0-.1+i*.07,.35))+260*o*o,mix(.8,1,i0),r+(x<1300?-24:24)*o);const n=P(t,say[i]-.1,.16);c.bl.style.opacity=1-n;c.nm.style.opacity=n});
+        const i0=P(t,f0-.1+i*.07,.45,back),o=P(t,im0-.1+i*.05,.34,io);put(c.e,cl((t-f0+.1-i*.07)/.14)*(1-o),x+(x-1300)*.6*o,y-60*(1-P(t,f0-.1+i*.07,.35))+260*o*o,mix(.8,1,i0),r+(x<1300?-24:24)*o);const n=P(t,say[i]-.1,.16);c.bl.style.opacity=1-n;c.nm.style.opacity=n});
       const d=dotAt(t),on=d.y>840?902:SECOND[1];put(sh,(1-P(t,oR,.25))*(Math.abs(d.y+d.r-on)<80?1:0)*P(t,ra+.3,.3),d.x+10,on,1+.1*(on-d.y-d.r)/40)}});
 });

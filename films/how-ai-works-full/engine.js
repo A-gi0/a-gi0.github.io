@@ -14,8 +14,9 @@ const pop=(e,t,a,b=1e9,{s=.7,r=0,dy=0,x=0,y=0,end=1}={})=>{const k=P(t,a,.5,back
 let F,T,ENV=[],draws=[],moves=[],hidden=[],grounds=[],reels=[],EVENTS=[],CH=[];
 const norm=w=>w.toLowerCase().replace(/[^a-z0-9]/g,'');
 const sc=id=>{const s=F.scenes.find(s=>s.id===id);if(!s)throw Error('no scene '+id);return s};
-const S=id=>sc(id).start, E=id=>sc(id).end;
-const W=(id,w,n=1)=>{const h=sc(id).words.filter(x=>x[0]===norm(w))[n-1];if(!h)throw Error(`no word ${w} #${n} in ${id}`);return h[1]};
+// when the pictures may move: a scene, or a word after a rest, lets them start a little before the voice does
+const S=id=>sc(id).start-(sc(id).leads?.[0]||0), E=id=>sc(id).end;
+const W=(id,w,n=1)=>{const s=sc(id),q=s.words.map((x,i)=>x[0]===norm(w)?i:-1).filter(i=>i>=0)[n-1];if(q===undefined)throw Error(`no word ${w} #${n} in ${id}`);return s.words[q][1]-(s.leads?.[q]||0)};
 const ev=(t,type)=>EVENTS.push({t:+t.toFixed(3),type});
 const go=(t,d,x,y,r,arc=0,e=io)=>moves.push({t,d,x,y,r,arc,e});
 const path=(t,d,fn)=>moves.push({t,d,fn});                       // fn(0..1) -> {x,y,r}

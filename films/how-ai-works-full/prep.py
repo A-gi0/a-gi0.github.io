@@ -1,10 +1,13 @@
 """Tighten the narration, lay the scenes on one timeline, write timing.json + narration.wav.
 Needs: ffmpeg, numpy, faster-whisper. Input: script.json and takes/<id>.mp3, one recording per scene.
 A scene names its recording ("take"), can use only a part of it ("cut": [first word, last word]) and can be read
-a little faster, in the same voice ("speed": 1.05)."""
+a little faster, in the same voice ("speed": 1.03).
+Breathing: a sentence is followed by a short pause, a comma by a shorter one. Where a new picture comes in the middle of a
+scene, "rest": {"word": seconds} gives the silence in front of that word ("word#2" = the second time it is said).
+"lead" is how much of the silence in front of a scene the pictures may use: they turn the page before the voice goes on."""
 import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
-SR, LONGEST = 48000, 0.36
+SR, SENTENCE, COMMA = 48000, (.36,.44), .28
 film = json.load(open('script.json'))
 
 def load(path, speed=1):
@@ -53,27 +56,15 @@ for i,sc in enumerate(film['scenes']):
     v = sc.get('speed',1); x, ws = load(source(sc),v), [[w,a/v,b/v] for w,a,b in words[key(source(sc))]]
     if sc.get('cut'): x, ws = trim(x, ws, *sc['cut'])
     dur = len(x)/SR
-    cuts = []                                   # (from, to) removed, seconds in the original take
-    sil, PAUSE = silences(x), sc.get('pause',LONGEST)     # a scene can ask for a brisker pace
-    for a,b in sil:
-        if a < 0.02: cuts.append((0,max(0,b-0.05)))
-        elif b > dur-0.06: cuts.append((a+0.18,dur))
-        elif b-a > PAUSE: cuts.append((a+PAUSE*0.45, b-PAUSE*0.55))
-    def m(s): return s - sum(min(s,b)-a for a,b in cuts if s > a)
-    keep, p = [], 0
-    for a,b in cuts+[(dur,dur)]:
-        seg = x[int(p*SR):int(a*SR)].copy(); f = min(len(seg)//2, SR//200)
-        if f: seg[:f] *= np.linspace(0,1,f); seg[-f:] *= np.linspace(1,0,f)
-        keep.append(seg); p = b
-    y = np.concatenate(keep); d = len(y)/SR
+    sil = silences(x)
     # a word that whisper starts inside a pause really starts when the pause ends
     def snap(s):
         for a,b in sil:
             if a-0.05 <= s < b: return b
         return s
-    # time the script's own words: match them to what whisper heard, spread the rest evenly in between
-    heard = [(norm(w), t+m(snap(a)), t+m(b)) for w,a,b in ws if norm(w)]
-    mine = [norm(w) for w in sc['say'].split()]; at = [None]*len(mine)
+    # find the script's own words among the ones whisper heard, in the recording's own time
+    raw = sc['say'].split(); mine = [norm(w) for w in raw]; at = [None]*len(mine)
+    heard = [(norm(w), snap(a), b) for w,a,b in ws if norm(w)]
     for bl in difflib.SequenceMatcher(None,mine,[h[0] for h in heard],autojunk=False).get_matching_blocks():
         for k in range(bl.size): at[bl.a+k] = heard[bl.b+k][1:]
     k = 0
@@ -88,8 +79,48 @@ for i,sc in enumerate(film['scenes']):
         for q in range(k,j): at[q] = (lo+(hi-lo)*wt[q-k], lo+(hi-lo)*wt[q-k+1])
         if j-k: print('guessed',sc['id'],mine[k:j],[h[0] for h in inside],file=sys.stderr)
         k = j
+    # the pauses: (from, to, how long it becomes)
+    want, seen = {}, {}
+    for k,w in enumerate(mine):
+        seen[w] = seen.get(w,0)+1; q = f'{w}#{seen[w]}'
+        r = sc.get('rest',{}); v0 = r.get(q, r.get(w) if seen[w]==1 else None)
+        if v0 is not None: want[k] = v0
+    missing = [q for q in sc.get('rest',{}) if norm(q.split('#')[0]) not in mine]
+    if missing: sys.exit(f"{sc['id']}: no such word {missing}")
+    edits, used = [], set()
+    for a,b in sil:
+        if a < 0.02: edits.append((0,b,min(b,.05))); continue
+        if b > dur-0.06: edits.append((a,dur,.18)); continue
+        k = min(range(len(mine)),key=lambda i:abs(at[i][0]-b))
+        near = k > 0 and abs(at[k][0]-b) < .3
+        ends = near and re.search(r'[.?!:]$',raw[k-1])
+        lo,hi = (sc['pause'],)*2 if 'pause' in sc else SENTENCE
+        L = want[k] if near and k in want else min(max(b-a,lo),hi) if ends else min(b-a,COMMA)
+        if near: used.add(k)
+        edits.append((a,b,L))
+    for k in set(want)-used:                    # no clear pause in the recording: open one in front of the word
+        q = [z for z in silences(x,-34,.04) if z[0]-.12 <= at[k][0] <= z[1]+.12]
+        a,b = min(q,key=lambda z:abs(z[1]-at[k][0])) if q else (at[k][0]-.03,at[k][0]-.03)
+        if any(a < e[1] and b > e[0] for e in edits): print('clash',sc['id'],mine[k],file=sys.stderr); continue
+        print('opened',sc['id'],mine[k],round(b-a,2),'->',want[k],file=sys.stderr); edits.append((a,b,want[k]))
+    edits.sort(); keep, px, py, p, o = [], [0.], [0.], 0, 0.
+    for a,b,L in edits+[(dur,dur,0)]:
+        u = min(L,b-a); c, d1 = a+u*.45, b-u*.55    # what stays of the pause: a little less than half in front
+        if (a,b) == (0,b) and a == 0: c, d1 = 0, b-u
+        if b >= dur-1e-6 and L: c, d1 = a+u, dur
+        for q0,q1 in ((p,c),):
+            seg = x[int(q0*SR):int(q1*SR)].copy(); f = min(len(seg)//2, SR//200)
+            if f: seg[:f] *= np.linspace(0,1,f); seg[-f:] *= np.linspace(1,0,f)
+            keep.append(seg); o += len(seg)/SR
+        px.append(c); py.append(o)
+        if L > u: z = np.zeros(int((L-u)*SR),np.float32); keep.append(z); o += len(z)/SR
+        px.append(d1+1e-6); py.append(o); p = d1
+    y = np.concatenate(keep); d = len(y)/SR
+    m = lambda s: float(np.interp(s,px,py))
+    at = [(t+m(a),t+m(b)) for a,b in at]
     out = [[w, round(float(p),3), round(float(q),3)] for w,(p,q) in zip(mine,at)]
-    scenes.append({'id':sc['id'],'start':round(t,3),'end':round(t+d,3),'words':out})
+    leads = {k:round(min(.35,max(0,v0-.38)),3) for k,v0 in want.items()}; leads[0] = sc.get('lead',0)
+    scenes.append({'id':sc['id'],'start':round(t,3),'end':round(t+d,3),'words':out,'leads':leads})
     parts += [y, np.zeros(int(sc['gap']*SR),np.float32)]
     t += d + int(sc['gap']*SR)/SR
 total = round(t+film['tail'],3)
