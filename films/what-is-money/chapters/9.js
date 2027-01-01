@@ -36,7 +36,7 @@ chapters.push(()=>{
       const lost=i=>i==7||i==6?P(t,ov+.25+(7-i)*.15,.45,x=>x*x)-P(t,a3-.1,.4):0;L.forEach((e,i)=>{const o=i<8?lost(i):1;at(e,SX(i),SY+130*o*(o<1?1:0),{o:cl((t-k0-.3-i*.04)/.12)*(1-o),calm:1})});
       const lg=fade(t,k0+.6,gv+.2);at(i1,760,560,{o:lg,calm:1});l1.style.left='830px';l1.style.top='512px';l1.style.opacity=lg;at(i2,1130,558,{o:lg,calm:1});l2.style.left='1200px';l2.style.top='512px';l2.style.opacity=lg;
       const kk=P(t,gv,.5,back),fl=P(t,th+.15,.75,x=>x*x),wi=-4*P(t,th-.1,.25,io);put(kb,cl((t-gv)/.15),KX+1500*fl,KY+70*(1-kk)-620*Math.sin(Math.PI*.55*fl),1,(wi+80*fl));gk.press(t,hg,o1,o2);bq.press(t,hb);
-      show(T1,t,a1,br-.1);show(T2,t,a2,a3-.2);show(T3,t,a3,z);
+      show(T1,t,a1,br-.1);show(T2,t,a2,a3-.38);show(T3,t,a3,z);
       // the padlock drops on one key, then moves to the other
       const dp=P(t,lk,.4,x=>x<.6?(x/.6)**2:1-.16*Math.sin((x-.6)/.4*Math.PI)),m=P(t,mv,.6,io),sh_=kn.reduce((a,x)=>a+sway(t,x+.14,.3,4,7),0),lo_=P(t,oe,.45,back)*(1-P(t,mv,.5,io)),pa=cl((t-lk)/.08)*(1-P(t,th-.1,.2));at(pad,mix(GX,BX,m)+204+fl*900,mix(KT-360,KY+62,dp)-170*Math.sin(Math.PI*m)-165*lo_,{o:pa,r:sh_+(20+5*Math.sin(t*3))*lo_,calm:1});
       const z2=a3-.25;live(gr,t,ex,z2,110,1000);put(jr,fade(t,ex+.1,z2),265,925);C_.forEach((e,i)=>{const a=ex+.45+i*.3,[x,y]=fly(t,a,.8,265,900,1622,660,250);put(e,(t<a?fade(t,ex+.15,z2):1-P(t,a+.72,.1)),t<a?265+(i-1)*36:x,t<a?955-(i==1?40:0):y,1)});
