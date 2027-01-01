@@ -26,7 +26,7 @@ chapters.push(()=>{
   scene('drown',a0-.05,wf+.3,s=>{
     const g=sp(s,'gov',620),wv=y=>{let d=`M-200 1200V${y}`;for(let x=-200;x<2200;x+=160)d+=`q40 -46 80 0t80 0`;return d+'V1200Z'},w1=svg(s,`<path d="${wv(640)}" fill="#46525c"/>`),w2=svg(s,`<path d="${wv(700)}" fill="#2f3a43"/>`),h=lab(s,'How big is it?',960,120,90,WHITE),dr=A('drowning')-.6,bi=A('big')-.5;go(a0+.1,.5,960,330,46,60);go(dn,.5,1560,250,46,80);ev(dr,'whoosh2');
     return t=>{const z=wf,k=P(t,dr,1.4,io);live(g,t,a0+.1,z,960,mix(860,1010,k)+8*Math.sin(t*1.6),{r:-4*k+1.6*k*Math.sin(t*1.3)});const o=P(t,a0+.1,.4)*(1-P(t,z,.3));[w1,w2].forEach((w,i)=>{w.style.opacity=o;w.style.transform=`translate(${(i?1:-1)*(t*36%160)}px,${260-260*k*(i?.9:1)+12*Math.sin(t*1.7+i)}px)`});show(h,t,bi,z);h.style.opacity*=.8}});
-  scene('whatfor',wf-.05,mo+.3,s=>{const q=quest(s,'What is it for?',960,400,200,WHITE);go(wf,.55,...q.pt,120);ev(wf+.5,'pop');return t=>show(q,t,wf,mo)});
+  scene('whatfor',wf-.05,mo+.3,s=>{const q=quest(s,'What is it for?',960,400,200,WHITE);go(wf+.1,.55,...q.pt,120);ev(wf+.6,'pop');return t=>show(q,t,wf+.2,mo)});
   scene('which',mo-.05,b0+.25,s=>{
     const br=A('bread')-.5,pr=A('promises')-.6,pos=i=>{let r=0,k=i;while(k>=5-r){k-=5-r;r++}return[(k-(4-r)/2)*150,-r*98]},B_=loaves(s,15,96),D=loaves(s,15,100,'loafw'),h1=tx(s,'More bread',520,140,120,WHITE),h2=tx(s,'More promises',1400,140,120,WHITE);go(mo,.5,...h1.stop,80);go(or,.5,...h2.stop,140);for(let i=0;i<15;i+=2){ev(br+i*.06,'pop');ev(pr+i*.06,'tick')}
     return t=>{const z=b0-.35;show(h1,t,mo,z);show(h2,t,or,z);B_.forEach((e,i)=>{const[x,y]=pos(i);live(e,t,br+i*.06,z,520+x,920+y)});D.forEach((e,i)=>{const[x,y]=pos(i);at(e,1400+x,922+y,{o:P(t,pr+i*.06,.2)*(1-P(t,z,.3)),calm:1})})}});
