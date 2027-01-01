@@ -13,7 +13,7 @@ Many kinds of AI and how they learn, why language is the special one (loans, law
 | `mix.py` | Narration, music and synthesised sound effects, plus `captions.srt` |
 | `tween.py` | Pictures in between two pictures of a clip, so clips that are stretched to fit the voice stay smooth |
 | `render.mjs`, `full.sh` | Renders every frame with headless Chromium and encodes the film |
-| `chess/` | The chess scene, made with Blender's Python module: `scene.py` plays a real game, mate in four moves, with the dot as Black's queen, works out the falling pieces and draws the moving parts, `join.py` puts the pictures together |
+| `chess/` | The chess scene, made with Blender's Python module: `scene.py` plays a real game, mate in four moves, with the dot as Black's queen, works out the falling pieces and draws the moving parts, `join.py` puts the pictures together, `chess.mp4` is the finished clip |
 | `youtube.md` | Title, chapters and sources, ready for the video description |
 
 The filmed paper scenes, the holiday photos, the music and the narration were generated with Higgsfield and are not stored here
