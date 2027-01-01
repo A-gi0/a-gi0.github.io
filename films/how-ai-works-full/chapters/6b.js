@@ -33,7 +33,7 @@ chapters.push(()=>{
     const ab=[...'ACGT'].map((c,i)=>{const a=mix(fo,lt+.2,i/3);ev(a,'tick');return[add('abs big',c,`left:${960-3*120+i*240-80}px;width:160px;text-align:center;top:800px;font-size:170px;color:#fff`,s),a]});
     // it reads, and then it writes the next letter, and the next
     const R='TTACAGGCATTCGATACCGTAGGCTAACGTTAGC',N='GATTACAGGCTACCATG',cw=40,y=835,X=1010,ol=[...R].map((c,i)=>add('abs',c,`left:${X-(R.length-i)*cw}px;top:${y}px;font:560 66px/90px Mono;color:#fff`,s)),nw=[...N].map((c,i)=>add('abs',c,`left:${X+i*cw}px;top:${y}px;font:560 66px/90px Mono;color:#ff6b57`,s)),na=i=>mix(wr-.1,hx1-.35,i/N.length);nw.forEach((_,i)=>i%2||ev(na(i),'key'));
-    return t=>{ab.forEach(([e,a])=>show(e,t,a-.1,re-.35));ol.forEach((e,i)=>{const a=re-.25+i*.018;put(e,cl((t-a)/.15)*(1-P(t,hx1-.15,.25,io))*mix(.95,.4,P(t,as,.4))*mix(.25,1,i/R.length),-120*(1-P(t,a,.5)))});nw.forEach((e,i)=>{const a=na(i);put(e,cl((t-a)/.06)*(1-P(t,hx1-.15,.25,io)),0,14*(1-P(t,a,.25)))});});
+    return t=>{ab.forEach(([e,a])=>show(e,t,a-.1,re-.35));ol.forEach((e,i)=>{const a=re-.25+i*.018;put(e,cl((t-a)/.15)*(1-P(t,hx1-.15,.25,io))*mix(.95,.4,P(t,as,.4))*mix(.25,1,i/R.length),-120*(1-P(t,a,.5)))});nw.forEach((e,i)=>{const a=na(i);put(e,cl((t-a)/.06)*(1-P(t,hx1-.15,.25,io)),0,14*(1-P(t,a,.25)))})}});
   const ph=tr-.42,sx0=L('sixteen'),hu0=L('hunters');
   enter('ink','phage',ph,[947,884,54],[947,884,54],i0-.62,{zoom:0,arc:150,max:120,map:track([[ph+.28,0],[L('tries'),6],[sx0,40],[hu0+.2,104],[i0-.7,118]])});
   scene('tries',ph,i0+.3,s=>{
