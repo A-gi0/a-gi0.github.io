@@ -21,7 +21,7 @@ chapters.push(()=>{
     go(k0+.3,.5,...q.pt,80);press(hg,GX);ev(hg+.35,'pop');press(hb,BX);ev(hb+.35,'pop');path(wh,a1-wh-.2,k=>({x:KX-(GX-KX)*Math.cos(k*Math.PI*3),y:KT-110-40*Math.abs(Math.sin(k*Math.PI*3)),r:46}));
     // one: the government's key
     const lk=A('lock')-.25,fw=A('fewer')-.3,sl=A('opens',1)-.2,oe=A('if',2)+.15,o1=A('easily')+.1,o2=Math.max(o1+.75,A('isnt')+.3);go(a1-.05,.5,...T1.stop,120);ev(lk+.3,'tick');ev(fw+.1,'whoosh2');ev(fw+.3,'whoosh2');
-    go(bk+.45,.3,GX,KT-250,46,60);[sl,sl+.5].forEach(x=>{go(x-.02,.16,GX,KT-196,46,0,x=>x*x);go(x+.16,.25,GX,KT-270,46,0);ev(x+.14,'wrong')});
+    go(bk+.45,.3,GX,KT-120,46,60);const kn=[sl,sl+.5,A('nobody')+.05,A('nobody')+.55];kn.forEach((x,i)=>{go(x-.02,.16,GX,KT-44,46,0,x=>x*x);go(x+.14,.3,GX,KT-140+i*8,46,0,x=>1-(1-x)**2);ev(x+.14,i%2?'tick':'wrong')});
     // … and a lock that opens too easily: it springs off, and the promises come back
     ev(oe+.1,'pop');press(o1,GX);press(o2,GX);ev(o1+.25,'pop');ev(o2+.25,'pop');
     // two: the banks' key
@@ -38,7 +38,7 @@ chapters.push(()=>{
       const kk=P(t,gv,.5,back),fl=P(t,th+.15,.75,x=>x*x),wi=-4*P(t,th-.1,.25,io);put(kb,cl((t-gv)/.15),KX+1500*fl,KY+70*(1-kk)-620*Math.sin(Math.PI*.55*fl),1,(wi+80*fl));gk.press(t,hg,o1,o2);bq.press(t,hb);
       show(T1,t,a1,br-.1);show(T2,t,a2,a3-.2);show(T3,t,a3,z);
       // the padlock drops on one key, then moves to the other
-      const dp=P(t,lk,.4,x=>x<.6?(x/.6)**2:1-.16*Math.sin((x-.6)/.4*Math.PI)),m=P(t,mv,.6,io),sh_=[sl,sl+.5].reduce((a,x)=>a+sway(t,x+.14,.3,4,7),0),lo_=P(t,oe,.45,back)*(1-P(t,mv,.5,io)),pa=cl((t-lk)/.08)*(1-P(t,th-.1,.2));at(pad,mix(GX,BX,m)+204+fl*900,mix(KT-360,KY+62,dp)-170*Math.sin(Math.PI*m)-165*lo_,{o:pa,r:sh_+(20+5*Math.sin(t*3))*lo_,calm:1});
+      const dp=P(t,lk,.4,x=>x<.6?(x/.6)**2:1-.16*Math.sin((x-.6)/.4*Math.PI)),m=P(t,mv,.6,io),sh_=kn.reduce((a,x)=>a+sway(t,x+.14,.3,4,7),0),lo_=P(t,oe,.45,back)*(1-P(t,mv,.5,io)),pa=cl((t-lk)/.08)*(1-P(t,th-.1,.2));at(pad,mix(GX,BX,m)+204+fl*900,mix(KT-360,KY+62,dp)-170*Math.sin(Math.PI*m)-165*lo_,{o:pa,r:sh_+(20+5*Math.sin(t*3))*lo_,calm:1});
       const z2=a3-.25;live(gr,t,ex,z2,110,1000);put(jr,fade(t,ex+.1,z2),265,925);C_.forEach((e,i)=>{const a=ex+.45+i*.3,[x,y]=fly(t,a,.8,265,900,1622,660,250);put(e,(t<a?fade(t,ex+.15,z2):1-P(t,a+.72,.1)),t<a?265+(i-1)*36:x,t<a?955-(i==1?40:0):y,1)});
       live(ba,t,ex+.35,z2,1622,1000,{up:hop(t,ex+1.2,.9,3,16),r:-6*fade(t,ov+.2,z2)});const go_=P(t,ov,.5);live(on,t,ot,z2,1802,985,{o:1-go_});at(od,1802,989,{o:fade(t,ov,z2),calm:1});
       pop(nc,t,no,ot,{x:BX,y:KT-180});pop(nx,t,no+.7,ot,{x:BX+66,y:KT-230})}});

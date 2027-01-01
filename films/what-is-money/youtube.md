@@ -27,11 +27,11 @@ Why does a piece of paper buy you dinner? Where does new money come from? And ca
 7:33 When the story changes: Britain, 2022
 7:51 Can it be fixed?
 8:02 1. Lock the government's key
-8:14 2. Lock the banks' key
-8:25 3. Throw away the keyboard: gold and bitcoin
-9:04 4. Bake more bread: robots and AI
-9:22 The four ideas side by side
-9:31 Is it a problem, a debt that never ends?
+8:18 2. Lock the banks' key
+8:29 3. Throw away the keyboard: gold and bitcoin
+9:08 4. Bake more bread: robots and AI
+9:26 The four ideas side by side
+9:35 Is it a problem, a debt that never ends?
 
 The film explains ideas. It isn't advice on what to do with your money.
 
