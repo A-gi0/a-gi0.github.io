@@ -19,16 +19,44 @@
   },
   {
    "id": "story",
-   "take": "story2",
+   "take": "story3",
    "gap": 1.0,
    "speed": 1.04,
-   "say": "Not because of the paper. Because the cook believes that somebody else will take it tomorrow. Money is a story. One historian calls it the most successful ever told. And it works, as long as we all believe it at once. So who's writing it? And what happens if they write too much?",
+   "say": "Not because of the paper. Because the cook believes that somebody else will take it tomorrow. And that's the money you can hold. The money in your bank is stranger still. It isn't there.",
    "lead": 0.42,
    "rest": {
-    "money": 0.6,
-    "and": 0.5,
-    "so": 0.45
+    "and": 0.55,
+    "the#4": 0.5,
+    "it#2": 0.7
    }
+  },
+  {
+   "id": "vault",
+   "take": "vault",
+   "say": "There's no drawer with your name on it. There's just a number on a screen. Your neighbour has one too. In Britain, only three pounds in every hundred are notes and coins. All the rest is numbers.",
+   "rest": {
+    "theres#2": 0.5,
+    "your#2": 0.45,
+    "in": 0.65,
+    "all": 0.5
+   },
+   "gap": 1.0,
+   "speed": 1.0,
+   "lead": 0.42
+  },
+  {
+   "id": "layers",
+   "take": "layers",
+   "say": "So what is that number? It's a debt. It's what the bank owes you. And if you dig all the way down, you don't find gold. You find a promise: that somebody will get up tomorrow, and bake the bread. So what happens if we promise more than we can bake?",
+   "rest": {
+    "its#1": 0.5,
+    "and": 0.65,
+    "you#4": 0.45,
+    "so#2": 0.75
+   },
+   "gap": 1.0,
+   "speed": 1.0,
+   "lead": 0.42
   },
   {
    "id": "favour",
@@ -55,23 +83,16 @@
    }
   },
   {
-   "id": "gap",
-   "take": "gap2",
+   "id": "metal",
+   "take": "metal3",
    "gap": 1.0,
    "speed": 1.04,
-   "say": "Two people have to want each other's things, at the same moment. What's missing is one thing that everybody says yes to.",
+   "say": "So people looked for one thing that everybody says yes to. Shells. Salt. Cattle. But again and again, they ended up with silver and gold. They don't rot. And they're rare, so nobody can turn up with a wheelbarrow full, and buy the whole village.",
    "lead": 0.42,
    "rest": {
-    "whats": 0.5
+    "shells": 0.5,
+    "but": 0.5
    }
-  },
-  {
-   "id": "metal",
-   "take": "metal2",
-   "gap": 1.0,
-   "speed": 1.04,
-   "say": "People have used shells, salt and cattle. But again and again, they ended up with silver and gold. They don't rot. And they're rare, so nobody can turn up with a wheelbarrow full, and buy the whole village.",
-   "lead": 0.42
   },
   {
    "id": "paper",
@@ -98,13 +119,13 @@
   },
   {
    "id": "number",
-   "take": "number2",
+   "take": "number3",
    "gap": 1.0,
    "speed": 1.04,
-   "say": "And most money isn't even paper. It's a number in a computer. When your salary arrives, nothing moves. One number goes down, and another goes up.",
+   "say": "And the number on your screen is that same promise, without the paper. When your salary arrives, nothing moves. One number goes down, and another goes up.",
    "lead": 0.42,
    "rest": {
-    "when": 0.5
+    "when": 0.55
    }
   },
   {
@@ -175,52 +196,61 @@
    }
   },
   {
-   "id": "circle",
-   "take": "circle2",
+   "id": "chain",
+   "take": "chain",
+   "say": "And that promise gets passed on. Your neighbour borrows to buy a house. The seller gets the money, and buys a car. The car maker pays you a salary, and you save some of it. So the savings in your account began as your neighbour's mortgage. And behind that mortgage, there's nothing but thirty years of getting up in the morning.",
+   "rest": {
+    "your#1": 0.55,
+    "the#1": 0.5,
+    "the#3": 0.5,
+    "so": 0.7,
+    "and#4": 0.65
+   },
    "gap": 1.0,
    "speed": 1.0,
-   "say": "Now follow those ten dollars. The baker pays the builder for the oven. The builder buys shoes. The shoemaker buys bread. And the money is back where it started. Except now there's an oven, a pair of shoes, and lunch.",
-   "lead": 0.42,
-   "rest": {
-    "except": 0.45
-   }
+   "lead": 0.42
   },
   {
-   "id": "salary",
-   "take": "salary2",
+   "id": "exist",
+   "take": "exist",
+   "say": "So does your money exist? Not as a thing you could ever find. It exists the way a promise does. And that's not nothing. A promise can build a house, as long as somebody keeps it.",
+   "rest": {
+    "not": 0.6,
+    "it": 0.6,
+    "and": 0.5,
+    "a#3": 0.5
+   },
    "gap": 1.0,
    "speed": 1.0,
-   "say": "Two ovens are too much for one man. So he hires you. You sell him your hours, and he pays you a salary.",
-   "lead": 0.42,
-   "rest": {
-    "so": 0.5
-   },
-   "cut": [
-    null,
-    "salary"
-   ]
+   "lead": 0.42
   },
   {
    "id": "tax",
    "take": "tax2",
    "gap": 1.0,
    "speed": 1.0,
-   "say": "Some things, nobody buys alone. A road. A school. Somebody to catch the sheep thief. So everybody chips in. That's tax. The government spends it, and round it goes again.",
+   "say": "Some things, nobody buys alone. A road. A school. Somebody to catch the sheep thief. So everybody chips in. That's tax.",
    "lead": 0.42,
    "rest": {
     "so": 0.5
-   }
+   },
+   "cut": [
+    null,
+    "tax"
+   ]
   },
   {
    "id": "jar",
    "take": "jar",
    "gap": 1.0,
    "speed": 1.0,
-   "say": "And when the tax isn't enough, the government does what the baker did. It borrows. From banks, from other countries, and from people saving for their old age. So one person's debt is another person's savings. Quite possibly yours.",
+   "say": "And when the tax isn't enough, the government does what the baker did. It borrows. From banks, from other countries, and from people saving for their old age.",
    "lead": 0.42,
-   "rest": {
-    "so": 0.55
-   }
+   "rest": {},
+   "cut": [
+    null,
+    "age"
+   ]
   },
   {
    "id": "ten",
@@ -297,13 +327,11 @@
    "id": "street",
    "gap": 1.0,
    "lead": 0.42,
-   "take": "street",
-   "say": "You may have felt this yourself. Say you can pay twelve hundred dollars a month. At six percent, that lets you borrow two hundred thousand for a house. At two percent, more than three hundred thousand. But so can everybody else. And it's still the same houses. So the price goes up.",
+   "take": "street2",
+   "say": "You may have felt this yourself. When loans get cheap, you can borrow more for a house. But so can everybody else. And it's still the same houses. So the price goes up.",
    "rest": {
-    "say": 0.6,
-    "at#1": 0.5,
-    "at#2": 0.65,
-    "but": 0.65,
+    "when": 0.55,
+    "but": 0.6,
     "and": 0.5,
     "so#2": 0.6
    },
@@ -311,27 +339,17 @@
   },
   {
    "id": "fall",
-   "take": "fall2",
-   "gap": 0.7,
-   "speed": 1.0,
-   "say": "So wouldn't it be best if prices fell? Ask the baker. He earns three dollars a day, and one goes to the bank. Now all prices fall by a third. He earns two. But the bank still wants one.",
-   "lead": 0.42,
-   "rest": {
-    "ask": 0.5
-   }
-  },
-  {
-   "id": "home",
-   "take": "home3",
+   "take": "fall3",
    "gap": 1.0,
    "speed": 1.0,
-   "say": "Everything got cheaper, except his debt. And it would be the same for you. Food costs less. But your pay is lower too, and the mortgage hasn't moved. So you stop buying shoes. The shoemaker stops buying bread. And the circle slows down.",
+   "say": "So wouldn't it be best if prices fell? Think of your own month. Food costs less. But sooner or later, your pay is lower too. And the mortgage hasn't moved. So you stop buying shoes. The shoemaker stops buying bread. And everything slows down.",
    "lead": 0.42,
    "rest": {
-    "and": 0.6,
-    "food": 0.5,
-    "but": 0.5,
-    "so": 0.65
+    "think": 0.6,
+    "food": 0.55,
+    "but": 0.6,
+    "and#1": 0.5,
+    "so#2": 0.7
    }
   },
   {
@@ -414,16 +432,15 @@
   },
   {
    "id": "eight",
-   "take": "eight3",
-   "gap": 0.7,
+   "take": "eight4",
+   "gap": 1.0,
    "speed": 1.0,
-   "say": "So say there are ten promises out there. Pensions, savings, loans. Each one is good for a loaf. But there are only eight loaves. Somebody gets less than they were promised. The only question is who.",
+   "say": "Your savings and your pension aren't bread in a cupboard. They're tickets, for bread that somebody still has to bake. Say there are ten tickets out there, and only eight loaves. Somebody gets less than they were promised. The only question is who.",
    "lead": 0.42,
    "rest": {
-    "pensions": 0.5,
-    "each": 0.5,
-    "but": 0.6,
-    "somebody": 0.55,
+    "theyre": 0.5,
+    "say": 0.65,
+    "somebody#2": 0.6,
     "the": 0.5
    }
   },
