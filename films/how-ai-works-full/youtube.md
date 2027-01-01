@@ -57,7 +57,7 @@ Names and numbers were checked on 31 December 2026:
 - AlphaEvolve, built on Gemini, cut Gemini's training time by 1% (2025): https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
 - AlphaZero: https://arxiv.org/abs/1712.01815
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
-- ChatGPT Dots: https://openai.com/index/introducing-dots/
+- Dots in ChatGPT, one for each person: https://openai.com/index/introducing-dots/ and https://help.openai.com/en/articles/20001530-getting-started-with-your-dot
 - Claude Duet, and where it is not available yet: https://claude.com/changelog/claude-duet-out-of-research-preview
 - Where the work runs in Claude: https://claude.com/docs/cowork/surfaces
 - Custom instructions in ChatGPT: https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions
@@ -82,4 +82,4 @@ Names and numbers were checked on 31 December 2026:
 - Permissions, a settings file that the app itself enforces: https://code.claude.com/docs/en/permissions
 - SKILL.md: https://agentskills.io/clients
 - MCP: https://www.anthropic.com/news/model-context-protocol
-- Plugins, a bundle of connections and more: https://code.claude.com/docs/en/plugins
+- Plugins, connections and skills in one package: https://claude.com/docs/plugins/overview and https://developers.openai.com/codex/plugins

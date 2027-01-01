@@ -225,14 +225,14 @@
   },
   {
    "id": "assistant",
-   "take": "assistant5",
+   "take": "assistant6a",
    "gap": 1.3,
    "speed": 1.04,
-   "say": "And if you'd rather not choose between the two, there's an assistant. ChatGPT has Dots. Claude has Duet. Think of it as a bridge. You just ask, and it passes the work to the right agent, while you get on with your day.",
+   "say": "And if you'd rather not choose between the two, there's an assistant. In ChatGPT, it's called a Dot. In Claude, it's Duet. Think of it as a bridge. You just ask, and it passes the work to the right agent, while you get on with your day.",
    "lead": 0.3,
    "rest": {
-    "chatgpt": 0.5,
-    "claude": 0.41,
+    "in": 0.5,
+    "in#2": 0.41,
     "think": 0.5,
     "you": 0.46
    }
@@ -441,10 +441,10 @@
   },
   {
    "id": "connect",
-   "take": "connect3",
+   "take": "connect4a",
    "gap": 1.35,
    "speed": 1.04,
-   "say": "For all your other programs, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others. This whole video needed just one such connection: Higgsfield. And a plugin? That's several of them, in one box.",
+   "say": "For all your other programs, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others. This whole video needed just one such connection: Higgsfield. And a plugin? That's connections, and the skills to use them, in one box.",
    "lead": 0.4,
    "rest": {
     "thats": 0.46,
@@ -655,7 +655,7 @@
     "in#2": 0.5,
     "because": 0.45,
     "and#2": 0.5,
-    "after": 0.66
+    "after": 1.0
    }
   },
   {
