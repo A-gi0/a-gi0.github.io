@@ -425,15 +425,18 @@
    "take": "menu5",
    "gap": 1.65,
    "speed": 1.04,
-   "say": "And then you ask the same thing again. This week's menu, please. Before, it knew nothing about you. Now it knows your shop. It looks the way you like it. And nothing is artisanal.",
+   "say": "This week's menu, please. Before, it knew nothing about you. Now it knows your shop. It looks the way you like it. And nothing is artisanal.",
    "lead": 0.42,
    "rest": {
-    "this": 0.46,
     "before": 0.62,
     "now": 0.62,
     "it#3": 0.41,
-    "and#2": 0.46
-   }
+    "and": 0.46
+   },
+   "cut": [
+    "This",
+    ""
+   ]
   },
   {
    "id": "builtin",

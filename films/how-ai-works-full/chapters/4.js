@@ -78,7 +78,7 @@ chapters.push(()=>{
   /* ── where the interesting things happen ── */
   const B2=(w,n)=>W('best',w,n), sa=S('assistant');
   scene('best',sy-.6,sa+.3,s=>{
-    const mo=B2('most')-.1,ag=B2('agents'),z=ag-.3;
+    const mo=B2('most')-.1,ag=B2('agents'),z=ag-.52;
     // all the receipts are in the dot now, and out of it come other things an agent can make
     const ch=[['A website','paper',-560,-250],['A game','tl',-60,-360],['A film','paper',470,-290],['A budget','ik',700,-40],['An app','tl',500,240],['A report','paper',20,350],['A tidy inbox','ik',-520,230],['A song','paper',-720,-10]].map(([n,c,x,y],i)=>{const a=mo+i*.17;ev(a,'pop');return{e:add('abs mid '+c,n,'left:960px;top:540px;height:128px;padding:0 46px;border-radius:64px;font-size:58px;font-weight:540;white-space:nowrap',s),x,y,a}});ch.forEach(q=>{q.e.style.left=960-wide(q.e)/2+'px';q.e.style.top='476px'});
     go(sy-.62,.45,960,540,60,120);path(sy-.16,.3,k=>({x:960,y:540,r:mix(60,140,back(k))}));path(mo-.05,z-mo+.05,k=>({x:960,y:540,r:140+10*Math.sin(k*(z-mo)*5)}));ev(z,'whoosh2');
