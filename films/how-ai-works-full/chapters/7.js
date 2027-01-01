@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── the whole map ────────────────────── */
   const M=(w,n)=>W('map',w,n), m0=S('map'), d0=S('made'), e0=S('try1');
-  open('white',m0-.35,1792,178,28,{arc:0}); label(m0,'The whole picture',INK,1.7);
+  open('white',m0-.35,1792,178,28,{arc:0});
   scene('map',m0-.3,d0+.1,s=>{
     const Y0=132,c=cabinet(s,Y0),br=add('abs ik card',`<div class="abs big" style="left:44px;top:22px;font-size:68px">A model</div>`,'left:110px;top:858px;width:1700px;height:114px',s),gt=add('abs','guesses the next word','right:56px;top:25px;font-size:52px;font-weight:440;white-space:nowrap',br),sh=add('abs c lab','Worth a screenshot','top:1000px;font-size:40px',s);gt.style.opacity=.75;
     const at=[M('give'),M('give',2),M('give',3)],rw=[['folder'],['settings'],['tools']].map(([w],i)=>c[i].r.map((_,j)=>M(w)-.1+j*.2));

@@ -131,8 +131,8 @@ chapters.push(()=>{
     const q=[['Like last week: big letters, two lines.',ex-.15,mk-.35,130],['As I said: big letters, two lines!',tw-.1,mk-.35,290],['Make this a skill',mk-.05,1e9,150]].map(([x,a,z,y],i)=>{const e=add('abs bub me',x,`left:0;top:${y}px;transform-origin:50% 100%`,s);e.style.left=(1920-wide(e))/2+'px';ev(a+.1,'pop');return[e,a,z]});go(z+.1,.5,960,90,26,60);go(ex-.4,.45,960-wide(q[0][0])/2-50,200,26,40);go(tw-.35,.4,960-wide(q[1][0])/2-50,360,26,30);go(mk-.35,.45,960+wide(q[2][0])/2+46,220,26,120);{const p=on(bk[10]);go(s1+.3,.42,p.x,p.y,26,120)}
     const lift=(t,a,b)=>P(t,a,.32,io)-P(t,b,.32,io);
     return t=>{const o=P(t,o0,.35,io),dm=P(t,op+.15,.35,io)-P(t,z,.35,io);show(h1,t,sk-.12,as-.35);show(h2,t,K('one')-.1,as-.35);h2.style.opacity*=.75;wr.style.opacity=(1-o)*(1-.72*dm);wr.style.transform=`translateY(${44*dm}px)`;pl.style.opacity=P(t,bs-.45,.4);
-      bk.forEach((b,i)=>{const k=P(t,b.a,i==10?.55:.45,back),d=dotAt(t),rs=P(t,r0_-.3,.35,io)-P(t,as-.3,.35,io),nr=rs*cl(1-Math.abs(d.x-b.x)/95),fw=i==0||i==3||i==10?0:P(t,mn-.15,.35,io);let up=0;if(!i)up+=70*lift(t,iv-.25,wm-.35);if(b==B0)up+=70*lift(t,wm-.25,r0_-.5)+70*lift(t,rc-.25,op)+110*lift(t,op-.05,z);
-        put(b.e,cl((t-b.a)/.12)*(1-.5*rs*(1-nr))*(1-.82*fw),0,(i==10?-420:220)*(1-k)-up);b.sp.style.transform=`scale(${1+.1*nr})`});
+      bk.forEach((b,i)=>{const k=P(t,b.a,i==10?.55:.45,back),d=dotAt(t),rs=P(t,r0_-.3,.35,io)-P(t,as-.3,.35,io),nr=rs*cl(1-Math.abs(d.x-b.x)/95);let up=0;if(!i)up+=70*lift(t,iv-.25,wm-.35);if(b==B0)up+=70*lift(t,wm-.25,r0_-.5)+70*lift(t,rc-.25,op)+110*lift(t,op-.05,z);
+        put(b.e,cl((t-b.a)/.12)*(1-.5*rs*(1-nr)),0,(i==10?-420:220)*(1-k)-up);b.sp.style.transform=`scale(${1+.1*nr})`});
       pop(e,t,a-.05,z);const g=P(t,rc-.1,.25,io);hi.style.background=`rgba(233,189,89,${g})`;hi.style.color=g>.5?INK:'#fff';const k=P(t,op+.1,.5,back),y=P(t,z,.3,io);put(c,cl((t-op-.1)/.15)*(1-cl((y-.72)/.28)),(B0.x-960)*y,120*(1-k)+140*y,mix(.6,1,k)*(1-.8*y));li.forEach(([e,b])=>show(e,t,b-.1,1e9,{dy:16}));
       q.forEach(([e,a,z])=>pop(e,t,a,Math.min(z,o0)))}});
 });
