@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>What is an AI actually doing?</title>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/mono.woff2);font-weight:100 800}
+:root{--ink:#17191c;--red:#e4311f;--teal:#12393b;--sun:#e9bd59}
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#eee;font-family:Outfit;color:var(--ink);-webkit-font-smoothing:antialiased}
+.abs,.g,.scene{position:absolute}.g,.scene{inset:0}.scene{visibility:hidden}
+.g img{width:1920px;height:1080px;display:block}
+.white{background:radial-gradient(120% 130% at 22% 82%,#fbfbfa 0,#efefed 55%,#dededb 100%)}
+.teal{background:radial-gradient(120% 130% at 18% 95%,#215556 0,#143f41 48%,#092325 100%)}
+.sun{background:radial-gradient(120% 130% at 18% 95%,#f4d487 0,#e9bd59 50%,#cf9738 100%)}
+.big{font-weight:560;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.ink{background:radial-gradient(120% 130% at 18% 95%,#2b2f35 0,#1b1e22 48%,#0e1013 100%)}
+.paper{background:linear-gradient(150deg,#fff,#f1efeb);box-shadow:0 2px 3px #0001,0 18px 40px #0000002e,0 50px 90px #0000001f}
+.c{left:0;width:1920px;text-align:center}
+b.e{display:inline-block;width:0;height:0}
+#dot{position:absolute;left:0;top:0;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#f8604b 0,#ea3a27 38%,#d42615 72%,#b01c0d 100%)}
+.bub{height:140px;border-radius:70px;padding:0 60px;font-size:58px;line-height:137px;font-weight:420;white-space:nowrap}
+.me{background:var(--ink);color:#fff}
+.sent{font-size:104px;font-weight:480;letter-spacing:-.025em;line-height:1;white-space:pre}
+.cand{font-weight:480;letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.code{font:480 40px/64px Mono;white-space:pre}
+.row{font-size:38px;line-height:64px;padding-left:28px;border-radius:14px;white-space:nowrap}
+.t{white-space:nowrap;line-height:1.1}
+.card{border-radius:30px}
+.tl{background:linear-gradient(150deg,#1c5254,#0f3638);color:#fff;box-shadow:0 2px 3px #0001,0 18px 40px #0000002e,0 50px 90px #0000001f}
+.ik{background:linear-gradient(150deg,#2f343b,#15171a);color:#fff;box-shadow:0 2px 3px #0001,0 18px 40px #0000002e,0 50px 90px #0000001f}
+.hd{z-index:8;left:96px;top:36px;display:flex;gap:36px;font-size:32px;font-weight:560;white-space:nowrap}.hi{display:flex;align-items:center;gap:14px}.hi i{font-style:normal;width:42px;height:42px;border-radius:50%;border:3px solid;font-size:25px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.lab{font-size:40px;font-weight:440;opacity:.62;white-space:nowrap}
+.mid{display:flex;align-items:center;justify-content:center;text-align:center}
+.lb{left:96px;top:972px;font-size:36px;font-weight:440;white-space:nowrap;letter-spacing:.01em}
+.ball{border-radius:50%;background:radial-gradient(circle at 36% 28%,#f8604b 0,#ea3a27 38%,#d42615 72%,#b01c0d 100%)}
+</style></head><body><div id="stage"></div>
+<script src="engine.js"></script>
+<script src="chapters/1.js"></script>
+<script src="chapters/2.js"></script>
+<script src="chapters/3.js"></script>
+<script src="chapters/4.js"></script>
+<script src="chapters/5.js"></script>
+<script src="chapters/6.js"></script>
+<script src="chapters/6b.js"></script>
+<script src="chapters/7.js"></script>
+<script src="chapters/8.js"></script>
+<script>start()</script></body></html>
