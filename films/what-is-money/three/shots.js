@@ -21,7 +21,7 @@ export const SHOTS={
     const cut=c=>Math.sqrt(Math.max(0,R*R-Math.min(0,c)**2));
     const rnd_=A.map((_,i)=>rnd(i+3)),S0=.62;
     return t=>{cam(t);S.ctr.set(0,0,0);S.reach=t<q.wide?7:17;S.ap=t<q.wide?.05:.08;
-      if(t<q.wide){for(let i=0;i<N;i++){if(B[i])B[i].visible=false;hole(i,0)}show3(red,q.one(t),R);
+      if(t<q.wide){for(let i=0;i<N;i++){if(B[i])B[i].visible=false;hole(i,0)}show3(red,q.off(t)?null:q.one(t),R);
         if(t>q.rise&&t<q.gone){const c=q.one(t)[1];hole(C0,t<q.roll?cut(c):t<q.fall?R:cut(c))}
         const k=cl((t-q.gone+.05)/.8),k2=cl((t-q.rise)/.9);S.ring(0,0,k>0&&k<1?.4+2.6*out(k):.3+2.2*out(k2),k>0&&k<1?.5*(1-k)**2:k2>0&&k2<1?.35*(1-k2)**2:0);return}
       S.ring(0,0,0,0);show3(red,(t>q.cut?null:q.dot(t)),R);
@@ -65,7 +65,7 @@ export const SHOTS={
       const late=t>q.ea-.2;if(late){const gone=P(t,q.ea+.55,.6,io);[...M,...L,...A,...B,baker,oven].forEach(o=>{if(gone>=1)o.visible=false;else if(gone>0)o.scale.multiplyScalar(1-gone)})}
       L3.forEach((o,i)=>{const a=q.ea+.55+i*.1,y=drop(t,a,4,.4),cut=i&&t>=(i==1?q.hb:q.both)+.2;o.visible=late&&y>=0&&!cut;if(y>=0)o.position.set(F3[i],y,FZ)});
       C3_.forEach((o,i)=>{const y=late?drop(t,q.ea+.9+i*.1,4,.4):-1,h=i?P(t,(i==1?q.hb:q.both)+.1,.45,io):0;o.visible=y>=0;o.scale.setScalar(1);o.rotation.set(0,0,0);o.position.set(F3[i]-(i==2?.12:.36)*h,LT+.075+y-(i==2?0:.03)*h+.25*Math.sin(Math.PI*h),FZ)});
-      D3.forEach((o,i)=>{const y=late?drop(t,i?q.both+.55:q.tm+.05,4,.4):-1;o.visible=y>=0;o.scale.setScalar(1);o.rotation.set(0,0,0);o.position.set(F3[i*2]-(i?.12:0),LT+.225+y,FZ)});
+      D3.forEach((o,i)=>{const y=late?drop(t,i?q.more:q.tm+.05,4,.4):-1,h=i?P(t,q.both+.1,.45,io):0;o.visible=y>=0;o.scale.setScalar(1);o.rotation.set(0,0,0);o.position.set(F3[i*2]-.12*h,LT+.225+y+.25*Math.sin(Math.PI*h),FZ)});
       // half of the bread is not there any more
       H3.forEach((o,i)=>{const j=i>>1,a=j?q.both:q.hb,k=P(t,a+.2,.55,x=>x*x);o.visible=late&&t>=a+.2&&(i%2==0||k<1);o.position.set(F3[j+1]+(i%2?1.1*k:0),0,FZ);o.scale.setScalar(i%2?1-k:1)})}}},
   race:{kind:'ink',async make(S){
@@ -73,10 +73,10 @@ export const SHOTS={
     // the outline of a loaf that is promised but not baked
     const c=document.createElement('canvas');c.width=1120;c.height=480;const x=c.getContext('2d');x.translate(560,420);x.scale(560,560);x.beginPath();for(let k=0;k<=60;k++){const a=Math.PI*(1-k/60),u=Math.cos(a),v=Math.sin(a);x.lineTo(Math.sign(u)*Math.abs(u)**.84*.84,-(v**.9*.5+.08))}x.quadraticCurveTo(.85,.005,.66,.005);x.lineTo(-.66,.005);x.quadraticCurveTo(-.85,.005,-.84,-.08);x.closePath();x.lineWidth=.034;x.lineCap='round';x.setLineDash([.085,.078]);x.strokeStyle='#fff';x.stroke();const t_=new THREE.CanvasTexture(c);t_.colorSpace=THREE.NoColorSpace;t_.anisotropy=8;
     const og=new THREE.PlaneGeometry(2,2*480/1120);og.translate(0,2*480/1120/2-.107,0);const O=[...Array(n)].map(()=>mesh(S,og,mat('line',{map:t_,color:'#ffffff'}))),lg=loafGeo(),lm=BREAD.map(l=>mat('solid',{loaf:l})),L=[...Array(n)].map((_,i)=>mesh(S,lg,lm[(i*7+(i>>2))%3]));
-    const H=await Promise.all(q.help.map(h=>card(S,h[0],h[1])));
+    const H=await Promise.all(q.help.map(h=>card(S,h[0],h[1]))),MK=await Promise.all(q.made.map(h=>card(S,h[0],h[1]))),mk=q.made.map(h=>h[2]);
     return t=>{cam(t);const[p,a]=SH.race.cam(t);S.ctr.set(a[0],0,0);S.reach=11;S.ap=.09;show3(red,(t>q.cut?null:q.dot(t)),.34);
       for(let k=0;k<n;k++){const i=k+I0,X=i*D,near=Math.abs(X-a[0])<15,o=O[k],l=L[k],m=pile[k],y=drop(t,tb[k]-.3,2.6,.3);
-        l.visible=near&&y>=0;if(y>=0){l.position.set(X,y,0);l.rotation.y=.1*Math.sin(i*7.3);const sq=cl(1-Math.abs(t-tb[k]-.02)/.09)*.1;l.scale.set(1+sq,1-sq,1+sq)}
+        l.visible=near&&y>=0;if(y>=0){l.position.set(X,y,0);l.rotation.y=.1*Math.sin(i*7.3);const sq=cl(1-Math.abs(t-tb[k]-.02)/.09)*.1;l.scale.set(1+sq,1-sq,1+sq);const j=mk.indexOf(k);if(j>=0){l.visible=false;const c=MK[j];c.visible=near;c.position.set(X,y+.005,.05);c.scale.set(1+sq,1-sq,1)}}else if(mk.includes(k))MK[mk.indexOf(k)].visible=false;
         const u=o.material.uniforms.op;if(m){const g=P(t,q.go_+k*.012,.75,io),b=q.in_+m[2]*.11+(k%5)*.02,e=P(t,b,.35,back);o.visible=t>b&&near&&t<tb[k]+.1;o.position.set(mix(m[0],X,g),mix(m[1],0,g)+1.1*Math.sin(Math.PI*g)*(1-m[2]/8),.0);o.scale.setScalar(mix(.5,1,e));u.value=cl((t-b)/.15)*(1-P(t,tb[k]-.06,.14))}
         else{const e=P(t,tp[k],.3,back);o.visible=t>tp[k]&&near&&t<tb[k]+.1;o.position.set(X,0,0);o.scale.setScalar(mix(.6,1,e));u.value=cl((t-tp[k])/.1)*(1-P(t,tb[k]-.06,.14))}}
       H.forEach((o,i)=>{const[,,hx,a]=q.help[i];o.position.set(hx,.005+hop(t,a+.5+(i%3)*.1,2.4,6,.1)*(q.help[i][1]<2.2?1:0),-2.1-(i%2)*.35);o.stand(t,a);if(Math.abs(hx-SH.race.cam(t)[1][0])>14)o.visible=false})}}},
@@ -91,9 +91,4 @@ export const SHOTS={
     return t=>{cam(t);const s=q.note(t);S.ctr.set(s.p[0],Math.max(0,s.p[1]-1.5)*(1-s.k),0);S.reach=6.5;S.ap=.05;n.position.set(...s.p);n.rotation.set(s.r[0],s.r[1],s.r[2],'YXZ');
       const a=g.attributes.position.array,c=s.bend;for(let i=0;i<a.length;i+=3){const x=P0[i],y=P0[i+1],u=x*c;a[i]=Math.abs(c)>1e-4?Math.sin(u)/c:x;a[i+1]=y;a[i+2]=(Math.abs(c)>1e-4?(1-Math.cos(u))/c*s.sgn:0)+s.wave*(Math.sin(x*1.05+t*1.5)*.5+.35*Math.sin(x*.6+y*1.4-t*1.1))+s.lie*.05*Math.sin(x*1.4+.6)*Math.cos(y*1.2)}g.attributes.position.needsUpdate=true;g.computeVertexNormals();
       show3(red,(t>q.cut?null:q.dot(t)),.36)}}},
-  // what is left when prices fall: the bank still takes one coin
-  fall:{kind:'teal',async make(S){
-    const q=SH.fall,cam=look(S,'fall'),red=ball(S,.34,mat('dot')),b=await card(S,'baker',2.7),k=await card(S,'bank',2.7),mk=coins(S),K=1.75,C=[...Array(5)].map(mk),{XA,XB,Z}=q;
-    const at=(x,lv,z)=>()=>[x,(.075+lv*.15)*K,z],R=C.map((o,i)=>{const d=i>2?1:0,j=d?i-3:i,last=j==(d?1:2);return route(o,[[(d?q.e1:q.e0)+j*.13,.36,at(XA,j,Z[d]),4.5],...(last?[[d?q.w0:q.g0,.6,at(XB,0,Z[d]),1.7]]:[])])});
-    return t=>{cam(t);S.ctr.set(1,0,0);S.reach=8;S.ap=.06;b.position.set(XA,.005+hop(t,q.e0+.2,.45,1,.2),-2.5);b.stand(t,q.a+.1);k.position.set(XB,.005,-2.6);k.stand(t,q.a+.22);R.forEach((f,i)=>{f(t);C[i].scale.setScalar(K)});show3(red,(t>q.cut?null:q.dot(t)),.34)}}},
 };

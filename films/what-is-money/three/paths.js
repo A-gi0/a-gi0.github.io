@@ -18,14 +18,16 @@ const drop=(t,a,h=4,d=.4)=>{const p=(t-a)/d;if(p<0)return-1;if(p<1)return h*(1-p
 const arc3=(t,a,d,A,B,h)=>{const p=cl((t-a)/d),k=p<.5?2*p*p:1-2*(1-p)*(1-p);const s=mix3(A,B,k);s[1]+=h*4*p*(1-p);return[s,p]};
 const between=(t,a,b)=>t>=a&&t<b;
 // a scene with depth in the film: its pictures lie under the words, the dot is the one in the picture until `hand`, then the flat one again
-function deep(n,kind){const q=SH[n],i0=Math.round(q.a*30),hand=Math.ceil((q.hand??q.b-.3)*30-1e-6)/30;q.cut=hand-.002;ground(kind,q.a,0,0,0,{name:n,t:q.a,out:q.b-.3,map:t=>Math.round(t*30)-i0,max:Math.round(q.b*30)-i0-1});
-  path(q.on??q.a,hand-(q.on??q.a),k=>{const t=(q.on??q.a)+k*(hand-(q.on??q.a)),d=q.dot(t);return d?toPx(n,t,d,d[3]):{x:960,y:540,r:0}});hidden.push([q.on??q.a,hand,1])}
+function deep(n,kind){const q=SH[n],i0=Math.round(q.a*30),hand=Math.ceil((q.hand??q.b-.3)*30-1e-6)/30;q.cut=hand-.002;const f30=t=>Math.ceil(t*30-1e-6)/30,G=q.gap&&q.gap.map(f30),on=q.on??q.a,clip=(a,b)=>ground(kind,a,0,0,0,{name:n,t:q.a,out:b,map:t=>Math.round(t*30)-i0,max:Math.round(q.b*30)-i0-1});
+  const part=(a,b)=>{path(a,b-a,k=>{const t=a+k*(b-a),d=q.dot(t);return d?toPx(n,t,d,d[3]):{x:960,y:540,r:0}});hidden.push([a,b,1])};
+  q.skip=t=>!!G&&t>G[0]+.55&&t<G[1]-.001;q.off=t=>t>q.cut||!!G&&t>G[0]-.002&&t<G[1]-.002;
+  if(G){clip(q.a,G[0]);part(on,G[0]);ground(kind,G[0]+.3,0,0,0);clip(G[1],q.b-.3);part(G[1],hand);q.gap=G}else{clip(q.a,q.b-.3);part(on,hand)}}
 const PART={};
 
 /* ── money and debt: a ball that leaves a hole exactly its own size ───────── */
 PART.debt=()=>{
-  const K=(w,n)=>W('key',w,n),V=(w,n)=>W('vanish',w,n),R=.5;
-  const T={a:K('it',2)-.35,hit:K('them')-.05,rise:K('them')+.12,roll:K('second')-.3,back:V('back')-.45,fall:V('both')-.1,gone:V('disappear')+.15,wide:V('so')-.35,pop:V('so')-.05,pay:V('everything')-.45,left:V('hardly')-.35,b:S('promise')};
+  const K=(w,n)=>W('key',w,n),V=(w,n)=>W('vanish',w,n),H=(w,n)=>W('house',w,n),R=.5;
+  const T={a:K('it',2)-.35,hit:K('them',3)-.05,rise:K('them',3)+.12,roll:K('second')-.3,gap:[S('house'),H('that')-.4],back:V('works')-.2,fall:V('disappears')-.3,gone:V('disappears',2)+.15,wide:V('so')-.35,pop:V('so')-.05,pay:V('everything')-.45,left:V('hardly')-.35,b:S('promise')};
   const NX=9,NZ=5,DX=2.7,DZ=2.15,C0=Math.floor(NX/2)+NX*2,CASH=[11,16,28,41],ME=31; // ME = the red one among the few that are left
   const cam=camera([0,5.1,9.6,0,.25,0,26],[[T.a,9,[0,4.8,9.0,0,.3,0,26],0,lin],[T.wide,1.9,[0,15.5,22.5,0,-.2,.9,26],0,quint],[T.wide+1.9,7,[0,14.4,21.0,0,-.2,.9,26],0,lin]]);
   // how far the ball has come up through the ground (-R = just below it, R = lying on top)
@@ -36,13 +38,13 @@ PART.debt=()=>{
   SH.debt.dot=t=>{if(t<T.wide)return one(t);const[x,z]=at_(ME),y=drop(t,T.pop+.55,7,.5);return y<0?null:[x,y+R,z,R]};
   const q=SH.debt;q.hand=S('promise')-.3;q.on=T.rise;deep('debt','teal');
   scene('debt',T.a-.1,T.b+.2,s=>{
-    const kb=keys(s,['+ $10'],400,170),l1=tx(s,'$10 of money',0,0,72,WHITE),l2=tx(s,'$10 of debt',0,0,72,WHITE),a=lab(s,'our money',0,905,60,WHITE),b=lab(s,'the debt behind it',0,905,60,WHITE),c1=mid(s,'','',54,54,'border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff,#e9e5de 60%,#c9c3b9)'),c2=mid(s,'','',60,32,'border-radius:50%;background:radial-gradient(ellipse at 50% 90%,#0f3032,#061617 70%)'),KX=960,KY=890;
+    const kb=keys(s,['+ $10'],400,170),l1=tx(s,'$10 of money',0,0,72,WHITE),l2=tx(s,'$10 of debt',0,0,72,WHITE),l3=tx(s,'$300,000 of money',0,0,72,WHITE),l4=tx(s,'your mortgage',0,0,72,WHITE),a=lab(s,'our money',0,905,60,WHITE),b=lab(s,'the debt behind it',0,905,60,WHITE),c1=mid(s,'','',54,54,'border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff,#e9e5de 60%,#c9c3b9)'),c2=mid(s,'','',60,32,'border-radius:50%;background:radial-gradient(ellipse at 50% 90%,#0f3032,#061617 70%)'),KX=960,KY=890;
     const W0=54+22+a.w+110+60+22+b.w,x0=(1920-W0)/2;a.style.left=x0+76+'px';b.style.left=x0+76+a.w+110+82+'px';
     go(T.a,.42,KX,KY-190,46,90);go(T.hit-.15,.15,KX,KY-96,46,0,x=>x*x);hide(T.hit+.04,T.hit+.3);ev(T.hit,'key');ev(T.rise+.1,'pop');ev(T.roll+.1,'whoosh2');ev(T.back+.1,'whoosh2');ev(T.gone-.1,'done');ev(T.wide,'whoosh');for(let i=0;i<9;i++){ev(T.pop+.15+i*.09,'pop');ev(T.pay+.4+i*.17,'pop')}
     return t=>{const kk=P(t,T.a+.08,.4);put(kb,cl((t-T.a-.08)/.15)*(1-P(t,T.rise+.5,.35)),KX,KY+60*(1-kk));kb.k[0].press(t,T.hit);
-      const m=q.dot(t),p=t<T.wide&&m?toPx('debt',t,[m[0],0,.5]):{x:-999,y:0},h=toPx('debt',t,[0,0,.5]);l1.style.left=p.x-l1.w/2-(P(t,T.roll,.75,io)*90)+'px';l1.style.top=p.y+56+'px';l2.style.left=h.x-l2.w/2+(P(t,T.roll,.75,io)*90)+'px';l2.style.top=h.y+56+'px';
-      show(l1,t,T.rise+.95,T.back+.02,{d:.4});show(l2,t,T.roll+.45,T.back+.02,{d:.4});
-      const z=S('promise')-.45,u=fade(t,V('debt')-.5,z);put(c1,u,x0+27,938);put(c2,u,x0+76+a.w+110+30,940);a.style.opacity=b.style.opacity=u*.9}});
+      const m=q.dot(t),p=t<T.wide&&m?toPx('debt',t,[m[0],0,.5]):{x:-999,y:0},h=toPx('debt',t,[0,0,.5]);[l1,l3].forEach(e=>{e.style.left=p.x-e.w/2-P(t,T.roll,.75,io)*(e==l3?215:90)+'px';e.style.top=p.y+56+'px'});[l2,l4].forEach(e=>{e.style.left=h.x-e.w/2+P(t,T.roll,.75,io)*(e==l4?150:90)+'px';e.style.top=h.y+56+'px'});
+      show(l1,t,T.rise+.95,T.gap[0]-.35,{d:.4});show(l2,t,K('debt')-.35,T.gap[0]-.35,{d:.4});show(l3,t,T.gap[1]+.1,T.back-.35,{d:.4});show(l4,t,H('mortgage')-.45,T.back-.35,{d:.4});
+      const z=S('promise')-.45,u=fade(t,V('somebodys')-.3,z);put(c1,u,x0+27,938);put(c2,u,x0+76+a.w+110+30,940);a.style.opacity=b.style.opacity=u*.9}});
 };
 
 /* ── ten people, ten loaves, and ten new dollars ──────────────────────────── */
@@ -50,10 +52,10 @@ PART.bread=()=>{
   const A=(w,n)=>W('ten',w,n),N=(w,n)=>W('night',w,n),R=(w,n)=>W('raise',w,n),C=(w,n)=>W('cheap',w,n),G=(w,n)=>W('again',w,n),B=(w,n)=>W('each',w,n),LT=.52; // LT = the top of a loaf
   const T={a:A('lets')-.1,ppl:A('ten')-.2,coin:A('one')-.15,loaf:A('ten',2)-.35,buy:A('so',2)-.05,
     dusk:S('night')-.35,print:N('somebody')-.05,dawn:N('everybody')-.35,won:N('wonderful')-.1,run:N('run')-.3,bk:N('baker')-.35,only:N('ten',2)-.15,
-    up1:R('raises')-.25,up2:R('fits')-.1,two:R('two')-.2,
+    up1:R('baker')-.25,two:R('two')-.1,up2:R('and')-.05,
     nob:C('nobody')-.1,near:C('yesterday')-.1,split:C('half')-.5,inf:C('inflation')-.25,join:C('looks')-.35,grow:C('expensive')-.55,real:C('really')-.25,cheap:C('cheap')-.5,
     again:S('again'),ten:G('ten')-.3,oven:G('oven')-.35,tw:G('twenty')-.35,tl:G('twenty',2)-.55,so:G('so')-.05,one:G('one')-.15,
-    each:S('each'),ea:B('its')-.5,tm:B('twice')-.35,hb:B('half')-.3,rise:B('rise')-.35,y20:B('2020')-.3,both:B('both')-1.15,b:S('lever')+.35};
+    each:S('each'),ea:B('its')-.5,tm:B('twice')-.35,hb:B('half')-.3,rise:B('rise')-.35,y20:B('2020')-.3,bit:B('bit')-.25,more:B('handed')-.1,both:B('factories')-.3,b:S('lever')+.35};
   const px=i=>(i-4.5)*1.16,PZ=-4.0,CZ=-3.15,lx=i=>(i%5-2)*2.1,lz=i=>i>4?1.3:-1.15;
   // the second ten loaves lie in two more rows in front
   const lz2=i=>i>4?5.9:3.6;
@@ -71,12 +73,12 @@ PART.bread=()=>{
   scene('bread',S('ten')-.05,T.b,s=>{
     const qn=quest(s,'Why not make more money?',960,420,130);q.Q=qn.pt;go(S('ten')+.15,.5,...qn.pt,0);
     const Y=880,w={one:tx(s,'1 loaf = $1',960,Y,112),two:tx(s,'1 loaf = $2',960,Y,112),half:tx(s,'$1 = half a loaf',960,Y,112),inf:tx(s,'Inflation',960,Y-60,190),exp:tx(s,'Bread has become expensive?',960,Y,96),cheap:tx(s,'Money has become cheap',960,Y,112),d10:lab(s,'10 dollars',420,Y+6,84,INK,'font-weight:560'),l10:lab(s,'10 loaves',1500,Y+6,84,INK,'font-weight:560'),d20:lab(s,'20 dollars',420,Y+6,84,INK,'font-weight:560'),l20:lab(s,'20 loaves',1500,Y+6,84,INK,'font-weight:560'),no:tx(s,'No inflation',960,Y-20,150)};q.w=w;
-    const X=[-2.35,0,2.35].map(x=>toPx('bread',T.rise+1,[x,0,FZ]).x),L3=[['Twice the money',T.tm],['Half the bread',T.hb],['A bit of both',T.y20+.6]].map(([a,t],i)=>[lab(s,a,X[i],Y-50,62,INK,'font-weight:560'),t]),PR=['$2 a loaf','$2 a loaf','2020 and 2021'].map((a,i)=>[lab(s,a,X[i],Y+36,62),i<2?T.rise+i*.12:T.y20]);
+    const X=[-2.35,0,2.35].map(x=>toPx('bread',T.rise+1,[x,0,FZ]).x),L3=[['Twice the money',T.tm],['Half the bread',T.hb],['A bit of both',T.bit]].map(([a,t],i)=>[lab(s,a,X[i],Y-50,62,INK,'font-weight:560'),t]),PR=['$2 a loaf','$2 a loaf','2020 and 2021'].map((a,i)=>[lab(s,a,X[i],Y+36,62),i<2?T.rise+i*.12:T.y20]);
     const fl=(k,t)=>floorPx('bread',t,...w[k].stop),at=(x,y,z,r=.34)=>[x,y+r,z,r],bob=t=>{const k=(t-T.print-.25)/.22;return k>0&&k<5?.3*Math.abs(Math.sin(Math.PI*k)):0};
     q.dot=chain(t=>fromPx('bread',t,...q.Q,.34),[[T.a,.7,at(5.75,0,1.9),1.1],[A('costs')-.2,.6,t=>fl('one',t),.9],[T.dusk,.01,t=>fl('one',t)],[T.print-.35,.55,t=>at(0,2.02+bob(t),3.7),2.2],[T.dawn-.15,.6,at(4.9,0,2.6),1],[T.up1-.1,.6,t=>fl('one',t),.9],[T.near-.1,.7,t=>floorPx('bread',t,1560,800,46),.5],[T.split+.15,.55,t=>fl('half',t),.8],[T.inf-.1,.5,t=>fl('inf',t),.7],[T.join,.6,t=>floorPx('bread',t,1610,760,46),.7],[T.cheap-.1,.6,t=>fl('cheap',t),.8],
       [T.again-.05,.9,at(5.3,0,2.6),1.2],[T.one-.1,.6,t=>fl('one',t),1],[T.each-.05,.55,t=>fl('no',t),.9],[T.ea-.1,.9,t=>floorPx('bread',t,1740,560,40),.9]]);
     for(let i=0;i<10;i++){ev(T.ppl+i*.06,'tick');ev(T.coin+.3+i*.06,'pop');ev(T.loaf+.3+i*.05,'pop');ev(T.buy+.45+i*.06,'tick');ev(T.print+.75+i*.1,'pop');ev(T.up1+.5+i*.08,'tick');ev(T.up2+.35+i*.06,'tick');ev(T.ten+.3+i*.07,'tick');ev(T.tl+.5+i*.06,'pop');ev(T.so+.5+i*.07,'tick')}
-    ev(T.print+.15,'whoosh2');ev(T.dawn+.1,'whoosh2');ev(T.won+.1,'done');ev(T.two+.1,'done');ev(T.split+.35,'wrong');ev(T.inf+.35,'pop');ev(T.grow,'whoosh2');ev(T.cheap,'whoosh2');ev(T.oven+.2,'done');ev(T.one+.4,'done');ev(T.ea,'whoosh2');ev(T.tm+.35,'tick');ev(T.hb+.3,'wrong');ev(T.both+.3,'tick');
+    ev(T.print+.15,'whoosh2');ev(T.dawn+.1,'whoosh2');ev(T.won+.1,'done');ev(T.two+.1,'done');ev(T.split+.35,'wrong');ev(T.inf+.35,'pop');ev(T.grow,'whoosh2');ev(T.cheap,'whoosh2');ev(T.oven+.2,'done');ev(T.one+.4,'done');ev(T.ea,'whoosh2');ev(T.tm+.35,'tick');ev(T.hb+.3,'wrong');ev(T.more+.35,'tick');ev(T.both+.3,'wrong');
     return t=>{show(qn,t,S('ten')+.1,T.a-.02);const z=T.dusk+.15,S_=(k,a,b)=>show(w[k],t,a,b,{dy:26,oy:0});show(w.d10,t,t<T.again?T.coin+.3:T.again+1.1,t<T.again?T.buy-.1:T.tw-.15);show(w.l10,t,t<T.again?T.loaf+.3:T.again+1.1,t<T.again?T.buy-.1:T.tl-.05);
       S_('one',t<T.again?(t<T.dawn?A('costs')-.1:T.up1-.1):T.one-.05,t<T.again?(t<T.dawn?z:T.two):T.each-.1);S_('two',T.two+.02,T.near);w.two.style.opacity*=t>=T.two?1:0;S_('half',T.split+.1,T.inf-.15);S_('inf',T.inf-.05,T.join);S_('exp',T.join+.3,T.real-.1);S_('cheap',T.real+.05,T.again-.1);S_('d20',T.tw,T.so+.9);S_('l20',T.tl+.1,T.so+.9);S_('no',T.each,T.ea-.1);
       L3.forEach(([e,a])=>show(e,t,a,T.b-.45,{oy:0}));PR.forEach(([e,a],i)=>show(e,t,a,T.b-.45,{oy:0}))}});
@@ -86,7 +88,7 @@ PART.bread=()=>{
 PART.race=()=>{
   const Q=(w,n)=>W('race',w,n),C=(w,n)=>W('chair',w,n),D=1.75,VEL=2.1;
   const T={a:S('race')-.05,in_:Q('isnt')-.1,go_:Q('race')-.45,pr:Q('promises')-.25,br:Q('bread')-.45,keep:Q('keeps'),ppl:Q('people')-.5,ma:Q('machines')-.5,slow:C('bread')-.15,b:C('sixty')-.1};
-  const I0=-7,I1=60,soft=x=>x<0?0:x<1.2?x*x/2.4:x-.6,p=t=>7.6+VEL*soft(t-T.go_-.25);
+  const I0=-7,I1=74,soft=x=>x<0?0:x<1.2?x*x/2.4:x-.6,p=t=>7.6+VEL*soft(t-T.go_-.25);
   // how many loaves the bread is behind
   const gap=t=>{const g=mix(p(t)-I0+1,3.2,P(t,T.br,2.0,io));return g-1.1*P(t,T.ma,1.2,io)+Math.max(0,t-T.slow)**1.35*2.35},b=t=>p(t)-gap(t);
   const when=(f,i)=>{for(let t=T.a-1;t<T.b+3;t+=1/120)if(f(t)>=i)return t;return 1e9},tp=[],tb=[],pile=[];
@@ -95,13 +97,15 @@ PART.race=()=>{
   const wide=t=>P(t,T.slow+.2,1.9,io),cx=t=>p(t)*D-4.3-1.3*wide(t);
   const cam=t=>{const m=P(t,T.go_-.1,1.5,io),w=wide(t),c=mix(.0,cx(t),m);return[[c-mix(0,1.6,m),mix(3.3,4.6,m)+1.0*w,mix(13.5,13.2,m)+2.6*w],[c,mix(1.1,.05,m)-.1*w,0],26]};
   const help=[];['farmer','you','builder','teacher','shoemaker','granny','woman'].forEach((n,i)=>{const a=T.ppl+i*.1;help.push([n,PH[n]/345*1.95,cx(a)-4.5+i*1.75,a])});['oven','press','robot'].forEach((n,i)=>{const a=T.ma+i*.14;help.push([n,n=='robot'?2.5:2.45,cx(a)+5.6+i*3.3,a])});
-  const q=SH.race={...T,s:D,I0,I1,p,bn:b,tp,tb,pile,cam,help};
+  // bread is everything we make: three of the loaves are a house, a haircut and a hospital bed
+  const made=[['house',1.5,'houses'],['barber',1.85,'haircuts'],['hospital',1.3,'hospital']].map(([n,h,w])=>[n,h,tb.findIndex(x=>x>Q(w)-.22)]);
+  const q=SH.race={...T,s:D,I0,I1,p,bn:b,tp,tb,pile,cam,help,made};
   deep('race','ink');
   scene('race',T.a,T.b,s=>{
-    const l1=tx(s,'Promises',0,0,92,WHITE),l2=tx(s,'Bread',0,0,92,WHITE),ld=lab(s,'the debt mountain',960,905,64,WHITE);l1.style.left=l2.style.left='0';l1.style.top=l2.style.top='0';
+    const l1=tx(s,'Promises',0,0,92,WHITE),l2=tx(s,'Bread',0,0,92,WHITE),l3=tx(s,'Bread = everything we make',960,120,110,WHITE),e3=Q('everything')-.35,ld=lab(s,'the debt mountain',960,905,64,WHITE);l1.style.left=l2.style.left='0';l1.style.top=l2.style.top='0';
     q.dot=chain(t=>fromPx('race',t,960,160,44,.34),[[T.in_,.6,[0,5*.66+.42,0,.34],.5],[T.go_,1.25,t=>{const x=p(t),f=x-Math.floor(x);return[x*D,.34+1.15*f*(1-f),0,.34]},1.2]]);
     ev(T.in_+.1,'pop');ev(T.go_+.1,'whoosh2');for(let i=8;i<46;i++){const t=tp[i-I0];if(t<T.b-.2)ev(t,'tick')}for(let i=I0;i<I1;i++){const t=tb[i-I0];if(t<T.b-.2&&i>p(t)-16)ev(t,'pop')}[T.ppl,T.ma].forEach(a=>ev(a+.2,'pop'));ev(T.slow+1,'wrong');
-    return t=>{const z=T.b-.35,y=840,d=toPx('race',t,[p(t)*D,0,0]),e=toPx('race',t,[Math.max(b(t)-1.5,p(t)-9)*D,0,0]);show(ld,t,T.in_+.5,T.go_-.05);ld.style.opacity*=.8;const o1=fade(t,T.pr,z),o2=fade(t,T.br+.9,z);put(l1,o1,Math.min(d.x-l1.w*.72,1900-l1.w),y);put(l2,o2,Math.max(110,Math.min(e.x-l2.w/2,d.x-l1.w*.72-l2.w-150)),y)}});
+    return t=>{const z=T.b-.35,y=840,d=toPx('race',t,[p(t)*D,0,0]),e=toPx('race',t,[Math.max(b(t)-1.5,p(t)-9)*D,0,0]);show(l3,t,e3,Q('as')-.15);show(ld,t,T.in_+.5,T.go_-.05);ld.style.opacity*=.8;const o1=fade(t,T.pr,z),o2=fade(t,T.br+.9,z);put(l1,o1,Math.min(d.x-l1.w*.72,1900-l1.w),y);put(l2,o2,Math.max(110,Math.min(e.x-l2.w/2,d.x-l1.w*.72-l2.w-150)),y)}});
 };
 
 /* ── the note: seven cents, and no good as dinner ─────────────────────────── */
@@ -116,17 +120,4 @@ PART.bill=()=>{
   q.dot=chain(t=>fromPx('bill',t,2100,1180,60,.36),[[.35,.62,on,.5,out],[T.eat+.5,.42,[1.75,.36+.07,1.98,.36],.75]]);
   deep('bill','white');
   scene('bill',0,T.b,s=>{const c=tx(s,'Costs 7¢ to print',960,880,104),a=N('seven')-.15;ev(.9,'pop');ev(a+.05,'tick');ev(T.eat,'whoosh2');ev(T.eat+.55,'wrong');ev(T.eat+.92,'pop');return t=>show(c,t,a,T.eat-.1)});
-};
-
-/* ── three coins a day, and one of them is the bank's ─────────────────────── */
-PART.fall=()=>{
-  const A=(w,n)=>W('fall',w,n),T={a:A('ask')-.3,e0:A('earns')-.3,g0:A('goes')-.35,n0:A('now')-.1,e1:A('earns',2)-.25,w0:A('wants')-.55,b:S('home')+.05},XA=-.75,XB=3.05,Z=[-.35,2.35];
-  const cam=camera([.4,6.6,13.6,.4,.7,.3,26],[[T.a,13,[.4,6.4,12.9,.4,.7,.35,26],0,lin]],.08),q=SH.fall={...T,cam,XA,XB,Z},c=(.15*1.75);
-  deep('fall','teal');
-  scene('coins',T.a-.05,T.b,s=>{
-    const px=z=>toPx('fall',T.e1,[XA,.3,z]),y0=px(Z[0]).y,y1=px(Z[1]).y,r1=tx(s,'Earns $3',330,y0-46,84,WHITE),r2=tx(s,'Earns $2',330,y1-46,84,WHITE),ar=lab(s,'prices fell by a third',330,y1+52,50,WHITE),rx=toPx('fall',T.e1,[XA+.62,.3,Z[0]]).x,k1=lab(s,'2 left',0,y0-24,56,WHITE),k2=lab(s,'1 left',0,y1-24,56,WHITE),hb=lab(s,'the bank’s',0,y0-24,56,WHITE),h2=lab(s,'the bank’s',0,y1-24,56,WHITE);
-    const bx=toPx('fall',T.e1,[XB+.62,.3,Z[0]]).x;[[k1,rx],[k2,toPx('fall',T.e1,[XA+.62,.3,Z[1]]).x],[hb,bx],[h2,toPx('fall',T.e1,[XB+.62,.3,Z[1]]).x]].forEach(([e,x])=>e.style.left=x+14+'px');
-    q.dot=chain(t=>fromPx('fall',t,960,120,40,.34),[[T.a,.7,[1.2,.34,-.2,.34],1.0],[T.g0+.25,.55,[XB-1.0,.34,Z[0]+.15,.34],1.5],[T.n0,.6,[1.2,.34,1.3,.34],.8],[T.w0+.3,.55,[XB-1.0,.34,Z[1]+.1,.34],1.5]]);
-    [0,1,2].forEach(i=>ev(T.e0+.33+i*.13,'tick'));[0,1].forEach(i=>ev(T.e1+.33+i*.13,'tick'));ev(T.g0+.58,'tick');ev(T.w0+.58,'tick');ev(T.g0+.8,'pop');ev(T.w0+.85,'pop');ev(T.n0+.1,'whoosh2');
-    return t=>{const z=T.b-.4;show(r1,t,T.e0-.05,z);show(r2,t,T.e1-.1,z);show(ar,t,T.n0+.5,z);ar.style.opacity*=.75;[[k1,T.g0+.5],[hb,T.g0+.6],[k2,T.w0+.5],[h2,T.w0+.6]].forEach(([e,a])=>{show(e,t,a,z);e.style.opacity*=.85})}});
 };
