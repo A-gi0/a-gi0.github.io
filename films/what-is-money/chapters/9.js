@@ -1,6 +1,6 @@
 chapters.push(()=>{
   const TEN=['you','shoemaker','granny','builder','teacher','farmer','minister','kid','banker','woman'],PX=i=>110+i*189;
-  const k0=S('keys'), K=(w,n)=>W('keys',w,n), a1=S('lock1'), A=(w,n)=>W('lock1',w,n), a2=S('lock2'), B=(w,n)=>W('lock2',w,n), a3=S('nokey'), N=(w,n)=>W('nokey',w,n), c0=S('cat'), C=(w,n)=>W('cat',w,n), p0=S('pattern'), a4=S('robot'), R=(w,n)=>W('robot',w,n), f0=S('four'), pe0=S('peace');
+  const k0=S('keys'), K=(w,n)=>W('keys',w,n), a1=S('lock1'), A=(w,n)=>W('lock1',w,n), a2=S('lock2'), B=(w,n)=>W('lock2',w,n), a3=S('nokey'), N=(w,n)=>W('nokey',w,n), c0=S('cat'), C=(w,n)=>W('cat',w,n), a4=S('robot'), p0=a4, R=(w,n)=>W('robot',w,n), f0=S('four'), pe0=S('peace');
   // the picture that stays: one shelf. Dashed = promised, solid = baked. Every idea changes one of the two
   const SX=i=>190+i*140,SY=450;
   const shelf=(s)=>{const sh=mid(s,'paper','',1760,26,'border-radius:10px'),D=loaves(s,12,76,'loafo'),L=loaves(s,12,70);return{sh,D,L}};
@@ -71,13 +71,6 @@ chapters.push(()=>{
       live(g,t,lo,z,560,960,{s:1.25,up:hop(t,lo+.45,1,2,50)});live(b,t,ha,z,1270,960,{r:-7*fade(t,ha+.4,z)});show(l3,t,ha+.2,z);put(d,fade(t,ha+.1,z),1570,840,mix(.8,1.45,P(t,ha+.3,1.1,io)))}});
   // the tag's hole carries the dot
   path(tw+1,lo-tw-1.1,()=>({x:1185,y:722,r:20}));go(lo-.1,.6,960,112,20,0);
-  /* ── the pattern ──────────────────────── */
-  const Q=(w,n)=>W('pattern',w,n);
-  ground('white',p0,0,0,0);
-  scene('pattern',p0-.05,a4+.25,s=>{
-    const P3=[0,1,2].map(i=>sp(s,'padlock',300,{seed:i})),nm=['government','banks','money itself'].map((n,i)=>lab(s,n,420+i*540,430,50)),lu=Q('lunch')-.45,ov=Q('ovens')-.45,U=[0,1,2].map(i=>({l:sp(s,'lunch',190,{flat:1,seed:i}),o:sp(s,'oven',260,{seed:i}),O:sp(s,'oveno',268,{flat:1}),x1:mid(s,'',cross(RED,72),72,72),X:420+i*540}));
-    go(p0,.5,960,520,40,60);[0,1,2].forEach(i=>{ev(p0+.1+i*.1,'tick');ev(lu+.3+i*.12,'pop');ev(ov+.35+i*.12,'wrong')});go(lu-.1,.5,150,760,40,0);go(ov-.1,.5,1790,760,40,120);
-    return t=>{const z=a4-.35;P3.forEach((e,i)=>{live(e,t,p0+.05+i*.1,z,420+i*540,410);show(nm[i],t,p0+.3+i*.1,z)});U.forEach(({l,o,O,x1,X},i)=>{const a=lu-.1+i*.12,a_=p0+.7+i*.12,b=ov+.3+i*.12,g=P(t,b,.45);live(l,t,a_,z,X-120,930);pop(x1,t,a+.45,z,{x:X-40,y:780});live(o,t,a_+.06,z,X+140,930,{o:1-g});at(O,X+140,934,{o:fade(t,b,z),calm:1})})}});
   /* ── four: bake more ──────────────────── */
   const rb=R('robots')-.35, so=R('some')-.35, it=R('if',1)-.3, ev_=R('and',3)-.3;
   ground('white',a4,0,0,0);

@@ -17,13 +17,13 @@ chapters.push(()=>{
     go(nb-.05,.5,960,905,44,80);A.forEach((_,i)=>ev(k0+i*.1,'tick'));
     return t=>{const b=s0-.35;e.forEach((q,i)=>live(q,t,nb+.05+i*.05,b,...C[i],{up:hop(t,Q('everybody',2)-.05,.4,1,30)}));ps.forEach((p,i)=>{draw(p,P(t,k0+i*.045,.5,io));p.style.opacity=.32*(1-P(t,b,.3))})}});
   /* ── with strangers, you swap ─────────── */
-  const T=(w,n)=>W('swap',w,n), y0=T('so')-.3, ev0=T('by')-.35, st=T('and',3)-.25, g0=S('gap');
+  const T=(w,n)=>W('swap',w,n), y0=T('so')-.3, ev0=T('by')-.35, st=T('and',3)-.25, g0=S('metal');
   const X=[300,860,1420];
   scene('swap',s0-.1,st+.3,s=>{
     // the dot is the day: it stands in the sky, and in the evening it goes down
     const dk=add('abs','','inset:0;background:linear-gradient(#0e1013 0,#12393b 60%,#17191c 100%);opacity:0',s),nt=add('g ink','','inset:0;opacity:0',s),you=sp(s,'you',460),sh=sp(s,'sheep',300),sm=sp(s,'shoemaker',450),bk=sp(s,'baker',560),xo=sp(s,'farmer',480),xs=sp(s,'woman',460);
     const shoe=sp(s,'shoes',140,{flat:1}),want=sp(s,'shoes',96,{flat:1}),th1=think(s,'shoes',92),th2=think(s,'loaf',84),th3=think(s,'wood',104),nd=T('need')-.1,wb=T('wants')-.1,ww=T('wants',2)-.1;
-    go(s0-.05,.55,1290,190,74,120);ev(nd,'pop');ev(wb,'pop');ev(ww,'pop');ev(wb+.5,'wrong');ev(ww+.5,'wrong');const wk0=ev0+.1,wd=st-.2-ev0;path(ev0,wd+.5,k=>({x:1290+420*k,y:mix(190,1180,io(k)),r:mix(74,100,k)}));for(let i=0;i<5;i++)ev(wk0+.2+i*wd/5.2,'tick');
+    go(s0-.05,.55,1290,190,74,120);ev(nd,'pop');ev(wb,'pop');ev(ww,'pop');ev(wb+.5,'wrong');ev(ww+.5,'wrong');const wk0=ev0+.1,wd=st-.2-ev0;path(ev0,wd+.5,k=>({x:1290-20*k,y:mix(190,1180,io(k)),r:mix(74,100,k)}));for(let i=0;i<5;i++)ev(wk0+.2+i*wd/5.2,'tick');
     return t=>{const b=st-.38,nv=P(t,ev0+.2,wd*.9,io),p=walk(t,wk0,wd,300,1690,7,26),wv=walk(t,s0+.35,y0-s0-.3,1120,2150,5,30);dk.style.opacity=.82*nv;nt.style.opacity=P(t,st-.42,.42,io);
       live(xo,t,s0+.05,y0,wv.x,900,{up:wv.up,r:wv.r});live(xs,t,s0+.12,y0,wv.x+230,900,{up:hop(t,s0+.45,y0-s0-.4,5,30)});
       live(sm,t,wb-.5,b,1000,860);live(bk,t,ww-.5,b,1560,860);live(you,t,s0+.05,b,p.x+110,950,{up:p.up,r:p.r});live(sh,t,y0+.1,b,p.x-120,960,{up:hop(t,wk0+.08,wd,7,20),fx:-1});
@@ -31,13 +31,4 @@ chapters.push(()=>{
   ground('ink',st,0,0,0);
   scene('still',st-.05,g0+.3,s=>{const sh=sp(s,'sheep',560,{shade:.5}),you=sp(s,'you',560,{shade:.5});go(st+.05,.5,960,190,40,0);ev(T('sheep',2),'pop');
     return t=>{live(you,t,st+.05,g0-.35,640,960,{r:-2});live(sh,t,st+.18,g0-.35,1190,965,{up:hop(t,T('sheep',2)+.15,.4,1,26)})}});
-  /* ── what's missing ───────────────────── */
-  const G=(w,n)=>W('gap',w,n), m0=S('metal'), ms=G('whats')-.3, on=G('one',1);
-  open('sun',g0,960,190,40,{arc:0});
-  scene('gap',g0-.05,m0+.25,s=>{
-    const a=sp(s,'you',520),b=sp(s,'shoemaker',505),A=think(s,'shoes',96),B=think(s,'loaf',90),sh=sp(s,'sheep',270),so=sp(s,'shoes',150),sa=G('same')-.2,cx=960,cy=600;
-    const v=svg(s,`<path d="M700 540H1190M1160 516l34 24l-34 24" stroke="#17191c" stroke-width=7 stroke-linecap=round fill=none /><path d="M1220 650H730M760 626l-34 24l34 24" stroke="#17191c" stroke-width=9 stroke-linecap=round stroke-linejoin=round fill=none />`),ring=mid(s,'','',190,190,`border-radius:50%;border:7px dashed ${INK}`),x1=mid(s,'',cross(RED,110),110,110);
-    ev(G('others')+.1,'tick');ev(sa+.1,'wrong');ev(ms+.1,'whoosh2');const yes=G('everybody')-.1;go(ms+.1,.6,cx,cy-330,54,0);go(yes-.25,.5,cx,cy,84,-40,back);ev(yes+.1,'done');
-    return t=>{const z=m0-.35;live(a,t,g0+.1,z,530,920,{up:hop(t,yes+.15,.42,1,44)});live(b,t,g0+.2,z,1390,920,{up:hop(t,yes+.2,.42,1,44)});live(sh,t,g0+.25,z,215,925);live(so,t,g0+.3,z,1710,925);think_(A,t,G('want')-.15,ms,565,370);think_(B,t,G('want')+.05,ms,1420,375);
-      v.style.opacity=.55*fade(t,G('want')+.2,ms);pop(x1,t,sa,ms,{x:cx,y:cy+10});const o=fade(t,ms,z),k=P(t,yes-.1,.3);put(ring,o*(1-.0*k),cx,cy,1+.12*Math.sin(Math.PI*P(t,yes,.45)),t*14)}});
 });

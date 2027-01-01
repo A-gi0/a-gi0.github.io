@@ -1,8 +1,8 @@
 chapters.push(()=>{
   /* ── is it a problem at all? ──────────── */
   const p0=S('peace'), P_=(w,n)=>W('peace',w,n), vi=P_('picture')-.3, bt=P_('but')-.3, be=P_('because')-.3, t0=S('thread'), T=(w,n)=>W('thread',w,n), a0=S('ask'), A=(w,n)=>W('ask',w,n), b0=S('blanket'), B=(w,n)=>W('blanket',w,n);
-  open('teal',p0,960,800,40,{arc:60}); label(p0+.3,'Is it a problem?',WHITE);
-  scene('problem',p0-.05,vi+.3,s=>{const q=quest(s,'Is that a problem?',960,400,180,WHITE);go(p0+.15,.55,...q.pt,120);return t=>show(q,t,p0+.15,vi)});
+  open('teal',p0,960,800,40,{arc:60}); label(p0+.3,'A debt that never ends',WHITE);
+  scene('problem',p0-.05,vi+.3,s=>{const q=quest(s,'Is it a problem?',960,400,180,WHITE);go(p0+.15,.55,...q.pt,120);return t=>show(q,t,p0+.15,vi)});
   film('white','village',vi,bt+.3,track([[vi,0],[bt+.4,110]]),{x:960,y:560,max:118,d:.9});ev(vi,'whoosh');go(vi+.2,.6,1560,230,50,80);
   ground('white',bt,.8,1560,230);ev(bt,'whoosh');
   scene('nooven',bt-.05,be+.3,s=>{

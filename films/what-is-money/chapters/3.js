@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── metal ────────────────────────────── */
-  const m0=S('metal'), M=(w,n)=>W('metal',w,n), a0=M('silver')-.95, r0=M('rare')-.55, p0=S('price');
-  open('white',m0,960,600,84,{arc:0}); label(m0+.3,'Money');
+  const m0=S('metal'), M=(w,n)=>W('metal',w,n), a0=M('silver')-.95, r0=M('rare')-.55, p0=S('paper');
+  open('white',m0,960,190,40,{arc:0}); label(m0+.3,'Money');
   scene('metal',m0-.05,a0+.3,s=>{
     const I=[['shells',280,400,'Shells',M('shells')],['salt',330,960,'Salt',M('salt')],['cow',430,1500,'Cattle',M('cattle')]].map(([n,h,x,w,t])=>({e:sp(s,n,h),x,t,l:lab(s,w,x,890,60)}));
     I.forEach(q=>ev(q.t-.1,'pop'));go(m0+.3,.5,960,250,50,120);
@@ -18,21 +18,8 @@ chapters.push(()=>{
     go(r0,.5,...n.stop,40);go(wh-.05,.5,960,160,46,40);ev(wh+.1,'whoosh2');X.forEach((_,i)=>ev(bu+i*.16,'tick'));const no=p0-.95;ev(M('village')+.1,'wrong');go(no-.3,.45,960,960,40,40);
     return t=>{const z=p0-.35,w=walk(t,wh,bu-wh+.2,-260,470,5,16);ho.forEach((e,i)=>live(e,t,r0+.1+i*.06,z,X[i],870));live(y,t,wh,z,w.x-205,905,{up:w.up,r:3});live(bw,t,wh,z,w.x+70,920,{r:w.r*.4});show(n,t,M('rare')-.15,wh-.1);
       tg.forEach((e,i)=>pop(e,t,bu-.1+i*.16,z,{x:X[i],y:500-(i==1?70:i==2?40:0),r:2*Math.sin(t*2.2+i)}));pop(x,t,M('village')+.05,z,{x:400,y:380})}});
-  /* ── everything gets a price ──────────── */
-  const Q=(w,n)=>W('price',w,n), ps=Q('everything')-.35, k0=S('paper');
-  ground('white',p0,0,0,0);
-  scene('price',p0-.05,ps+.3,s=>{
-    const you=sp(s,'you',540),g=sp(s,'granny',550),sm=sp(s,'shoemaker',530),sh=sp(s,'sheep',310),so=sp(s,'shoes',160,{flat:1}),s1=Q('sell')-.2,s2=Q('buy')-.3;
-    // the dot is the coin now: from granny to you, and on to the shoemaker
-    go(p0-.05,.5,440,470,40,120);go(s1,.6,800,470,40,130);ev(s1+.5,'pop');go(s2+.1,.6,1400,470,40,150);ev(s2+.6,'pop');ev(s1,'whoosh2');
-    return t=>{const z=ps;live(g,t,p0+.05,z,300,930,{up:hop(t,s1+.1,.4,1,26)});live(you,t,p0+.12,z,950,930,{up:hop(t,s1+.5,.4,1,26)+hop(t,s2+.7,.4,1,30)});live(sm,t,p0+.2,z,1540,930,{up:hop(t,s2+.55,.4,1,26)});
-      const a=walk(t,s1+.1,.75,1230,540,3,26);live(sh,t,p0+.25,z,a.x,955,{up:a.up,fx:-1});const[x,y]=fly(t,s2+.25,.6,1780,930,1180,945,170);at(so,x,y,{o:fade(t,p0+.3,z),calm:1})}});
-  scene('tags',ps-.05,k0+.25,s=>{
-    const I=[['loaf',150,300,'$1'],['fish',190,660,'$2'],['shoes',190,1060,'$5'],['offended',420,1560,'$9']],e=I.map(([n,h,x,p],i)=>{const q=sp(s,n,h),l=tag(s,i==3?230:180,i==3?140:112,i==3?92:72);l.set(p);return{q,l,x,h,t:i==3?Q('even')-.15:Q('everything')-.25+i*.14}});e.forEach(q=>ev(q.t+.28,'tick'));
-    go(ps-.05,.5,1560,300,24,90);const sh=Q('sheep')-.05;ev(sh+.1,'pop');
-    return t=>{const z=k0-.35;e.forEach(({q,l,x,h,t:a},i)=>{live(q,t,i==3?ps+.05:a-.1,z,x,880,{up:i==3?hop(t,sh+.1,.35,1,18):0});pop(l,t,a+.15,z,{x,y:i==3?300:880-h-210,r:3*Math.sin(t*2+i)})})}});
   /* ── a strong door and a receipt ──────── */
-  const K=(w,n)=>W('paper',w,n), lf=K('left')-.4, pa=K('soon')-.25, tp=K('thats')-.25, b0=S('bearer');
+  const k0=S('paper'), K=(w,n)=>W('paper',w,n), lf=K('left')-.4, pa=K('soon')-.25, tp=K('thats')-.25, b0=S('bearer');
   ground('white',k0,0,0,0);
   const rc=(s,w=300)=>{const e=mid(s,'paper',`<div class="abs big" style="left:0;right:0;top:${w*.1}px;text-align:center;font-size:${w*.17}px">Receipt</div>${[0,1].map(i=>`<div class=abs style="left:${w*.13}px;right:${w*.13}px;top:${w*(.38+i*.12)}px;height:${w*.022}px;border-radius:9px;background:#17191c30"></div>`).join('')}<div class="abs" style="left:${w*.13}px;top:${w*.6}px;font-size:${w*.13}px;font-weight:560">10 gold</div>`,w,w*.84,`border-radius:${w*.05}px`);return e};
   scene('vault',k0-.05,pa+.3,s=>{
@@ -61,15 +48,15 @@ chapters.push(()=>{
   const N=(w,n)=>W('number',w,n), sa=N('when')-.35, pl=S('plan');
   open('ink',n0,960+250,180,40,{arc:0});
   scene('digits',n0-.05,sa+.3,s=>{
-    const nu=N('number')-.15,v=note(s,{w:620,art:'bill10'}),d=add('abs','',`left:0;width:1920px;top:420px;text-align:center;font:600 260px Mono;letter-spacing:-.06em;color:#fff;white-space:nowrap`,s);d.textContent='2,418.07';const w=wide(add('abs','2,418.07',`font:600 260px Mono;letter-spacing:-.06em;visibility:hidden;white-space:nowrap`,s)),x0=(1920-w)/2,cw=w/8;
-    for(let i=0;i<9;i++)ev(nu+i*.07,'key');go(n0+.1,.5,960,860,34,80);const px=x0+cw*5.5,py=420+260*.97;
-    const c=lab(s,'in a computer',960,760,62,'#fff');go(nu+.35,.55,px-4,py+2,23,120);
-    d.innerHTML='2,418<span style="opacity:0">.</span>07';
-    return t=>{put(v,fade(t,n0+.1,nu-.15),960,470,mix(1,.8,P(t,nu-.15,.35,io)),1.5*Math.sin(t));const k=P(t,nu-.05,.75,lin);show(d,t,nu-.1,sa-.35);const g='2,418',h=i=>k>=(i+1)/8?0:1;if(k<1){const q=[...'2418'].map((c,i)=>k*8>i+2?c:String(Math.floor(rnd(Math.floor(t*22)+i*7)*10)));d.innerHTML=`${q[0]},${q[1]}${q[2]}${q[3]}<span style="opacity:0">.</span>${k>.8?'07':String(Math.floor(rnd(Math.floor(t*22))*90+10))}`}else d.innerHTML='2,418<span style="opacity:0">.</span>07';show(c,t,N('computer')-.15,sa-.35);c.style.opacity*=.7}});
+    const nu=N('number')-.25,sm=N('same')-.3,wo=N('without')-.15,v=note(s,{w:560,art:'bill10'}),eq=tx(s,'=',960,0,150,WHITE),d=add('abs','',`left:0;width:1920px;top:470px;text-align:center;font:600 260px Mono;letter-spacing:-.06em;color:#fff;white-space:nowrap`,s);const w=wide(add('abs','2,418.07',`font:600 260px Mono;letter-spacing:-.06em;visibility:hidden;white-space:nowrap`,s)),x0=(1920-w)/2,cw=w/8;
+    for(let i=0;i<9;i++)ev(nu+i*.05,'key');const px=x0+cw*5.5,py=470+260*.97;
+    const c=lab(s,'the same promise',960,800,66,'#fff');go(nu+.05,.5,px-4,py+2,23,120);ev(sm+.1,'pop');ev(wo+.1,'whoosh2');
+    return t=>{const k=P(t,nu,.5,lin),f=P(t,wo,.7,x=>x*x);show(d,t,nu-.1,sa-.35);if(k<1){const q=[...'2418'].map((c,i)=>k*8>i+2?c:String(Math.floor(rnd(Math.floor(t*22)+i*7)*10)));d.innerHTML=`${q[0]},${q[1]}${q[2]}${q[3]}<span style="opacity:0">.</span>${k>.8?'07':String(Math.floor(rnd(Math.floor(t*22))*90+10))}`}else d.innerHTML='2,418<span style="opacity:0">.</span>07';
+      put(v,cl((t-sm)/.15)*(1-P(t,wo+.35,.35)),960+500*f,mix(250,-120,f),mix(.9,1,P(t,sm,.45,back)),1.5*Math.sin(t)+24*f);show(c,t,N('promise')-.25,sa-.35);c.style.opacity*=.8;eq.style.opacity=0}});
   scene('two',sa-.05,pl+.25,s=>{
     const dn=N('down')-.35,up=N('up')-.35,X=[500,1420],A=X.map((x,i)=>mid(s,'paper','',640,340,'border-radius:36px')),L=A.map((a,i)=>add('abs',['Your boss','You'][i],'left:52px;top:44px;font-size:52px;font-weight:520;opacity:.62',a)),V=A.map(a=>add('abs','','left:48px;top:138px;font:600 128px Mono;letter-spacing:-.06em;white-space:nowrap',a)),p=[sp(s,'baker',300),sp(s,'you',250)],f=x=>'$'+Math.round(x).toLocaleString('en-US');
     for(let i=0;i<7;i++){ev(dn+i*.08,'key');ev(up+i*.08,'key')}go(sa-.05,.5,960,560,30,60);const nm=N('nothing')-.2;
-    const c=lab(s,'nothing moves',960,880,56,'#fff');go(dn-.1,.4,X[0]+400-62,560,30,0);go(up-.1,.4,X[1]-400+62,560,30,0);
+    const c=lab(s,'no coins, no notes, no van',960,880,60,'#fff');go(dn-.1,.4,X[0]+400-62,560,30,0);go(up-.1,.4,X[1]-400+62,560,30,0);
     return t=>{const z=pl-.35;A.forEach((e,i)=>{const k=P(t,sa+.05+i*.08,.5,back);put(e,cl((t-sa-.05-i*.08)/.15)*(1-P(t,z,.3)),X[i],580,mix(.92,1,k))});p.forEach((e,i)=>live(e,t,sa+.15+i*.08,z,X[i],416));V[0].textContent=f(mix(52140,49540,P(t,dn,.55,io)));V[1].textContent=f(mix(310,2910,P(t,up,.55,io)));
-      V[0].style.color=t>dn&&t<dn+.9?RED:INK;V[1].style.color=t>up&&t<up+.9?OK:INK;show(c,t,nm,dn-.1);c.style.opacity*=.75}});
+      V[0].style.color=t>dn&&t<dn+.9?RED:INK;V[1].style.color=t>up&&t<up+.9?OK:INK;show(c,t,nm,pl-.35);c.style.opacity*=.75}});
 });

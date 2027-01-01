@@ -1,6 +1,6 @@
 chapters.push(()=>{
   // ten people, ten loaves and ten new dollars: the whole of it is one long shot, see three/paths.js
-  const a0=S('ten'), l0=S('lever'), f0=S('fall'), Q=(w,n)=>W('lever',w,n);
+  const a0=S('ten'), l0=S('lever'), f0=S('street'), Q=(w,n)=>W('lever',w,n);
   open('sun',a0,1270,710,95,{arc:0}); label(a0+.3,'Inflation');PART.bread();nights.push([SH.bread.dusk+.2,SH.bread.dawn+.4]);
   /* ── the central bank ─────────────────── */
   film('sun','lever',l0,f0-.1,track([[l0,0],[Q('steer')-.1,10],[Q('cheap')+.6,70],[Q('expensive')+1,112],[f0,120]]),{max:120,x:960,y:540,d:.9,early:.1});ev(l0,'whoosh');
