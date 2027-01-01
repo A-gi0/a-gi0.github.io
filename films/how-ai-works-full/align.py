@@ -1,8 +1,9 @@
 """python3 align.py old_timing.json: some scenes got new words. Sets the gap after each of them so that everything behind it moves by whole tenths
-of a second, and then, with "reuse", renames the pictures that stay the same and throws away the rest (scenes and their edges that changed)."""
+of a second, and then, with "reuse", renames the pictures that stay the same and throws away the rest (scenes and their edges that changed,
+and every scene named after "reuse")."""
 import json,os,sys
 A,B=[{s['id']:s for s in json.load(open(f))['scenes']} for f in(sys.argv[1],'timing.json')]; ids=list(B); D=lambda s:s['end']-s['start']
-same=lambda k:k in A and abs(D(A[k])-D(B[k]))<.002 and [w[0] for w in A[k]['words']]==[w[0] for w in B[k]['words']]
+same=lambda k:k not in sys.argv[2:] and k in A and abs(D(A[k])-D(B[k]))<.002 and [w[0] for w in A[k]['words']]==[w[0] for w in B[k]['words']]
 if 'reuse' not in sys.argv:
     F=json.load(open('script.json')); G={s['id']:s for s in F['scenes']}; c=0
     for k,n in zip(ids,ids[1:]):
