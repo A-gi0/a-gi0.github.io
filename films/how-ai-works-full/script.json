@@ -240,15 +240,23 @@
   {
    "id": "three",
    "gap": 1.15,
-   "take": "three2",
+   "take": "three4a",
    "speed": 1.04,
-   "say": "So how do you use one? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
+   "say": "So how do you use it? You open the app. You press New chat. And you type. Congratulations. For an agent, it's the same on your computer, except you press Codex, or Claude Code. But how do you use it well? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
    "lead": 0.45,
    "rest": {
-    "think": 0.59,
-    "the": 0.59,
-    "and": 0.49,
-    "the#2": 0.49
+    "you#2": 0.62,
+    "you#3": 0.36,
+    "and": 0.38,
+    "congratulations": 0.5,
+    "for": 0.8,
+    "except": 0.3,
+    "or": 0.3,
+    "but": 0.78,
+    "think": 0.62,
+    "the#3": 0.59,
+    "the#4": 0.49,
+    "and#2": 0.49
    }
   },
   {
