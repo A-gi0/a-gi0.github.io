@@ -8,7 +8,7 @@ chapters.push(()=>{
   enter('white','desk',y0-.38,[947,525,45],[947,525,45],p0-.5,{map:track([[y0-.3,30],[T2('stranger')+.1,84],[p0-.6,112]]),filter:'brightness(1.05)'});
   scene('stranger',y0+.1,p0+.3,s=>{
     const st=T2('stranger'),wh=T2('who'),ho=T2('how'),o=p0-.45,a=add('abs c big','A very clever stranger','top:110px;font-size:118px',s),b=add('abs paper card','','left:1420px;top:330px;width:420px;height:250px;transform-origin:50% 0',s);b.innerHTML=`<div class="abs" style="left:0;top:0;width:420px;height:84px;border-radius:30px 30px 0 0;background:${RED}"></div><div class="abs" style="left:0;width:420px;top:18px;text-align:center;color:#fff;font-size:40px;font-weight:600">Hello, I’m</div><div class="abs big" style="left:0;width:420px;top:126px;text-align:center;font-size:78px">new here</div>`;ev(st-.05,'pop');
-    const q=[['I run a bakery.',wh,270],['Keep it short, please.',ho,418]].map(([x,a,y])=>{const e=add('abs bub me',x,`left:90px;top:${y}px;height:124px;line-height:120px;border-radius:62px;padding:0 48px;font-size:50px;transform-origin:0 100%`,s);ev(a,'pop');return[e,a]});
+    const q=[['I run a bakery.',wh,270],['Keep it short.',ho,418]].map(([x,a,y])=>{const e=add('abs bub me',x,`left:90px;top:${y}px;height:124px;line-height:120px;border-radius:62px;padding:0 48px;font-size:50px;transform-origin:0 100%`,s);ev(a,'pop');return[e,a]});
     return t=>{show(a,t,T2('clever')-.15,o);pop(b,t,st-.15,o,{r:4});q.forEach(([e,a])=>pop(e,t,a-.12,o))}});
   /* ── two languages: code, and plain words ── */
   const R=(w,n)=>W('perm',w,n);
