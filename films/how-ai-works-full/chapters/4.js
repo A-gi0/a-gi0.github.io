@@ -113,11 +113,13 @@ chapters.push(()=>{
     // the dot takes the last word and puts it first
     const X=150+126-34,Yw=j=>200+228+92*j+40;go(cg-.45,.4,X,Yw(2),18,60);path(cg-.02,.55,k=>({x:X-46*Math.sin(Math.PI*k),y:mix(Yw(2),Yw(0),io(k)),r:18}));ev(cg+.5,'tick');go(fm-.5,.4,1030+30,200+132+59,22,70);ev(fm-.05,'whoosh2');ev(fm+.4,'done');
     const la=add('abs mid','A language, too',`left:150px;top:900px;width:740px;height:96px;border-radius:48px;background:#fff;color:${INK};font-size:50px;font-weight:560`,s);ev(ln-.05,'pop');
+    // every folder has its word: they light up two by two
+    const hl=[Kc('everything'),dg,Kc('code')].map((a,i)=>a-.1);hl.forEach(a=>ev(a+.15,'tick'));
     // everything else on a computer
     const G=[['A website','&lt;h1&gt;Fresh bread&lt;/h1&gt;'],['A spreadsheet','=SUM(B2:B40)'],['A photo','crop(photo, "16:9")'],['A calendar','meet("Nora", "Tue 10")']].map(([n,c],i)=>{const a=wh+.1+i*.2,x=i%2?990:150,y=i<2?190:560,e=add('abs paper card',`<div class="abs big" style="left:52px;top:52px;font-size:88px">${n}</div><div class=abs style="left:52px;right:52px;top:186px;height:84px;border-radius:20px;background:${INK};color:#fff;font:520 44px/82px Mono;letter-spacing:-.04em;padding-left:30px;white-space:pre">${c}</div>`,`left:${x}px;top:${y}px;width:780px;height:320px`,s);ev(a+.1,'tick');return[e,a]});
     go(wh-.35,.5,960,540,30,80);go(an-.2,.5,960,540,60,0);
     return t=>{const o=wh-.3;show(q1,t,Kc('guesses')-.12,un-.4);show(q2,t,Kc('move')-.12,un-.4);pop(ds,t,k0-.12,o);const v=P(t,un-.3,.6);put(cd,cl((t-un+.3)/.2)*(1-P(t,o,.3,io)),420*(1-v),0,mix(.94,1,v));cl0.forEach((e,i)=>show(e,t,un+.1+i*.06));
-      it.forEach(({w,f,i})=>{const a=P(t,cg-.02,.55,io),b=P(t,fm-.12+i*.05,.55,io),j=mix(i,to[i],a),q=mix(i,to[i],b);put(w,P(t,un+.15+i*.08,.3),i==2?-34*Math.sin(Math.PI*a):0,92*j);w.style.color=i==2&&t>cg-.1?'#ff8a78':'#fff';put(f,P(t,k0+.05+i*.1,.3),i==2?-26*Math.sin(Math.PI*b):0,160*q);f.style.zIndex=i==2?2:1});
+      it.forEach(({w,f,i})=>{const a=P(t,cg-.02,.55,io),b=P(t,fm-.12+i*.05,.55,io),j=mix(i,to[i],a),q=mix(i,to[i],b);put(w,P(t,un+.15+i*.08,.3),i==2?-34*Math.sin(Math.PI*a):0,92*j);w.style.color=i==2&&t>cg-.1?'#ff8a78':'#fff';const gl=t<cg-.5?Math.exp(-(((t-hl[i]-.2)/.24)**2)):0;if(gl>.01){w.style.color=`rgb(${Math.round(mix(255,242,gl))},${Math.round(mix(255,205,gl))},${Math.round(mix(255,114,gl))})`}put(f,P(t,k0+.05+i*.1,.3),(i==2?-26*Math.sin(Math.PI*b):0)+22*gl,160*q);w.style.transform+=` translateX(${14*gl}px)`;f.style.zIndex=i==2?2:1});
       pop(la,t,ln-.12,cg-.3);G.forEach(([e,a])=>pop(e,t,a,sa-.4))}});
   /* ── an answer, or something done? ────── */
   const M=(w,n)=>W('same',w,n), v0=S('assistant');
