@@ -36,7 +36,7 @@ chapters.push(()=>{
   scene('gap',g0-.05,m0+.25,s=>{
     const a=sp(s,'you',430),b=sp(s,'shoemaker',420),A=think(s,'shoes',96),B=think(s,'loaf',90),sh=sp(s,'sheep',230),so=sp(s,'shoes',130),sa=G('same')-.2,cx=960,cy=600;
     const v=svg(s,`<path d="M640 560H1240" stroke="#17191c" stroke-width=7 stroke-linecap=round stroke-dasharray="2 20" fill=none /><path d="M1280 660H680" stroke="#17191c" stroke-width=7 stroke-linecap=round stroke-dasharray="2 20" fill=none />`),ring=mid(s,'','',190,190,`border-radius:50%;border:7px dashed ${INK}`),x1=mid(s,'',cross(RED,110),110,110);
-    ev(G('other')+.1,'tick');ev(sa+.1,'wrong');ev(ms+.1,'whoosh2');const yes=G('everybody')-.1;go(ms+.1,.6,cx,cy-330,54,0);go(yes-.25,.5,cx,cy,84,-40,back);ev(yes+.1,'done');
+    ev(G('others')+.1,'tick');ev(sa+.1,'wrong');ev(ms+.1,'whoosh2');const yes=G('everybody')-.1;go(ms+.1,.6,cx,cy-330,54,0);go(yes-.25,.5,cx,cy,84,-40,back);ev(yes+.1,'done');
     return t=>{const z=m0-.35;live(a,t,g0+.1,z,470,900,{up:hop(t,yes+.15,.42,1,44)});live(b,t,g0+.2,z,1450,900,{up:hop(t,yes+.2,.42,1,44)});live(sh,t,g0+.25,z,225,905);live(so,t,g0+.3,z,1690,905);think_(A,t,G('want')-.15,ms,500,440);think_(B,t,G('want')+.05,ms,1480,440);
       v.style.opacity=.55*fade(t,G('want')+.2,ms);pop(x1,t,sa,ms,{x:cx,y:cy+10});const o=fade(t,ms,z),k=P(t,yes-.1,.3);put(ring,o*(1-.0*k),cx,cy,1+.12*Math.sin(Math.PI*P(t,yes,.45)),t*14)}});
 });

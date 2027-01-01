@@ -262,7 +262,7 @@
    "say": "But now, the bread is slowing down. Sixty years ago, America had more than five people of working age for each person over sixty-five. Today, it has about three.",
    "lead": 0.42,
    "cut": [
-    "But",
+    null,
     "three"
    ]
   },
