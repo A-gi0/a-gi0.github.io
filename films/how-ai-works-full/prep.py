@@ -1,13 +1,14 @@
 """Tighten the narration, lay the scenes on one timeline, write timing.json + narration.wav.
 Needs: ffmpeg, numpy, faster-whisper. Input: script.json and takes/<id>.mp3, one recording per scene.
-A scene names its recording ("take") and can use only a part of it ("cut": [first word, last word])."""
+A scene names its recording ("take"), can use only a part of it ("cut": [first word, last word]) and can be read
+a little faster, in the same voice ("speed": 1.05)."""
 import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
 SR, LONGEST = 48000, 0.36
 film = json.load(open('script.json'))
 
-def load(path):
-    raw = subprocess.run(['ffmpeg','-v','error','-i',path,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
+def load(path, speed=1):
+    raw = subprocess.run(['ffmpeg','-v','error','-i',path,'-af',f'atempo={speed}','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
 def silences(x, db=-38, least=0.25):
@@ -49,7 +50,7 @@ def trim(x, ws, first, last):
 
 t, parts, scenes = film['lead'], [np.zeros(int(film['lead']*SR),np.float32)], []
 for i,sc in enumerate(film['scenes']):
-    x, ws = load(source(sc)), words[key(source(sc))]
+    v = sc.get('speed',1); x, ws = load(source(sc),v), [[w,a/v,b/v] for w,a,b in words[key(source(sc))]]
     if sc.get('cut'): x, ws = trim(x, ws, *sc['cut'])
     dur = len(x)/SR
     cuts = []                                   # (from, to) removed, seconds in the original take

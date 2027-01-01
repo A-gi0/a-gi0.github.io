@@ -4,6 +4,7 @@ python3 even.py <clip> ...   (the clip as it was is kept in raw/<clip>)"""
 import glob, os, sys
 from multiprocessing import Pool
 import cv2, numpy as np
+cv2.setNumThreads(0)                     # set before the first picture, or the worker processes wait for each other for ever
 from tween import flows, tween
 
 def times(fs):
@@ -17,7 +18,7 @@ def times(fs):
     return u, np.arange(m)+off*(1-w)+s*w, int(dup.sum()), d
 
 def one(job):
-    name, i, a, b, f = job; cv2.setNumThreads(1); A, B = [cv2.imread(f'raw/{name}/{x+1:04d}.jpg') for x in (a, b)]
+    name, i, a, b, f = job; A, B = [cv2.imread(f'raw/{name}/{x+1:04d}.jpg') for x in (a, b)]
     cv2.imwrite(f'even/{name}/{i+1:04d}.jpg', A if f < .03 else B if f > .97 else tween(A, B, f, flows(A, B)), [cv2.IMWRITE_JPEG_QUALITY, 95])
 
 if __name__ == '__main__':

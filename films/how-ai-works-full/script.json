@@ -7,306 +7,330 @@
  "scenes": [
   {
    "id": "hook",
-   "gap": 0.55,
-   "say": "You've probably talked to an AI. But what is it actually doing?",
-   "take": "hook"
+   "gap": 0.5,
+   "take": "hook",
+   "say": "You've probably talked to an AI. But what is it actually doing?"
   },
   {
    "id": "jobs",
    "take": "jobs2",
-   "say": "Well, that depends which one you mean. There are thousands of them, and each one is built for a job.",
-   "gap": 0.55
+   "gap": 0.5,
+   "speed": 1.04,
+   "say": "Well, that depends which one you mean. There are thousands of them, and each one is built for a job."
   },
   {
    "id": "special",
    "take": "special",
-   "say": "AlphaZero plays chess. It taught itself, and within hours, it had overtaken a champion program. AlphaFold predicts the shape of proteins, and helped win a Nobel Prize. Neither of them can write you an email.",
-   "gap": 0.8,
-   "pause": 0.22
+   "gap": 0.6,
+   "pause": 0.22,
+   "speed": 1.07,
+   "say": "AlphaZero plays chess. It taught itself, and within hours, it had overtaken a champion program. AlphaFold predicts the shape of proteins, and helped win a Nobel Prize. Neither of them can write you an email."
   },
   {
-   "id": "ramble",
-   "take": "ramble3",
-   "gap": 1.1,
-   "say": "For pictures, some examples are Midjourney, ChatGPT Images, and Google's Nano Banana. Serious company. Serious people. For video, there's Kling, Meta's Muse, and Seedance, from the company behind TikTok. For music, Suno. For voices, ElevenLabs. Just a few, out of very many.",
-   "pause": 0.24
-  },
-  {
-   "id": "sum",
-   "take": "sum2",
-   "gap": 1.2,
-   "say": "So, there are many companies, and many kinds of AI. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
-   "tts": "So, there are many companies, and many kinds of A.I.. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine."
+   "id": "kinds",
+   "take": "kinds1",
+   "gap": 0.9,
+   "speed": 1.05,
+   "tts": "And in every other field, there are A.I. models competing to be the best. Like Seedance, Kling and Muse, for video. Or Nano Banana, for images. Yes. Nano Banana. Serious company.",
+   "say": "And in every other field, there are AI models competing to be the best. Like Seedance, Kling and Muse, for video. Or Nano Banana, for images. Yes. Nano Banana. Serious company."
   },
   {
    "id": "alike",
    "take": "alike",
-   "say": "So how do you teach a machine? Mostly, by trial and error. It guesses. It finds out how wrong it was. And it tries again. Millions of times. The chess one guesses the next move. The protein one guesses the shape. And the one you talk to?",
    "gap": 0.55,
-   "pause": 0.75
+   "pause": 0.6,
+   "speed": 1.07,
+   "cut": [
+    "",
+    "shape"
+   ],
+   "say": "So how do you teach a machine? Mostly, by trial and error. It guesses. It finds out how wrong it was. And it tries again. Millions of times. The chess one guesses the next move. The protein one guesses the shape."
+  },
+  {
+   "id": "sum",
+   "take": "sum2",
+   "gap": 0.7,
+   "speed": 1.04,
+   "cut": [
+    "But",
+    ""
+   ],
+   "tts": "So, there are many companies, and many kinds of A.I.. But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine.",
+   "say": "But the ones everybody talks about are the language models. And there's a reason. Language is, arguably, what put humans ahead of all the other animals. So naturally, we taught it to a machine. I'm sure that'll be fine."
   },
   {
    "id": "guess",
-   "gap": 0.9,
-   "say": "Underneath, it's doing one simple thing: guessing the next word. Then the next. Then the next. It learned from so much text that its guesses usually make sense. Usually. Not always.",
-   "take": "guess"
-  },
-  {
-   "id": "chat",
-   "take": "chat2",
-   "say": "And that's all a chat is. You ask, it answers. You ask again, it answers again. One word at a time.",
-   "gap": 0.8
+   "take": "guess2",
+   "gap": 0.6,
+   "speed": 1.05,
+   "say": "It learned the same way as the others: by guessing. Not the next move, but the next word. Then the next. Then the next. And it has seen so much text, that its guesses usually make sense. Usually. Not always. And that's all a chat is."
   },
   {
    "id": "makers",
-   "take": "makers4",
-   "say": "So who makes them? Right now, three companies lead the way. And each of them gives you two things. A chat, to talk to. And an agent, that goes off and does the work. OpenAI has ChatGPT, and Codex. Anthropic has Claude, and Claude Code. Google has Gemini, and Antigravity. And behind them, everybody else. Grok, Meta AI, Copilot, Mistral, DeepSeek, Qwen.",
-   "gap": 0.5
-  },
-  {
-   "id": "brain",
-   "take": "brain",
-   "say": "Behind the chat, and behind the agent, sits the same brain: the model. And the model comes in sizes. Small ones are quick and cheap. Big ones think harder. OpenAI has Luna, Terra, Sol, and at the top, Astra. Anthropic has Haiku, Sonnet, Opus, and Fable. Google has Helium, Neon, and Carbon. So that's the night sky, the bookshelf, and the periodic table.",
-   "gap": 1.1,
-   "cut": [
-    "",
-    "table"
-   ]
-  },
-  {
-   "id": "pick",
-   "take": "pick2",
-   "say": "A quick question in the chat? A small one will do. A big job for the agent? Send the big one.",
-   "gap": 1.2,
-   "cut": [
-    "",
-    "Send"
-   ]
-  },
-  {
-   "id": "lost",
-   "take": "lost3",
-   "gap": 1.3,
-   "say": "Lost track? So has everybody. The names change constantly, and so does the best one. So if something's out of date by the time you watch this, sorry. It was right this morning."
+   "take": "makers5",
+   "gap": 0.4,
+   "speed": 1.06,
+   "say": "So who makes them? Right now, three companies lead the way. OpenAI, with ChatGPT. Anthropic, with Claude. And Google, with Gemini."
   },
   {
    "id": "focus",
    "take": "focus2",
-   "gap": 1.2,
+   "gap": 0.6,
+   "speed": 1.04,
    "say": "So to keep it simple, we'll mostly stick to two of them: ChatGPT and Claude. Because they're the best. This week. Sorry, Gemini."
   },
   {
-   "id": "three",
-   "gap": 1.0,
-   "say": "So how do you use one? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
-   "take": "three2"
+   "id": "sizes",
+   "take": "sizes2",
+   "gap": 0.6,
+   "speed": 1.07,
+   "say": "Behind each one sits a model, and it comes in sizes. Small ones are quick and cheap, big ones think harder. They're named after the night sky, the bookshelf, and the periodic table. But don't bother learning them: the names change constantly, and so does the best one. This was all correct this morning."
   },
   {
-   "id": "devices",
-   "gap": 1.0,
-   "say": "One. The app. Open it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them. Ask something, and you're chatting.",
-   "take": "devices"
+   "id": "ways",
+   "take": "ways1",
+   "gap": 0.5,
+   "speed": 1.06,
+   "say": "Now, ChatGPT and Claude both give you two things. A chat, to talk to. And an agent, like Codex or Claude Code, that goes off and does the work. So what's the difference? A folder, and a loop."
   },
   {
-   "id": "agent",
-   "gap": 0.9,
-   "say": "Now give that same model a folder to work in. It can open files, write code, run it, and fix its own mistakes. That's a coding agent, like Codex or Claude Code. You don't just get an answer. You get something finished: a website, an app, a game.",
-   "take": "agent"
+   "id": "folder",
+   "take": "folder1",
+   "gap": 0.5,
+   "speed": 1.03,
+   "say": "Give it a folder to work in, and it can open files, write code, run it, and fix its own mistakes."
   },
   {
    "id": "loop",
-   "gap": 0.7,
-   "say": "The difference is a loop. A chat answers once, and waits. An agent looks, acts, checks what happened, and goes round again, until the job is done.",
-   "take": "loop"
+   "take": "loop2",
+   "gap": 0.6,
+   "speed": 1.05,
+   "say": "And while a chat answers once, and waits, an agent works in a loop. It looks, acts, checks what happened, and goes round again, until the job is done."
   },
   {
-   "id": "receipts",
-   "gap": 1.2,
-   "say": "And it isn't only for code. Say you have four hundred receipts, in a folder called misc. A chat will tell you how to sort them. An agent will sort them, add them up, and mention that you bought the same printer twice.",
-   "take": "receipts"
+   "id": "result",
+   "take": "result1",
+   "gap": 0.8,
+   "speed": 1.04,
+   "say": "So you don't just get an answer. You get something finished. A website. An app. A game. Or four hundred receipts, sorted and added up, with a note, that you bought the same printer twice."
   },
   {
    "id": "code",
-   "take": "code",
-   "say": "But how can something that guesses words move your files? Because underneath, nearly everything digital is code. And code is just another language. Change the words, and the folders move. That's why it can do almost anything on a computer.",
-   "gap": 1.2
-  },
-  {
-   "id": "same",
-   "take": "same5",
-   "gap": 1.2,
-   "say": "So, do you want an answer? Choose the chat. Do you want something done? Choose the agent. And these days, that's where most of the interesting things happen.",
-   "tts": "So, do you want an answer? Choose the chat. Do you want something done? Choose the agent. And these days, that's where most of the interesting things happen."
+   "take": "code2",
+   "gap": 0.8,
+   "speed": 1.07,
+   "say": "But how can something that guesses words move your files? Because underneath, nearly everything digital is code. And code is just another language. Change the words, and the folders move. That's why it can do almost anything on a computer. And why most of the interesting things happen here, with the agents."
   },
   {
    "id": "assistant",
-   "take": "assistant4",
-   "gap": 1.0,
-   "say": "And if you'd rather not choose at all, you can ask an assistant. ChatGPT has Dots. Claude has Duet. It isn't a new kind of brain. It's a bridge. You just ask, and it passes the work to the right agent, while you get on with your day.",
-   "tts": "And if you'd rather not choose at all, you can ask an assistant. ChatGPT has Dots. Claude has Duet. It isn't a new kind of brain. It's a bridge. You just ask, and it passes the work to the right agent, while you get on with your day."
+   "take": "assistant5",
+   "gap": 0.8,
+   "speed": 1.06,
+   "say": "And if you'd rather not choose between the two, there's an assistant. ChatGPT has Dots. Claude has Duet. Think of it as a bridge. You just ask, and it passes the work to the right agent, while you get on with your day."
+  },
+  {
+   "id": "three",
+   "gap": 0.8,
+   "take": "three2",
+   "speed": 1.05,
+   "say": "So how do you use one? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach."
+  },
+  {
+   "id": "devices",
+   "gap": 0.8,
+   "take": "devices",
+   "speed": 1.06,
+   "cut": [
+    "",
+    "them"
+   ],
+   "say": "One. The app. Open it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them."
   },
   {
    "id": "two",
    "take": "two3",
    "gap": 0.8,
+   "speed": 1.05,
    "say": "Two. The settings. This is how you teach it to behave. And it goes for chats and agents alike, so it doesn't matter where you type."
   },
   {
    "id": "why",
    "gap": 0.6,
-   "say": "So why is AI brilliant for some people, and useless for others? Mostly, because it knows nothing about them. Left alone, every new chat begins as a very clever stranger.",
-   "take": "why"
+   "take": "why",
+   "speed": 1.04,
+   "say": "So why is AI brilliant for some people, and useless for others? Mostly, because it knows nothing about them. Left alone, every new chat begins as a very clever stranger."
   },
   {
    "id": "rules",
    "take": "rules",
    "gap": 0.8,
+   "speed": 1.04,
    "say": "So tell it. There's a box for that in the settings. Always answer in plain words. Always check the price list first. Those are your rules, and they come along every time."
   },
   {
    "id": "memory",
    "take": "memory",
    "gap": 0.8,
+   "speed": 1.05,
    "say": "The rest, it picks up as you go. It notices that you run a bakery, and that you like short answers, and it keeps that in a little notebook, called memory. You can open it, and cross out anything that's wrong."
   },
   {
    "id": "under",
    "take": "under3",
    "gap": 1.0,
+   "speed": 1.05,
    "say": "Underneath, none of this is mysterious. It's text. Notes, that the AI reads before it answers. On your own computer, you can open them yourself: a file, that ends in dot MD. Sounds technical. It's a notepad. Prices in kroner. Keep it friendly. And never, ever, write the word artisanal."
   },
   {
    "id": "where",
    "take": "where4",
    "gap": 1.0,
+   "speed": 1.08,
    "say": "So where are the notes kept? On your phone, or in a browser: in the cloud. The work can happen there too, on a borrowed computer, while you sleep. But that one doesn't have your browser, where you're already logged in. Or your files. Or your programs. So for bigger projects, many people use their own computer. And then the notes live there too, right in the project folder."
   },
   {
    "id": "desk",
    "take": "desk2",
    "gap": 0.9,
+   "speed": 1.06,
    "say": "Everything it has to read at once is called the context. Your rules. The memory. Your files. And the whole conversation so far. Think of it as a desk. The more it learns, and the more rules you add, the higher the pile. And at some point, it starts losing things."
   },
   {
    "id": "skill",
    "take": "skill4",
    "gap": 1.0,
+   "speed": 1.06,
    "say": "That's why there are skills. Think of a bookshelf. One book for the invoices. One for the weekly menu. The AI only looks at the titles. Ask for this week's menu, and it recognises the job, and takes out the right book. Or write: long task, and it finds the one that says: split this up, and call in more agents."
   },
   {
    "id": "four",
    "take": "four4",
    "gap": 1.0,
+   "speed": 1.06,
    "say": "So, from the bottom up. First, permissions: what it may do with your tools, and your computer. You set those yourself, in the app. Just writing it in the chat won't change them. Then your rules: always there. Then memory: what it picks up by itself. And on top, the skills: taken out only when they're needed."
   },
   {
    "id": "menu",
    "take": "menu3",
-   "gap": 2.0,
+   "gap": 1.5,
+   "speed": 1.05,
    "say": "So, does it make a difference? Here's this week's menu, without any of that. It could be anybody's. And here it is with it. It knows your shop, it follows your rules, and it looks the way you like it."
   },
   {
    "id": "builtin",
    "take": "builtin3",
    "gap": 0.8,
+   "speed": 1.07,
    "say": "Three. The tools. So now you have a model, in an app, with your rules and your skills. But on its own, it can still only write. So a few tools come built in. It can search the web, run code, and build a spreadsheet."
   },
   {
    "id": "inside",
    "take": "inside3",
-   "gap": 1.1,
+   "gap": 1.05,
+   "speed": 1.04,
    "say": "Ask ChatGPT for a picture, and it just walks next door, to the model that paints."
   },
   {
    "id": "connect",
    "take": "connect3",
-   "gap": 1.1,
+   "gap": 1.05,
+   "speed": 1.08,
    "say": "For all your other programs, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others. This whole video needed just one such connection: Higgsfield. And a plugin? That's several of them, in one box."
   },
   {
    "id": "oneplace",
    "take": "oneplace3",
-   "gap": 1.1,
+   "gap": 1.05,
+   "speed": 1.07,
    "say": "Now, some programs come with an AI already inside, like Gemini in Gmail. Handy. But lately, every program has its own. Ten programs, ten little AIs, and none of them knows what the others know. And the closest one isn't always the cleverest. So pick one AI you like, and connect your programs to that. One place to ask, one set of rules, and it already knows you."
   },
   {
    "id": "picks",
    "take": "picks3",
-   "gap": 1.2,
+   "gap": 1.1,
+   "speed": 1.07,
    "say": "Some of the most used are the everyday ones: your mail, your calendar, your documents. Then there's Canva, for design. Buffer, for social media. And for pictures, video and sound, Higgsfield: one of the leaders right now, with all of it under one roof. Can't find yours on the list? Ask your agent. It can often build the connection itself."
   },
   {
    "id": "future",
    "take": "future",
-   "gap": 1.4,
+   "gap": 1.2,
    "say": "And before long, that may be how we use computers altogether. No menus. No hunting for the right button. You just ask."
   },
   {
    "id": "map",
-   "gap": 1.5,
-   "say": "So, here's the whole picture. It starts with a model, guessing the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it's yours. Memory, rules, skills and permissions: now it works the way you want. And give it tools, and it can do more than write. It can control other apps, sort your email, and even create videos.",
-   "take": "map4"
+   "gap": 1.25,
+   "take": "map4",
+   "speed": 1.05,
+   "say": "So, here's the whole picture. It starts with a model, guessing the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it's yours. Memory, rules, skills and permissions: now it works the way you want. And give it tools, and it can do more than write. It can control other apps, sort your email, and even create videos."
   },
   {
    "id": "made",
-   "gap": 1.1,
-   "say": "Take this one. It was made with nothing but messages, sent from a phone. An agent checked the facts, wrote the script, and drew every moving thing in code. And because it was connected to Higgsfield, it could make the paper scenes, the music, and this voice. Yes. This voice. Hello.",
-   "take": "made2"
+   "gap": 1.05,
+   "take": "made2",
+   "speed": 1.03,
+   "say": "Take this one. It was made with nothing but messages, sent from a phone. An agent checked the facts, wrote the script, and drew every moving thing in code. And because it was connected to Higgsfield, it could make the paper scenes, the music, and this voice. Yes. This voice. Hello."
   },
   {
    "id": "try1",
    "take": "try1d",
    "gap": 0.9,
-   "say": "So let's try it. Say you're back from a holiday, with three hundred photos, that nobody will ever look at. Step one. Make a new folder on your computer, and call it Holiday. Then copy your photos into it. Only copies, so the originals stay out of it.",
-   "tts": "So let's try it. Say you're back from a holiday, with three hundred photos, that nobody will ever look at. Step one. Make a new folder on your computer, and call it Holiday. Then copy your photos into it. Only copies, so the originals stay out of it."
+   "speed": 1.04,
+   "tts": "So let's try it. Say you're back from a holiday, with three hundred photos, that nobody will ever look at. Step one. Make a new folder on your computer, and call it Holiday. Then copy your photos into it. Only copies, so the originals stay out of it.",
+   "say": "So let's try it. Say you're back from a holiday, with three hundred photos, that nobody will ever look at. Step one. Make a new folder on your computer, and call it Holiday. Then copy your photos into it. Only copies, so the originals stay out of it."
   },
   {
    "id": "try2",
    "take": "try2d",
    "gap": 1.0,
-   "say": "Step two. Open the app. I'd go with Claude. It made this film, so I'm not exactly neutral. On your computer, click Code. Don't worry, you won't have to write any. Open your Holiday folder, and choose Manual. Now, that's the folder it works in. And it asks you first, before it changes anything, or looks anywhere else.",
-   "tts": "Step two. Open the app. I'd go with Claude. It made this film, so I'm not exactly neutral. On your computer, click Code. Don't worry, you won't have to write any. Open your Holiday folder, and choose Manual. Now, that's the folder it works in. And it asks you first, before it changes anything, or looks anywhere else."
+   "speed": 1.05,
+   "tts": "Step two. Open the app. I'd go with Claude. It made this film, so I'm not exactly neutral. On your computer, click Code. Don't worry, you won't have to write any. Open your Holiday folder, and choose Manual. Now, that's the folder it works in. And it asks you first, before it changes anything, or looks anywhere else.",
+   "say": "Step two. Open the app. I'd go with Claude. It made this film, so I'm not exactly neutral. On your computer, click Code. Don't worry, you won't have to write any. Open your Holiday folder, and choose Manual. Now, that's the folder it works in. And it asks you first, before it changes anything, or looks anywhere else."
   },
   {
    "id": "try3",
    "take": "try3d",
    "gap": 1.0,
-   "say": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb. And look: you're not just chatting anymore. You're making something.",
-   "tts": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb. And look: you're not just chatting anymore. You're making something."
+   "speed": 1.05,
+   "tts": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb. And look: you're not just chatting anymore. You're making something.",
+   "say": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb. And look: you're not just chatting anymore. You're making something."
   },
   {
    "id": "try4",
    "take": "try4d",
    "gap": 1.0,
-   "say": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And add a rule: no thumbs. Ever. Both are just notes, and they live in the same folder. After the next trip, copy in the new photos, and just write: holiday website.",
-   "tts": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And add a rule: no thumbs. Ever. Both are just notes, and they live in the same folder. After the next trip, copy in the new photos, and just write: holiday website."
+   "speed": 1.05,
+   "tts": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And add a rule: no thumbs. Ever. Both are just notes, and they live in the same folder. After the next trip, copy in the new photos, and just write: holiday website.",
+   "say": "Step four. Make it a habit. Tell it: turn this into a skill, called holiday website. And add a rule: no thumbs. Ever. Both are just notes, and they live in the same folder. After the next trip, copy in the new photos, and just write: holiday website."
   },
   {
    "id": "try5",
    "take": "try5d",
-   "gap": 1.4,
-   "say": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream. And look at that folder. Your photos, your notes, the website, the film. All in one place, and you're the one in charge.",
-   "tts": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream. And look at that folder. Your photos, your notes, the website, the film. All in one place, and you're the one in charge."
+   "gap": 1.2,
+   "speed": 1.05,
+   "tts": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream. And look at that folder. Your photos, your notes, the website, the film. All in one place, and you're the one in charge.",
+   "say": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream. And look at that folder. Your photos, your notes, the website, the film. All in one place, and you're the one in charge."
   },
   {
    "id": "share",
    "take": "share5",
    "gap": 1.0,
-   "say": "A folder, an app, and a tool. That's all it takes: for a website, for a little shop, or for a film like this one. And if you make something, show us in the comments. The dot would love to see it.",
-   "tts": "A folder, an app, and a tool. That's all it takes: for a website, for a little shop, or for a film like this one. And if you make something, show us in the comments. The dot would love to see it."
+   "speed": 1.03,
+   "tts": "A folder, an app, and a tool. That's all it takes: for a website, for a little shop, or for a film like this one. And if you make something, show us in the comments. The dot would love to see it.",
+   "say": "A folder, an app, and a tool. That's all it takes: for a website, for a little shop, or for a film like this one. And if you make something, show us in the comments. The dot would love to see it."
   },
   {
    "id": "only",
    "gap": 1.0,
-   "say": "And that's it. The only AI video you'll ever need. At least, until the names change again. So, until next week.",
-   "take": "only2"
+   "take": "only2",
+   "say": "And that's it. The only AI video you'll ever need. At least, until the names change again. So, until next week."
   },
   {
    "id": "end",
    "gap": 0.2,
-   "say": "The hard part was never the technology. It's knowing what to ask for. So don't just chat with it. Make something. Your turn.",
    "take": "end2",
-   "pause": 0.62
+   "pause": 0.62,
+   "say": "The hard part was never the technology. It's knowing what to ask for. So don't just chat with it. Make something. Your turn."
   }
  ]
 }
