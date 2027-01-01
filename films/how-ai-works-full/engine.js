@@ -23,14 +23,18 @@ const hide=(a,b)=>hidden.push([a,b]);
 const endOf=(e,gap)=>{const q=e.querySelector('b.e').getBoundingClientRect();return[q.left+gap,q.bottom]};
 const wide=e=>e.getBoundingClientRect().width;
 function dotAt(t){let s={x:942,y:851,r:62};for(const m of moves){if(t<m.t)break;const p=cl((t-m.t)/m.d);if(m.fn){s=m.fn(p);continue}const k=m.e(p);s={x:mix(m.f.x,m.x,k),y:mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p),r:mix(m.f.r,m.r,k)}}return s}
+// a resting dot breathes a little, and is still again when it sets off
+function rest(t){let a=-1e9,b=1e9;for(const m of moves){if(m.t<=t)a=Math.max(a,m.t+m.d);else{b=m.t;break}}return t<a+.5||a<0?0:Math.sin((t-a-.5)*2.9)*cl((t-a-.5)/.6)*cl((b-t)/.35)}
 const scene=(id,a,b,fn)=>{const e=add('scene');e.id='s_'+id;const d=fn(e)||(()=>{});draws.push(t=>{const on=t>=a&&t<b;e.style.visibility=on?'visible':'hidden';e.style.display=on?'':'none';if(on)d(t)})};
-// moving pictures: name = folder under frames/, idx(t) = frame number (0-based) or -1 when not showing
+// moving pictures: name = folder under frames/, idx(t) = picture number (0-based) or -1 when not showing. A number between two
+// pictures uses a picture made in between them (tween.py), so a clip that is stretched to fit the voice never stutters.
 const reel=(img,name,idx)=>reels.push({img,name,idx});
-const pic=(n,f)=>`frames/${n}/${String(f+1).padStart(4,'0')}.jpg`;
+const at8=f=>Math.round(f*8)/8;
+const pic=(n,f)=>{const i=Math.floor(f+1e-6),k=Math.round((f-i)*8),q=String(i+1).padStart(4,'0');return k?`tween/${n}/${q}_${k}.jpg`:`frames/${n}/${q}.jpg`};
 // a coloured world that opens as a circle at (x,y); clip = filmed scene playing in it until clip.out
 function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};const e=add('g '+kind);let im,flat;const g={t,d,e,kind};
   if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e);if(clip.filter)im.style.filter=clip.filter;im.style.transformOrigin=`${clip.at[0]}px ${clip.at[1]}px`;
-    const map=clip.map||(now=>(now-clip.t)*30);reel(im,clip.name,now=>now>=t&&now<clip.out+.5?cl(Math.floor(map(now)+1e-6),0,clip.max??120):-1)}
+    const map=clip.map||(now=>Math.floor((now-clip.t)*30+1e-6));reel(im,clip.name,now=>now>=t&&now<clip.out+.5?cl(map(now),0,clip.max??120):-1)}
   const prev=grounds.at(-1);if(prev)prev.end=t+d+.05;grounds.push(g);
   draws.push(now=>{const on=now>=t&&now<(g.end??1e9),p=d?P(now,t,d,io):1;e.style.visibility=on?'visible':'hidden';e.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none';if(clip){flat.style.opacity=P(now,clip.out,.22,io);im.style.transform=`scale(${1+clip.zoom*cl((now-clip.t)/(clip.out-clip.t))})`}});
   return e}
@@ -53,8 +57,10 @@ const TW=396,COLS=[['App','paper'],['Model','paper'],['Coding agent','tl'],['Pic
 const table=(s,y,h=330)=>COLS.map(([n,c],i)=>{const x=126+i*424,e=add('abs card '+c,'',`left:${x}px;top:${y}px;width:${TW}px;height:${h}px`,s);add('abs',n,'left:36px;top:32px;font-size:44px;font-weight:560;opacity:.7;white-space:nowrap',e);return{e,x}});
 const fit=(e,w)=>{const k=wide(e)/w;if(k>1)e.style.fontSize=parseFloat(e.style.fontSize)/k+'px';return e};
 const BANANA='<svg width=220 height=220 viewBox="0 0 220 220"><path d="M34 48C40 130 96 186 184 176c10-1 14-12 5-17C132 142 88 104 62 42c-5-12-29-8-28 6Z" fill="#f2c94c"/><path d="M34 48C40 130 96 186 184 176c4 0 7-2 8-5-80 4-130-46-140-133-9-3-19 1-18 10Z" fill="#dca92c"/><path d="M36 50l-6-22 16-6 14 20Z" fill="#7a5a1e"/></svg>';
-// spoken moments -> clip frames, straight lines in between
-const track=p=>t=>{if(t<=p[0][0])return p[0][1];for(let i=1;i<p.length;i++)if(t<p[i][0])return mix(p[i-1][1],p[i][1],(t-p[i-1][0])/(p[i][0]-p[i-1][0]));return p.at(-1)[1]};
+// spoken moments -> clip frames: a smooth curve through the points that never overshoots
+const track=p=>{const n=p.length,h=[],m=[],g=[];for(let i=0;i<n-1;i++){h[i]=p[i+1][0]-p[i][0];m[i]=(p[i+1][1]-p[i][1])/h[i]}
+  for(let i=0;i<n;i++)g[i]=!i?m[0]:i==n-1?m[n-2]:m[i-1]*m[i]<=0?0:(2*h[i]+h[i-1]+h[i]+2*h[i-1])/((2*h[i]+h[i-1])/m[i-1]+(h[i]+2*h[i-1])/m[i]);
+  return t=>{if(t<=p[0][0])return p[0][1];if(t>=p[n-1][0])return p[n-1][1];let i=0;while(t>=p[i+1][0])i++;const u=(t-p[i][0])/h[i],v=1-u;return(1+2*u)*v*v*p[i][1]+u*v*v*h[i]*g[i]+u*u*(3-2*u)*p[i+1][1]-u*u*v*h[i]*g[i+1]}};
 const FOLDER='<svg width=100% height=100% viewBox="0 0 560 440"><path d="M20 60a28 28 0 0 1 28-28h150l50 52h264a28 28 0 0 1 28 28v280a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#e9bd59"/><path d="M20 150h520v242a28 28 0 0 1-28 28H48a28 28 0 0 1-28-28Z" fill="#f2cd72"/></svg>';
 // where are we? three words, top left, from a to b; starts = when each part begins
 const quiet=[],nights=[];                                                  // times when a light world is dark
@@ -72,14 +78,14 @@ function cabinet(s,y=132){return CAB.map(([n,d,rows],i)=>{const x=110+i*580,k=i=
 const filled=(c,n)=>c.slice(0,n).forEach(q=>[q.l,...q.lb,...q.r].forEach(e=>e.style.opacity=e==q.l?.7:q.lb.includes(e)?.6:1));
 // all three come in at a and leave at b; from `at` on, compartment k is the one we open
 const focus=(c,t,a,b,k,at)=>c.forEach((q,j)=>{const i=P(t,a+j*.07,.5,back),o=P(t,b,.35,io),f=P(t,at,.4,io);put(q.e,cl((t-a-j*.07)/.15)*(1-o)*(j==k?1:mix(1,.34,f)),0,-16*o,mix(.92,1,i)*(j==k?1+.03*f:1-.02*f))});
-const env=t=>{const i=Math.floor(t*50);return ENV[i]||0};
+const env=t=>{let a=0,n=0;for(let j=-4;j<=4;j++){const w=5-Math.abs(j),x=t*50+j,i=Math.floor(x);a+=w*mix(ENV[i]||0,ENV[i+1]||0,x-i);n+=w}return a/n};                     // the loudness of the voice, smoothed
 const chapters=[];
 const dot=document.createElement('div');dot.id='dot';
 async function seek(t){
   for(const d of draws)d(t);
-  const s=dotAt(t);let o=1;for(const[a,b]of hidden)o=Math.min(o,Math.max(1-cl((t-a)/.2),cl((t-b)/.12)));
+  const s=dotAt(t),z=rest(t);s.r*=1+.06*z;let o=1;for(const[a,b]of hidden)o=Math.min(o,Math.max(1-cl((t-a)/.2),cl((t-b)/.12)));
   dot.style.transform=`translate(${s.x}px,${s.y}px) scale(${s.r/100})`;dot.style.opacity=o;
-  const w=[];for(const r of reels){const f=r.idx(t);if(f<0)continue;const u=pic(r.name,f);if(r.img._u!==u){r.img._u=u;r.img.src=u;w.push(r.img.decode().catch(()=>{console.error('missing',u)}))}}
+  const w=[];for(const r of reels){const f=at8(r.idx(t));if(f<0)continue;const u=pic(r.name,f);if(r.img._u!==u){r.img._u=u;r.img.src=u;w.push(r.img.decode().catch(()=>{console.error('missing',u)}))}}
   await Promise.all(w);
 }
 function start(){window.seek=seek;window.ready=(async()=>{
