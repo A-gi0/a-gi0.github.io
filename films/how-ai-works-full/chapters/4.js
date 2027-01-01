@@ -95,7 +95,7 @@ chapters.push(()=>{
       const k=P(t,mo-.35,.8,x=>x*x*(3-2*x));put(g,1-P(t,mo+.2,.25,io),0,0,mix(1,.05,k),-8*k);aw(t)}});
   /* ── the assistant: a bridge ──────────── */
   const B=(w,n)=>W('assistant',w,n), wy=S('three'), v0=S('assistant'), tD=B('chatgpt'), br=B('bridge'), nb=B('think');
-  enter('sun','assistant',v0-.8,[1024,434,51],[918,318,51],tD-.25,{max:100}); label(v0-.2,'The assistant',INK,2.6);
+  enter('sun','assistant',v0-.8,[1024,434,51],[1023,393,51],tD-.25,{max:100}); label(v0-.2,'The assistant',INK,2.6);
   scene('twins',tD-.35,nb+.4,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
     const d=mk('ChatGPT','Dots',260),c=mk('Claude','Duet',1060),t1=B('dots')-.12,t2=B('claude')-.1,t3=B('duet')-.12,e1=endOf(d[1],38),e2=endOf(c[1],38);go(tD-.2,.5,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');go(t3-.3,.5,e2[0],e2[1]-23,23,190);ev(t3+.15,'pop');const nt=add('abs','Not yet in the EEA, the UK or Switzerland (Dec 2026)',`left:1070px;top:700px;font-size:34px;font-weight:460;color:#17191ca8;white-space:nowrap`,s);
     return t=>{show(d[0],t,tD-.1,nb-.3);show(d[1],t,t1,nb-.3);show(c[0],t,t2,nb-.3);show(c[1],t,t3,nb-.3);show(nt,t,t3+.35,nb-.3)}});

@@ -42,7 +42,7 @@ function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};co
 // the dot lands where the ball lies in a clip, the world opens around it, and the ball takes over until `out`
 // while it plays, the camera moves in slowly around the ball; at the end the dot first covers the filmed ball, then the clip fades,
 // and only then does the dot move on, so that there are never two
-function enter(kind,clip,t,at,end,outT,o={}){const z=o.zoom??.06,f=end||at;go(t-.46,.46,at[0],at[1],at[2],o.arc??130);
+function enter(kind,clip,t,at,end,outT,o={}){const z=o.zoom??.06,f=end||at;const d=o.dur??.46;go(t-d,d,at[0],at[1],at[2],o.arc??130);
   ground(kind,t,1,at[0],at[1],{name:clip,t:t+.28,out:outT,early:.26,at:f,zoom:z,...o});hide(t+.3,outT-.4);EXITS.push([clip,outT]);go(outT-.42,.01,f[0],f[1],f[2]*(1+z));ev(t,'whoosh')}
 // a plain world opening from the dot
 function open(kind,t,x,y,r=50,o={}){go(t-.4,.42,x,y,r,o.arc??90);ground(kind,t,.95,x,y);ev(t,'whoosh')}

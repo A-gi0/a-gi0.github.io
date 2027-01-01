@@ -14,15 +14,15 @@ chapters.push(()=>{
   scene('toolbox',fw+.3,i0_-.1,s=>{const h=add('abs big','Built in','left:1410px;top:220px;font-size:84px;color:#fff',s),l=TK.map(([n,a],i)=>{ev(a,'pop');return[add('abs',`${tick('#8fe0b0',46)}<span style="margin-left:20px">${n}</span>`,`left:1412px;top:${352+i*108}px;display:flex;align-items:center;font-size:42px;font-weight:520;color:#fff;white-space:nowrap`,s),a]});return t=>{show(h,t,B('built')-.12,i0_-.6);l.forEach(([e,a])=>show(e,t,a-.12,i0_-.6,{dy:20}))}});
   /* ── next door ────────────────────────── */
   const I=(w,n)=>W('inside',w,n), co=S('connect'), oI=co-.65, wk=I('picture')+.2, dr=wk+2.1;
-  enter('ink','house',i0_-.42,[757,813,42],[1198,814,43],oI,{zoom:0,map:track([[wk,0],[dr,78],[dr+.1,80]])});
+  enter('ink','house',i0_-.42,[757,813,42],[1198,814,43],oI,{dur:.3,arc:60,zoom:0,map:track([[wk,0],[dr,78],[dr+.1,80]])});
   scene('house',i0_-.1,co,s=>{
     const cv=add('abs','<img src="frames/holiday/0007.jpg" style="width:100%;height:100%;object-fit:cover;display:block">','left:0;top:0;width:720px;height:500px;overflow:hidden',s);quad(cv,720,500,[[1115,560],[1361,565],[1352,741],[1103,729]]);cv.style.filter='brightness(.92) saturate(.92)';
     const b=add('abs bub paper','A paper whale, please','left:0;top:100px;height:110px;line-height:106px;font-size:54px;border-radius:55px;transform-origin:35% 100%',s);b.style.left=690-wide(b)/2+'px';ev(I('for')-.1,'pop');ev(dr+.15,'done');
     const L=[['ChatGPT',640,930,I('chatgpt'),1],['ChatGPT Images',1222,930,I('model'),1]].map(([n,x,y,a,k])=>{const e=add('abs big',n,`left:0;top:${y}px;font-size:58px;color:#fff`,s);e.style.left=x-wide(e)/2+'px';ev(a,'tick');return[e,a,k]});
-    return t=>{cv.style.opacity=P(t,dr+.05,.5,lin)*(1-P(t,oI,.2));pop(b,t,I('for')-.2,oI-.1);L.forEach(([e,a])=>show(e,t,a-.1,oI-.1,{dy:18}))}});
+    return t=>{cv.style.opacity=P(t,dr+.05,.5,lin)*(1-P(t,oI-.26,.22,io));pop(b,t,I('for')-.2,oI-.1);L.forEach(([e,a])=>show(e,t,a-.1,oI-.1,{dy:18}))}});
   /* ── a way in: API and MCP ────────────── */
   const K=(w,n)=>W('connect',w,n), pr=K('practice'), nw=K('now'), pg=K('plugin'), o0=S('oneplace');
-  open('teal',co-.35,1198,814,43);
+  open('teal',co-.35,1198,814,43,{arc:0});
   scene('api',co-.3,pr+.2,s=>{
     const ap=K('api'),mc=K('mcp'),any=K('any'),wy=K('way'),e=pr-.35,TX=1400;
     const ai=add('abs paper card mid','<div><div class=big style="font-size:88px">Your AI</div><div style="font-size:44px;font-weight:440;opacity:.62;margin-top:16px">the app you use</div></div>','left:130px;top:390px;width:440px;height:280px',s),ais=['ChatGPT','Claude','Gemini'].map((n,i)=>{ev(any-.05+i*.14,'pop');return add('abs paper card mid',n,`left:130px;top:${252+i*200}px;width:440px;height:156px;font-size:72px;font-weight:560;letter-spacing:-.02em`,s)});

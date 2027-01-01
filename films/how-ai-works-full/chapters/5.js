@@ -82,7 +82,7 @@ chapters.push(()=>{
       show(h1,t,G('cloud')-.12,ow-.4);h1.style.color=k>.5?'#fff':INK;r1.forEach(([x,a])=>{show(x,t,a-.12,bt-.25);x.style.color=k>.5?'#fff':INK});
       show(h2,t,ow-.12,e);r2.forEach(({e:x,a,f,i})=>{show(x,t,a-.12,q);if(i){const u=P(t,f-.1,.35,back);x.children[0].style.opacity=1-cl(u);x.children[1].style.opacity=cl(u*2);x.children[1].style.transform=`scale(${mix(.4,1,u)})`}});pop(fo2,t,q+.15,e);show(fn,t,q+.3,e);show(ag2,t,q+.6,e);show(aw,t,q+.9,e,{dy:14})}});
   /* ── the desk ─────────────────────────── */
-  open('white',c0-.35,771,736,58);
+  open('white',c0-.35,771,736,58,{arc:0});
   const C=(w,n)=>W('desk',w,n);
   scene('context',c0-.3,k0+.35,s=>{
     const ct=C('context'),dk=C('desk'),lo=C('losing'),a0=[C('rules'),C('memory'),C('files'),C('conversation')],b=a0[0]-.42;
