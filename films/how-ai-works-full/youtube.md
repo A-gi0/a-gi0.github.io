@@ -4,42 +4,41 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 
 0:00 What is an AI actually doing?
 0:12 Many kinds of AI
-0:42 How a machine learns: trial and error
-0:59 Why everybody talks about language models
-1:14 A world made of words
-1:37 Code is a language too
-1:50 So is DNA
-2:08 AI, written by AI
-2:24 Language is about everything, and a hunch
-2:48 Guessing the next word
-3:06 Who makes what: Google, OpenAI, Anthropic
-3:28 Every model comes in sizes
-3:41 A chat or an agent? A folder and a loop
-4:17 Something finished, not just an answer
-4:41 The assistant that picks a chat or an agent for you
-4:59 How to use it, and how to use it well
-5:25 1. The app: phone, tablet, computer
-5:38 2. The settings: in the cloud, or on your own computer
-5:57 The limits: permissions
-6:16 How it should work: notes in plain words
-6:47 Where your notes live
-6:59 Memory: what it always knows
-7:20 Context: everything it has to read
-7:32 Skills: a bookshelf
-7:54 The same menu, before and after
-8:05 3. The tools
-8:24 Connecting your other programs: API and MCP
-8:51 One AI for all your programs
-9:14 The specialists: other AIs
-9:38 Blender, Photoshop, Canva, and yours
-9:56 The whole picture
-10:17 How this film was made
-10:50 Try it: make one folder for your photos
-11:09 Open that folder in the app
-11:32 Say what you want: a website
-11:59 Make it a habit: a skill
-12:24 Give it a tool, and get a film
-12:45 Start with one folder, then let it reach further
+0:40 How a machine learns: trial and error
+0:56 Why everybody talks about language models
+1:11 A world made of words, and the files behind it
+1:38 Code is a language too
+1:51 So is DNA
+2:09 AI, written by AI
+2:25 Language is about everything, and a hunch
+2:47 Guessing the next word
+3:05 Who makes what: Google, OpenAI, Anthropic
+3:27 Every model comes in sizes
+3:40 A chat or an agent? A folder and a loop
+4:16 Something finished, not just an answer
+4:39 The assistant that picks a chat or an agent for you
+4:58 How to use it, and how to use it well
+5:18 1. The app: phone, tablet, computer
+5:31 2. The settings: in the cloud, or on your own computer
+5:50 The limits: permissions
+6:09 How it should work: notes in plain words
+6:40 Where your notes live
+6:52 Memory: what it always knows
+7:11 Context: everything it has to read
+7:22 Skills: a bookshelf
+7:40 3. The tools
+7:56 Connecting your other programs: API and MCP
+8:12 One AI for all your programs
+8:35 The specialists: other AIs
+8:54 Blender, Photoshop, Canva, and yours
+9:07 The whole picture
+9:17 How this film was made
+9:50 Try it: make one folder for your photos
+10:09 Open that folder in the app
+10:32 Say what you want: a website
+10:55 Make it a habit: a skill
+11:20 Give it a tool, and get a film
+11:34 Your turn
 
 The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 
@@ -67,14 +66,12 @@ Names and numbers were checked on 31 December 2026 and 1 January 2027:
 - CLAUDE.md: https://code.claude.com/docs/en/memory
 - Gmail in Claude: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
 - Gemini in Gmail: https://support.google.com/mail/answer/14355636
-- Outlook and Microsoft 365 in Claude: https://claude.com/marketplace/connectors/microsoft-365
 - Tools to connect, by their pages in Claude's directory: https://claude.com/marketplace/connectors/canva , https://claude.com/marketplace/connectors/buffer
 - Adding a connection of your own: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
 - Context, everything it has to read: https://code.claude.com/docs/en/context-window
 - Skills, opened only when the job calls for them: https://code.claude.com/docs/en/skills
 - Skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
-- Picking Codex in the ChatGPT app on a computer (checked 1 January 2027): https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app
 - Picking the Code tab and a folder in the desktop app: https://code.claude.com/docs/en/desktop-quickstart
 - Manual, the mode that asks before it changes anything: https://code.claude.com/docs/en/desktop
 - In Manual mode it also asks before it reads or writes outside the folder: https://code.claude.com/docs/en/security
@@ -84,4 +81,3 @@ Names and numbers were checked on 31 December 2026 and 1 January 2027:
 - Blender, Photoshop and other creative programs as connections in Claude: https://www.anthropic.com/news/claude-for-creative-work
 - SKILL.md: https://agentskills.io/clients
 - MCP: https://www.anthropic.com/news/model-context-protocol
-- Plugins, connections and the instructions (skills) for using them in one package: https://claude.com/docs/plugins/overview and https://developers.openai.com/codex/plugins
