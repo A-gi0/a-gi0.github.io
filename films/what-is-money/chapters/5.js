@@ -4,9 +4,9 @@ chapters.push(()=>{
   open('white',c0,960,660,84,{arc:0}); label(c0+.3,'The circle');
   scene('circle',c0-.05,s0+.25,s=>{
     const L=loop(s),X=[330,960,1570],P_=[sp(s,'baker',520),sp(s,'builder',450),sp(s,'shoemaker',440)],o=sp(s,'oven',230),sh=sp(s,'shoes',130),lu=sp(s,'lunch',125,{flat:1}),k=X.map(L.stop),g1=C('pays')-.1,g2=C('buys')-.15,g3=C('buys',2)-.15,g4=C('back')-.35,ex=C('except')-.1;
-    const it=[[o,590,920,C('oven',1),C('oven',2)],[sh,1215,925,C('shoes',1),C('shoes',2)],[lu,1745,930,C('bread'),C('lunch')]],l=lab(s,'$10',0,0,56),nw=tx(s,'The same $10. And three new things',960,250,92);l.style.left=-l.w/2+'px';
+    const it=[[o,590,920,C('oven',1),C('oven',2)],[sh,1215,925,C('shoes',1),C('shoes',2)],[lu,1745,930,C('bread'),C('lunch')]],l=lab(s,'$10',0,0,56),nw=tx(s,'The same $10. And three new things',1020,262,88);l.style.left=-l.w/2+'px';
     go(c0+.3,.5,...L.at(0),46,0);const seg=(t,d,a,b)=>path(t,d,q=>{const[x,y]=L.at(mix(a,b,io(q)));return{x,y,r:44}});seg(g1,.75,0,k[1]);seg(g2,.75,k[1],k[2]);const tw=k[2];seg(g3,1.05,tw,tw+.28);seg(g4-.15,1.1,tw+.28,1);ev(g1+.6,'pop');ev(g2+.6,'pop');ev(g3+.8,'pop');ev(g4+.9,'done');it.forEach(q=>ev(q[4]-.05,'tick'));
-    return t=>{const z=s0-.35;L.style.opacity=fade(t,c0+.2,z);{const q=dotAt(t);put(l,fade(t,c0+1,z),q.x+(q.y>900?0:q.x>1750?-110:q.x<150?110:0),q.y+(q.y>900?-140:q.x>1750||q.x<150?-36:62))}P_.forEach((e,i)=>live(e,t,c0+.15+i*.1,z,X[i],930,{o:1-.72*P(t,ex,.45),up:hop(t,[g4+.75,g1+.6,g2+.6][i],.4,1,30)}));it.forEach(([e,x,y,a,b])=>live(e,t,a-.15,z,x,y,{s:1+.28*P(t,b-.1,.4,back),up:hop(t,b-.1,.4,1,40)}));show(nw,t,ex,z)}});
+    return t=>{const z=s0-.35;L.style.opacity=fade(t,c0+.2,z);{const q=dotAt(t);put(l,fade(t,c0+1,ex-.05),q.x+(q.y>900?0:q.x>1750?-110:q.x<150?110:0),q.y+(q.y>900?-140:q.x>1750||q.x<150?-36:62))}P_.forEach((e,i)=>live(e,t,c0+.15+i*.1,z,X[i],930,{o:1-.72*P(t,ex,.45),up:hop(t,[g4+.75,g1+.6,g2+.6][i],.4,1,30)}));it.forEach(([e,x,y,a,b])=>live(e,t,a-.15,z,x,y,{s:1+.28*P(t,b-.1,.4,back),up:hop(t,b-.1,.4,1,40)}));show(nw,t,ex,z)}});
   /* ── a salary ─────────────────────────── */
   const Q=(w,n)=>W('salary',w,n), g0=Q('less')-.35, t0=S('tax');
   ground('white',s0,0,0,0);

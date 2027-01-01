@@ -39,11 +39,11 @@ chapters.push(()=>{
   const e0=S('each'), B=(w,n)=>W('each',w,n);
   ground('sun',g0,0,0,0);
   scene('oven',g0-.05,e0+.25,s=>{
-    const q=lab_(s),{e,sh,L,tg,m,b,hy}=q,L2=loaves(s,10,70),sh2=mid(s,'paper','',1640,30,'border-radius:10px'),C1=TEN.map(()=>coin(s,92)),C2=TEN.map(()=>coin(s,92)),bt=G('but')-.2,bk=G('baker')-.25,ov=G('oven')-.3,tl=G('loaves')-.9,co=G('cost')-.3,one=G('one')-.2,ba=sp(s,'baker',440),o1=sp(s,'oven',330);
-    const SZ=390,BX=700,OX=1130,UY=905;go(g0-.05,.5,...PIN,60);TEN.forEach((_,i)=>{ev(bt+i*.06,'pop');ev(tl+i*.05,'tick')});ev(ov+.1,'done');ev(one+.1,'done');go(one-.15,.14,960,40,20,0);go(one+.02,.2,...PIN,0);
+    const q=lab_(s),{e,sh,L,tg,m,b,hy}=q,L2=loaves(s,10,70),sh2=mid(s,'paper','',1640,30,'border-radius:10px'),C1=TEN.map(()=>coin(s,92)),C2=TEN.map(()=>coin(s,92)),bt=G('but')-.2,bk=G('baker')-.25,ov=G('oven')-.3,tl=G('loaves')-.9,co=G('cost')-.3,one=G('one')-.2,tq=G('twenty',1)-.15,C3=TEN.map(()=>coin(s,92)),ba=sp(s,'baker',440),o1=sp(s,'oven',330);
+    const SZ=390,BX=700,OX=1130,UY=905;go(g0-.05,.5,...PIN,60);TEN.forEach((_,i)=>{ev(bt+i*.06,'pop');ev(tl+i*.05,'tick');ev(tq+i*.04,'tick')});ev(ov+.1,'done');ev(one+.1,'done');go(one-.15,.14,960,40,20,0);go(one+.02,.2,...PIN,0);
     // the people step aside for the baker and the oven, then come back
     return t=>{const z=e0-.35,st=P(t,bt-.1,.5,io)*(1-P(t,tl+.1,.5,io)),S_=i=>PX(i)+(i<5?-1:1)*st*1030;put(sh,fade(t,g0,z),960,SZ+15);L.forEach((l,i)=>live(l,t,g0+.03*i,z,ten(i),SZ));const s2=P(t,tl-.1,.4,back);put(sh2,fade(t,tl-.1,z),960,SZ+131);L2.forEach((l,i)=>live(l,t,tl+i*.05,z,ten(i),SZ+116));
-      e.forEach((p,i)=>{live(p,t,g0+.03*i,z,S_(i),FY+20,{s:.9,up:st>0&&st<1?Math.abs(Math.sin(t*16+i))*16:hop(t,one+.1+(i%3)*.05,.4,1,26)});const o=(1-P(t,z,.3))*cl((t-g0-.1-.03*i)/.12);put(C1[i],o,S_(i),FY+20-p.h*.9-50,.86)});
+      e.forEach((p,i)=>{live(p,t,g0+.03*i,z,S_(i),FY+20,{s:.9,up:st>0&&st<1?Math.abs(Math.sin(t*16+i))*16:hop(t,one+.1+(i%3)*.05,.4,1,26)});const o=(1-P(t,z,.3))*cl((t-g0-.1-.03*i)/.12);const t2=P(t,tq+i*.04,.3,back);put(C1[i],o,S_(i)-42*t2,FY+20-p.h*.9-50,.86);put(C3[i],o*cl((t-tq-i*.04)/.1),S_(i)+42*t2,FY+20-p.h*.9-50,.86)});
       live(ba,t,bt+.2,tl,BX,UY+75,{up:hop(t,bk+.3,.4,1,30)});live(o1,t,ov,tl,OX,UY+65);C2.forEach((c,i)=>{const a=bt+.15+i*.06,x=1130+(i%5-2)*104,g=P(t,ov-.15+i*.03,.4,io),[u,v]=[mix(x,OX,g),mix(660+(i>4?104:0),UY-70,g)];put(c,cl((t-a)/.1)*(1-P(t,ov+.15+i*.03,.12)),u,v,mix(.5,.95,P(t,a,.35,back))*(1-.5*g))});
       num(m,t,G('twenty',1)-.2,10,20,'dollars',420);num(b,t,G('twenty',2)-.2,10,20,'loaves',1500);show(m,t,g0+.1,z);show(b,t,g0+.1,z);
       tg.set(t>co&&t<one?'?':'$1');pop(tg,t,g0+.1,z,{x:PIN[0],y:PIN[1]-22,r:2.2*Math.sin(t*1.9)})}});
