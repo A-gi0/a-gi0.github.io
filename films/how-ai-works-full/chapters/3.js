@@ -51,11 +51,11 @@ chapters.push(()=>{
   /* ── two things: a chat and an agent ──── */
   const V=(w,n)=>W('ways',w,n);
   scene('ways',w0-.25,V('whats')+.2,s=>{const o=V('so')-.1,ca=V('chat'),ag=V('agent');
-    const C=[['Chat','to talk to','paper',150,ca,V('talk')],['Agent','goes off and does the work','tl',990,ag,V('goes')]].map(([n,d,k,x,a,b],i)=>{const e=add('abs card '+k,`<div class="abs big" style="left:60px;top:48px;font-size:118px">${n}</div>`,`left:${x}px;top:330px;width:780px;height:600px`,s),q=add('abs',d,'left:64px;top:184px;font-size:50px;font-weight:440;white-space:nowrap',e);ev(a,'pop');return{e,q,a,b}});
+    const C=[['Chat','to talk to','paper',150,ca,V('talk')],['Agent','goes off and does the work','tl',990,ag,V('goes')]].map(([n,d,k,x,a,b],i)=>{const e=add('abs card '+k,`<div class="abs big" style="left:60px;top:48px;font-size:118px">${n}</div>`,`left:${x}px;top:240px;width:780px;height:600px`,s),q=add('abs',d,'left:64px;top:184px;font-size:50px;font-weight:440;white-space:nowrap',e);ev(a,'pop');return{e,q,a,b}});
     const pill=(n,w,css)=>add('abs mid',n,`left:0;top:0;width:${w}px;height:124px;border-radius:62px;font-size:66px;font-weight:580;letter-spacing:-.025em;${css}`,s),dk=`background:${INK};color:#fff;box-shadow:0 18px 40px #0004`,wh=`background:#fff;color:${INK};box-shadow:0 18px 40px #0003`;
     // the two names start alone, then move into the chat; their agents follow
-    const A=[['ChatGPT',V('chatgpt'),320],['Claude',V('claude'),1020]].map(([n,a,x],i)=>{ev(a,'pop');return{e:pill(n,660,dk),a,x,y:470,X:210,Y:600+i*156}}),G=[['Codex',V('codex')],['Claude Code',V('claude',2)]].map(([n,a],i)=>{ev(a,'pop');return{e:pill(n,660,wh),a,X:1050,Y:600+i*156}});
-    go(w0-.1,.4,960,420,34,90);go(A[0].a-.3,.4,320+630,484,28,90);go(A[1].a-.3,.45,1020+630,484,28,120);go(ca-.3,.45,150+740,352,28,110);go(ag-.35,.5,990+740,352,28,130);G.forEach((g,i)=>go(g.a-.28,.34,1050+632,g.Y+12,22,40));go(V('goes')-.1,.45,990+740,352,28,70);
+    const A=[['ChatGPT',V('chatgpt'),320],['Claude',V('claude'),1020]].map(([n,a,x],i)=>{ev(a,'pop');return{e:pill(n,660,dk),a,x,y:478,X:210,Y:532+i*148}}),G=[['Codex',V('codex')],['Claude Code',V('claude',2)]].map(([n,a],i)=>{ev(a,'pop');return{e:pill(n,660,wh),a,X:1050,Y:532+i*148}});
+    go(w0-.1,.4,960,420,34,90);go(A[0].a-.3,.4,320+630,484,28,90);go(A[1].a-.3,.45,1020+630,484,28,120);go(ca-.3,.45,150+740,262,28,110);go(ag-.35,.5,990+740,262,28,130);G.forEach((g,i)=>go(g.a-.28,.34,1050+632,g.Y+12,22,40));go(V('goes')-.1,.45,990+740,262,28,70);
     return t=>{const m=P(t,ca-.45,.6,io);C.forEach(c=>{pop(c.e,t,c.a-.25,o);show(c.q,t,c.b-.15);c.q.style.opacity*=.72});
       A.forEach((p,i)=>{const k=P(t,p.a-.12,.5,back),z=P(t,o,.32,io);put(p.e,cl((t-p.a+.12)/.15)*(1-z),mix(p.x,p.X,m),mix(p.y,p.Y,m)-16*z,mix(.7,1,k))});
       G.forEach(p=>{const k=P(t,p.a-.12,.5,back),z=P(t,o,.32,io);put(p.e,cl((t-p.a+.12)/.15)*(1-z),p.X,p.Y-16*z,mix(.7,1,k))})}});

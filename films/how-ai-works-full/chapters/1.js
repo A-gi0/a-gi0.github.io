@@ -48,9 +48,9 @@ chapters.push(()=>{
   go(nn-.62,.5,...seat,150);ground('ink',nn-.12,.85,seat[0],seat[1],{name:'tie',t:nn-.12,out:oR,max:110,map:track([[nn-.12,0],[ys-.05,22],[sr-.3,64],[oR+.4,104]])});ev(nn-.12,'whoosh');ev(ys+.1,'whoosh2');ev(sr-.3,'pop');
   scene('kinds',ra-.2,oR+.5,s=>{
     const fs=['Weather','Medicine','Music','Translation','Driving','Voices','Games'],f0=R('every')-.1,f1=R('like')-.2,st=(f1-f0)/fs.length,vi=R('like')-.1;
-    const T=(x,a,b,z=150)=>{const e=add('abs big',x,`left:120px;top:400px;font-size:${z}px;color:#fff`,s);return[e,a,b]};
+    const T=(x,a,b,z=150)=>{const e=add('abs big',x,`left:120px;top:${540-z}px;font-size:${z}px;color:#fff`,s);return[e,a,b]};
     const ti=[...fs.map((x,i)=>T(x,f0+i*st,i<fs.length-1?f0+(i+1)*st-.06:vi-.1,132)),T('Video',vi,nn-.35,190)],im=T('Images',nn+.1,oR,190);
-    const sb=add('abs lab','Every field has its own race','left:126px;top:560px;font-size:46px;color:#fff',s),nb=add('abs lab','Nano Banana, from Google','left:130px;top:610px;font-size:48px;color:#fff',s);
+    const sb=add('abs lab','Every field has its own race','left:126px;top:560px;font-size:46px;color:#fff',s),nb=add('abs lab','Nano Banana, from Google','left:130px;top:560px;font-size:48px;color:#fff',s);
     // three cards that will not stay on their step
     const C=[['Seedance','ByteDance'],['Kling','Kuaishou'],['Muse','Meta']].map(([n,c])=>{const e=add('abs paper','<div class=bl><div class=abs style="left:34px;top:44px;width:150px;height:24px;border-radius:12px;background:#17191c30"></div><div class=abs style="left:34px;top:88px;width:96px;height:16px;border-radius:8px;background:#17191c1c"></div></div>'+`<div class=nm><div class="abs big" style="left:0;width:236px;text-align:center;top:34px;font-size:52px">${n}</div><div class=abs style="left:0;width:236px;text-align:center;top:94px;font-size:32px;font-weight:440;opacity:.62">${c}</div></div>`,'left:-118px;top:-150px;width:236px;height:150px;border-radius:22px;transform-origin:50% 100%',s);return{e,bl:e.querySelector('.bl'),nm:e.querySelector('.nm'),k:[]}});
     const SL=[TOP,SECOND,THIRD],say=[R('seedance'),R('kling'),R('muse')-.05];let st0=[1,0,2];const mv=(t,to)=>{C.forEach((c,i)=>{if(!c.k.length||c.k.at(-1)[1]!=to[i])c.k.push([t,to[i]])});st0=to;ev(t+.3,'tick')};

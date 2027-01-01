@@ -55,22 +55,22 @@ chapters.push(()=>{
     [tw,ta,tg].forEach(x=>ev(x+.15,'pop'));
     const sf=add('abs big','Something finished<b class=e></b>','left:0;top:430px;font-size:170px;color:#fff',s);sf.style.left=(1920-sf.getBoundingClientRect().width-50)/2+'px';const[sx,sy]=endOf(sf,30);go(fin-.05,.55,sx,sy-18,18,170);ev(fin+.45,'pop');go(tw-.1,.5,510,830,22,60);go(ta-.1,.45,1085,870,22,70);go(tg-.05,.42,gx,gy,21,150);
     const hop=.62; for(let k=0;k<1;k++)go(tg+.42+k*hop,hop-.14,gx,gy,21,118,x=>x);
-    return t=>{s.style.opacity=1-P(t,fr-.5,.3,io);const o=P(t,fin-.12,.3,io),i=P(t,ans-.1,.5,back);show(sf,t,fin+.08,tw-.3,{od:.3});put(an,cl((t-ans+.1)/.2)*(1-o),0,60*o,mix(.8,1,i)-.12*o);
+    return t=>{s.style.opacity=1-P(t,fr-.22,.25,io);const o=P(t,fin-.12,.3,io),i=P(t,ans-.1,.5,back);show(sf,t,fin+.08,tw-.3,{od:.3});put(an,cl((t-ans+.1)/.2)*(1-o),0,60*o,mix(.8,1,i)-.12*o);
       [[web,tw,-4],[app,ta,3],[game,tg,4]].forEach(([e,a,r])=>{const k=P(t,a,.6,back);put(e,cl((t-a)/.18),0,110*(1-P(t,a,.6)),mix(.86,1,k),r*(1-k))});
       ap.forEach((e,k)=>show(e,t,ta+.12+k*.07));wd.style.transform=`translateX(${-(t-tg)*282}px)`;scr.textContent=Math.max(0,Math.floor((t-tg-.55)/hop)+1)}});
   /* ── four hundred receipts ────────────── */
   const k0=S('code'), sy=k0;
-  scene('receipts',fr-.5,sy+.3,s=>{s.style.isolation='isolate';
+  scene('receipts',fr-.2,sy+.3,s=>{s.style.isolation='isolate';
     const so=Q('sorted'),ad=Q('added'),pr=Q('printer'),n=84,cat=['Flour','Rent','Fuel','Repairs','Printers'],cx=[0,1,2,3,4].map(i=>250+i*355);
     const ttl=add('abs big','400 receipts','left:0;width:1920px;text-align:center;top:84px;font-size:120px;color:#fff',s);
     const rs=Array.from({length:n},(_,i)=>{const c=i<2?4:[0,0,0,0,1,2,2,3][i%8],w=112,h=150+rnd(i)*50|0,e=add('abs paper',Array.from({length:4+i%3},(_,k)=>`<div class=abs style="left:14px;top:${18+k*21}px;width:${34+rnd(i*7+k)*44}px;height:7px;border-radius:4px;background:#17191c${k?'30':'70'}"></div>`).join('')+`<div class=abs style="right:14px;bottom:16px;width:36px;height:9px;border-radius:4px;background:#17191c90"></div>`,`left:-56px;top:-80px;width:${w}px;height:${h}px;border-radius:8px;box-shadow:0 8px 20px #0003`,s);
       return{e,c,x:960+(rnd(i+.3)-.5)*1300,y:640+(rnd(i+.7)-.5)*480,r:(rnd(i+.1)-.5)*110,k:0}});
     const cc=[0,0,0,0,0];rs.forEach(q=>q.k=cc[q.c]++);
     const hd=cat.map((c,i)=>add('abs big',c,`left:${cx[i]-160}px;width:320px;text-align:center;top:250px;font-size:60px;color:#fff;z-index:3`,s)),tt=['18 240','42 000','9 310','6 175','2 998'].map((v,i)=>{ev(ad+.1+i*.12,'tick');return add('abs','kr '+v,`left:${cx[i]-160}px;width:320px;text-align:center;top:880px;font:600 46px Mono;letter-spacing:-.04em;color:${i==4?'#ff8a78':'#fff'}`,s)});
-    go(fr-.5,.5,1360,140,26,110);[0,1,2,3,4].forEach(i=>go(so-.3+i*.2,.2,cx[i],208,22,30));go(pr-.95,.5,cx[4]-478,805,24,60);ev(fr-.1,'whoosh2');ev(so,'whoosh');ev(pr+.05,'wrong');
+    go(fr-.2,.5,1360,140,26,110);[0,1,2,3,4].forEach(i=>go(so-.3+i*.2,.2,cx[i],208,22,30));go(pr-.95,.5,cx[4]-478,805,24,60);ev(fr-.1,'whoosh2');ev(so,'whoosh');ev(pr+.05,'wrong');
     const same=add('abs mid','Same printer. Twice.',`left:${cx[4]-430}px;top:760px;width:560px;height:90px;border-radius:45px;background:${RED};color:#fff;font-size:46px;font-weight:560`,s);
-    return t=>{const o=P(t,sy-.55,.35,io);show(ttl,t,fr-.15,so-.25);
-      rs.forEach((q,i)=>{const a=fr-.35+i*.013,f=P(t,a,.6),g=P(t,so-.25+(i%21)*.03,.55,io),pk=i<2?P(t,pr-.7,.5,back):0,dk2=i<2?0:P(t,pr-.7,.4)*.75;
+    return t=>{const o=P(t,sy-.55,.35,io);show(ttl,t,fr+.05,so-.25);
+      rs.forEach((q,i)=>{const a=fr-.08+i*.006,f=P(t,a,.6),g=P(t,so-.25+(i%21)*.03,.55,io),pk=i<2?P(t,pr-.7,.5,back):0,dk2=i<2?0:P(t,pr-.7,.4)*.75;
         const tx=cx[q.c]+(q.k%2?9:-9),ty=430+Math.min(q.k*15,300);let x=mix(q.x,tx,g),y=mix(mix(q.y-700,q.y,f),ty,g),r=mix(q.r,(rnd(i)-.5)*7,g),sc2=mix(1,.98,g);if(i<2){x+=pk*(i?70:-90);y+=pk*60;sc2+=pk*.55;r=mix(r,i?5:-6,pk)}
         put(q.e,cl((t-a)/.15)*(1-o),x,y,sc2,r);q.e.style.filter=dk2?`brightness(${1-.8*dk2})`:'none'});
       hd.forEach((e,i)=>show(e,t,so-.2+i*.07,sy-.55));tt.forEach((e,i)=>show(e,t,ad+i*.12,i==4?pr-.8:sy-.55));pop(same,t,pr-.05,sy-.55);}});
