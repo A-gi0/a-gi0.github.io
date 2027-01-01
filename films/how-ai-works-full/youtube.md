@@ -56,6 +56,8 @@ Names and numbers were checked on 31 December 2026 and 1 January 2027:
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
 - Dots in ChatGPT, one for each person: https://openai.com/index/introducing-dots/ and https://help.openai.com/en/articles/20001530-getting-started-with-your-dot
 - Claude Duet, and where it is not available yet: https://claude.com/changelog/claude-duet-out-of-research-preview
+- Both can hand work to the agents (search results, 1 January 2027): https://help.openai.com/en/articles/20001530-getting-started-with-your-dot and https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+- Chat, Work and Codex in ChatGPT (search results, 1 January 2027): https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
 - Where the work runs in Claude: https://claude.com/docs/cowork/surfaces
 - Custom instructions in ChatGPT: https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions
 - Instructions in Claude, used in all conversations: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features
