@@ -33,10 +33,10 @@ chapters.push(()=>{
   /* ── and the blanket ──────────────────── */
   const te=B('still')-.3, bu=B('but')-.3, as=B('as')-.3, END=F.total;
   open('white',b0,960,560,50,{arc:80});
-  scene('note2',b0-.05,te+.3,s=>{const n=note(s);go(b0+.15,.5,960+238,540-96,34,110);return t=>put(n,fade(t,b0+.05,te),960,540+8*Math.sin(t*1.1),mix(.9,1,P(t,b0+.05,.6,back)),-3+.6*Math.sin(t*.9))});
+  scene('note2',b0-.05,te+.3,s=>{const n=note(s,{w:900});go(b0+.15,.5,960,540,38,110);return t=>put(n,fade(t,b0+.05,te),960,540+8*Math.sin(t*1.1),mix(.9,1,P(t,b0+.05,.6,back)),-3+.6*Math.sin(t*.9))});
   film('white','bed',te,bu+.3,track([[te,40],[bu+.3,96]]),{x:1198,y:444});ev(te,'whoosh');go(te+.05,.5,360,852,44,120);
   ground('white',bu,.8,360,852);ev(bu,'whoosh');
-  scene('promise2',bu-.05,as+.3,s=>{const n=note(s,{txt:'I owe you',size:96}),c=lab(s,'a pretty good promise',960,800,70);go(bu+.1,.5,960+246,500-104,30,150);ev(bu+.55,'pop');return t=>{put(n,fade(t,bu+.1,as),960,500+8*Math.sin(t*1.1),mix(.9,1,P(t,bu+.1,.6,back)),-3+.6*Math.sin(t*.9));show(c,t,B('promise')-.4,as)}});
+  scene('promise2',bu-.05,as+.3,s=>{const n=note(s,{w:1040,art:'billiou'}),c=lab(s,'a pretty good promise',960,850,76);go(bu+.1,.55,960+1040*.2185,480+1040*.4286*.062,12,210);ev(bu+.55,'pop');return t=>{put(n,fade(t,bu+.1,as),960,480,mix(.94,1,P(t,bu+.1,.6,back)),0);show(c,t,B('promise')-.4,as)}});
   // somebody is baking: the dot is the fire in the oven
   scene('baking',as-.05,END+1,s=>{
     const o=sp(s,'oven',640),b=sp(s,'baker',620),bk=B('baking')-.35,L=loaves(s,5,104),gl=mid(s,'','',520,520,'border-radius:50%;background:radial-gradient(closest-side,#ff8a3c88,#ff8a3c00)');const fx=806,fy=722;go(as+.1,.55,fx,fy,62,160);ev(as+.6,'pop');for(let i=0;i<5;i++)ev(bk+.1+i*.28,'pop');ev(bk+1.6,'done');

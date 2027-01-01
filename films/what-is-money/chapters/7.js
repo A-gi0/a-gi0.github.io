@@ -5,15 +5,7 @@ chapters.push(()=>{
   scene('best',f0-.05,as+.3,s=>{
     const q=quest(s,'Wouldn’t falling prices be best?',960,150,112,WHITE),l=sp(s,'loaf',300,{flat:1}),tg=tag(s,360,210,150),fe=A('fell')-.5;go(f0+.15,.5,...q.pt,80);for(let i=0;i<3;i++)ev(fe+i*.22,'tick');
     return t=>{const z=as,k=cl(Math.floor((t-fe)/.22)+1,0,3);show(q,t,f0+.15,z);at(l,780,800,{o:fade(t,f0+.25,z),calm:1});tg.set('$'+(4-k));pop(tg,t,f0+.35,z,{x:1290,y:mix(440,620,P(t,fe,.7,io)),r:4*Math.sin(t*2.2)+6*hop(t,fe,.8,3,1)})}});
-  // three coins a day, one of them is the bank's. The dot is the bank's coin
-  scene('coins',as-.05,h0+.25,s=>{
-    const b=sp(s,'baker',330),bk=sp(s,'bank',290),XA=840,XB=1480,Y=[560,870],e0=A('earns')-.35,g0=A('goes')-.35,n0=A('now')-.15,e1=A('earns',2)-.25,w0=A('wants')-.55;
-    const ha=lab(s,'for himself',XA,388,50,WHITE),hb=lab(s,'for the bank',XB,388,50,WHITE),r1=tx(s,'Earns $3',300,Y[0]-46,84,WHITE),r2=tx(s,'Earns $2',300,Y[1]-46,84,WHITE),v=svg(s,'<path d="M100 715H1820" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.45 /><path d="M1226 90V980" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.45 />');
-    const C=[0,1,2].map(()=>coin(s,170)),D=[0,1].map(()=>coin(s,170)),gh=mid(s,'','',170,170,'border-radius:50%;border:5px dashed #ffffff88;box-sizing:border-box'),ar=lab(s,'prices −⅓',300,Y[1]+56,46,WHITE);
-    go(as,.55,960,120,40,80);go(g0,.55,XB,Y[0],85,160);go(w0,.6,XB,Y[1],85,-60);[0,1,2].forEach(i=>ev(e0+i*.12,'pop'));[0,1].forEach(i=>ev(e1+i*.12,'pop'));ev(g0+.5,'pop');ev(w0+.55,'wrong');ev(n0+.25,'tick');
-    return t=>{const z=h0-.35;live(b,t,as+.05,z,XA,380,{up:hop(t,e0+.2,.4,1,24),r:-6*fade(t,w0+.5,z)});live(bk,t,as+.15,z,XB,370);show(ha,t,g0-.1,z);show(hb,t,g0,z);show(r1,t,e0-.1,z);show(r2,t,e1-.15,z);show(ar,t,n0,z);ar.style.opacity*=.75;v.style.opacity=fade(t,e0-.1,z);
-      C.forEach((c,i)=>{const a=e0+i*.12;if(i<2)pop(c,t,a,z,{x:XA+(i-.5)*190,y:Y[0]});else{const k=P(t,g0,.5,io);put(c,cl((t-a)/.15)*(t<w0+.02?(t>g0+.45?0:1):1-P(t,z,.3)),mix(XA+285,XB,t<w0?k:1),Y[0]-(t<w0?120*Math.sin(Math.PI*k):0),1)}});
-      D.forEach((c,i)=>{const a=e1+i*.12;if(!i)pop(c,t,a,z,{x:XA-95,y:Y[1]});else{const k=P(t,w0+.1,.5,io);put(c,cl((t-a)/.15)*(1-P(t,w0+.46,.12)),mix(XA+95,XB,k),Y[1]-100*Math.sin(Math.PI*k),1)}});put(gh,fade(t,w0+.15,z)*.9,XA+95,Y[1])}});
+  PART.fall();
   /* ── everything but the debt ──────────── */
   ground('teal',h0,0,0,0);
   scene('cheaper',h0-.05,so+.3,s=>{

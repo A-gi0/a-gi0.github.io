@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><style>@font-face{font-family:Outfit;src:url(/fonts/outfit.woff2);font-weight:100 900}@font-face{font-family:Mono;src:url(/fonts/mono.woff2);font-weight:100 800}body{margin:0;background:#000}canvas{display:block}#stage{visibility:hidden;position:absolute;left:0;top:0}*{box-sizing:border-box;margin:0}.abs,.scene{position:absolute}.scene{inset:0;width:1920px;height:1080px}.big{font-weight:560;letter-spacing:-.025em;line-height:1;white-space:nowrap}body{font-family:Outfit;width:1920px;height:1080px;overflow:hidden}b.e{display:inline-block;width:0;height:0}</style><canvas id=view width=1920 height=1080></canvas><div id=stage></div>
+<script src="/art/sizes.js"></script><script src="/engine.js"></script><script src="/village.js"></script><script src="/three/paths.js"></script>
+<script type=module>
+import {Studio,THREE} from '/three/studio.js';import {SHOTS} from '/three/shots.js';
+window.use=async(name,N)=>{F=await(await fetch('/timing.json')).json();await Promise.all(['560 200px Outfit','600 200px Mono'].map(f=>document.fonts.load(f)));PART[name]();const d=SHOTS[name],S=new Studio(view,1920,1080,N,d.kind),place=await d.make(S);const g=S.r.getContext(),px=new Uint8Array(4);window.shoot=t=>{S.frame(t,place);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px)};return[SH[name].a,SH[name].b]};
+document.title='ready';
+</script>

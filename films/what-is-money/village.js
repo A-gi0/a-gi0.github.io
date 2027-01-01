@@ -10,7 +10,7 @@ const at=(e,x,y,{o=1,s=1,r=0,up=0,fx=1,sy=1,calm}={})=>{const q=ROCK*(calm?0:1);
   const k=1-cl(up/300)*.5;e.sh.style.transform=`scale(${k*s})`;e.sh.style.opacity=1-cl(up/380)*.7};
 let NOW=0;const ROCK=1;draws.push(t=>{NOW=t});
 // comes in at a (drops on its feet), leaves at b
-const live=(e,t,a,b,x,y,o={})=>{const i=cl((t-a)/.42),f=i<1?1-i*i:0,sq=Math.max(0,1-Math.abs((t-a-.47)/.13)),q=P(t,b,.34,io);at(e,x,y,{...o,o:cl((t-a)/.12)*(1-q)*(o.o??1),up:(o.up||0)+f*150+q*26,sy:1-.07*sq})};
+const live=(e,t,a,b,x,y,o={})=>{const i=cl((t-a)/.6),q=P(t,b,.34,io);at(e,x,y,{...o,o:cl((t-a)/.22)*(1-q)*(o.o??1),up:(o.up||0)*.6+(1-i)**3*64+q*18})};
 // hops: how high, n of them between a and a+d
 const hop=(t,a,d,n=1,h=46)=>{const p=(t-a)/d;return p<=0||p>=1?0:h*Math.abs(Math.sin(Math.PI*n*p))};
 const sway=(t,a,d,n=1,g=5)=>{const p=(t-a)/d;return p<=0||p>=1?0:g*Math.sin(Math.PI*n*p)};
@@ -38,8 +38,8 @@ const draw=(p,k)=>{p._L??=p.getTotalLength();p.style.strokeDasharray=p._L;p.styl
 // a filmed scene fills the picture from t until out
 const film=(kind,name,t,out,map,o={})=>ground(kind,t,o.d??.9,o.x??960,o.y??560,{name,t,out,map,max:o.max??110,zoom:o.zoom??.035,at:o.at||[960,540],early:o.early??0,filter:o.filter});
 const fade=(t,a,b,d=.35)=>P(t,a,d)*(1-P(t,b,d,io));
-// the $20 note of the opening; the dot is its seal
-function note(s,o={}){const w=o.w||820,h=w*.44,e=mid(s,'paper','',w,h,`border-radius:${w*.018}px;${o.css||''}`);const z=w/820;e.innerHTML=`<div class=abs style="inset:${20*z}px;border:${4*z}px solid #17191c55;border-radius:${8*z}px"></div><div class=abs style="inset:${32*z}px;border:${2*z}px solid #17191c33;border-radius:${4*z}px"></div><div class="abs big" style="left:${62*z}px;top:${54*z}px;font-size:${76*z}px">${o.n||20}</div><div class="abs big" style="right:${62*z}px;bottom:${52*z}px;font-size:${76*z}px">${o.n||20}</div><div class="abs big" style="left:0;right:0;top:${122*z}px;text-align:center;font-size:${(o.size||118)*z}px">${o.txt||'$20'}</div>${o.sub?`<div class="abs" style="left:0;right:0;top:${(o.suby||250)*z}px;text-align:center;font-size:${34*z}px;font-weight:460;white-space:nowrap">${o.sub}</div>`:''}`;return e}
+// a banknote, engraved like a real one: bill20, bill10, pound10 or billiou. Its rosette is in the middle (on the ten-pound note: on the left)
+function note(s,o={}){const w=o.w||820,h=w*.4286;return mid(s,'',`<img src="art/${o.art||'bill20'}.jpg" style="width:100%;height:100%;display:block;border-radius:${w*.006}px">`,w,h,`border-radius:${w*.006}px;box-shadow:0 1px 2px #0003,0 ${w*.018}px ${w*.045}px #0003,0 ${w*.05}px ${w*.1}px #0000001f;${o.css||''}`)}
 // a glass jar; what is in it is drawn by the scene
 // (c, l = its line and its lid: darker on the white ground)
 const jar=(s,w=260,h=330,c='#fff',l='#fff')=>mid(s,'',`<svg width=${w} height=${h} viewBox="0 0 260 330" style="overflow:visible"><ellipse cx=130 cy=322 rx=112 ry=14 fill="#0003"/><path d="M44 44h172v22c26 12 34 30 34 58v150c0 32-16 48-48 48H58c-32 0-48-16-48-48V124c0-28 8-46 34-58Z" fill="#ffffff38" stroke="${c}" stroke-width=7 /><rect x=34 y=14 width=192 height=36 rx=12 fill="${l}"/><path d="M34 130c-4 40-4 90 0 140" stroke="#fff" stroke-width=9 stroke-linecap=round fill=none opacity=.75 /></svg>`,w,h);

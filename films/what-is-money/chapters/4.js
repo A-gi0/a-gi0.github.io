@@ -11,24 +11,13 @@ chapters.push(()=>{
       L.forEach((e,i)=>live(e,t,pl+.35+i*.03,z,565+(i%5)*134,470-Math.floor(i/5)*84));D.forEach((e,i)=>{at(e,1295+(i%5)*134,472-Math.floor(i/5)*84,{o:.9*P(t,tw+i*.045,.25)*(1-P(t,co-.05,.3)),calm:1})});
       pop(tg,t,co+.1,z,{x:1563,y:330,r:3*Math.sin(t*2)});pop(pk,t,no,z,{x:265,y:310})}});
   /* ── it types them in ─────────────────── */
-  const K=(w,n)=>W('key',w,n), nt=K('it')-.2, ty=K('types')-.35, nw=K('new')-.3, v0=S('vanish'), V=(w,n)=>W('vanish',w,n), mo=V('so')-.35, pr0=S('promise');
-  const DX=800,DY=300,DR=110;
-  ground('teal',k0,0,0,0);
-  // money and its debt: the red dot and a dark one that is stuck to it
+  const K=(w,n)=>W('key',w,n), nt=K('it')-.2, ty=K('types')-.62, nw=K('new')-.3, v0=S('vanish'), V=(w,n)=>W('vanish',w,n), mo=V('so')-.35, pr0=S('promise');
+  ground('teal',k0,0,0,0);PART.debt();
+  // the people stand around it: the baker, the bank, and somebody whose money is left alone
   scene('loan',k0-.05,mo+.3,s=>{
-    const b=sp(s,'baker',540),bq=sp(s,'bank',560),n=sp(s,'banker',470),g=sp(s,'granny',440),j=jar(s,190,240),C=[...Array(5)].map(()=>coin(s,70,'')),kb=keys(s,['+ $10'],470,200),q=mid(s,'','',2*DR,2*DR,'border-radius:50%;background:radial-gradient(circle at 36% 28%,#3a4047,#15171a 60%,#08090a);box-shadow:0 20px 50px #0005'),hit=K('them')-.05,sp_=K('second')-.25,l1=tx(s,'$10 of money',DX,0,64,WHITE),l2=tx(s,'$10 of debt',DX,0,64,WHITE),ok=mid(s,'',tick(OK,70),70,70);
-    const KX=800,KY=830;go(k0-.05,.5,DX,300,44,100);go(ty,.4,KX+90,KY-190,44,80);go(hit-.16,.15,KX+90,KY-100,44,0,x=>x*x);ev(hit,'key');ev(hit,'pop');go(hit+.04,.6,DX,DY,DR,160,back);ev(sp_+.15,'whoosh2');ev(nt+.9,'tick');
-    const SX=400,pay=V('pays')-.25,va=V('disappear')-.35;go(sp_,.55,DX-SX/2-20,DY,DR,0);path(va,.42,k=>({x:mix(DX-SX/2-20,DX,k*k),y:DY,r:mix(DR,k>.9?0:DR,cl((k-.8)/.2))}));hide(va+.4,mo+.35);ev(va+.4,'pop');
-    return t=>{const z=mo,s2=P(t,sp_,.55,io),c=P(t,va,.42,x=>x*x),gone=P(t,va+.36,.1);live(b,t,k0+.05,z,230,950,{up:hop(t,hit+.5,.4,1,30)+hop(t,pay,.45,1,30)});live(bq,t,k0+.05,z,1590,905);live(n,t,k0+.12,z,1270,950,{up:hop(t,hit-.12,.3,1,16)});
-      live(g,t,nt,ty,650,950);put(j,fade(t,nt+.1,ty),900,830);C.forEach((e,i)=>put(e,fade(t,nt+.15,ty),868+(i%2)*62,890-Math.floor(i/2)*54,1,i*9));pop(ok,t,nt+.85,ty,{x:990,y:715});
-      const kk=P(t,ty-.1,.45);put(kb,cl((t-ty+.1)/.15)*(1-P(t,sp_+.2,.35)),KX,KY+60*(1-kk));kb.k[0].press(t,hit);
-      put(q,t>sp_-.02?1-gone:0,mix(mix(DX,DX+SX/2+20,s2),DX,c),DY,1);l1.style.left=mix(DX-l1.w/2,DX-SX/2-20-l1.w/2,s2)+'px';l1.style.top=l2.style.top=DY+DR+34+'px';l2.style.left=DX+SX/2+20-l2.w/2+'px';show(l1,t,hit+.5,va);show(l2,t,sp_+.25,va)}});
-  // most money is somebody's debt
-  scene('most',mo-.05,pr0+.25,s=>{
-    const NX=12,NY=5,G=[],ev_=V('everybody')-.2,hd=V('hardly')-.55;for(let y=0;y<NY;y++)for(let x=0;x<NX;x++){const X=300+x*120,Y=270+y*120,i=y*NX+x,cash=[17,31,44,8].includes(i);G.push({X,Y,i,cash,d:cash?0:mid(s,'','',74,74,'border-radius:50%;background:#08090acc'),c:coin(s,80,'')})}
-    const a=lab(s,'money',640,905,48,WHITE),b=lab(s,'the debt behind it',1180,905,48,WHITE),ka=coin(s,56,''),kb=mid(s,'','',56,56,'border-radius:50%;background:#08090acc');go(mo,.5,960,130,44,40);ev(mo+.3,'whoosh2');ev(hd+.4,'whoosh');for(let i=0;i<8;i++)ev(hd+i*.1,'pop');
-    return t=>{const z=pr0-.35,o=1-P(t,z,.3);G.forEach(({X,Y,i,cash,d,c})=>{const q=mo+.1+rnd(i)*.5,g=hd+rnd(i+.5)*.8,l=cash?0:P(t,g,.3,io),k=P(t,q,.35,back);put(c,cl((t-q)/.1)*o*(1-l),X,Y,mix(.5,1,k)*(1-.6*l));if(d)put(d,cl((t-q-.1)/.15)*o*(1-l),X+24*k*(1-l),Y+20*k*(1-l),mix(.5,1,k)*(1-.6*l))});
-      const u=fade(t,V('debt')-.5,ev_+.6);put(ka,u,530,932);put(kb,u,925,932);a.style.opacity=b.style.opacity=u*.85}});
+    const b=sp(s,'baker',540),bq=sp(s,'bank',560),n=sp(s,'banker',470),g=sp(s,'granny',440),j=jar(s,190,240),C=[...Array(5)].map(()=>coin(s,70,'')),ok=mid(s,'',tick(OK,70),70,70),q=SH.debt,out_=nt-.1;ev(nt+.9,'tick');go(k0-.05,.5,820,300,46,100);
+    return t=>{const z=mo;live(b,t,k0+.05,z,230,950,{up:hop(t,q.roll+.5,.4,1,30)});live(bq,t,k0+.05,z,1690,905);live(n,t,k0+.12,z,1420,950,{up:hop(t,q.hit-.12,.3,1,16)});
+      live(g,t,nt,ty,710,950);put(j,fade(t,nt+.1,ty),960,830);C.forEach((e,i)=>put(e,fade(t,nt+.15,ty),928+(i%2)*62,890-Math.floor(i/2)*54,1,i*9));pop(ok,t,nt+.85,ty,{x:1050,y:715})}});
   /* ── a promise about tomorrow's bread ─── */
   const Q=(w,n)=>W('promise',w,n), nv=Q('if')-.25, so=Q('so')-.3, c0=S('circle');
   ground('teal',pr0,0,0,0);

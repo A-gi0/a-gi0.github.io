@@ -25,19 +25,7 @@ chapters.push(()=>{
     return t=>{const z=ra0-.35;live(y,t,r0+.05,st,470,940,{up:hop(t,ba+.1,.4,1,30)});live(o,t,st+.05,z,470,950);put(sl,fade(t,r0+.1,z),470,215,1,-3+1.5*Math.sin(t));pop(ok,t,ba+.2,z,{x:640,y:285});v.style.opacity=fade(t,co,z);live(g,t,co,z,1400,930);
       K.forEach((e,i)=>{const a=T_[i],b=T_[i+1]??1e9,k=P(t,a,.45,back),u=P(t,b-.02,.45,x=>x*x);put(e,cl((t-a)/.12)*(1-u)*(1-P(t,z,.3)),1400-420*u,mix(120,300,k)+120*u,1,2-22*u);e.style.zIndex=i})}});
   /* ── not a mountain, a race ───────────── */
-  const Q=(w,n)=>W('race',w,n), c0=S('chair'), C=(w,n)=>W('chair',w,n), sx=C('sixty')-.35;
-  ground('ink',ra0,0,0,0);
-  scene('race',ra0-.05,sx+.3,s=>{
-    const go_=Q('race')-.35,pg=Q('promises')-.2,bg=Q('bread')-.2,ke=Q('keeps')-.2,pe=Q('people')-.25,ma=Q('machines')-.35,NM=36,pw=118,D=[...Array(NM)].map((_,i)=>sp(s,'loafw',62,{flat:1,seed:i})),B=[...Array(NM)].map((_,i)=>sp(s,'loaf',58,{flat:1,seed:i})),l1=tx(s,'Promises',0,150,70,WHITE),l2=tx(s,'Bread',0,400,70,WHITE);l1.style.left=l2.style.left='110px';
-    const pyr=[];for(let r=0,i=0;r<6;r++)for(let k=0;k<11-2*r;k++,i++)pyr.push([960+(k-(10-2*r)/2)*pw,930-r*96]);
-    // how many loaves long each lane is at time t; both lanes roll by, so that the heads stay in the picture
-    const dn=C('down')-.9,pn=t=>mix(10,13,P(t,pg,1.2,io))+Math.max(0,t-pg-1)*.75+Math.max(0,t-dn)*1.1,bn=t=>{const v=x=>mix(8.6,12.4,P(x,bg,1.2,io))+Math.max(0,x-bg-1)*.75;return t<dn?v(t):v(dn)+.5*(1-Math.exp(-(t-dn)*1.5))},off=t=>Math.max(0,pn(t)-13.6);
-    const yo=t=>150*(1-P(t,pe-.35,.6,io));const H=(n,t)=>110+(n-off(t))*pw,PE=['farmer','you','builder','teacher','shoemaker','granny'].map(n=>sp(s,n,PH[n]*.82)),MA=[['oven',250],['press',250]].map(([n,h])=>sp(s,n,h));
-    go(ra0-.05,.5,960,300,40,60);ev(go_+.1,'whoosh2');path(go_,.6,k=>({x:mix(960,H(pn(go_+.6),0),io(k)),y:mix(300,268+150,io(k))-90*Math.sin(Math.PI*k),r:mix(40,24,k)}));path(go_+.6,sx-go_-.6,k=>{const t=go_+.6+k*(sx-go_-.6);return{x:H(pn(t),t),y:268+yo(t),r:24}});ev(pe+.1,'pop');ev(ma+.1,'pop');ev(ma+.3,'pop');ev(dn+.5,'wrong');
-    return t=>{const z=sx,m=P(t,go_,.6,io);show(l1,t,go_+.2,z);show(l2,t,go_+.3,z);const np=pn(t),nb=bn(t),f=off(t),Y=yo(t);l1.style.top=150+Y+'px';l2.style.top=400+Y+'px';
-      D.forEach((e,i)=>{const X=110+(i+.5-f)*pw,x0=pyr[i],a=ra0+.15+i*.018,on=x0?cl((t-a)/.15):0,lane=cl((np-i)*3)*(X<60?0:1);at(e,x0?mix(x0[0],X,m):X,x0?mix(x0[1],300+Y,m):300+Y,{o:(m<1?(x0?on*(i<np?1:1-m):0):lane)*(1-P(t,z,.3)),calm:1})});
-      B.forEach((e,i)=>{const X=110+(i+.5-f)*pw;at(e,X,550+Y,{o:P(t,go_+.35+i*.03,.2)*cl((nb-i)*3)*(X<60?0:1)*(1-P(t,z,.3)),calm:1})});
-      PE.forEach((e,i)=>live(e,t,pe+i*.05,z,200+i*175,960,{up:hop(t,pe+.45+i*.05,Math.max(.1,dn-pe-.6),5,14)}));MA.forEach((e,i)=>live(e,t,ma+i*.18,z,1330+i*330,960))}});
+  const C=(w,n)=>W('chair',w,n), sx=C('sixty')-.35;PART.race();ground('ink',SH.race.b,0,0,0);
   /* ── fewer hands under the chair ──────── */
   const l0=S('lunch');
   scene('chair',sx-.05,l0+.25,s=>{

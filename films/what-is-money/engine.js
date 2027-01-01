@@ -85,7 +85,7 @@ const chapters=[];
 const dot=document.createElement('div');dot.id='dot';
 async function seek(t){
   for(const d of draws)d(t);
-  const s=dotAt(t),z=rest(t);s.r*=1+.06*z;let o=1;for(const[a,b]of hidden)o=Math.min(o,Math.max(1-cl((t-a)/.2),cl((t-b)/.12)));
+  const s=dotAt(t),z=rest(t);s.r*=1+.06*z;let o=1;for(const[a,b,now]of hidden)o=now?t>=a&&t<b?0:o:Math.min(o,Math.max(1-cl((t-a)/.2),cl((t-b)/.12)));
   dot.style.transform=`translate(${s.x}px,${s.y}px) scale(${s.r/100})`;dot.style.opacity=o;
   const w=[];for(const r of reels){const f=at8(r.idx(t));if(f<0)continue;const u=pic(r.name,f);if(r.img._u!==u){r.img._u=u;r.img.src=u;w.push(r.img.decode().catch(()=>{console.error('missing',u)}))}}
   await Promise.all(w);
