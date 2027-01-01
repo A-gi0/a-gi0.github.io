@@ -259,8 +259,12 @@
    "take": "chair",
    "gap": 1.0,
    "speed": 1.04,
-   "say": "But now, the bread is slowing down. Sixty years ago, America had more than five people of working age for each person over sixty-five. Today, it has about three. Japan has fewer than two.",
-   "lead": 0.42
+   "say": "But now, the bread is slowing down. Sixty years ago, America had more than five people of working age for each person over sixty-five. Today, it has about three.",
+   "lead": 0.42,
+   "cut": [
+    "But",
+    "three"
+   ]
   },
   {
    "id": "lunch",
