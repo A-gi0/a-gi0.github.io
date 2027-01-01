@@ -1,6 +1,6 @@
 chapters.push(()=>{
   /* ── the folder ───────────────────────── */
-  const A=(w,n)=>W('agent',w,n), l0=S('loop'), i1=a0-.72;
+  const A=(w,n)=>W('folder',w,n), a0=S('folder'), l0=S('loop'), i1=a0-.72;
   label(a0,'Agents','#fff');
   enter('teal','agent',i1,[832,851,63],[831,838,62],A('it',2)-.5,{max:87,arc:170,map:track([[i1+.28,0],[A('it',2)-.5,84]])});
   const that=l0-.1;
