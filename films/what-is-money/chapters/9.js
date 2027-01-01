@@ -24,12 +24,12 @@ chapters.push(()=>{
     go(bk+.45,.3,GX,KT-250,46,60);[sl,sl+.5].forEach(x=>{go(x-.02,.16,GX,KT-196,46,0,x=>x*x);go(x+.16,.25,GX,KT-270,46,0);ev(x+.14,'wrong')});
     // two: the banks' key
     const mv=B('lock')-.35,ex=B('only')-.3,no=B('no')-.25,ot=B('but')-.2,ov=B('oven')-.35,gr=sp(g,'granny',350),jr=jar(g,130,160,'#c3bdb1','#d9d4ca'),C_=[...Array(3)].map(()=>coin(g,62,'$')),ba=sp(g,'baker',400),on=sp(g,'oven',205),od=sp(g,'oveno',212,{flat:1}),nc=mid(g,'big mid','+$',120,120,`border-radius:50%;border:5px dashed ${INK};box-sizing:border-box;font-size:52px`),nx=mid(g,'',cross(RED,84),84,84);
-    go(a2-.05,.5,...T2.stop,120);ev(mv+.5,'tick');[0,1,2].forEach(i=>ev(ex+.5+i*.3,'tick'));ev(no+.2,'pop');ev(no+.75,'wrong');ev(ov+.3,'wrong');go(ov-.1,.55,1802,700,34,60);
+    go(a2-.32,.5,...T2.stop,120);ev(mv+.5,'tick');[0,1,2].forEach(i=>ev(ex+.5+i*.3,'tick'));ev(no+.2,'pop');ev(no+.75,'wrong');ev(ov+.3,'wrong');go(ov-.1,.55,1802,700,34,60);
     // three: throw it away
     go(a3-.05,.5,...T3.stop,120);ev(th+.1,'whoosh');ev(th+.55,'whoosh2');
     return t=>{const out=P(t,br-.05,.3)*(1-P(t,bk+.35,.35)),z=us;g.style.opacity=(1-out)*(1-P(t,z-.05,.3));
       show(q,t,k0+.2,gv-.05);put(sh,fade(t,k0+.15,z),960,SY+13);
-      const gone=i=>i==10?P(t,fw+.1,.4)-P(t,a2-.1,.4):i==11?P(t,no+.6,.4)-P(t,a3-.1,.4):i==9?P(t,fw+.3,.4)-P(t,a2-.1,.4):0;
+      const gone=i=>i==11?P(t,fw+.1,.4)-P(t,a2-.1,.4)+P(t,no+.6,.4)-P(t,a3-.1,.4):i==10?P(t,fw+.3,.4)-P(t,a2-.1,.4):0;
       D.forEach((e,i)=>{const a=i<10?k0+.2+i*.03:i==10?hg+.1:hb+.1,k=P(t,a,.4,back),y=i<10?0:(1-P(t,a,.45,io))*260,x=i<10?0:(1-P(t,a,.45,io))*((i==10?GX:BX)-SX(i));at(e,SX(i)+x,SY+2+y-gone(i)*60,{o:cl((t-a)/.12)*(1-gone(i)),s:i<10?1:mix(.5,1,k),calm:1})});
       const lost=i=>i==7||i==6?P(t,ov+.25+(7-i)*.15,.45,x=>x*x)-P(t,a3-.1,.4):0;L.forEach((e,i)=>{const o=i<8?lost(i):1;at(e,SX(i),SY+130*o*(o<1?1:0),{o:cl((t-k0-.3-i*.04)/.12)*(1-o),calm:1})});
       const lg=fade(t,k0+.6,gv+.2);at(i1,760,560,{o:lg,calm:1});l1.style.left='830px';l1.style.top='512px';l1.style.opacity=lg;at(i2,1130,558,{o:lg,calm:1});l2.style.left='1200px';l2.style.top='512px';l2.style.opacity=lg;
