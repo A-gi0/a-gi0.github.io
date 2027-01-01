@@ -7,7 +7,7 @@ chapters.push(()=>{
   ground('white',bt,.8,1560,230);ev(bt,'whoosh');
   scene('nooven',bt-.05,be+.3,s=>{
     const H=[['house',330],['bakery',430],['shop',420],['house',330]].map(([n,h],i)=>sp(s,n,h,{seed:i})),X=[260,700,1500,1800],o=sp(s,'oveno',330,{flat:1}),b=sp(s,'baker',300),ov=P_('oven')-.3;ev(ov,'pop');ev(ov+.75,'wrong');
-    return t=>{const z=be;[0,1,2].forEach(i=>live(H[i],t,bt+.1+i*.07,z,[300,720,1620][i],900));H[3].style.opacity=0;live(b,t,bt+.3,z,930,930,{r:sway(t,ov,.9,3,5)});at(o,1210,905,{o:P(t,ov,.3)*(1-P(t,ov+.8,.4))*.9,calm:1})}});
+    return t=>{const z=be;[0,1,2].forEach(i=>live(H[i],t,bt+.5+i*.07,z,[300,720,1620][i],900));H[3].style.opacity=0;live(b,t,bt+.7,z,930,930,{r:sway(t,ov,.9,3,5)});at(o,1210,905,{o:P(t,ov,.3)*(1-P(t,ov+.8,.4))*.9,calm:1})}});
   scene('bet',be-.05,t0+.25,s=>{
     const w=tx(s,'Every debt is a bet',960,110,120),l=sp(s,'loaf',190,{flat:1}),d=sp(s,'loafo',380,{flat:1}),l1=lab(s,'today',540,860,70),l2=lab(s,'tomorrow',1300,860,70),de=P_('debt',2)-.3,to=P_('tomorrow')-.3,bi=P_('bigger')-.3,td=P_('today')-.2;go(be,.55,...w.stop,120);ev(to+.2,'pop');ev(bi+.35,'done');ev(td,'pop');
     return t=>{const z=t0-.35;show(w,t,be,z);show(l2,t,to,z);at(d,1300,820,{o:fade(t,to,z),s:mix(.5,1,P(t,bi,.6,back)),calm:1});show(l1,t,to+.2,z);live(l,t,to+.2,z,540,820,{up:hop(t,td,.4,1,26)})}});
@@ -24,7 +24,7 @@ chapters.push(()=>{
   const dn=A('dont')-.3, wf=A('ask',2)-.3, mo=A('are')-.35, or=A('or')-.3;
   ground('ink',a0,.95,960,560);go(a0-.4,.42,960,560,50,90);ev(a0,'whoosh');
   scene('drown',a0-.05,wf+.3,s=>{
-    const g=sp(s,'gov',620),wv=y=>{let d=`M-200 1200V${y}`;for(let x=-200;x<2200;x+=160)d+=`q40 -46 80 0t80 0`;return d+'V1200Z'},w1=svg(s,`<path d="${wv(640)}" fill="#46525c"/>`),w2=svg(s,`<path d="${wv(700)}" fill="#2f3a43"/>`),h=lab(s,'how big is it?',960,120,90,WHITE),dr=A('drowning')-.6,bi=A('big')-.5;go(a0+.1,.5,960,330,46,60);go(dn,.5,1560,250,46,80);ev(dr,'whoosh2');
+    const g=sp(s,'gov',620),wv=y=>{let d=`M-200 1200V${y}`;for(let x=-200;x<2200;x+=160)d+=`q40 -46 80 0t80 0`;return d+'V1200Z'},w1=svg(s,`<path d="${wv(640)}" fill="#46525c"/>`),w2=svg(s,`<path d="${wv(700)}" fill="#2f3a43"/>`),h=lab(s,'How big is it?',960,120,90,WHITE),dr=A('drowning')-.6,bi=A('big')-.5;go(a0+.1,.5,960,330,46,60);go(dn,.5,1560,250,46,80);ev(dr,'whoosh2');
     return t=>{const z=wf,k=P(t,dr,1.4,io);live(g,t,a0+.1,z,960,mix(860,1010,k)+8*Math.sin(t*1.6),{r:-4*k+1.6*k*Math.sin(t*1.3)});const o=P(t,a0+.1,.4)*(1-P(t,z,.3));[w1,w2].forEach((w,i)=>{w.style.opacity=o;w.style.transform=`translate(${(i?1:-1)*(t*36%160)}px,${260-260*k*(i?.9:1)+12*Math.sin(t*1.7+i)}px)`});show(h,t,bi,z);h.style.opacity*=.8}});
   scene('whatfor',wf-.05,mo+.3,s=>{const q=quest(s,'What is it for?',960,400,200,WHITE);go(wf,.55,...q.pt,120);ev(wf+.5,'pop');return t=>show(q,t,wf,mo)});
   scene('which',mo-.05,b0+.25,s=>{
@@ -36,9 +36,9 @@ chapters.push(()=>{
   scene('note2',b0-.05,te+.3,s=>{const n=note(s);go(b0+.15,.5,960+238,540-96,34,110);return t=>put(n,fade(t,b0+.05,te),960,540+8*Math.sin(t*1.1),mix(.9,1,P(t,b0+.05,.6,back)),-3+.6*Math.sin(t*.9))});
   film('white','bed',te,bu+.3,track([[te,40],[bu+.3,96]]),{x:1198,y:444});ev(te,'whoosh');go(te+.05,.5,360,852,44,120);
   ground('white',bu,.8,360,852);ev(bu,'whoosh');
-  scene('promise2',bu-.05,as+.3,s=>{const n=note(s,{txt:'I owe you',size:104}),c=lab(s,'a pretty good promise',960,800,70);go(bu+.1,.5,960+238,540-96,34,150);ev(bu+.55,'pop');return t=>{put(n,fade(t,bu+.1,as),960,500+8*Math.sin(t*1.1),mix(.9,1,P(t,bu+.1,.6,back)),-3+.6*Math.sin(t*.9));show(c,t,B('promise')-.4,as)}});
+  scene('promise2',bu-.05,as+.3,s=>{const n=note(s,{txt:'I owe you',size:96}),c=lab(s,'a pretty good promise',960,800,70);go(bu+.1,.5,960+246,500-104,30,150);ev(bu+.55,'pop');return t=>{put(n,fade(t,bu+.1,as),960,500+8*Math.sin(t*1.1),mix(.9,1,P(t,bu+.1,.6,back)),-3+.6*Math.sin(t*.9));show(c,t,B('promise')-.4,as)}});
   // somebody is baking: the dot is the fire in the oven
   scene('baking',as-.05,END+1,s=>{
-    const o=sp(s,'oven',640),b=sp(s,'baker',620),bk=B('baking')-.35,L=loaves(s,5,104),gl=mid(s,'','',520,520,'border-radius:50%;background:radial-gradient(closest-side,#ff8a3c88,#ff8a3c00)');const fx=812,fy=745;go(as+.1,.55,fx,fy,62,160);ev(as+.6,'pop');for(let i=0;i<5;i++)ev(bk+.1+i*.28,'pop');ev(bk+1.6,'done');
+    const o=sp(s,'oven',640),b=sp(s,'baker',620),bk=B('baking')-.35,L=loaves(s,5,104),gl=mid(s,'','',520,520,'border-radius:50%;background:radial-gradient(closest-side,#ff8a3c88,#ff8a3c00)');const fx=806,fy=722;go(as+.1,.55,fx,fy,62,160);ev(as+.6,'pop');for(let i=0;i<5;i++)ev(bk+.1+i*.28,'pop');ev(bk+1.6,'done');
     return t=>{live(o,t,as+.05,1e9,800,930);live(b,t,as+.15,1e9,1300,960,{up:hop(t,bk,1.5,4,20)});put(gl,P(t,as+.6,.5)*(.8+.12*Math.sin(t*7)+.08*Math.sin(t*11)),fx,fy);L.forEach((e,i)=>{const a=bk+.1+i*.28,p=[[1560,960],[1740,960],[1600,866],[1745,868],[1668,774]][i],[x,y]=fly(t,a,.55,fx,fy+60,p[0],p[1],330);at(e,x,y,{o:cl((t-a)/.08),s:mix(.4,1,P(t,a,.5)),calm:t>a+.6?0:1})})}});
 });
