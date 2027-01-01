@@ -7,7 +7,7 @@ scene, "rest": {"word": seconds} gives the silence in front of that word ("word#
 "lead" is how much of the silence in front of a scene the pictures may use: they turn the page before the voice goes on."""
 import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
-SR, SENTENCE, COMMA = 48000, (.36,.44), .28
+SR, SENTENCE, COMMA = 48000, (.3,.38), .26
 film = json.load(open('script.json'))
 
 def load(path, speed=1):
@@ -87,22 +87,24 @@ for i,sc in enumerate(film['scenes']):
         if v0 is not None: want[k] = v0
     missing = [q for q in sc.get('rest',{}) if norm(q.split('#')[0]) not in mine]
     if missing: sys.exit(f"{sc['id']}: no such word {missing}")
-    edits, used = [], set()
-    for a,b in sil:
+    # the pause in front of each of those words. Whisper sometimes lets a word begin before its pause, or end before it starts
+    fine, hit = silences(x,-38,.09), {}
+    for k in sorted(want):
+        p0,p1 = at[k]; w0 = .95 if p1-p0 < .06 else .4
+        q = [z for z in fine if z[0] > .05 and p0-w0 < z[1] < p1+.12 and z not in hit.values()]
+        if q: hit[k] = max(q,key=lambda z:(z[1]-z[0])-.3*abs(z[1]-p0)); at[k] = (hit[k][1],max(p1,hit[k][1]+.05))
+        else:                                   # none at all: open one at the quietest spot in front of the word
+            g = np.arange(max(.05,p0-.18),p0+.06,.005); e = [np.mean(x[int((u-.012)*SR):int((u+.012)*SR)]**2) for u in g]; u = float(g[int(np.argmin(e))])
+            hit[k] = (u,u); at[k] = (u+.01,max(p1,u+.06)); print('opened',sc['id'],mine[k],'at level',round(10*np.log10(min(e)+1e-12)),'dB',file=sys.stderr)
+    edits, spot = [], {z:k for k,z in hit.items()}
+    for a,b in sorted({*sil,*hit.values()}):
         if a < 0.02: edits.append((0,b,min(b,.05))); continue
         if b > dur-0.06: edits.append((a,dur,.18)); continue
+        if (a,b) in spot: edits.append((a,b,want[spot[a,b]])); continue
         k = min(range(len(mine)),key=lambda i:abs(at[i][0]-b))
-        near = k > 0 and abs(at[k][0]-b) < .3
-        ends = near and re.search(r'[.?!:]$',raw[k-1])
+        ends = k > 0 and abs(at[k][0]-b) < .3 and re.search(r'[.?!:]$',raw[k-1])
         lo,hi = (sc['pause'],)*2 if 'pause' in sc else SENTENCE
-        L = want[k] if near and k in want else min(max(b-a,lo),hi) if ends else min(b-a,COMMA)
-        if near: used.add(k)
-        edits.append((a,b,L))
-    for k in set(want)-used:                    # no clear pause in the recording: open one in front of the word
-        q = [z for z in silences(x,-34,.04) if z[0]-.12 <= at[k][0] <= z[1]+.12]
-        a,b = min(q,key=lambda z:abs(z[1]-at[k][0])) if q else (at[k][0]-.03,at[k][0]-.03)
-        if any(a < e[1] and b > e[0] for e in edits): print('clash',sc['id'],mine[k],file=sys.stderr); continue
-        print('opened',sc['id'],mine[k],round(b-a,2),'->',want[k],file=sys.stderr); edits.append((a,b,want[k]))
+        edits.append((a,b,min(max(b-a,lo),hi) if ends else min(b-a,COMMA)))
     edits.sort(); keep, px, py, p, o = [], [0.], [0.], 0, 0.
     for a,b,L in edits+[(dur,dur,0)]:
         u = min(L,b-a); c, d1 = a+u*.45, b-u*.55    # what stays of the pause: a little less than half in front
