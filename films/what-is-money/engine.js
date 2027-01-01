@@ -26,14 +26,16 @@ const wide=e=>e.getBoundingClientRect().width;
 function dotAt(t){let s={x:942,y:851,r:62};for(const m of moves){if(t<m.t)break;const p=cl((t-m.t)/m.d);if(m.fn){s=m.fn(p);continue}const k=m.e(p);s={x:mix(m.f.x,m.x,k),y:mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p),r:mix(m.f.r,m.r,k)}}return s}
 // a resting dot breathes a little, and is still again when it sets off
 function rest(t){let a=-1e9,b=1e9;for(const m of moves){if(m.t<=t)a=Math.max(a,m.t+m.d);else{b=m.t;break}}return t<a+.5||a<0?0:Math.sin((t-a-.5)*2.9)*cl((t-a-.5)/.6)*cl((b-t)/.35)}
-const scene=(id,a,b,fn)=>{const e=add('scene');e.id='s_'+id;const d=fn(e)||(()=>{});draws.push(t=>{const on=t>=a&&t<b;e.style.visibility=on?'visible':'hidden';e.style.display=on?'':'none';if(on)d(t)})};
+const scene=(id,a,b,fn)=>{const e=add('scene');e.id='s_'+id;const d=fn(e)||(()=>{});let g;draws.push(t=>{const on=t>=a&&t<b;e.style.visibility=on?'visible':'hidden';e.style.display=on?'':'none';if(!on)return;
+  // a scene that starts with a new world is seen only inside the circle that opens it
+  g??=grounds.find(q=>q.d&&Math.abs(q.t-a)<.12)||0;if(g){const k=P(t,g.t,g.d,io);e.style.clipPath=k<1?`circle(${k*2250}px at ${g.x}px ${g.y}px)`:'none'}d(t)})};
 // moving pictures: name = folder under frames/, idx(t) = picture number (0-based) or -1 when not showing. A number between two
 // pictures uses a picture made in between them (tween.py), so a clip that is stretched to fit the voice never stutters.
 const reel=(img,name,idx)=>reels.push({img,name,idx});
 let ROUND=8;const at8=f=>Math.round(f*ROUND)/ROUND;                  // stills use whole pictures only
 const pic=(n,f)=>{const i=Math.floor(f+1e-6),k=Math.round((f-i)*8),q=String(i+1).padStart(4,'0');return k?`tween/${n}/${q}_${k}.jpg`:`frames/${n}/${q}.jpg`};
 // a coloured world that opens as a circle at (x,y); clip = filmed scene playing in it until clip.out
-function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};const e=add('g '+kind);let im,flat;const g={t,d,e,kind};
+function ground(kind,t,d,x,y,clip){if(clip)clip={at:[960,540],zoom:0,...clip};const e=add('g '+kind);let im,flat;const g={t,d,e,kind,x,y};
   if(clip){im=add('','<img>','',e).firstChild;flat=add('g '+kind,'','opacity:0',e);if(clip.filter)im.style.filter=clip.filter;im.style.transformOrigin=`${clip.at[0]}px ${clip.at[1]}px`;
     const map=clip.map||(now=>Math.floor((now-clip.t)*30+1e-6));reel(im,clip.name,now=>now>=t&&now<clip.out+.5?cl(map(now),0,clip.max??120):-1)}
   const prev=grounds.at(-1);if(prev)prev.end=t+d+.05;grounds.push(g);
