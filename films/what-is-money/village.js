@@ -2,7 +2,8 @@
 const PH={you:330,baker:410,shoemaker:322,banker:412,granny:345,builder:345,teacher:345,farmer:350,minister:345,woman:345,kid:262,hired:425,robot:410};
 const WHITE='#fff',OK='#2f9e6b';
 // a cut-out of height h; x,y is the point between its feet
-function sp(s,n,h,o={}){h=h||PH[n]||300;const[w0,h0]=ART[n]||[600,800],w=h*w0/h0,sw=w*(o.sw??.9),sh=Math.max(16,w*.15),e=add('abs','','left:0;top:0;width:0;height:0',s);
+// small dashed outlines use a picture with a thicker line (…s), so that they can be read on a phone
+function sp(s,n,h,o={}){h=h||PH[n]||300;if(ART[n+'s']&&(n=='loafo'||n=='loafw'?h<130:/^oven[ow]$/.test(n)&&h<230))n+='s';const[w0,h0]=ART[n]||[600,800],w=h*w0/h0,sw=w*(o.sw??.9),sh=Math.max(16,w*.15),e=add('abs','','left:0;top:0;width:0;height:0',s);
   e.sh=add('abs',`<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,${o.shade??.3}),rgba(0,0,0,.1) 62%,transparent)"></div>`,`width:${sw}px;height:${sh}px;left:${-sw/2+w*.05}px;top:${-sh*.56}px${o.flat?';display:none':''}`,e);
   e.b=add('abs',`<img src="art/${n}.png" style="display:block;width:${w}px;height:${h}px">`,`left:${-w/2}px;top:${-h}px;width:${w}px;height:${h}px;transform-origin:50% ${o.mid?50:100}%`,e);e.w=w;e.h=h;e.seed=rnd(w+h+(o.seed||0)+n.length*7)*6;return e}
 const at=(e,x,y,{o=1,s=1,r=0,up=0,fx=1,sy=1,calm}={})=>{const q=ROCK*(calm?0:1);e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px)`;e.b.style.transform=`translateY(${-up}px) rotate(${r+.55*Math.sin(NOW*1.15+e.seed)*q}deg) scale(${s*fx*(2-sy)},${s*sy})`;

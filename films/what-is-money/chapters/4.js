@@ -18,7 +18,7 @@ chapters.push(()=>{
   scene('loan',k0-.05,mo+.3,s=>{
     const b=sp(s,'baker',540),bq=sp(s,'bank',560),n=sp(s,'banker',470),g=sp(s,'granny',440),j=jar(s,190,240),C=[...Array(5)].map(()=>coin(s,70,'')),kb=keys(s,['+ $10'],470,200),q=mid(s,'','',2*DR,2*DR,'border-radius:50%;background:radial-gradient(circle at 36% 28%,#3a4047,#15171a 60%,#08090a);box-shadow:0 20px 50px #0005'),hit=K('them')-.05,sp_=K('second')-.25,l1=tx(s,'$10 of money',DX,0,64,WHITE),l2=tx(s,'$10 of debt',DX,0,64,WHITE),ok=mid(s,'',tick(OK,70),70,70);
     const KX=800,KY=830;go(k0-.05,.5,DX,300,44,100);go(ty,.4,KX+90,KY-190,44,80);go(hit-.16,.15,KX+90,KY-100,44,0,x=>x*x);ev(hit,'key');ev(hit,'pop');go(hit+.04,.6,DX,DY,DR,160,back);ev(sp_+.15,'whoosh2');ev(nt+.9,'tick');
-    const SX=440,pay=V('pays')-.25,va=V('disappear')-.35;go(sp_,.55,DX-SX/2-20,DY,DR,0);path(va,.42,k=>({x:mix(DX-SX/2-20,DX,k*k),y:DY,r:mix(DR,k>.9?0:DR,cl((k-.8)/.2))}));hide(va+.4,mo+.35);ev(va+.4,'pop');
+    const SX=400,pay=V('pays')-.25,va=V('disappear')-.35;go(sp_,.55,DX-SX/2-20,DY,DR,0);path(va,.42,k=>({x:mix(DX-SX/2-20,DX,k*k),y:DY,r:mix(DR,k>.9?0:DR,cl((k-.8)/.2))}));hide(va+.4,mo+.35);ev(va+.4,'pop');
     return t=>{const z=mo,s2=P(t,sp_,.55,io),c=P(t,va,.42,x=>x*x),gone=P(t,va+.36,.1);live(b,t,k0+.05,z,230,950,{up:hop(t,hit+.5,.4,1,30)+hop(t,pay,.45,1,30)});live(bq,t,k0+.05,z,1590,905);live(n,t,k0+.12,z,1270,950,{up:hop(t,hit-.12,.3,1,16)});
       live(g,t,nt,ty,650,950);put(j,fade(t,nt+.1,ty),900,830);C.forEach((e,i)=>put(e,fade(t,nt+.15,ty),868+(i%2)*62,890-Math.floor(i/2)*54,1,i*9));pop(ok,t,nt+.85,ty,{x:990,y:715});
       const kk=P(t,ty-.1,.45);put(kb,cl((t-ty+.1)/.15)*(1-P(t,sp_+.2,.35)),KX,KY+60*(1-kk));kb.k[0].press(t,hit);

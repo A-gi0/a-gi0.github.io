@@ -27,5 +27,5 @@ for f in sorted(glob.glob('pics/*.png')):
     y = cv2.resize(y, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); al = np.maximum(y[..., 3:], 1e-3); y[..., :3] = np.clip(y[..., :3]*255/al, 0, 255); y = y.round().astype(np.uint8)
     cv2.imwrite(f'art/{n}.png', y); S[n] = [y.shape[1], y.shape[0]]
     for N, col, t, d in (('loaf', (28, 25, 23), 7, 44), ('oven', (28, 25, 23), 7, 46)):
-        if n == N: outline(y[..., 3], n+'o', col, d, t); outline(y[..., 3], n+'w', (255, 255, 255), d, t)
+        if n == N: outline(y[..., 3], n+'o', col, d, t); outline(y[..., 3], n+'w', (255, 255, 255), d, t); outline(y[..., 3], n+'os', col, 2*d, 17); outline(y[..., 3], n+'ws', (255, 255, 255), 2*d, 17)
 open('art/sizes.js', 'w').write('const ART='+json.dumps(S)); print(len(S), S)

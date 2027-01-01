@@ -34,5 +34,5 @@ chapters.push(()=>{
     ev(al,'pop');ev(on+.02,'whoosh2');
     const a=quest(s,'So who’s writing it?',960,140,136),b=quest(s,'And what if they write too much?',960,145,118);go(wk-.1,.5,960,200,44,60);go(q0-.1,.4,...a.pt,70);go(q1-.1,.45,...b.pt,70);
     // while everybody believes, the dot floats above them
-    return t=>{const z=f0-.35;e.forEach(({x,y,q,d},i)=>live(q,t,wk+.05+d,z,x,y,{up:hop(t,al-.02+d*.4,.36,1,34)+hop(t,on-.05,.42,1,64)}));show(a,t,q0-.05,q1-.25);show(b,t,q1,z)}});
+    return t=>{const z=f0-.35;e.forEach(({x,y,q,d},i)=>live(q,t,wk+.22+d,z,x,y,{up:hop(t,al-.02+d*.4,.36,1,34)+hop(t,on-.05,.42,1,64)}));show(a,t,q0-.05,q1-.25);show(b,t,q1,z)}});
 });
