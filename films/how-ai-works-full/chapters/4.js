@@ -123,18 +123,18 @@ chapters.push(()=>{
     const o1=H('you',2),a1=H('app'),pr=H('press'),nc=H('new'),an=H('and'),ty=H('type'),cg=H('congratulations'),fr=H('for'),cu=H('computer'),ex=H('except'),cx=H('codex'),ca=H('claude'),co=H('code'),bu=H('but'),we=H('well'),ta=H('app',2);
     const click=(t,x,y,r=24)=>{go(t-.04,.07,x,y,r*.68);go(t+.05,.16,x,y,r);ev(t,'tick')},WX=260,WY=84;
     const q=add('abs c big','How do you use it?','top:430px;font-size:150px',s);go(h3+.2,.5,960,320,32,90);
-    // browser or app, then the window
-    const tl=[['Browser','<div class=abs style="left:44px;top:66px;width:212px;height:168px;border-radius:22px;border:10px solid #17191c"></div><div class=abs style="left:44px;top:112px;width:212px;height:10px;background:#17191c"></div>','paper',610],['App','<svg class=abs style="left:60px;top:66px" width=180 height=170 viewBox="0 0 180 170"><path d="M34 8h112a30 30 0 0 1 30 30v56a30 30 0 0 1-30 30H92l-44 38v-38H34A30 30 0 0 1 4 94V38A30 30 0 0 1 34 8Z" fill="#fff"/></svg>','ik',1010]].map(([n,h,c,x])=>[add('abs '+c,h,`left:${x}px;top:330px;width:300px;height:300px;border-radius:68px`,s),add('abs mid',n,`left:${x}px;top:656px;width:300px;height:70px;font-size:54px;font-weight:520`,s)]);
-    tl.forEach((_,i)=>ev(o1+.1+i*.12,'pop'));go(a1-.38,.42,1262,584,28,110);click(a1+.14,1262,584,28);
+    // the icon, then the window
+    const ic=add('abs ik','<svg class=abs style="left:72px;top:80px" width=216 height=204 viewBox="0 0 180 170"><path d="M34 8h112a30 30 0 0 1 30 30v56a30 30 0 0 1-30 30H92l-44 38v-38H34A30 30 0 0 1 4 94V38A30 30 0 0 1 34 8Z" fill="#fff"/></svg>','left:780px;top:340px;width:360px;height:360px;border-radius:82px',s);
+    ev(o1+.1,'pop');go(a1-.36,.4,1092,652,30,90);click(a1+.14,1092,652,30);
     const fr_=add('abs','',`left:${WX-18}px;top:${WY-18}px;width:1436px;height:816px;border-radius:46px;background:${INK}`,s),sd=add('abs',`<div class=abs style="left:110px;top:0;width:180px;height:76px;background:${INK}"></div><div class=abs style="left:0;top:74px;width:400px;height:20px;border-radius:10px;background:${INK}"></div>`,`left:760px;top:${WY+796}px;width:400px;height:96px;transform-origin:50% 0`,s);
-    const ap=add('abs paper card','',`left:${WX}px;top:${WY}px;width:1400px;height:780px;background:#fff;transform-origin:900px 400px`,s),sb=add('abs','','left:0;top:0;width:380px;height:780px;border-radius:30px 0 0 30px;background:#17191c0d',ap);
+    const ap=add('abs paper card','',`left:${WX}px;top:${WY}px;width:1400px;height:780px;background:#fff;transform-origin:700px 430px`,s),sb=add('abs','','left:0;top:0;width:380px;height:780px;border-radius:30px 0 0 30px;background:#17191c0d',ap);
     const gp=add('abs','','left:0;top:0;width:380px;height:300px',sb),ch=`<svg width=30 height=20 viewBox="0 0 30 20" style="margin-left:16px;vertical-align:middle"><path d="M3 4l12 11L27 4" fill=none stroke="${INK}" stroke-width=5 stroke-linecap=round stroke-linejoin=round /></svg>`,t1=add('abs big','ChatGPT'+ch,'left:40px;top:36px;font-size:60px',gp),t2=add('abs big','Codex'+ch,'left:40px;top:36px;font-size:60px',gp);
     const nb=add('abs mid','<span style="font-weight:420;font-size:58px;margin-top:-6px">+</span>New chat','left:30px;top:128px;width:320px;height:88px;border-radius:26px;font-size:48px;font-weight:540;gap:18px',gp);
     const cp=add('abs','<div class="abs big" style="left:40px;top:38px;font-size:64px">Claude</div>','left:0;top:0;width:380px;height:300px',sb),tb=['Chat','Code'].map((n,i)=>add('abs mid',n,`left:${34+i*150}px;top:130px;width:142px;height:84px;border-radius:24px;font-size:50px;font-weight:540`,cp));
     [0,1,2,3,4].forEach(i=>add('abs','',`left:40px;top:${276+i*72}px;width:${[250,200,270,180,230][i]}px;height:26px;border-radius:13px;background:#17191c14`,sb));
     const old=add('abs','','left:380px;top:0;width:1020px;height:780px',ap);[[560,70,380],[70,190,560],[640,370,300],[70,490,460]].forEach(([x,y,w],i)=>add('abs','',`left:${x}px;top:${y}px;width:${w}px;height:84px;border-radius:42px;background:${i%2?'#17191c0d':'#17191c1f'}`,old));
     const hd=['Ask me anything','What shall I make?','What shall I build?'].map(n=>add('abs big',n,'left:380px;width:1020px;text-align:center;top:240px;font-size:88px',ap)),bx=add('abs','','left:450px;top:400px;width:880px;height:130px;border-radius:65px;box-shadow:inset 0 0 0 4px #17191c2e;padding:34px 50px;font-size:50px;line-height:62px;font-weight:440;white-space:nowrap',ap),X='What’s for dinner?';
-    go(pr-.16,.38,WX+334,WY+206,24,70);click(nc+.1,WX+334,WY+206);go(an-.1,.4,WX+1290,WY+410,24,90);for(let i=0;i<X.length;i+=2)ev(ty-.16+i/30,'key');
+    go(pr-.16,.38,WX+350,WY+214,24,70);click(nc+.1,WX+350,WY+214);go(an-.1,.4,WX+1290,WY+410,24,90);for(let i=0;i<X.length;i+=2)ev(ty-.16+i/30,'key');
     // straight faced: a certificate, and the dot is the seal
     const ct=add('abs paper card','<div class="abs big" style="left:0;width:900px;text-align:center;top:84px;font-size:140px">Certificate</div><div class=abs style="left:0;width:900px;text-align:center;top:248px;font-size:58px;font-weight:440">for pressing New chat</div><div class=abs style="left:90px;top:420px;width:330px;height:4px;background:#17191c50"></div><svg class=abs style="left:640px;top:396px" width=150 height=150 viewBox="0 0 150 150"><path d="M44 0L18 132l32-20 20 32L84 8ZM106 0l26 132-32-20-20 32L66 8Z" fill="#b3261a"/></svg>','left:510px;top:236px;width:900px;height:520px',s);
     ev(cg-.1,'whoosh2');ev(cg+.5,'done');go(cg-.02,.46,1236,616,62,210);
@@ -146,16 +146,16 @@ chapters.push(()=>{
     const q2=add('abs c big','How do you use it <span style="display:inline-block">well?</span>','top:430px;font-size:150px',s),wl=q2.lastElementChild;go(bu-.12,.55,960,320,32,120);ev(we-.04,'pop');
     const[,w]=word(s,'Three compartments',{size:184,y:430,t:H('three'),b:ta-.4,arc:160});
     const c=cabinet(s),at=[[ta,H('where')],[H('settings'),H('behaves')],[H('tools'),H('reach')]];c.forEach((k,i)=>{const[a,a2]=at[i];k.e.style.transformOrigin='0 0';ev(a-.05,'pop');ev(a2,'tick');go(a-.34,.45,k.x+510,150,26,i?70:160)});
-    return t=>{show(q,t,h3+.35,o1-.12,{od:.25});tl.forEach(([e,l],i)=>{pop(e,t,o1+.1+i*.12,a1+.24);show(l,t,o1+.2+i*.12,a1+.2,{dy:12})});
+    return t=>{show(q,t,h3+.35,o1-.12,{od:.25});pop(ic,t,o1+.08,a1+.24);
       const e1=bu-.18,a0=a1+.26,fm=P(t,cu-.15,.4),dim=P(t,cg-.12,.25)-P(t,fr-.05,.3);pop(ap,t,a0,e1,{s:.35});ap.style.opacity*=1-.72*dim;[fr_,sd].forEach((e,i)=>{put(e,cl(fm*3)*(1-P(t,e1,.25,io)),0,i?-40*(1-fm):0,i?1:mix(.965,1,fm))});
       const g=P(t,cx+.12,.2),z=P(t,ca-.14,.24,io),n=P(t,nc+.12,.2);gp.style.opacity=1-z;cp.style.opacity=z;t1.style.opacity=1-g;t2.style.opacity=g;nb.style.background=`rgba(23,25,28,${.05+.13*(P(t,nc+.06,.06)-P(t,nc+.3,.4))})`;old.style.opacity=1-n;bx.style.opacity=n;
       const k=t>co+.14;tb.forEach((e,i)=>{const a=i==(k?1:0);e.style.background=a?INK:'transparent';e.style.color=a?'#fff':'#17191c99'});show(hd[0],t,nc+.16,cx+.05);show(hd[1],t,cx+.16,ca-.16,{d:.35,od:.2});show(hd[2],t,co+.14,1e9,{d:.35});
       const L=Math.max(0,Math.floor((t-ty+.16)*30));bx.innerHTML=t>fr+.1||!L?'<span style="opacity:.42">In your own words …</span>':X.slice(0,L);
       pop(ct,t,cg-.12,fr-.1,{s:.8,r:-2.5});pop(mn,t,ex+.06,cx+.2,{s:.9});rw[1].style.background=`rgba(233,189,89,${.62*P(t,cx-.05,.15)})`;show(nt,t,a0+.3,e1-.1,{dy:10});nt.style.opacity*=.55;
-      show(q2,t,bu+.06,H('think')-.12,{od:.25});const v=P(t,we-.1,.4,back);wl.style.opacity=cl((t-we+.1)/.12);wl.style.transform=`scale(${mix(.7,1,v)})`;
+      show(q2,t,bu+.06,H('three')-.42);const v=P(t,we-.1,.4,back);wl.style.opacity=cl((t-we+.1)/.12);wl.style.transform=`scale(${mix(.7,1,v)})`;
       w(t);c.forEach((k,i)=>{pop(k.e,t,at[i][0]-.12);const u=P(t,d0-.4+i*.05,.55,io);if(u>0)put(k.e,1-u,(96+i*160-k.x)*u,-92*u,mix(1,.12,u));show(k.l,t,at[i][1]-.1);k.l.style.opacity*=.7})}});
   /* ── one: the app, on every screen ────── */
-  const op=D('open');
+  const op=D('use');
   scene('app',d0-.2,op+.3,s=>{const[,w]=word(s,'The app',{size:330,y:360,t:D('app'),b:op-.5,arc:170});return w});
   enter('white','devices',op-.35,[532,865,42],[532,865,42],q0-.35,{zoom:0,filter:'brightness(1.04)',map:track([[D('install'),0],[D('phone')-.15,6],[D('phone')+.45,24],[D('tablet'),25],[D('tablet')+.5,40],[D('computer')-.25,41],[D('computer')+.6,66],[q0,120]])});
   scene('devices',op,q0+.3,s=>{

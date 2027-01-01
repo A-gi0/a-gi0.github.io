@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── two: the settings ────────────────── */
   const e0=S('two'); open('ink',e0-.35,960,486,44);
-  scene('two',e0-.3,S('why')+.3,s=>{const b=S('why')-.5,c=cabinet(s,100),se=W('two','settings'),te=W('two','teach'),mt=W('two','matter');filled(c,1);go(e0-.12,.45,c[0].x+510,118,28,120);go(se-.35,.5,c[1].x+518,106,32,130);ev(e0-.1,'pop');ev(se+.1,'pop');ev(te,'tick');
+  scene('two',e0-.3,S('why')+.3,s=>{const b=S('why')-.5,c=cabinet(s,100),se=W('two','settings'),te=W('two','using'),mt=W('two','matter');filled(c,1);go(e0-.12,.45,c[0].x+510,118,28,120);go(se-.35,.5,c[1].x+518,106,32,130);ev(e0-.1,'pop');ev(se+.1,'pop');ev(te,'tick');
     const q=[['In a chat','paper',W('two','chats')],['In an agent','tl',W('two','agents')]].map(([n,k,a],i)=>{const e=add('abs mid '+k,`<span>${n}</span>`,`left:${i?985:515}px;top:880px;width:420px;height:116px;border-radius:58px;font-size:58px;font-weight:560`,s),t2=add('abs',tick('#2f9e6b',58),'right:-14px;top:-16px',e);ev(a-.05,'pop');ev(mt+i*.14,'done');return[e,t2,a,mt-.05+i*.14]});
     return t=>{focus(c,t,e0-.2,b,1,se-.15);show(c[1].l,t,te-.1);c[1].l.style.opacity*=.7;q.forEach(([e,k,a,m])=>{pop(e,t,a-.15,b);pop(k,t,m)})}});
   /* ── a clever stranger ────────────────── */

@@ -262,25 +262,22 @@
   {
    "id": "devices",
    "gap": 1.45,
-   "take": "devices",
+   "take": "devices2a",
    "speed": 1.04,
-   "cut": [
-    "",
-    "them"
-   ],
-   "say": "One. The app. Open it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them.",
+   "say": "One. The app. That's the one you just opened. Use it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them.",
    "lead": 0.4,
    "rest": {
-    "open": 0.59,
+    "thats": 0.45,
+    "use": 0.59,
     "same": 0.5
    }
   },
   {
    "id": "two",
-   "take": "two3",
+   "take": "two4a",
    "gap": 1.15,
    "speed": 1.04,
-   "say": "Two. The settings. This is how you teach it to behave. And it goes for chats and agents alike, so it doesn't matter where you type.",
+   "say": "Two. The settings. This is where using it well begins. And it goes for chats and agents alike, so it doesn't matter where you type.",
    "lead": 0.6,
    "rest": {
     "this": 0.5,
