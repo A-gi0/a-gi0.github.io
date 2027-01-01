@@ -92,7 +92,10 @@ function start(){window.seek=seek;window.ready=(async()=>{
   F=await(await fetch('timing.json')).json();T=F.total;try{ENV=await(await fetch('env.json')).json()}catch{}
   await Promise.all([document.fonts.load('500 40px Outfit'),document.fonts.load('500 40px Mono')]);
   for(const c of chapters)c();
-  moves.sort((a,b)=>a.t-b.t);const all=moves;moves=[];for(const m of all){m.f=dotAt(m.t);moves.push(m)}
+  moves.sort((a,b)=>a.t-b.t);const all=moves;moves=[];for(const m of all){m.f=dotAt(m.t);
+    // a hop never leaves the top of the picture
+    if(!m.fn)for(let q=0;q<40&&m.arc>0&&[.2,.3,.4,.5,.6,.7,.8,.9].some(p=>{const k=m.e(p);return mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p)-mix(m.f.r,m.r,k)<14});q++)m.arc*=.88;
+    moves.push(m)}
   stage.append(dot);await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode().catch(()=>console.error('missing',i.src))));return{total:T,chapters:CH,events:EVENTS.sort((a,b)=>a.t-b.t)}})();
   // film.html#play in a browser, through a local web server, plays it with sound
   ready.then(()=>{if(location.hash==='#play'){const a=new Audio('out/mix.wav');addEventListener('click',()=>a.play(),{once:true});(function f(){seek(a.currentTime).then(()=>requestAnimationFrame(f))})()}})}

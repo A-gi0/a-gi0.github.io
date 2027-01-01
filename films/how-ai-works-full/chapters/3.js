@@ -5,7 +5,7 @@ chapters.push(()=>{
   const m0=S('makers'), t0=M('chat')-.7, b0=S('brain'), z0=B('sizes')-.35, p0=S('pick'), j0=S('lost');
   /* ── who makes them: three towers, then one table ── */
   label(m0+.2,'Who makes what, December 2026');
-  enter('white','towers',m0-.42,[760,873,40],[760,872,40],t0,{filter:'brightness(1.06)',map:track([[m0-.1,0],[M('three')-.15,14],[M('way')+.05,46],[M('gives'),96],[t0+.1,118]])});
+  enter('white','towers',m0-.42,[760,873,40],[760,872,40],t0,{filter:'brightness(1.06)',map:track([[M('right')-.3,0],[M('way')+.05,54],[M('gives')-.55,66],[t0+.1,114]])});
   const CX=560,CW=350,MX=985,MW=310,AX=1370,AW=420,Y=j=>214+j*214,H=176, SY=j=>300+j*240;
   scene('table',t0,p0+.3,s=>{
     const ch=M('chat'),ag=M('agent'),mo=B('model'),br=B('brain'),eb=M('everybody');

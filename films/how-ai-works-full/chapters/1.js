@@ -19,14 +19,14 @@ chapters.push(()=>{
       g.globalAlpha=1;w(t)}});
   /* ── chess ────────────────────────────── */
   const H=(w,n)=>W('special',w,n), pl=H('plays'), ov=H('overtaken'), fo=H('alphafold');
-  enter('ink','chess',sp-.35,[941,521,42],[988,545,40],fo-.35,{map:t=>t<pl-.1?0:t<ov-.3?Math.min(58,(t-pl+.1)/(ov-pl-.2)*58):58+(t-ov+.3)*30,arc:180});
+  enter('ink','chess',sp-.35,[941,521,42],[988,545,40],fo-.35,{map:track([[pl-.1,0],[ov-.3,58],[ov+1.8,121]]),arc:180});
   scene('chess',sp,fo+.2,s=>{
     const a=add('abs big','AlphaZero','left:120px;top:96px;font-size:130px;color:#fff',s),b=add('abs lab','Google DeepMind, 2017','left:126px;top:244px;font-size:44px;color:#fff',s),c=add('abs','','right:120px;top:800px;text-align:right;color:#fff',s);
     c.innerHTML='<div class=big style="font:600 104px Mono;letter-spacing:-.05em">0</div><div class=lab style="margin-top:12px;font-size:44px">games against itself, in training</div>';const n=c.firstChild;ev(sp,'pop');ev(ov+.45,'done');for(let i=0;i<4;i++)ev(pl+.3+i*.7,'tick');
     return t=>{show(a,t,sp-.1,fo-.4);show(b,t,sp+.25,fo-.4);show(c,t,H('taught')-.15,fo-.4);n.textContent=Math.round(44e6*P(t,H('taught')-.1,ov-H('taught'),x=>x*x*x)).toLocaleString('en-US')}});
   /* ── proteins, and two terrible emails ── */
   const sh=H('shape'), nb=H('nobel'), em=H('neither');
-  ground('ink',fo-.35,0,0,0);
+  ground('ink',fo-.1,0,0,0);
   scene('fold',fo-.35,ra+.2,s=>{
     const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.cssText='position:absolute;left:0;top:0';s.append(cv);const g=cv.getContext('2d'),N=88;
     const pt=(i,t,p)=>{const u=i/(N-1),a=u*Math.PI*9.2,R=150+70*Math.sin(u*7),R2=120,yaw=t*.55;let x=Math.cos(a)*R+Math.cos(u*6.3)*R2,y=(Math.sin(u*Math.PI*3.1))*175+Math.sin(a)*34,z=Math.sin(a)*R+Math.sin(u*6.3)*R2;
@@ -53,7 +53,7 @@ chapters.push(()=>{
   /* ── the ones that talk, and why ──────── */
   const Y=(w,n)=>W('sum',w,n), rs=Y('reason'), na=Y('naturally'), fi=Y('fine');
   scene('sum',su-.35,rs+.6,s=>{
-    const ic=ICONS.map((x,i)=>add('abs',`<svg width=240 height=240 viewBox="0 0 160 160">${x}</svg>`,`left:${285+i*370}px;top:400px;transform-origin:50% 50%`,s)),at=[Y('companies'),Y('companies')+.3,Y('chess'),Y('proteins')],lm=Y('language')-.1;
+    const ic=ICONS.map((x,i)=>add('abs',`<svg width=240 height=240 viewBox="0 0 160 160">${x}</svg>`,`left:${285+i*370}px;top:400px;transform-origin:50% 50%`,s)),at=[Y('companies'),Y('companies')+.3,Y('kinds'),Y('kinds')+.3],lm=Y('language')-.1;
     at.forEach((a,i)=>{ev(a,'tick');go(a-.25,.36,[1,0,2,3].indexOf(i)>=0?405+i*370:0,360,22,i?70:140)});
     const [,w]=word(s,'Language models',{size:190,y:430,color:'#fff',t:lm+.35,b:rs-.05,arc:190});ev(Y('everybody'),'whoosh2');
     return t=>{const f=P(t,Y('everybody')-.2,.8,io);ic.forEach((e,i)=>{pop(e,t,at[i]-.12,i?Y('everybody')+.1:lm-.2);if(!i)e.style.transform+=` translate(${555*f}px,${-20*f}px) scale(${1+.5*f})`});w(t)}});

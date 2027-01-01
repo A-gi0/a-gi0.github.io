@@ -6,7 +6,7 @@ chapters.push(()=>{
     return t=>{focus(c,t,e0-.2,b,1,se-.15);show(c[1].l,t,te-.1);c[1].l.style.opacity*=.7;q.forEach(([e,k,a,m])=>{pop(e,t,a-.15,b);pop(k,t,m)})}});
   /* ── a clever stranger ────────────────── */
   const y0=S('why'), d0=S('rules'), l0=S('memory'), u0=S('under'), r0=l0, wH=S('where'), c0=S('desk'), k0=S('skill'), Y=(w,n)=>W('why',w,n);
-  enter('white','desk',y0-.38,[947,525,45],[947,525,45],d0-.5,{map:t=>(t-Y('stranger')+.3)*24,filter:'brightness(1.05)'}); label(y0,'Make it yours');
+  enter('white','desk',y0-.38,[947,525,45],[947,525,45],d0-.5,{map:track([[y0-.2,58],[Y('useless')-.05,84],[Y('knows')+.15,0]]),filter:'brightness(1.05)'}); label(y0,'Make it yours');
   scene('why',y0+.2,d0+.3,s=>{
     const a=add('abs c big','It knows nothing about you','top:120px;font-size:118px',s),b=add('abs paper card','','left:1420px;top:300px;width:420px;height:250px;transform-origin:50% 0',s);b.innerHTML=`<div class="abs" style="left:0;top:0;width:420px;height:84px;border-radius:30px 30px 0 0;background:${RED}"></div><div class="abs" style="left:0;width:420px;top:18px;text-align:center;color:#fff;font-size:40px;font-weight:600">Hello, I’m</div><div class="abs big" style="left:0;width:420px;top:126px;text-align:center;font-size:78px">new here</div>`;ev(Y('stranger')-.05,'pop');
     return t=>{show(a,t,Y('nothing')-.2,d0-.45);pop(b,t,Y('stranger')-.15,d0-.45,{r:4})}});
@@ -101,7 +101,7 @@ chapters.push(()=>{
       const z=zm(t);g.style.transform=`translateY(${700*sw}px) scale(${z})`;g.style.opacity=o;ds.style.opacity=P(t,b,.35);ds.style.transform=`translateY(${60*(1-P(t,b,.45))}px)`;
       all.forEach((q,j)=>{const k=P(t,q.a,.3,x=>x*x),f=j>=14?Math.max(0,t-f0-(all.length-1-j)*.055):0,d=j%3==1?-1:1,y=-q.y-q.h-(1-k)*260;put(q.e,cl((t-q.a)/.1),q.x+off(q.y,t)+d*f*(420+rnd(j)*380),y+f*f*1700-f*260,1,(j<4?0:(rnd(j)-.5)*2.4)+tip(t)*q.y/2600+d*f*140)})}});
   /* ── skills: the same notes, grouped by job ── */
-  const K=(w,n)=>W('skill',w,n), x0=S('write'), f0=S('four'), n0=f0;
+  const K=(w,n)=>W('skill',w,n), x0=S('four'), f0=x0;
   scene('skill',k0-.25,x0+.2,s=>{
     const bs=K('bookshelf'),iv=K('invoices'),wm=K('weekly'),lk=K('looks'),as=K('ask'),rc=K('recognises'),tk=K('takes'),or_=K('or'),lg=K('long'),fi=K('finds'),sy=K('says'),spl=K('split'),mo=K('more'),ag=K('agents'),o0=x0-.4,YB=968;
     const[,w]=word(s,'Skills',{size:320,y:350,t:K('skills'),b:bs-.42,arc:170});go(k0-.15,.4,960,240,30,80);
@@ -120,15 +120,9 @@ chapters.push(()=>{
       go(op+.1,.45,1590-8,304,28,60);return{e,hi,a,m,op,z,q,c,l}});
     const lift=(t,a,b)=>P(t,a,.32,io)-P(t,b,.32,io);
     return t=>{w(t);const o=P(t,o0,.35,io),dm=J.reduce((a,j)=>a+P(t,j.op+.15,.35,io)-P(t,j.z,.35,io),0);wr.style.opacity=(1-o)*(1-.72*dm);wr.style.transform=`translateY(${44*dm}px)`;const pi=P(t,bs-.35,.4);pl.style.opacity=pi;
-      bk.forEach((q,i)=>{const k=P(t,q.a,.45,back),d=dotAt(t),nr=t>r0_-.1&&t<as?cl(1-Math.abs(d.x-q.x)/95):0;let up=0;if(!i)up+=70*lift(t,iv-.25,wm-.35);J.forEach(j=>{if(j.q==q)up+=70*lift(t,j.m-.25,j.op)+110*lift(t,j.op-.05,j.z)});if(q==B0)up+=70*lift(t,wm-.25,r0_-.5);
-        const rs=t>r0_-.2&&t<as-.05;put(q.e,cl((t-q.a)/.12)*(rs?mix(.5,1,nr):1),0,220*(1-k)-up);q.sp.style.transform=`scale(${1+.1*nr})`});
-      J.forEach(j=>{pop(j.e,t,j.a-.05,j.z);const g=P(t,j.m-.1,.25,io);j.hi.style.background=`rgba(233,189,89,${g})`;j.hi.style.color=g>.5?INK:'#fff';const k=P(t,j.op+.1,.5,back),z=P(t,j.z,.3,io);put(j.c,cl((t-j.op-.1)/.15)*(1-z),0,120*(1-k)+60*z,mix(.6,1,k)*(1-.1*z));j.l.forEach(([e,b])=>show(e,t,b-.1,1e9,{dy:16}))})}});
-  /* ── or just ask ──────────────────────── */
-  const Z=(w,n)=>W('write',w,n);
-  scene('write',x0-.25,n0+.2,s=>{
-    const ys=Z('yourself'),ja=Z('ask'),r1=Z('put'),r2=Z('turn'),a=add('abs c big','Write it yourself','top:300px;font-size:150px',s),[,w]=word(s,'Or just ask',{size:200,y:500,t:Z('just'),b:r1-.4,arc:140});go(x0-.2,.5,960,220,26,80);ev(ys,'tick');
-    const m=[['Put that in the rules.','AGENTS.md','updated',r1,250],['Turn what we just did into a skill.','SKILL.md','created',r2,560]].map(([q,f,d,at,y],i)=>{const b=add('abs bub me',q,`right:300px;top:${y}px;transform-origin:100% 100%`,s),c=add('abs paper',`<span style="font:600 56px Mono;letter-spacing:-.05em">${f}</span><span style="font-size:48px;font-weight:460;color:#17191c99;margin:0 26px 0 30px">${d}</span>${tick(TEAL,60)}`,`left:300px;top:${y+160}px;height:124px;padding:0 44px;border-radius:32px;display:flex;align-items:center;white-space:nowrap;transform-origin:0 50%`,s),e=Z(i?'skill':'rules')+(i?.05:.1);ev(at,'pop');ev(e,'done');go(e-.35,.45,250,y+222,26,i?60:140);return[b,c,at,e]});
-    return t=>{const o=n0-.4;show(a,t,Z('write')-.1,r1-.4);a.style.opacity*=1-.6*P(t,Z('just')-.1,.3);w(t);m.forEach(([b,c,at,e])=>{pop(b,t,at-.15,o);pop(c,t,e-.15,o)})}});
+      bk.forEach((q,i)=>{const k=P(t,q.a,.45,back),d=dotAt(t),rs=P(t,r0_-.3,.35,io)-P(t,as-.3,.35,io),nr=rs*cl(1-Math.abs(d.x-q.x)/95);let up=0;if(!i)up+=70*lift(t,iv-.25,wm-.35);J.forEach(j=>{if(j.q==q)up+=70*lift(t,j.m-.25,j.op)+110*lift(t,j.op-.05,j.z)});if(q==B0)up+=70*lift(t,wm-.25,r0_-.5);
+        put(q.e,cl((t-q.a)/.12)*(1-.5*rs*(1-nr)),0,220*(1-k)-up);q.sp.style.transform=`scale(${1+.1*nr})`});
+      J.forEach(j=>{pop(j.e,t,j.a-.05,j.z);const g=P(t,j.m-.1,.25,io);j.hi.style.background=`rgba(233,189,89,${g})`;j.hi.style.color=g>.5?INK:'#fff';const k=P(t,j.op+.1,.5,back),z=P(t,j.z,.3,io);put(j.c,cl((t-j.op-.1)/.15)*(j.q==L0?1-z:1-cl((z-.72)/.28)),j.q==L0?0:(j.q.x-960)*z,120*(1-k)+(j.q==L0?60:140)*z,mix(.6,1,k)*(1-(j.q==L0?.1:.8)*z));j.l.forEach(([e,b])=>show(e,t,b-.1,1e9,{dy:16}))})}});
   /* ── the layers, from the bottom up ───── */
   const Vv=(w,n)=>W('four',w,n), h0=S('menu');
   scene('four',f0-.25,h0+.2,s=>{

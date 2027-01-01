@@ -194,12 +194,6 @@
    "say": "That's why there are skills. Think of a bookshelf. One book for the invoices. One for the weekly menu. The AI only looks at the titles. Ask for this week's menu, and it recognises the job, and takes out the right book. Or write: long task, and it finds the one that says: split this up, and call in more agents."
   },
   {
-   "id": "write",
-   "gap": 1.0,
-   "say": "You can write all of this yourself. Or, just ask. Put that in the rules. Or: turn what we just did into a skill.",
-   "take": "write"
-  },
-  {
    "id": "four",
    "take": "four4",
    "gap": 1.0,
@@ -208,7 +202,7 @@
   {
    "id": "menu",
    "take": "menu3",
-   "gap": 1.4,
+   "gap": 2.0,
    "say": "So, does it make a difference? Here's this week's menu, without any of that. It could be anybody's. And here it is with it. It knows your shop, it follows your rules, and it looks the way you like it."
   },
   {
