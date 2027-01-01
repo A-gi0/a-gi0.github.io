@@ -7,6 +7,7 @@ same=lambda k:k not in sys.argv[2:] and k in A and abs(D(A[k])-D(B[k]))<.002 and
 if 'reuse' not in sys.argv:
     F=json.load(open('script.json')); G={s['id']:s for s in F['scenes']}; c=0
     for k,n in zip(ids,ids[1:]):
+        if n not in A: continue                     # a new scene
         sh=B[n]['start']-A[n]['start']+c; d=round(sh*10)/10-sh
         if not same(k) and abs(d)>.0005: G[k]['gap']=round(G[k]['gap']+d,3); c+=d; print(k,G[k]['gap'])
     print(json.dumps({s['id']:s['gap'] for s in F['scenes'] if not same(s['id'])}))
