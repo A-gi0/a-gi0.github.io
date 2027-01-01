@@ -275,7 +275,7 @@
   {
    "id": "two",
    "take": "two4a",
-   "gap": 1.15,
+   "gap": 1.179,
    "speed": 1.04,
    "say": "Two. The settings. This is where using it well begins. And it goes for chats and agents alike, so it doesn't matter where you type.",
    "lead": 0.6,
