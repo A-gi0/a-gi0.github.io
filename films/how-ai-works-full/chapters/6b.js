@@ -28,16 +28,18 @@ chapters.push(()=>{
   /* ── two: letters that are alive ──────── */
   const L=(w,n)=>W('letters',w,n), tr=L('almost'), i0=S('itself'), hx0=l0-.3, hx1=tr-.95;
   enter('ink','helix',hx0,[727,433,78],[1290,436,78],hx1,{zoom:0,max:144,arc:170,map:t=>cl((t-hx0-.28)/(hx1-hx0-.28))*136});
-  scene('letters',l0-.1,i0+.3,s=>{
-    const dn=L('dna'),fo=L('four'),lt=L('letters'),re=L('read'),as=L('asked'),wr=L('write'),sm=L('some'),tri=L('tries'),sx=L('sixteen'),wk=L('worked'),hu=L('hunters'),ba=L('bacteria'),o=i0-.65;
+  scene('letters',l0-.1,hx1+.4,s=>{
+    const dn=L('dna'),fo=L('four'),lt=L('letters'),re=L('read'),as=L('asked'),wr=L('write'),sm=L('some');
     const ab=[...'ACGT'].map((c,i)=>{const a=mix(fo,lt+.2,i/3);ev(a,'tick');return[add('abs big',c,`left:${960-3*120+i*240-80}px;width:160px;text-align:center;top:800px;font-size:170px;color:#fff`,s),a]});
     // it reads, and then it writes the next letter, and the next
     const R='TTACAGGCATTCGATACCGTAGGCTAACGTTAGC',N='GATTACAGGCTACCATG',cw=40,y=835,X=1010,ol=[...R].map((c,i)=>add('abs',c,`left:${X-(R.length-i)*cw}px;top:${y}px;font:560 66px/90px Mono;color:#fff`,s)),nw=[...N].map((c,i)=>add('abs',c,`left:${X+i*cw}px;top:${y}px;font:560 66px/90px Mono;color:#ff6b57`,s)),na=i=>mix(wr-.1,hx1-.35,i/N.length);nw.forEach((_,i)=>i%2||ev(na(i),'key'));
-    const c1=add('abs big','','left:0;top:150px;width:1920px;text-align:center;font-size:170px;color:#fff',s),c2=add('abs big','16 worked','left:0;top:150px;width:1920px;text-align:center;font-size:210px;color:#fff',s),ft=add('abs c','Bacteriophages: they only infect bacteria. Published in Science, 2026','top:992px;font-size:34px;font-weight:440;color:#fff',s);ev(wk,'done');for(let i=0;i<6;i++)ev(tr+.05+i*.13,'tick');
-    return t=>{ab.forEach(([e,a])=>show(e,t,a-.1,re-.35));ol.forEach((e,i)=>{const a=re-.25+i*.018;put(e,cl((t-a)/.15)*(1-P(t,hx1-.15,.25,io))*mix(.95,.4,P(t,as,.4))*mix(.25,1,i/R.length),-120*(1-P(t,a,.5)))});nw.forEach((e,i)=>{const a=na(i);put(e,cl((t-a)/.06)*(1-P(t,hx1-.15,.25,io)),0,14*(1-P(t,a,.25)))});
-      c1.textContent='Almost '+Math.round(300*P(t,tr-.1,tri+.1-tr,io))+' tries';show(c1,t,tr-.15,sx-.3);show(c2,t,sx-.02,o);show(ft,t,ba-.1,o,{dy:10});ft.style.opacity*=.6}});
+    return t=>{ab.forEach(([e,a])=>show(e,t,a-.1,re-.35));ol.forEach((e,i)=>{const a=re-.25+i*.018;put(e,cl((t-a)/.15)*(1-P(t,hx1-.15,.25,io))*mix(.95,.4,P(t,as,.4))*mix(.25,1,i/R.length),-120*(1-P(t,a,.5)))});nw.forEach((e,i)=>{const a=na(i);put(e,cl((t-a)/.06)*(1-P(t,hx1-.15,.25,io)),0,14*(1-P(t,a,.25)))});});
   const ph=tr-.42,sx0=L('sixteen'),hu0=L('hunters');
   enter('ink','phage',ph,[947,884,54],[947,884,54],i0-.62,{zoom:0,arc:150,max:120,map:track([[ph+.28,0],[L('tries'),6],[sx0,40],[hu0+.2,104],[i0-.7,118]])});
+  scene('tries',ph,i0+.3,s=>{
+    const tri=L('tries'),sx=L('sixteen'),wk=L('worked'),ba=L('bacteria'),o=i0-.65;
+    const c1=add('abs big','','left:0;top:150px;width:1920px;text-align:center;font-size:170px;color:#fff',s),c2=add('abs big','16 worked','left:0;top:150px;width:1920px;text-align:center;font-size:210px;color:#fff',s),ft=add('abs c','Bacteriophages: they only infect bacteria. Published in Science, 2026','top:992px;font-size:34px;font-weight:440;color:#fff',s);ev(wk,'done');for(let i=0;i<6;i++)ev(tr+.05+i*.13,'tick');
+    return t=>{c1.textContent='Almost '+Math.round(300*P(t,tr-.1,tri+.1-tr,io))+' tries';show(c1,t,tr-.15,sx-.3);show(c2,t,sx-.02,o);show(ft,t,ba-.1,o,{dy:10});ft.style.opacity*=.6}});
   /* ── three: it works on itself ────────── */
   const I=(w,n)=>W('itself',w,n), m0=S('map');
   scene('itself',i0-.45,m0+.1,s=>{
