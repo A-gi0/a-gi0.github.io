@@ -75,7 +75,7 @@ chapters.push(()=>{
   scene('pattern',p0-.05,a4+.25,s=>{
     const P3=[0,1,2].map(i=>sp(s,'padlock',300,{seed:i})),nm=['government','banks','keyboard'].map((n,i)=>lab(s,n,420+i*540,430,50)),lu=Q('lunch')-.45,ov=Q('ovens')-.45,U=[0,1,2].map(i=>({l:sp(s,'lunch',190,{flat:1,seed:i}),o:sp(s,'oven',260,{seed:i}),O:sp(s,'oveno',268,{flat:1}),x1:mid(s,'',cross(RED,72),72,72),X:420+i*540}));
     go(p0,.5,960,520,40,60);[0,1,2].forEach(i=>{ev(p0+.1+i*.1,'tick');ev(lu+.3+i*.12,'pop');ev(ov+.35+i*.12,'wrong')});go(lu-.1,.5,150,760,40,60);go(ov-.1,.5,1790,760,40,120);
-    return t=>{const z=a4-.35;P3.forEach((e,i)=>{live(e,t,p0+.05+i*.1,z,420+i*540,410);show(nm[i],t,p0+.3+i*.1,z)});U.forEach(({l,o,O,x1,X},i)=>{const a=lu-.1+i*.12,k=P(t,a+.45,.4,x=>x*x),b=ov+.3+i*.12,g=P(t,b,.45);live(l,t,a,z,X-120,930,{o:1-;pop(x1,t,a+.45,z,{x:X-40,y:780});live(o,t,lu-.05+i*.12,z,X+140,930,{o:1-g});at(O,X+140,934,{o:fade(t,b,z),calm:1})})}});
+    return t=>{const z=a4-.35;P3.forEach((e,i)=>{live(e,t,p0+.05+i*.1,z,420+i*540,410);show(nm[i],t,p0+.3+i*.1,z)});U.forEach(({l,o,O,x1,X},i)=>{const a=lu-.1+i*.12,b=ov+.3+i*.12,g=P(t,b,.45);live(l,t,a,z,X-120,930);pop(x1,t,a+.45,z,{x:X-40,y:780});live(o,t,lu-.05+i*.12,z,X+140,930,{o:1-g});at(O,X+140,934,{o:fade(t,b,z),calm:1})})}});
   /* ── four: bake more ──────────────────── */
   const rb=R('robots')-.35, so=R('some')-.35, it=R('if',1)-.3, ev_=R('and',3)-.3;
   ground('white',a4,0,0,0);
