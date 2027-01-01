@@ -21,10 +21,10 @@ chapters.push(()=>{
   const X=[300,860,1420];
   scene('swap',s0-.1,st+.3,s=>{
     // the dot is the day: it stands in the sky, and in the evening it goes down
-    const dk=add('abs','','inset:0;background:linear-gradient(#0e1013 0,#12393b 60%,#17191c 100%);opacity:0',s),you=sp(s,'you',460),sh=sp(s,'sheep',300),sm=sp(s,'shoemaker',450),bk=sp(s,'baker',560),xo=sp(s,'farmer',480),xs=sp(s,'woman',460);
+    const dk=add('abs','','inset:0;background:linear-gradient(#0e1013 0,#12393b 60%,#17191c 100%);opacity:0',s),nt=add('g ink','','inset:0;opacity:0',s),you=sp(s,'you',460),sh=sp(s,'sheep',300),sm=sp(s,'shoemaker',450),bk=sp(s,'baker',560),xo=sp(s,'farmer',480),xs=sp(s,'woman',460);
     const shoe=sp(s,'shoes',140,{flat:1}),want=sp(s,'shoes',96,{flat:1}),th1=think(s,'shoes',92),th2=think(s,'loaf',84),th3=think(s,'wood',104),nd=T('need')-.1,wb=T('wants')-.1,ww=T('wants',2)-.1;
     go(s0-.05,.55,1290,190,74,120);ev(nd,'pop');ev(wb,'pop');ev(ww,'pop');ev(wb+.5,'wrong');ev(ww+.5,'wrong');const wk0=ev0+.1,wd=st-.2-ev0;path(ev0,wd+.5,k=>({x:1290+420*k,y:mix(190,1180,io(k)),r:mix(74,100,k)}));for(let i=0;i<5;i++)ev(wk0+.2+i*wd/5.2,'tick');
-    return t=>{const b=st-.1,nv=P(t,ev0+.2,wd*.9,io),p=walk(t,wk0,wd,300,1690,7,26),wv=walk(t,s0+.35,y0-s0-.3,1120,2150,5,30);dk.style.opacity=.82*nv*(1-P(t,b,.3));
+    return t=>{const b=st-.1,nv=P(t,ev0+.2,wd*.9,io),p=walk(t,wk0,wd,300,1690,7,26),wv=walk(t,s0+.35,y0-s0-.3,1120,2150,5,30);dk.style.opacity=.82*nv;nt.style.opacity=P(t,st-.42,.42,io);
       live(xo,t,s0+.05,y0,wv.x,900,{up:wv.up,r:wv.r});live(xs,t,s0+.12,y0,wv.x+230,900,{up:hop(t,s0+.45,y0-s0-.4,5,30)});
       live(sm,t,wb-.5,b,1000,860);live(bk,t,ww-.5,b,1560,860);live(you,t,s0+.05,b,p.x+110,950,{up:p.up,r:p.r});live(sh,t,y0+.1,b,p.x-120,960,{up:hop(t,wk0+.08,wd,7,20),fx:-1});
       think_(th1,t,nd,ev0-.2,440,470);at(shoe,1000+255,875,{o:fade(t,wb-.1,ev0),calm:1});think_(th2,t,wb+.25,ev0-.1,1030,395);think_(th3,t,ww+.2,ev0-.05,1590,280)}});

@@ -31,7 +31,7 @@ chapters.push(()=>{
   ground('teal',t0,0,0,0);
   scene('creep',t0-.05,ai+.3,s=>{
     const DK=['#59626a','#2b3035','#0c0d0f'],wa=B('wages')-.2,sy=B('stays')-.2,W_=[...Array(9)].map(()=>disc(s,330)),D_=[...Array(5)].map(()=>disc(s,330,DK)),l1=tx(s,'Wages',600,960,76,WHITE),l2=tx(s,'The old debt',1320,960,76,WHITE),ln=svg(s,`<path d="M1100 ${860-5*W_[0].k}H1540" stroke="#fff" stroke-width=5 stroke-dasharray="4 16" stroke-linecap=round opacity=.7 />`);
-    const top=t=>{let n=5;for(let i=5;i<9;i++)n+=P(t,wa+.15+(i-5)*.42,.35,io);return 860-n*W_[0].k-85};go(t0,.5,600,top(0),40,60);path(t0+.5,ai-t0-.6,k=>({x:600,y:top(t0+.5+k*(ai-t0-.6)),r:40}));for(let i=5;i<9;i++)ev(wa+.3+(i-5)*.42,'tick');ev(sy+.1,'pop');
+    const top=t=>{let n=5;for(let i=5;i<9;i++)n+=P(t,wa+.15+(i-5)*.42,.35,io);return 860-n*W_[0].k-85};go(t0,.5,600,top(0),40,60);path(t0+.5,ai-t0-.6,k=>{const q=t0+.5+k*(ai-t0-.6);return{x:600,y:top(q)-13*(1-Math.cos((q-t0-.5)*3.4)),r:40}});for(let i=5;i<9;i++)ev(wa+.3+(i-5)*.42,'tick');ev(sy+.1,'pop');
     return t=>{const z=ai;W_.forEach((e,i)=>{const a=i<5?t0+.05+i*.04:wa+.15+(i-5)*.42;put(e,cl((t-a)/.12)*(1-P(t,z,.3)),600+((i*37)%11-5),860-i*e.k-120*(1-P(t,a,.35,x=>1-(1-x)**2)));e.style.zIndex=i});D_.forEach((e,i)=>{const a=t0+.15+i*.04;put(e,cl((t-a)/.12)*(1-P(t,z,.3)),1320+((i*29)%11-5),860-i*e.k);e.style.zIndex=i});show(l1,t,t0+.1,z);show(l2,t,t0+.2,z);ln.style.opacity=fade(t,sy,z)}});
   scene('two',ai-.05,ni+.3,s=>{
     const bk=sp(s,'bank',560),w=tx(s,'2%',1330,330,330,WHITE),l=lab(s,'a year',1330,690,80,WHITE),tw=B('two')-.3;go(ai,.5,960,160,44,60);go(tw,.55,...w.stop,140);ev(tw+.5,'done');
