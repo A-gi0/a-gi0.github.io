@@ -4,9 +4,9 @@ chapters.push(()=>{
   enter('white','finale',m0-.42,[948,780,54],[948,780,54],M('model')-.75,{filter:'brightness(1.05)'}); label(m0,'The whole picture',INK,1.7);
   scene('map',M('model')-.8,d0+.1,s=>{
     const mo=M('model'),gs=M('guesses'),ap=M('app'),Y0=132,c=cabinet(s,Y0),br=add('abs ik card',`<div class="abs big" style="left:140px;top:22px;font-size:68px">A model</div>`,'left:110px;top:858px;width:1700px;height:114px',s),gt=add('abs','guesses the next word','right:56px;top:25px;font-size:52px;font-weight:440;white-space:nowrap',br),sh=add('abs c lab','Worth a screenshot','top:1000px;font-size:40px',s);
-    const at=[ap,M('permissions')-.35,M('tools')],rw=[[M('talk'),M('folder')],[M('permissions'),M('memory'),M('skills')],[M('reaches'),M('email'),M('specialists')]],en=E('map');
+    const at=[ap,M('settings'),M('tools')],rw=[[M('talk'),M('folder')],[0,1,2].map(i=>M('settings')+.35+i*.2),[M('tools')+.35,M('email'),M('specialists')]],en=E('map');
     // what you get for it
-    const get=[['It does the work',M('work')],['It works your way',M('way')],['It reaches further',M('further')]].map(([x,a],i)=>{const e=add('abs big',x,`left:${c[i].x}px;width:540px;text-align:center;top:46px;font-size:52px`,s);ev(a,'done');return[e,a]});
+    const get=[['It does the work',M('work')],['It works your way',M('way')],['It reaches further',M('reaches')]].map(([x,a],i)=>{const e=add('abs big',x,`left:${c[i].x}px;width:540px;text-align:center;top:46px;font-size:52px`,s);ev(a,'done');return[e,a]});
     // in the middle first; then it makes room, and the others stand on it
     const dn=ap-.5;ev(mo-.25,'pop');ev(gs,'tick');ev(dn+.05,'whoosh2');c.forEach((q,i)=>{ev(at[i]-.05,'pop');rw[i].forEach(a=>ev(a,'tick'))});
     go(mo-.7,.5,186,497,32,120);go(dn,.5,186,915,32,0);at.forEach((a,i)=>go(a-(i?.38:-.02),.5,c[i].x+510,Y0+18,30,i?120:170));

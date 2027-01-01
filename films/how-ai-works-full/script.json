@@ -342,40 +342,39 @@
   },
   {
    "id": "perm",
-   "take": "perm5",
+   "take": "perm6",
    "gap": 1.15,
    "speed": 1.04,
-   "say": "And you can tell it in two languages. The first is code. Those are the permissions. It may look at your bank account, but not touch it? Click: read only. You want the last word? Click: always ask. That's a switch in the app, and it works the same way every time. The second is plain words. Those are your notes. Never send an email before asking me. And it listens. But plain words can be misread. There's a famous thought experiment: a machine is told to make paper clips. Nobody says how many. And it never stops. So when you write, be exact. Ten paper clips, please.",
+   "say": "And you can tell it in two languages. The first is code: the permissions. It may look at your bank account, but not touch it? Click: read only. You want the last word? Click: always ask. That's a switch in the app, and it works the same way every time. The second is plain words: your notes. Never send an email before asking me. And it listens. But words can be misread. Tell a machine to make paper clips, and forget to say how many? It never stops. So be exact. Ten paper clips, please.",
    "lead": 0.42,
    "rest": {
     "the#1": 0.52,
-    "it#2": 0.55,
+    "it#2": 0.52,
     "you#2": 0.5,
-    "thats": 0.52,
-    "the#6": 0.66,
-    "never": 0.5,
-    "but#2": 0.5,
-    "theres": 0.57,
-    "nobody": 0.5,
-    "and#4": 0.5,
+    "thats": 0.5,
+    "the#6": 0.62,
+    "never": 0.46,
+    "but#2": 0.46,
+    "tell#2": 0.5,
+    "it#6": 0.5,
     "so": 0.72,
     "ten": 0.5
    }
   },
   {
    "id": "where",
-   "take": "where6",
+   "take": "where7",
    "gap": 1.2,
    "speed": 1.04,
-   "say": "So where do those notes live? In three places. Your account is in the cloud. What you write there is about you, and it comes along to every chat, on your phone and on your computer. A folder is on your own computer, next to your files, your programs, and the browser where you're already logged in. What you write there is about one job, and only counts in there. And a chat only knows what's said in it. Start a new one, and only the notes come along.",
+   "say": "So where do those notes live? In three places. Your account is in the cloud. What you write there is about you, and it comes along to every chat, on every screen. A folder is on your own computer, next to your files, your programs, and the browser where you're already logged in. What you write there is about one job, and stays there. And a chat only knows what's said in it. Start a new one, and only your notes come along.",
    "lead": 0.42,
    "rest": {
     "in": 0.5,
     "your": 0.6,
     "what": 0.49,
-    "a": 0.66,
+    "a": 0.62,
     "what#2": 0.49,
-    "and#6": 0.62,
+    "and#4": 0.6,
     "start": 0.52
    }
   },
@@ -538,17 +537,17 @@
   },
   {
    "id": "map",
-   "take": "map6",
+   "take": "map7",
    "gap": 1.5,
    "speed": 1.04,
-   "say": "So, one more time. In the middle, a model that guesses the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Set its permissions, its memory and its skills, and it works the way you want. And give it tools, and it reaches further: your email, your calendar, and the specialists, when you want a film.",
+   "say": "So, one more time. In the middle, a model that guesses the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it works the way you want. And give it tools, and it reaches your email, your calendar, and the specialists, when you want a film.",
    "lead": 0.35,
    "rest": {
     "in": 0.52,
     "put": 0.5,
     "give": 0.45,
-    "set": 0.55,
-    "and#5": 0.55
+    "give#2": 0.55,
+    "and#4": 0.55
    }
   },
   {
