@@ -24,7 +24,7 @@ for e in ev['events']:
 vo=load('narration.wav')[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0))); vo*=.12/np.sqrt(np.mean(vo[np.abs(vo).max(1)>.02]**2))
 # stretches of music: file, from / to (s in the film), from (s in the file); neighbours overlap by X and crossfade
 at={q['id']:q['start'] for q in tm['scenes']}; X=3.5; m=np.zeros((N,2))
-P=[('a',0,at['metal'],0),('b',at['metal'],at['plan'],0),('c',at['plan'],at['chain'],0),('e',at['chain'],at['ten'],0),('d',at['ten'],at['fall'],0),('c',at['fall'],at['owe'],60),('e',at['owe'],at['keys'],65),('d',at['keys'],at['robot'],88),('b',at['robot'],at['peace'],20),('a',at['peace'],ev['total']-X,None)]
+P=[('a',0,at['favour'],0),('b',at['favour'],at['plan'],0),('c',at['plan'],at['chain'],0),('e',at['chain'],at['ten'],0),('d',at['ten'],at['fall'],0),('c',at['fall'],at['owe'],60),('e',at['owe'],at['keys'],65),('d',at['keys'],at['robot'],88),('b',at['robot'],at['peace'],20),('a',at['peace'],ev['total']-X,None)]
 for f,a0,b0,fr in P:
     q=load(f'music/{f}.mp3'); n=min(int((b0+X-a0)*SR),N-int(a0*SR)); d=len(q)/SR; fr=max(0,d-n/SR-.5) if fr is None else fr; q=q[int(fr*SR):int(fr*SR)+n]; lack=n-len(q)
     q=q*.05/np.sqrt(np.mean(q**2)); k=int(X*SR); r=np.sin(np.linspace(0,np.pi/2,k))[:,None]
