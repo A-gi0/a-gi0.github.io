@@ -40,15 +40,10 @@ chapters.push(()=>{
       g.clearRect(0,0,780,700);const k=P(t,pn-.2,.6);g.globalAlpha=.35*k;g.lineWidth=8;g.strokeStyle=INK;g.beginPath();B0.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();[...B0].reverse().forEach(([x,y],i)=>bead(x,y,24,['#4a5158','#15171a'],cl(k*1.6-i/19*.6)));
       const w=P(t,sp-.16,.5,lin)*9;T3.forEach((l,j)=>l.forEach(([x,y],i)=>{const a=P(t,g3-.3+j*.06+i*.02,.3);if(j==1&&i<w)bead(x,y,24,['#4a5158','#15171a'],1);else bead(x,y,19,['#8d9298','#8d9298'],.3*a*(1-P(t,sp-.05,.3)))}));g.globalAlpha=1}});
   /* ── the one everybody talks about ────── */
-  const su=S('sum'), gu=S('world'), Y=(w,n)=>W('sum',w,n), rs=Y('reason'), na=Y('naturally'), fi=Y('fine'), lm=Y('language')-.1;
-  open('ink',su-.33,960,540,44);label(su+.3,'The language models','#fff',2.6);
-  scene('sum',su-.3,rs+.6,s=>{
+  const su=S('sum'), gs=S('guess'), lm=W('sum','language')-.1;
+  open('ink',su-.33,960,540,44);
+  scene('sum',su-.3,gs+.1,s=>{
     const q=['Have you tried it?','It wrote my speech','My nan uses it','It planned our trip','Ask it!','Is it cheating?','It does my recipes','It passed the exam','It named our cat','Mine is polite'].map((x,i)=>{const e=add('abs bub '+(i%3?'paper':''),x,`left:0;top:0;height:104px;line-height:${i%3?101:104}px;border-radius:52px;padding:0 42px;font-size:46px;transform-origin:${i%2?0:100}% 100%;${i%3?'':'background:#ffffff26;color:#fff'}`,s),[cx,cy]=[[300,190],[790,120],[1270,210],[1690,130],[340,500],[1580,470],[290,800],[780,890],[1260,790],[1680,870]][i];e.style.left=cx-wide(e)/2+'px';e.style.top=cy-52+'px';const a=su-.02+((i*3)%10)*.13;i%2||ev(a+.05,'tick');return[e,a,e.offsetLeft+wide(e)/2,e.offsetTop+52]});
-    const [,w]=word(s,'Language models',{size:190,y:430,color:'#fff',t:lm+.1,b:rs-.05,arc:190});ev(lm-.35,'whoosh2');
+    const [,w]=word(s,'Language models',{size:190,y:430,color:'#fff',t:lm+.1,b:gs-.5,arc:190});ev(lm-.35,'whoosh2');
     return t=>{const f=P(t,lm-.4,.42,x=>x*x);q.forEach(([e,a,x,y])=>{pop(e,t,a,lm-.2);e.style.transform+=` translate(${(960-x)*f*.7}px,${(500-y)*f*.7}px)`});w(t)}});
-  enter('ink','steps',rs+.35,[151,880,36],[1443,466,35],gu-.95,{zoom:0,max:168,map:t=>(t-na+.1)*46});for(let i=0;i<5;i++)ev(na+.3+i*.42,'tick');
-  scene('steps',rs+.7,gu+.2,s=>{
-    const q=[['. . .',350,560,Y('what')],['Woof.',640,462,Y('what')+.35],['Ook.',900,378,Y('what')+.7],['We have poetry.',1130,262,Y('ahead')]].map(([x,l,tp,a])=>{const e=add('abs bub paper',x,`left:${l}px;top:${tp}px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:20% 100%`,s);ev(a,'pop');return[e,a]});
-    const h=add('abs bub paper','Hello.',`left:1480px;top:316px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:0 100%`,s);ev(fi+.05,'pop');
-    return t=>{q.forEach(([e,a])=>pop(e,t,a-.12,na-.25));pop(h,t,fi-.05,gu-.9)}});
 });

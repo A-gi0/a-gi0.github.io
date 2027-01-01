@@ -2,8 +2,25 @@ chapters.push(()=>{
   const kn=(a,b)=>{for(let x=a;x<b;x+=.09)ev(x,'key')};
   // a value that moves on at given moments: [[when, how long, to]…]
   const keyed=(v0,l)=>t=>l.reduce((v,[a,d,w])=>mix(v,w,P(t,a,d,io)),v0);
-  /* ── a street that runs on words ──────── */
-  const w0=S('world'), k0=S('code'), X=(w,n)=>W('world',w,n), gr=ground('white',w0-.33,.95,960,540);go(w0-.73,.42,960,540,44,90);ev(w0-.33,'whoosh');label(w0+.3,'A world made of words');
+  /* ── so why all the fuss? ─────────────── */
+  const y0=S('why'), gu=S('world'), Y=(w,n)=>W('why',w,n), na=Y('naturally'), fi=Y('fine'), lg=Y('language'), be=Y('because')-.2, ar=Y('arguably');
+  open('ink',y0-.33,960,540,44);
+  scene('fuss',y0-.3,ar+.7,s=>{
+    // the papers cannot agree
+    const hl=[['This changes<br>everything',130,130,-5],['This changes<br>nothing',1180,110,4],['Shares soar',690,250,-2],['Shares sink',210,600,5],['AI writes<br>a novel',1240,570,-4],['Novelist writes<br>about AI',700,690,3]].map(([x,l,t,r],i)=>{const a=y0-.08+i*.21,w=x.length>24?600:540,e=add('abs paper',`<div class=abs style="left:34px;right:34px;top:30px;height:22px;border-top:5px solid ${INK};border-bottom:3px solid ${INK}"></div><div class="abs big" style="left:34px;top:74px;font-size:74px;line-height:1.02">${x}</div>${[0,1,2].map(j=>`<div class=abs style="left:34px;top:${x.includes('<br>')?252+j*26:176+j*26}px;width:${w-68-j*(j>1?180:0)}px;height:9px;border-radius:5px;background:#17191c26"></div>`).join('')}`,`left:${l}px;top:${t}px;width:${w}px;height:${x.includes('<br>')?346:270}px;border-radius:8px`,s);ev(a+.05,'pop');return{e,a,r,cx:l+w/2,cy:t+150}});
+    // everything it has read, in every language there is
+    const sy=['hello','x² + y²','if (rain)','bonjour','§ 12','&lt;h1&gt;','hola','G A T T','E = mc²','please','merci','2 + 2','once upon a time','return','ciao','∑ n','dear sir','takk','a = πr²','I do','tap to pay','else','obrigado','3 eggs'].map((x,i)=>{const an=i*2.4,a=be+.3+i*.05,d=900+rnd(i)*260;return{e:add('abs',x,`left:0;top:0;font-size:${46+rnd(i+5)*26}px;font-weight:520;color:#fff;white-space:nowrap${/[<&{(=]|return|else|G A/.test(x)?';font-family:Mono;letter-spacing:-.04em':''}`,s),a,x:Math.cos(an)*d*1.15,y:Math.sin(an)*d*.75}});sy.forEach(q=>{q.w=wide(q.e)});
+    const t1=lg-.5;go(be-.1,.4,960,540,70,0);path(be+.32,t1-be-.32,k=>({x:960,y:540,r:70+62*io(k)}));ev(be,'whoosh2');for(let i=0;i<9;i++)ev(be+.75+i*.13,'tick');
+    const[,w]=word(s,'Language',{size:300,y:380,color:'#fff',t:lg,b:ar+.3,arc:60,lead:.45,pd:.5});
+    return t=>{w(t);hl.forEach(({e,a,r,cx,cy},i)=>{const f=P(t,be+i*.03,.42,x=>x*x);pop(e,t,a,1e9,{r});put(e,cl((t-a)/.15)*(1-cl((f-.75)/.25)),(960-cx)*f,(540-cy)*f,mix(.7,1,P(t,a,.5,back))*(1-.85*f),r+f*40*(i%2?1:-1))});
+      sy.forEach(({e,a,x,y,w})=>{const f=P(t,a,.85,x=>x*x*(2.4-1.4*x));put(e,f>0&&f<1?cl(f*6)*cl((1-f)*5):0,960+x*(1-f)-w/2,540+y*(1-f)-36,mix(1,.3,f))})}});
+  enter('ink','steps',ar+.62,[151,880,36],[1443,466,35],gu-.95,{zoom:0,max:168,map:t=>(t-na+.1)*46});for(let i=0;i<5;i++)ev(na+.3+i*.42,'tick');
+  scene('steps',ar+.9,gu+.2,s=>{
+    const q=[['. . .',350,560,Y('what',2)-.05],['Woof.',640,462,Y('what',2)+.25],['Ook.',900,378,Y('what',2)+.55],['We have poetry.',1130,262,Y('ahead')+.4]].map(([x,l,tp,a])=>{const e=add('abs bub paper',x,`left:${l}px;top:${tp}px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:20% 100%`,s);ev(a,'pop');return[e,a]});
+    const h=add('abs bub paper','Hello.',`left:1480px;top:316px;height:92px;line-height:88px;border-radius:46px;padding:0 38px;font-size:44px;transform-origin:0 100%`,s);ev(fi+.05,'pop');
+    return t=>{q.forEach(([e,a])=>pop(e,t,a-.12,na-.25));pop(h,t,fi-.05,gu-.9)}});
+  /* ── a street that runs on language ───── */
+  const w0=S('world'), k0=S('code'), X=(w,n)=>W('world',w,n), gr=ground('white',w0-.33,.95,960,540);go(w0-.73,.42,960,540,44,90);ev(w0-.33,'whoosh');label(w0+.3,'Why language is special');
   {
     const ru=X('everything'),lo=X('loan'),nu=X('numbers'),la=X('law'),wo=X('words'),ma=X('marriage'),fm=X('form'),sl=X('school'),mt=X('maths'),me=X('medicine'),bo=X('bone'),ge=X('germ'),td=X('today'),fi=X('files'),sn=X('screen'),wh=X('where'),rd=X('read');
     const fr=add('abs','','left:0;top:0;width:4240px;height:2160px;transform-origin:0 0',gr);add('abs','<img src="frames/street/0001.jpg" style="width:4240px;height:2160px;display:block">','inset:0',fr);
@@ -64,7 +81,7 @@ chapters.push(()=>{
     const c1=add('abs big','','left:0;top:150px;width:1920px;text-align:center;font-size:170px;color:#fff',s),c2=add('abs big','16 worked','left:0;top:150px;width:1920px;text-align:center;font-size:210px;color:#fff',s),ft=add('abs c','Bacteriophages: they only infect bacteria. Published in Science, 2026','top:992px;font-size:34px;font-weight:440;color:#fff',s);ev(wk+.15,'done');for(let i=0;i<6;i++)ev(tr+.05+i*.13,'tick');
     return t=>{c1.textContent='Almost '+Math.round(300*P(t,tr-.1,tri+.1-tr,io))+' tries';show(c1,t,tr-.15,tri+.45);show(c2,t,wk+.12,o);show(ft,t,ba-.1,o,{dy:10});ft.style.opacity*=.6}});
   /* ── AI is written too, and mostly by AI ── */
-  const I=(w,n)=>W('itself',w,n), b0=S('about');
+  const I=(w,n)=>W('itself',w,n), b0=S('makers');
   scene('itself',i0-.45,b0+.1,s=>{
     const wr=I('written'),to=I('too'),an=I('anthropic'),eg=I('eighty'),nc=I('new'),al=I('already'),so=I('so'),he=I('helping'),re=I('replacement'),no=I('no'),o1=an-.42,o2=b0-.6;
     // two letters, made of code
@@ -82,28 +99,4 @@ chapters.push(()=>{
       show(hd,t,an-.1,so-.25);show(big,t,eg-.15,so-.25);show(by,t,W('itself','claude',2)-.35,so-.25);show(ft,t,eg+.3,so-.25,{dy:12});ft.style.opacity*=.6;
       br.forEach((b,i)=>{const k=P(t,b.a,.35,back),c=P(t,eg-.15+(i/80)*.75,.25),m=b.f?P(t,b.z,.55,io):0,o=b.f?1-P(t,o2,.3,io):1-P(t,so-.25,.3,io),h=b.f?P(t,so-.22+(i%10)*.012,.5,io):0,q=mix(1,.6,h);b.e.style.background=b.f&&c>.01?`rgb(${mix(190,233,c)},${mix(192,189,c)},${mix(196,89,c)})`:'#ffffff66';b.e.style.opacity=cl((t-b.a)/.1)*o;b.e.style.transform=`translate(${mix(mix(b.x,180+(i%10)*52.5,h),b.X,m)}px,${mix(mix(b.y,708+Math.floor(i/10)*24,h),b.Y,m)-120*Math.sin(Math.PI*m)}px) scale(${mix(.5,1,k)*mix(q,1.05,m)},${mix(.5,1,k)*mix(q,2,m)}) rotate(${(rnd(i)-.5)*50*Math.sin(Math.PI*m)}deg)`});
       pop(me,t,so-.1,o2);pop(bx,t,so+.15,o2,{s:.94});bx.style.opacity*=1-.6*P(t,re+.5,.4);pop(nx,t,re+.45,o2);pop(bb,t,no-.15,o2)}});
-  /* ── chess is about chess ─────────────── */
-  const A=(w,n)=>W('about',w,n), g0=S('guess');
-  scene('about',b0-.35,g0+.1,s=>{
-    const st=A('still'),bt=A('better'),bu=A('but'),la=A('language'),ev1=A('everything'),h0=A('so')-.45;
-    // the board; later one small tile among all the others
-    const Z=66,pawn=(x,y,c)=>`<g transform="translate(${x} ${y}) scale(.86)" fill="${c}" stroke="#17191c" stroke-width=3><circle cy=-13 r=12 /><path d="M-9 -4h18l8 26h-34Z"/></g>`,sq=(f,r)=>[(f+.5)*Z,(r+.5)*Z],BS=8*Z,rook=`<svg width=80 height=80 viewBox="-40 -40 80 80"><path fill="${INK}" d="M-25 -29h12v9h8v-9h10v9h8v-9h12v19l-8 7v22h8v10h-50v-10h8v-22l-8 -7Z"/></svg>`;
-    const TW=292,TH=140,TX=i=>30+i*312,TY=j=>70+j*160,CI=2,CJ=3,S0=.235;
-    const tl=['Loans','Laws','Love letters','Recipes','Code','Jokes','Medicine','Poems','DNA','Maths','Contracts','Songs','History','Taxes','Homework','Physics','Gossip','Maps','Football','Biology',0,'Travel','Excuses','Logic','Weather','Cooking','Speeches','Politics','Dreams','Law exams','Chemistry','Stories','Music','Apologies','Business','Magic'].map((n,i)=>{if(!n)return;const c=i%6,r=Math.floor(i/6),d=Math.hypot(c-CI,(r-CJ)*.8);return{e:add('abs mid '+['paper','tl','ik','paper'][Math.floor(rnd(i+4)*4)],n,`left:${TX(c)}px;top:${TY(r)}px;width:${TW}px;height:${TH}px;border-radius:26px;font-size:${n.length>9?46:54}px;font-weight:540`,s),a:la-.05+d*.19,d}}).filter(Boolean);
-    const bd=add('abs paper','',`left:0;top:0;width:${BS+72}px;height:${BS+172}px;border-radius:30px;transform-origin:0 0`,s);add('abs',`<svg width=${BS} height=${BS} style="border-radius:10px;display:block">${Array.from({length:64},(_,i)=>`<rect x=${i%8*Z} y=${(i>>3)*Z} width=${Z} height=${Z} fill="${(i%8+(i>>3))%2?'#b9b2a5':'#f0ede7'}"/>`).join('')}${[[6,1],[5,2],[7,2],[2,2],[1,1]].map(([f,r])=>pawn(...sq(f,r),'#fff')).join('')}${[[5,6],[6,6],[7,5]].map(([f,r])=>pawn(...sq(f,r),INK)).join('')}</svg>`,'left:36px;top:36px',bd);add('abs big','Chess',`left:0;width:${BS+72}px;text-align:center;top:${BS+66}px;font-size:84px`,bd);const rk=add('abs',rook,'left:-4px;top:-4px',bd),R0=sq(3,6),R1=sq(3,1);
-    const small=add('abs paper mid','Chess',`left:${TX(CI)}px;top:${TY(CJ)}px;width:${TW}px;height:${TH}px;border-radius:26px;font-size:54px;font-weight:560`,s);
-    const t1=add('abs big','Still better<br>at chess','left:1010px;top:330px;font-size:128px;line-height:1.05;color:#fff',s),t2=add('abs big','About chess','left:1010px;top:330px;font-size:128px;color:#fff',s),BX=260,BY=190;
-    go(b0-.2,.5,BX+BS+40,BY+6,34,140);ev(b0-.1,'pop');ev(st,'tick');ev(bt+.2,'done');ev(bu,'tick');
-    ev(la-.1,'whoosh');for(let i=0;i<9;i++)ev(la+.05+i*.11,'tick');go(la-.2,.6,960,20+Math.max(0,24),24,60);hide(la+.1,ev1+.12);
-    const cx=TX(CI)+TW-10,cyy=TY(CJ)+6;go(ev1,.1,cx+230,cyy-250,26,0);go(ev1+.14,.45,cx,cyy,26,120);ev(ev1+.56,'pop');
-    // what it writes already, and what may come
-    const hu=A('hunch'),wv=A('whatever'),wd=A('written'),dn=A('down'),ln=A('learn'),nm=A('medicines'),mt=A('materials'),th=A('things'),wr=A('word'),so2=A('so',2),o2=so2-.45,h=(x,l)=>add('abs',x,`left:${l}px;top:170px;font-size:52px;font-weight:460;color:#fff`,s),h1=h('Written so far',190),h2=h('Maybe next',1040),li=[['Words',190,0,wv+.1],['Code',190,1,wd-.05],['DNA',190,2,dn],['Medicines',1040,0,nm],['Materials',1040,1,mt]].map(([x,l,r,a])=>{const e=add('abs big',x,`left:${l}px;top:${270+r*190}px;font-size:140px;color:#fff`,s);ev(a,'tick');go(a-.3,.36,l+wide(e)+44,270+r*190+112,17,90);return[e,a]});
-    const[,hw]=word(s,'A hunch',{size:240,y:410,color:'#fff',t:hu,b:wv-.42,arc:130,lead:.35});
-    // the thing without a name yet: an empty line, and a dot that waits
-    const em=add('abs','',`left:1040px;top:${270+380+136}px;width:520px;height:9px;border-radius:5px;background:#fff`,s),ea=th-.05;ev(ea+.1,'whoosh2');go(ea-.1,.5,1040+22,270+380+92,22,110);path(wr-.4,.9,k=>({x:1062,y:742-26*Math.abs(Math.sin(k*Math.PI*2)),r:22}));
-    const hl=add('abs c big','How did it learn to write?','top:450px;font-size:130px;color:#fff',s);go(so2-.25,.5,960,330,34,150);
-    return t=>{const k=P(t,la-.25,.6,io),i=P(t,b0-.2,.5,back),o=P(t,h0,.32,io);bd.style.opacity=cl((t-b0+.2)/.15)*(1-P(t,la+.2,.15,lin));bd.style.transform=`translate(${mix(BX,TX(CI)+70,k)}px,${mix(BY,TY(CJ)-10,k)+70*(1-i)}px) scale(${mix(mix(.92,1,i),S0,k)})`;const m=P(t,st-.1,.45,io);put(rk,1,36+mix(R0[0],R1[0],m)-36,36+mix(R0[1],R1[1],m)-36);
-      show(t1,t,st-.15,bu-.15,{od:.25});show(t2,t,bu+.15,la-.35,{od:.25});
-      tl.forEach(q=>pop(q.e,t,q.a,h0,{s:.6}));small.style.opacity=cl((t-la-.2)/.15)*(1-o);
-      hw(t);show(h1,t,wv-.15,o2);h1.style.opacity*=.62;show(h2,t,ln-.15,o2);h2.style.opacity*=.62;li.forEach(([e,a])=>show(e,t,a-.14,o2));em.style.clipPath=`inset(0 ${100-100*P(t,ea,.5,io)}% 0 0)`;em.style.opacity=.8*(1-P(t,o2,.3,io));show(hl,t,so2-.05,g0-.6)}});
 });

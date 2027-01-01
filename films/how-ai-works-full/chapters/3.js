@@ -2,7 +2,7 @@
 const quad=(e,w,h,[[x0,y0],[x1,y1],[x2,y2],[x3,y3]])=>{const a=x1-x2,b=x3-x2,c=x0-x1+x2-x3,d=y1-y2,f=y3-y2,g=y0-y1+y2-y3,n=a*f-b*d,G=(c*f-b*g)/n,H=(a*g-c*d)/n;e.style.transformOrigin='0 0';e.style.transform=`matrix3d(${[(x1-x0+G*x1)/w,(y1-y0+G*y1)/w,0,G/w,(x3-x0+H*x3)/h,(y3-y0+H*y3)/h,0,H/h,0,0,1,0,x0,y0,0,1].join(',')})`};
 const CROWN=`<svg width=210 height=150 viewBox="0 0 210 150"><path d="M22 132L8 40l52 40L105 14l45 66 52-40-14 92Z" fill="${SUN}"/><path d="M22 132h166" stroke="#c9952b" stroke-width=14 stroke-linecap=round /><circle cx=8 cy=36 r=9 fill="${SUN}"/><circle cx=105 cy=12 r=10 fill="${SUN}"/><circle cx=202 cy=36 r=9 fill="${SUN}"/></svg>`;
 chapters.push(()=>{
-  const M=(w,n)=>W('makers',w,n), m0=S('makers'), fc=S('focus'), z0=S('sizes'), w0=S('ways'), f0=S('folder');
+  const M=(w,n)=>W('makers',w,n), m0=S('makers'), fc=S('focus'), w0=S('ways'), z0=w0, f0=S('nora');
   /* ── who makes them: three towers ─────── */
   label(m0+.2,'Who makes what, December 2026');
   enter('white','towers',m0-.42,[760,873,40],[760,872,40],fc-.72,{filter:'brightness(1.06)',zoom:0,map:track([[M('right')-.3,0],[M('way')+.05,54],[M('google')-.1,62],[M('anthropic'),114]])});
@@ -13,32 +13,19 @@ chapters.push(()=>{
   /* ── the two we stick to ──────────────── */
   open('ink',fc-.35,960,540,46);
   scene('focus',fc-.3,z0+.3,s=>{
-    const Z=(w,n)=>W('focus',w,n),cg=Z('chatgpt'),cd=Z('claude'),bs=Z('best'),wk=Z('week'),so=Z('sorry'),o=z0-.45,[,w]=word(s,'Let’s keep it simple',{size:180,y:430,color:'#fff',t:Z('keep'),b:cg-.42,arc:140});
+    const Z=(w,n)=>W('focus',w,n),cg=Z('chatgpt'),cd=Z('claude'),bs=Z('best'),wk=Z('week'),so=Z('sorry'),o=z0-.45,tw=Z('two')+.1,mv=tw+.12;
+    // three of them; one steps down, two step forward
+    const g0=add('abs paper card mid','Gemini','left:630px;top:310px;width:660px;height:300px;font-size:140px;font-weight:600;letter-spacing:-.03em',s);[0,1,2].forEach(i=>ev(fc-.02+i*.12,'tick'));ev(tw,'whoosh2');go(fc-.05,.45,960,250,34,60);
     const c=[['ChatGPT',240,cg],['Claude',1020,cd]].map(([n,x,a],i)=>{ev(a-.05,'pop');go(a-.35,.48,x+628,328,30,i?90:150);
       const e=add('abs paper card mid',n,`left:${x}px;top:310px;width:660px;height:300px;font-size:140px;font-weight:600;letter-spacing:-.03em`,s),k=add('abs',CROWN,`left:${x+225}px;top:176px;transform-origin:50% 100%`,s);ev(bs-.05+i*.14,'done');
-      const g=add('abs mid','this week',`left:${x+390}px;top:566px;width:300px;height:92px;border-radius:46px;background:${SUN};color:${INK};font-size:54px;font-weight:580;transform-origin:0 0`,s);ev(wk-.05+i*.14,'pop');return{e,k,g,a,i}});
+      const g=add('abs mid','this week',`left:${x+390}px;top:566px;width:300px;height:92px;border-radius:46px;background:${SUN};color:${INK};font-size:54px;font-weight:580;transform-origin:0 0`,s);ev(wk-.05+i*.14,'pop');return{e,k,g,a,i,x0:[960,1520][i]-x-330}});
     // someone was listening
     const g=add('abs paper card','<div class="abs big" style="left:0;width:620px;text-align:center;top:44px;font-size:128px">Gemini</div>','left:650px;top:800px;width:620px;height:360px',s),bb=add('abs bub paper','I can hear you.','left:1330px;top:760px;height:116px;line-height:112px;border-radius:58px;padding:0 48px;font-size:56px;transform-origin:0 100%',s);
     ev(so-.1,'whoosh2');ev(so+.55,'pop');go(so-.05,.6,740,768,34,220);
-    return t=>{w(t);c.forEach(({e,k,g:tg,a,i})=>{pop(e,t,a-.15,o,{s:.9});const b=bs-.12+i*.14,q=P(t,b,.45,x=>x*x*(3-2*x));put(k,cl((t-b)/.1)*(1-P(t,o,.32,io)),0,-260*(1-q),1,(i?5:-5)*q);pop(tg,t,wk-.12+i*.14,o,{r:-5})});
+    return t=>{{const q=P(t,tw,.5,x=>x*x),a=fc-.07,k=P(t,a,.5,back);put(g0,cl((t-a)/.15)*(q<1?1:0),-560,900*q,.78*mix(.7,1,k),-7*q)}
+      c.forEach(({e,k,g:tg,a,i,x0})=>{{const b=fc+.05+i*.12,q=P(t,b,.5,back),m=P(t,mv,.6,io),z=P(t,o,.32,io),h=Math.sin(Math.PI*cl((t-a+.06)/.34));put(e,cl((t-b)/.15)*(1-z),x0*(1-m),-16*z,mix(.78*mix(.7,1,q),1,m)*(1+.05*h))}const b=bs-.12+i*.14,q=P(t,b,.45,x=>x*x*(3-2*x));put(k,cl((t-b)/.1)*(1-P(t,o,.32,io)),0,-260*(1-q),1,(i?5:-5)*q);pop(tg,t,wk-.12+i*.14,o,{r:-5})});
       const u=P(t,so-.25,.6,back);put(g,(t>so-.3?1:0)*(1-P(t,o,.32,io)),0,330*(1-u),1,-3*u);pop(bb,t,so+.45,o)}});
   open('white',z0-.35,740,768,34);
-  /* ── the model, in sizes ── */
-  const B=(w,n)=>W('sizes',w,n);
-  scene('sizes',z0-.3,w0+.1,s=>{
-    const mo=B('model'),co=B('sizes'),sm=B('small'),bi=B('big'),o=w0-.45;
-    const SY=j=>318+j*236,X=[655,915,1210,1590],FS=[46,60,78,100];
-    const ax=[['quick and cheap',sm,535,0],['thinks harder',bi,0,150]].map(([x,a,l,r])=>{ev(a,'tick');return[add('abs',x,`${l?`left:${l}px`:`right:${r}px`};top:118px;font-size:50px;font-weight:480;color:#17191cc0`,s),a]}),ar=add('abs','<svg width=1920 height=60><path d="M940 30H1400M1374 10l26 20-26 20" fill=none stroke="#17191c" stroke-opacity=.4 stroke-width=6 stroke-linecap=round stroke-linejoin=round /></svg>','left:0;top:120px',s);
-    const rows=[['ChatGPT','the night sky',['Luna','Terra','Sol','Astra'],B('night')],['Claude','the bookshelf',['Haiku','Sonnet','Opus','Fable'],B('bookshelf')],['Gemini','the periodic table',[0,'Helium','Neon','Carbon'],B('periodic')]].map(([n,c,m,a],j)=>{const y=SY(j),t0=z0+.05+j*.1;
-      const pl=add('abs mid','model',`left:130px;top:${y-58}px;width:300px;height:104px;border-radius:52px;background:linear-gradient(150deg,#2f343b,#15171a);color:#fff;font-size:52px;font-weight:520;box-shadow:0 18px 40px #0004`,s),cd=add('abs paper mid',n,`left:110px;top:${y-70}px;width:340px;height:128px;border-radius:34px;font-size:66px;font-weight:580;letter-spacing:-.025em`,s),l=add('abs lab',c,`left:0;top:${y+66}px;font-size:40px`,s);l.style.left=280-wide(l)/2+'px';ev(t0+.1,'tick');ev(a,'tick');
-      const q=m.map((x,i)=>{if(!x)return;const f=FS[i],e=add('abs mid '+(i==3?'':'paper'),`<span>${x}</span>`,`left:0;top:0;font-size:${f}px;font-weight:560;letter-spacing:-.02em;line-height:1.1;padding:${f*.3}px ${f*.55}px;border-radius:${f*.46}px;white-space:nowrap;${i==3?`background:${INK};color:#fff;box-shadow:0 18px 40px #0004`:''}`,s),w=Math.ceil(wide(e));e.style.width=w+'px';e.style.left=X[i]-w/2+'px';e.style.top=y-f*.85-6+'px';return{e,sp:e.firstChild,x,i,j,w,y,at:a-.14+i*.11,in:co-.1+i*.13+j*.05}}).filter(Boolean);return{pl,cd,l,q,t0,a,y}});
-    const all=rows.flatMap(r=>r.q);
-    // the dot: out with the models, along the sizes, then one theme after the other
-    go(z0+.1,.45,500,SY(0)-92,24,90);go(mo-.2,.4,800,SY(0),26,90);go(co-.1,.8,1830,SY(0)-100,30,60);go(bi+.5,.5,478,SY(0)-76,22,120);go(rows[1].a-.3,.36,478,SY(1)-76,22,60);go(rows[2].a-.3,.36,478,SY(2)-76,22,60);ev(mo,'pop');ev(co,'pop');
-    return t=>{
-      rows.forEach(r=>{const k=P(t,mo-.2,.45,io),h=P(t,co-.15,.3,io);pop(r.cd,t,r.t0,o);put(r.pl,(t>r.t0+.2?1:0)*(1-h),345*k+90*h,0,1);show(r.l,t,r.a-.08,o,{dy:12,d:.35});r.l.style.opacity*=.72});
-      ax.forEach(([e,a])=>show(e,t,a-.1,o));ar.style.clipPath=`inset(0 ${1920-930-(490*P(t,B('cheap'),bi+.3-B('cheap'),io))}px 0 0)`;ar.style.opacity=(t>B('cheap')?1:0)*(1-P(t,o,.3,io));
-      all.forEach((q,n)=>{pop(q.e,t,q.in,o);const k=P(t,q.at,.18);q.sp.style.opacity=k;})}});
   /* ── two things: a chat and an agent ──── */
   const V=(w,n)=>W('ways',w,n);
   scene('ways',w0-.25,V('whats')+.2,s=>{const o=V('so')-.1,ca=V('chat'),ag=V('agent');

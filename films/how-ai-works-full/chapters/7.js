@@ -1,6 +1,6 @@
 chapters.push(()=>{
   /* ── the whole map ────────────────────── */
-  const M=(w,n)=>W('map',w,n), m0=S('map'), d0=S('made'), e0=S('try1');
+  const M=(w,n)=>W('map',w,n), m0=S('map'), d0=S('try1');
   open('white',m0-.35,1792,178,28,{arc:0});
   scene('map',m0-.3,d0+.1,s=>{
     const Y0=132,c=cabinet(s,Y0),br=add('abs ik card',`<div class="abs big" style="left:44px;top:22px;font-size:68px">A model</div>`,'left:110px;top:858px;width:1700px;height:114px',s),gt=add('abs','guesses the next word','right:56px;top:25px;font-size:52px;font-weight:440;white-space:nowrap',br),sh=add('abs c lab','Worth a screenshot','top:1000px;font-size:40px',s);gt.style.opacity=.75;
@@ -11,35 +11,4 @@ chapters.push(()=>{
     ev(m0-.05,'pop');c.forEach((q,i)=>{ev(at[i]-.05,'pop');rw[i].forEach(a=>ev(a,'tick'));go(at[i]-.38,.5,c[i].x+510,Y0+18,30,i?120:60)});
     return t=>{const b=d0-.5;pop(br,t,m0-.15,b,{s:.94});show(sh,t,en,b,{dy:14});sh.style.opacity*=.62;get.forEach(([e,a])=>show(e,t,a-.12,b,{dy:16}));
       c.forEach((q,i)=>{pop(q.e,t,at[i]-.12,b,{s:.88});show(q.l,t,at[i]+.2);q.l.style.opacity*=.7;q.r.forEach((e,j)=>show(e,t,rw[i][j]-.12,1e9,{dy:16}))})}});
-  /* ── how this film was made ───────────── */
-  const D=(w,n)=>W('made',w,n);
-  scene('made',d0-.3,e0+.3,s=>{
-    const me=D('nothing')+.1,bo=D('brought')-.1,mm=D('memory'),ph0=D('one',2)-.4,sp=D('specialists'),lf=D('paper')-.3,ag=D('agent'),fa=D('facts'),sc0=D('script'),co=D('code'),mu=D('music'),ye=D('yes'),he=D('hello'),x2=D('second')-.45;
-    const ph=add('abs','','left:210px;top:130px;width:430px;height:820px;border-radius:64px;background:#17191c;box-shadow:0 40px 90px #0004',s);add('abs','','left:16px;top:16px;width:398px;height:788px;border-radius:50px;background:#f7f5f1',ph);const mb=add('abs bub me','I’d like a video that explains AI','left:44px;top:330px;width:340px;white-space:normal;height:auto;font-size:44px;line-height:1.25;padding:28px 34px;border-radius:44px;transform-origin:100% 100%',ph);
-    // the memory holds the style, the agent does the work
-    const mc=add('abs card',`<div class="abs big" style="left:44px;top:44px;font-size:84px">Memory</div><div class=abs style="left:48px;top:146px;font-size:44px;font-weight:440;opacity:.66">the style</div>`,`left:790px;top:130px;width:1000px;height:290px;background:linear-gradient(160deg,#f2cd72,${SUN});box-shadow:0 18px 40px #0003`,s),ml=[['Plain words',D('plain')],['One red dot',D('red')],['Nothing scary',D('nothing',2)]].map(([x,a],i)=>{ev(a,'tick');return[add('abs',x,`left:500px;top:${32+i*76}px;font-size:58px;font-weight:540;white-space:nowrap`,mc),a]});
-    const ac=add('abs lab','Then the agent','left:800px;top:452px;font-size:46px',s),li=[['Checked the facts',fa],['Wrote the script',sc0],['Drew most of it in code',co]].map(([x,a],i)=>{const e=add('abs paper',`${tick('#12393b',54)}<span style="margin-left:28px">${x}</span>`,`left:790px;top:${530+i*146}px;width:1000px;height:124px;border-radius:28px;display:flex;align-items:center;padding:0 42px;font-size:60px;font-weight:540;letter-spacing:-.02em`,s);ev(a,'tick');go(a-.3,.42,1766,536+i*146,24,i?30:80);return[e,a]});
-    ev(me-.1,'pop');ev(mm,'pop');go(d0-.2,.5,640,460,28,120);go(mm-.35,.5,1766,142,28,140);{const w=wide(ml[1][0]);go(D('red')-.25,.4,790+500+w+40,130+32+76+38,20,40)}
-    // what came from Higgsfield
-    const im=['makers','laptop','house'].map((n,i)=>{const e=add('abs','<img style="width:100%;height:100%;display:block">',`left:${150+i*500}px;top:${190+(i==1?-60:20)}px;width:660px;height:371px;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px #0004`,s);reel(e.firstChild,n,t=>t>=bo-.3&&t<ye+.3?cl((t-sp+.2-i*.12)*24,0,120):-1);ev(bo+.1+i*.14,'tick');return[e,bo+i*.14,[-4,1,4][i]]});
-    const hg=add('abs big','Higgsfield','left:1060px;top:760px;font-size:140px',s);
-    const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.cssText='position:absolute;left:0;top:0';s.append(cv);const g=cv.getContext('2d');
-    ev(D('connection'),'pop');go(bo-.1,.45,1780,180,40,80);ev(sp-.2,'whoosh2');go(ye-.4,.5,960,540,120,60);path(ye+.12,x2-ye-.12,k=>{const t=ye+.12+k*(x2-ye-.12);return{x:960,y:540,r:120+env(t)*95*cl((t-ye-.12)/.2)*cl((x2-t)/.2)}});
-    const hl=add('abs c big','Hello.','top:800px;font-size:150px',s);ev(he,'pop');
-    // a second connection, and there it is: the dot is the red one on the bar, and in the end the film shows itself
-    const yt=D('youtube'),on=D('only'),hr=D('here'),wt=D('watching'),e1=e0-.55,PX=560,PY=150,PW=1240,PH=780,IW=PW-56,VH=IW*9/16*.86;
-    const frame=(par,deep)=>{const e=add('abs paper','',`left:0;top:0;width:${PW}px;height:${PH}px;border-radius:30px;overflow:hidden`,par),v=add('abs','',`left:28px;top:28px;width:${IW}px;height:${VH}px;border-radius:18px;overflow:hidden;background:#111`,e),b=add('abs','',`left:28px;top:${28+VH+20}px;width:${IW}px;height:10px;border-radius:5px;background:#17191c26`,e),f=add('abs','',`left:0;top:0;height:10px;width:${IW}px;border-radius:5px;background:${RED};transform-origin:0 50%`,b),ti=add('abs big','The only AI video you’ll need',`left:30px;top:${28+VH+52}px;font-size:46px`,e);add('abs','RedDot Explains',`right:30px;top:${28+VH+56}px;font-size:36px;font-weight:440;opacity:.6`,e);return{e,v,b,f}};
-    const wr=add('abs','',`left:0;top:0;width:${PW}px;height:${PH}px;transform-origin:0 0`,s),p0=frame(wr),cuts=[['coast',20],['chess',146],['bread',30],['assistant',60],['house',60]],cd=.55,ca=yt-.3,ms=cuts.map(([n,f],i)=>{const m=add('abs','<img style="width:100%;height:100%;object-fit:cover;display:block">','inset:0',p0.v),a=ca+i*cd,b=i==4?1e9:a+cd;reel(m.firstChild,n,t=>t>=(i?a:x2)-.05&&t<Math.min(b,hr+.2)?cl(Math.floor(f+(t-a)*30),0,n=='chess'?209:120):-1);return{m,a,b}});
-    // the film in the film in the film: each one holds the next, a little smaller
-    const K=.62,ins=(IW-PW*K)/2,nst=[];let par=p0.v;for(let i=0;i<5;i++){const h=add('abs','',`left:0;top:0;width:${IW}px;height:${VH}px;background:radial-gradient(120% 130% at 22% 82%,#fbfbfa 0,#efefed 55%,#dededb 100%)`,par),q=add('abs','',`left:${ins}px;top:${(VH-PH*K)/2}px;width:${PW}px;height:${PH}px;transform-origin:0 0;transform:scale(${K})`,h),f=frame(q);add('abs ball','','left:0;top:0;width:36px;height:36px;margin:-13px 0 0 -18px',f.b);nst.push({h,f});par=f.v}
-    par.style.background='#efefed';add('abs ball','','left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px',par);
-    const bar=t=>.18+.1*(t-yt),ww=add('abs bub me','I’d like a video<br>that explains AI',`left:90px;top:400px;height:auto;line-height:1.22;padding:30px 44px 34px;border-radius:50px;font-size:54px;transform-origin:0 100%`,s);ev(x2+.1,'pop');ev(yt,'done');ev(on-.05,'pop');ev(hr,'whoosh2');
-    // the picture comes closer, towards the point where all the films sit inside each other
-    const fx=(28+ins)/(1-K),fy=(28+(VH-PH*K)/2)/(1-K),cam=t=>{const k=P(t,hr-.15,.7,io),z=mix(1,1.28,k)*(1+.14*Math.max(0,t-hr)*k);return{z,x:mix(PX+fx,960,k)-fx*z,y:mix(PY+fy,520,k)-fy*z}},bp=t=>{const c=cam(t),f=cl(bar(t));return{x:c.x+(28+IW*f)*c.z,y:c.y+(28+VH+25)*c.z,r:19*c.z}};
-    {const q=bp(x2+.62);go(x2+.1,.52,q.x,q.y,q.r,0)}path(x2+.62,e1-x2-.62,k=>bp(x2+.62+k*(e1-x2-.62)));
-    return t=>{const o=P(t,ph0,.35,io);pop(ph,t,d0-.15,ph0,{s:.92});pop(mb,t,me-.2);pop(mc,t,mm-.15,ph0,{s:.92});ml.forEach(([e,a])=>show(e,t,a-.12,1e9,{dy:14}));show(ac,t,ag-.1,ph0);ac.style.opacity*=.62;li.forEach(([e,a])=>show(e,t,a-.12,ph0));im.forEach(([e,a,r])=>pop(e,t,a,ye-.35,{r}));show(hg,t,D('connection')-.1,ye-.35);show(hl,t,he-.1,x2-.1);
-      {const c=cam(t),i=P(t,x2,.55);wr.style.opacity=cl((t-x2)/.2)*(1-P(t,e1,.3,io));wr.style.transform=`translate(${c.x}px,${c.y+90*(1-i)}px) scale(${c.z})`;p0.f.style.transform=`scaleX(${cl(bar(t))})`;ms.forEach(({m,a,b},i)=>m.style.visibility=(i?t>=a:true)&&t<b?'inherit':'hidden');const q=P(t,hr-.1,.3,io);nst.forEach(({h,f},i)=>{if(!i)h.style.opacity=q;const u=cl(bar(t));f.f.style.transform=`scaleX(${u})`;f.b.lastChild.style.transform=`translateX(${IW*u}px)`});pop(ww,t,on-.15,hr-.2)}
-      // music and voice as rings that breathe
-      g.clearRect(0,0,1920,1080);if(t>mu-.1&&t<ye-.1){const a=cl((t-mu+.1)/.25)*(1-P(t,ye-.4,.3));g.lineCap='round';g.lineWidth=12;for(let i=0;i<15;i++){const h=24+150*(.25+env(t-i*.045)*.9)*(.6+.4*Math.sin(i*1.3+t*4));g.strokeStyle=i%2?`rgba(23,25,28,${.8*a})`:`rgba(228,49,31,${a})`;g.beginPath();g.moveTo(230+i*48,835-h/2);g.lineTo(230+i*48,835+h/2);g.stroke()}}
-      if(t>ye&&t<x2+.4){const a=1-P(t,x2-.1,.3);for(let j=1;j<4;j++){const e=env(t-j*.07);g.strokeStyle=`rgba(228,49,31,${.34*a*e/j*1.6})`;g.lineWidth=7;g.beginPath();g.arc(960,540,120+j*58+e*95,0,7);g.stroke()}}}});
 });
