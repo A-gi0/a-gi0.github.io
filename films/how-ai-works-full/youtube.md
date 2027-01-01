@@ -4,41 +4,44 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 
 0:00 What is an AI actually doing?
 0:12 Many kinds of AI
-0:26 Pictures, video, music, voices: some examples
-0:48 Why everybody talks about language models
-1:07 How a machine learns: trial and error
-1:25 Guessing the next word
-1:48 Who makes what: OpenAI, Anthropic, Google
-2:16 The model: one brain, several sizes
-2:52 Lost track? So has everybody
-3:15 Three compartments: the app, the settings, the tools
-3:27 1. The app: phone, tablet, computer
-3:41 Agents: from answers to finished work
-4:25 Why it can do almost anything: code is a language
-4:42 An answer, or something done?
-4:52 The assistant that picks for you
-5:08 2. The settings: make it yours
-5:31 Your own rules
-5:43 Memory: what it picks up by itself
-5:56 What is really going on: just notes
-6:19 The cloud, or your own computer?
-6:43 Context: everything it has to read
-7:01 Skills: a bookshelf
-7:22 The layers, from the bottom up
-7:45 The same menu, with and without
-8:00 3. The tools
-8:23 Connecting your other programs: API and MCP
-8:49 One AI for all your programs
-9:15 Some of the most used tools
-9:39 Just ask
-9:48 The whole picture
-10:15 How this film was made
-10:35 Try it: make one folder for your photos
-10:53 Open that folder in the app
-11:15 Say what you want: a website
-11:41 Make it a habit: a skill and a rule
-12:01 Give it a tool, and get a film
-12:22 Show us what you made
+0:39 How a machine learns: trial and error
+0:54 Why everybody talks about language models
+1:08 Words that move folders: code is a language too
+1:33 Guessing the next word
+1:49 Who makes what: OpenAI, Anthropic, Google
+2:09 Small, big, and names that keep changing
+2:25 A chat or an agent?
+2:40 The folder and the loop
+2:58 Something finished, not just an answer
+3:11 The world finals in programming
+3:27 The assistant that picks for you
+3:41 Three compartments: the app, the settings, the tools
+3:51 1. The app: phone, tablet, computer
+4:02 2. The settings: make it yours
+4:23 Your own rules
+4:35 Memory: what it picks up by itself
+4:47 What is really going on: just notes
+5:09 The cloud, or your own computer?
+5:31 Context: everything it has to read
+5:48 Skills: a bookshelf
+6:08 The layers, from the bottom up
+6:29 The same menu, with and without
+6:42 3. The tools
+7:04 Connecting your other programs: API and MCP
+7:28 One AI for all your programs
+7:52 Some of the most used tools
+8:14 Just ask
+8:23 A look ahead: programs you use once
+8:39 DNA is written too
+8:56 AI that works on AI, and a hunch
+9:19 The whole picture
+9:44 How this film was made
+10:04 Try it: make one folder for your photos
+10:21 Open that folder in the app
+10:42 Say what you want: a website
+11:08 Make it a habit: a skill and a rule
+11:27 Give it a tool, and get a film
+11:47 Show us what you made
 
 The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
@@ -49,10 +52,9 @@ Names and numbers were checked on 31 December 2026:
 - "The best" on that date, by one independent index: https://artificialanalysis.ai/
 - Kling belongs to Kuaishou: https://www.scmp.com/tech/article/3353214/kuaishou-stock-surges-reports-kling-ai-unit-spin
 - Seedance belongs to ByteDance, the company behind TikTok: https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/
-- Le Chat becomes Vibe: https://help.mistral.ai/en/articles/682992-le-chat-is-now-vibe
-- Cursor becomes Grok Build: https://thenextweb.com/news/grok-build-cursor-rename-spacexsi-agents-window
-- xAI, SpaceXAI, SpaceXSI: https://thenextweb.com/news/musk-spacexai-renamed-spacexsi
-- Jules closes: https://jules.google/docs/changelog/2026-10-29/
+- World finals in programming 2025, best team 11 of 12, OpenAI's system 12 of 12 outside the ranking: https://venturebeat.com/ai/google-and-openais-coding-wins-at-university-competition-show-enterprise-ai and https://the-decoder.com/openai-outperforms-humans-and-google-at-the-worlds-top-collegiate-programming-contest/
+- Bacteriophages written by a model trained on DNA, 16 of almost 300 worked (Science, 2026): https://www.science.org/doi/10.1126/science.aec2657
+- AlphaEvolve, built on Gemini, cut Gemini's training time by 1% (2025): https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
 - AlphaZero: https://arxiv.org/abs/1712.01815
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
 - ChatGPT Dots: https://openai.com/index/introducing-dots/
