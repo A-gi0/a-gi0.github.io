@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── your first project: one folder, and everything in it ── */
-  const s1=S('try1'),s2=S('try2'),s3=S('try3'),s4=S('try4'),s5=S('try5'),f0=S('share'),e0=S('only');
-  const A=(w,n)=>W('try1',w,n),B=(w,n)=>W('try2',w,n),C=(w,n)=>W('try3',w,n),D=(w,n)=>W('try4',w,n),G=(w,n)=>W('try5',w,n),H=(w,n)=>W('share',w,n),X_=(w,n)=>W('end',w,n);
+  const s1=S('try1'),s2=S('try2'),s3=S('try3'),s4=S('try4'),s5=S('try5'),f0=S('share');
+  const A=(w,n)=>W('try1',w,n),B=(w,n)=>W('try2',w,n),C=(w,n)=>W('try3',w,n),D=(w,n)=>W('try4',w,n),G=(w,n)=>W('try5',w,n),H=(w,n)=>W('share',w,n);
   // a holiday photo (1 the beach, 2 the boat, 3 the sunset, 4 the village, 5 the tent, 6 the car); small ones for the heaps
   const ph=(n,css,k='')=>`<img src="frames/holiday/${k||'000'}${n}.jpg" style="display:block;object-fit:cover;${css}">`;
   const LINES=['Grandma, just before the seagull','We rented it for one hour','Every holiday needs one of these','Five houses, one shop, closed','“Waterproof,” they said','We packed light'];
@@ -65,27 +65,19 @@ chapters.push(()=>{
       out_.forEach((e,i)=>{show(e,t,nw+.25+i*.07,o);e.style.opacity*=.62;if(!i)e.style.opacity=Math.max(e.style.opacity,P(t,lo-.1,.3)*(1-P(t,o,.35,io))*.95)});show(cp,t,f2-.12,as-.3);pop(q[0],t,as-.12,or-.06,{s:.9});pop(q[1],t,or+.1,o,{s:.9})}});
 
   /* ── the folder itself: it stays for the rest of the guide, and fills up ── */
-  const T4=G('folder'),SLOT={};
+  const TF=f0-1.2,SLOT={};
   scene('folder',nw-.35,f0+.2,s=>{
-    const KF=[[0,480,150,960,620],[s3-.32,110,872,1700,152],[T4-.15,160,120,1600,660]],o=f0-.62,bx=add('abs','',`background:#fffdf8;border-radius:34px;box-shadow:0 0 0 8px ${INK},0 30px 70px #0003;overflow:hidden`,s),lb=add('abs',`${fold(88)}<span class=big style="font-size:62px">Holiday</span>`,'left:44px;display:flex;align-items:center;gap:20px',bx);
+    const KF=[[0,480,150,960,620],[s3-.32,110,872,1700,152]],o=f0-.62,bx=add('abs','',`background:#fffdf8;border-radius:34px;box-shadow:0 0 0 8px ${INK},0 30px 70px #0003;overflow:hidden`,s),lb=add('abs',`${fold(88)}<span class=big style="font-size:62px">Holiday</span>`,'left:44px;display:flex;align-items:center;gap:20px',bx);
     const gr=add('abs','','left:0;top:0;width:960px;height:620px',bx);for(let i=0;i<32;i++)add('abs',ph(1+(i*5+(i>>3))%6,'width:96px;height:96px','s'),`left:${52+(i%8)*109}px;top:${150+(i>>3)*109}px;border-radius:12px;overflow:hidden`,gr);
     // what is in it, in a row
     const mini=`<svg width=60 height=52 viewBox="0 0 60 52"><rect x=3 y=3 width=54 height=46 rx=8 fill="#fff" stroke="${INK}" stroke-width=5 /><path d="M3 16h54" stroke="${INK}" stroke-width=5 /></svg>`,play=`<svg width=60 height=52 viewBox="0 0 60 52"><rect x=1 y=3 width=58 height=46 rx=10 fill="${INK}"/><path d="M24 15v22l18-11Z" fill="#fff"/></svg>`,md=`<svg width=46 height=56 viewBox="0 0 46 56"><path d="M4 7a5 5 0 0 1 5-5h20l13 13v34a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z" fill="#fff" stroke="${INK}" stroke-width=5 /><path d="M13 27h20M13 38h14" stroke="${INK}" stroke-width=5 stroke-linecap=round /></svg>`;
-    let X=400;const it=[[ph(1,'width:62px;height:62px;border-radius:10px','s'),'photos',s3+.15],[mini,'website',C('folder')],[md,'SKILL.md',D('after')-.05],[play,'film',G('look')-.05]].map(([ic,n,a])=>{const e=add('abs',`${ic}<span style="font-size:42px;font-weight:540${n.includes('.')?';font-family:Mono;letter-spacing:-.05em;font-size:37px':''}">${n}</span>`,`left:${X}px;top:28px;height:96px;padding:0 22px 0 16px;border-radius:26px;background:#17191c0f;display:flex;align-items:center;gap:14px;white-space:nowrap`,bx);SLOT[n]=110+X+wide(e)/2;X+=wide(e)+14;ev(a+.05,'done');return[e,a]});
-    // and at the end, opened up: everything you made, and everything you started with
-    const TX=i=>55+i*383,tl=[['Your photos',G('photos',2)],['Your notes',G('notes')],['The website',G('website')],['The film',G('film',2)]].map(([n,a],i)=>{const e=add('abs','',`left:${TX(i)}px;top:160px;width:341px;height:460px`,bx);add('abs',n,'left:0;width:341px;text-align:center;top:388px;font-size:54px;font-weight:560;letter-spacing:-.02em;white-space:nowrap',e);ev(a,'pop');return{e,a,b:add('abs','','left:0;top:0;width:341px;height:360px;border-radius:24px;background:#17191c0d;overflow:hidden',e)}});
-    for(let i=0;i<9;i++)add('abs',ph(1+(i*5)%6,'width:93px;height:100px','s'),`left:${17+(i%3)*107}px;top:${16+Math.floor(i/3)*114}px;border-radius:10px;overflow:hidden`,tl[0].b);
-    add('abs paper',`<div style="font:560 36px Mono;letter-spacing:-.04em;color:${RED}">SKILL.md</div><div style="font-size:44px;font-weight:560;margin-top:12px;line-height:1.08;letter-spacing:-.02em">Holiday website</div><div style="font-size:30px;font-weight:460;margin-top:14px;opacity:.7;white-space:nowrap">No thumbs. Ever.</div>`,`left:28px;top:40px;width:285px;height:276px;border-radius:16px;padding:26px 26px;transform:rotate(-3deg)`,tl[1].b);
-    const ws=add('abs','<div style="height:26px;background:#17191c1c"></div><div class=big style="font-size:46px;margin:16px 0 0 16px">Our holiday</div>','left:24px;top:28px;width:293px;height:304px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px #0002',tl[2].b);[2,4,3,6].forEach((n,i)=>add('abs',ph(n,'width:124px;height:90px','s'),`left:${16+(i%2)*137}px;top:${98+(i>>1)*102}px;border-radius:8px;overflow:hidden`,ws));
-    const fv=add('abs','<img style="width:100%;height:100%;display:block;object-fit:cover">','left:0;top:0;width:341px;height:360px',tl[3].b);reel(fv.firstChild,'gull',t=>t>tl[3].a-.3&&t<f0+.2?cl((t-tl[3].a+.1)*24,0,120):-1);
-    const al=add('abs c big','All in one place','top:846px;font-size:130px',s),[,w]=word(s,'You’re in charge',{size:150,y:836,t:G('youre'),b:o,arc:120});ev(G('all')+.05,'tick');
-    return t=>{let i=0;while(i<2&&t>=KF[i+1][0])i++;const k=i?P(t,KF[i][0],.75,io):1,p=KF[Math.max(0,i-1)],q=KF[i],R=[1,2,3,4].map(j=>mix(p[j],q[j],k));const a=P(t,nw-.3,.5,back);put(bx,cl((t-nw+.3)/.15)*(1-P(t,o,.35,io)),0,0,mix(.86,1,a));bx.style.left=R[0]+'px';bx.style.top=R[1]+'px';bx.style.width=R[2]+'px';bx.style.height=R[3]+'px';
-      const row=i==1?k:i==2?1-k:0;lb.style.top=mix(36,41,row)+'px';gr.style.opacity=1-P(t,KF[1][0],.3,io);it.forEach(([e,a])=>{pop(e,t,a-.12,T4-.25);const z=t>a?Math.exp(-(t-a)*5)*Math.sin((t-a)*18)*.05:0;e.style.transform+=` scale(${1+z})`});
-      tl.forEach(({e,a})=>pop(e,t,a-.15));show(al,t,G('all')-.1,G('youre')-.42);w(t)}});
+    let X=400;const it=[[ph(1,'width:62px;height:62px;border-radius:10px','s'),'photos',s3+.15],[mini,'website',C('folder')],[md,'SKILL.md',D('after')-.05],[play,'film',TF]].map(([ic,n,a])=>{const e=add('abs',`${ic}<span style="font-size:42px;font-weight:540${n.includes('.')?';font-family:Mono;letter-spacing:-.05em;font-size:37px':''}">${n}</span>`,`left:${X}px;top:28px;height:96px;padding:0 22px 0 16px;border-radius:26px;background:#17191c0f;display:flex;align-items:center;gap:14px;white-space:nowrap`,bx);SLOT[n]=110+X+wide(e)/2;X+=wide(e)+14;ev(a+.05,'done');return[e,a]});
+    return t=>{let i=0;while(i<1&&t>=KF[i+1][0])i++;const k=i?P(t,KF[i][0],.75,io):1,p=KF[Math.max(0,i-1)],q=KF[i],R=[1,2,3,4].map(j=>mix(p[j],q[j],k));const a=P(t,nw-.3,.5,back);put(bx,cl((t-nw+.3)/.15)*(1-P(t,o,.35,io)),0,0,mix(.86,1,a));bx.style.left=R[0]+'px';bx.style.top=R[1]+'px';bx.style.width=R[2]+'px';bx.style.height=R[3]+'px';
+      const row=i?k:0;lb.style.top=mix(36,41,row)+'px';gr.style.opacity=1-P(t,KF[1][0],.3,io);it.forEach(([e,a])=>{pop(e,t,a-.12);const z=t>a?Math.exp(-(t-a)*5)*Math.sin((t-a)*18)*.05:0;e.style.transform+=` scale(${1+z})`});}});
 
   /* ── three: say what you want ─────────── */
   scene('try3',s3-.2,s4+.2,s=>{
-    const mk=C('make'),of=C('off'),lt=C('looks'),dr=C('drops'),bd=C('builds'),pg=C('page'),fo=C('folder'),bl=C('bigger'),tb=C('thumb'),nq=C('not'),lk=C('look')+.1,ch=C('chatting'),mg=C('making'),ws=sc('try3').words,k0=ws.findIndex(x=>x[0]=='make'),o=of-.05;
+    const mk=C('make'),of=C('off'),lt=C('looks'),dr=C('drops'),bd=C('builds'),pg=C('page'),fo=C('folder'),bl=C('bigger'),tb=C('thumb'),nq=C('not'),lk=s4-.45,ws=sc('try3').words,k0=ws.findIndex(x=>x[0]=='make'),o=of-.05;
     const txt='Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each.'.split(' '),rq=add('abs me',txt.map(x=>`<span>${x}</span>`).join(' '),'left:110px;top:140px;width:660px;border-radius:52px;padding:38px 52px 44px;font-size:50px;line-height:1.26;font-weight:420',s),sp=[...rq.children],at=txt.map((_,i)=>ws[k0+i][1]);at.forEach((a,i)=>{if(i%2==0)ev(a,'key')});
     const [,w0]=word(s,'Say what you want',{size:190,y:400,t:C('step')+.3,b:mk-.42,arc:140});ev(mk-.2,'pop');go(mk-.4,.45,1420,210,28,120);
     // what you ask for, drawn as you say it
@@ -104,13 +96,12 @@ chapters.push(()=>{
     const sm_=add('abs','<div style="height:20px;background:#17191c1c"></div><div class=big style="font-size:38px;margin:12px 0 0 14px">Our holiday</div>','left:0;top:0;width:280px;height:180px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 30px #0004',s);ev(C('there'),'whoosh2');
     const f1=add('abs bub me','Bigger pictures','left:110px;top:590px;height:104px;line-height:100px;border-radius:52px;padding:0 46px;font-size:52px;transform-origin:0 100%',s),f2=add('abs bub me','Less of my thumb','left:110px;top:714px;height:104px;line-height:100px;border-radius:52px;padding:0 46px;font-size:52px;transform-origin:0 100%',s);ev(bl,'pop');ev(bl+.4,'whoosh2');ev(tb-.2,'pop');ev(tb+.3,'done');
     go(ck+.2,.45,1786,138,30,150);go(fo-.55,.6,SLOT.website+110,888,30,120);go(nq,.45,1700,160,26,160);go(bl-.35,.45,480,606,26,150);go(tb-.5,.4,520,730,26,30);go(tb-.1,.36,1740,560,30,170);
-    const sm=add('abs c lab','You’re not just chatting anymore','top:220px;font-size:72px',s),[,w]=word(s,'You’re making something',{size:144,y:370,t:mg,b:s4-.45,arc:140});
     return t=>{w0(t);pop(wf,t,wa[0]-.1,o-.15,{s:.94});show(wf.firstChild,t,wa[1]-.1,1e9,{dy:10});wf.firstChild.style.opacity*=.45;wp.forEach(({e,pin,ln},i)=>{pop(e,t,wa[2]-.05+i*.07,1e9,{s:.8});pop(pin,t,wa[3]-.05+i*.05,1e9,{s:.5});ln.style.width=[250,180,230,200,160,220][i]*P(t,wa[4]-.1+i*.05,.4,io)+'px'});const q=P(t,lk,.35,io),i=P(t,mk-.3,.45,back);put(rq,cl((t-mk+.3)/.15)*(1-q),0,40*(1-i)-20*q,mix(.85,1,i));sp.forEach((e,j)=>e.style.opacity=P(t,at[j]-.08,.14));
       const kk=cl((t-T0)/(T1-T0))*60,oo=P(t,bt-.1,.35,io);g.forEach(({e,b,i})=>{const r=Math.floor(i/10),c=i%10,ord=r*10+(r%2?9-c:c),sn=kk>ord,a=o+.1+i*.008,d=b?Math.max(0,t-dr-.05-rnd(i)*.45):0;put(e,P(t,a,.2)*(1-oo)*(d>1?0:1)*(b?1-cl((d*d*1900-d*170+Math.floor(i/10)*RH-560)/90):1),d*(rnd(i+3)-.5)*260,d*d*1900-d*170,sn&&kk-ord<3?1.1:1,d*(rnd(i+5)-.5)*240);e.style.filter=sn?'none':'grayscale(1) opacity(.45)'});
       cn.textContent=t<dr?`${Math.round(cl((t-T0)/(T1-T0))*300)} of 300`:'Best 40';show(cn,t,T0-.1,bt-.1);pop(aq,t,dr+.45,ck+.3);yy.style.transform=`scale(${1-.1*Math.exp(-(((t-ck)/.06)**2))})`;yy.style.background=t>ck?'#2f9e6b':INK;
       pop(st,t,bt,lk,{s:.92});const z=P(t,bl+.3,.5,io),lt2=1-P(t,tb+.2,.4,x=>x*x);im.forEach(({e,f,l,t0},i)=>{const ax=40+(i%3)*300,ay=196+Math.floor(i/3)*262,bx=40+(i%2)*450,by=196+Math.floor(i/2)*390,W0=mix(280,430,z),H0=mix(200,322,z);e.style.left=mix(ax,bx,z)+'px';e.style.top=mix(ay,by,z)+'px';e.style.width=W0+'px';f.style.height=H0+'px';l.style.top=H0+10+'px';l.style.fontSize=mix(18.5,28,z)+'px';e.style.opacity=P(t,bt+.2+i*.1,.3);if(t0)t0.style.transform=`translate(${130*(1-lt2)}%,${110*(1-lt2)}%) rotate(-32deg)`});
       const fk=P(t,fo-.62,.62,io);put(sm_,fk>0&&fk<1?cl(fk*8)*cl((1-fk)*6):0,mix(1190,SLOT.website-140,fk),mix(400,858,fk)-120*Math.sin(Math.PI*fk),mix(1.5,.4,fk));
-      pop(f1,t,bl-.12,lk);pop(f2,t,tb-.35,lk);show(sm,t,ch-.5,s4-.45);sm.style.opacity*=.62;w(t)}});
+      pop(f1,t,bl-.12,lk);pop(f2,t,tb-.35,lk);}});
 
   /* ── four: make it a habit ────────────── */
   scene('try4',s4-.25,s5+.2,s=>{
@@ -137,44 +128,31 @@ chapters.push(()=>{
 
   /* ── five: give it a tool ─────────────── */
   scene('try5',s5-.25,f0+.1,s=>{
-    const cn=G('connect'),vi=G('video'),mu=G('music'),bp=G('best'),tu=G('turn'),fi=G('film'),ice=G('ice'),lk=G('look'),x=bp-.5,z0=lk-.22;s.style.isolation='isolate';const g0=tu-.05,PW=1160,PH=652,PX=380,PY=108,WV=812;
+    const cn=G('connect'),vi=G('video'),mu=G('music'),bp=G('best'),tu=G('turn'),fi=G('film'),ice=G('ice'),x=bp-.5,z0=TF-.2;s.style.isolation='isolate';const g0=tu-.05,PW=1160,PH=652,PX=380,PY=108,WV=812;
     const [,w]=word(s,'Give it a tool',{size:210,y:380,t:G('step')+.3,b:cn-.45,arc:120});
     const e=add('abs paper card','<div class="abs big" style="left:60px;top:62px;font-size:120px">Video and music</div><div class="abs lab" style="left:64px;top:226px;font-size:50px">one more connection</div>','left:380px;top:300px;width:1160px;height:350px',s),g=add('abs','','right:60px;bottom:54px;width:156px;height:84px;border-radius:42px;background:#17191c26',e),k=add('abs','','left:8px;top:8px;width:68px;height:68px;border-radius:34px;background:#fff;box-shadow:0 3px 8px #0003',g);
     ev(cn-.1,'pop');ev(vi-.05,'done');ev(mu,'tick');go(cn-.4,.45,1510,314,30,130);go(vi-.4,.35,1480+38-34,300+254,26,40);go(mu,.4,1510,314,30,60);
     // three photos; the middle one starts to move
-    const im=[[4,120],[0,693],[6,1266]].map(([n,X],i)=>{const e=add('abs','',`left:0;top:0;width:534px;height:300px;padding:10px;background:#fff;border-radius:22px;box-shadow:0 20px 50px #0004;transform-origin:0 0`,s);add('abs',n?ph(n,'width:100%;height:100%'):'<img style="width:100%;height:100%;display:block;object-fit:cover">','inset:10px;border-radius:14px;overflow:hidden',e);ev(bp-.1+i*.14,'pop');return{e,X,n}}),T0=ice-.38-42/24;reel(im[1].e.querySelector('img'),'gull',t=>t>s5&&t<lk+.6?cl((t-T0)*24,0,120):-1);
+    const im=[[4,120],[0,693],[6,1266]].map(([n,X],i)=>{const e=add('abs','',`left:0;top:0;width:534px;height:300px;padding:10px;background:#fff;border-radius:22px;box-shadow:0 20px 50px #0004;transform-origin:0 0`,s);add('abs',n?ph(n,'width:100%;height:100%'):'<img style="width:100%;height:100%;display:block;object-fit:cover">','inset:10px;border-radius:14px;overflow:hidden',e);ev(bp-.1+i*.14,'pop');return{e,X,n}}),T0=ice-.38-42/24;reel(im[1].e.querySelector('img'),'gull',t=>t>s5&&t<TF+.6?cl((t-T0)*24,0,120):-1);
     const N=77,wv=Array.from({length:N},(_,i)=>{const h=12+46*Math.abs(Math.sin(i*.55)*Math.sin(i*.17+1))+rnd(i)*10;return add('abs','',`left:${PX+8+i*15}px;top:${WV-h/2}px;width:7px;height:${h}px;border-radius:4px;background:#17191c40`,s)});
-    go(bp-.4,.45,1660,352,30,120);go(fi-.25,.5,PX+8,WV,22,150);ev(tu,'whoosh2');ev(fi,'done');ev(ice-.35,'whoosh2');path(T0,z0-T0,k=>({x:PX+8+k*1140,y:WV,r:22}));go(z0+.02,.5,SLOT.film+70,888,32,60);go(T4-.05,.75,1744,136,40,60);
+    go(bp-.4,.45,1660,352,30,120);go(fi-.25,.5,PX+8,WV,22,150);ev(tu,'whoosh2');ev(fi,'done');ev(ice-.35,'whoosh2');path(T0,z0-T0,k=>({x:PX+8+k*1140,y:WV,r:22}));go(z0+.02,.5,SLOT.film+70,888,32,60);
     return t=>{w(t);pop(e,t,cn-.2,x);const n=P(t,vi-.05,.25,io);g.style.background=n>.5?'#2f9e6b':'#17191c26';k.style.transform=`translateX(${72*n}px)`;const u=P(t,g0,.7,io),z=P(t,z0,.5,io);
       im.forEach(({e,X,n},i)=>{const a=bp-.2+i*.14,q=P(t,a,.45,back),W1=i==1?mix(534,PW,u):534,H1=i==1?mix(300,PH,u):300,x1=i==1?mix(X,PX,u):X+(i-1)*700*u,y1=i==1?mix(350,PY,u):350;e.style.width=W1+'px';e.style.height=H1+'px';e.style.zIndex=i==1?2:1;
         // the film goes into the folder
         e.style.opacity=cl((t-a)/.12)*(i==1?cl((1-z)*6):1-u);e.style.transform=`translate(${i==1?mix(x1,SLOT.film-70,z):x1}px,${i==1?mix(y1,909,z):y1+50*(1-q)}px) rotate(${(i-1)*3*(1-u)}deg) scale(${i==1?mix(1,.12,z):1})`});
       const pk=(t-T0)/(z0-T0)*1140;wv.forEach((b,i)=>{const a=fi-.2+i*.005;b.style.opacity=P(t,a,.25)*(1-P(t,z0-.1,.25,io));b.style.background=i*15<pk?RED:'#17191c40';b.style.transform=`scaleY(${t>T0&&t<z0?1+.35*Math.sin(t*9+i*1.3)*Math.exp(-Math.abs(i*15-pk)/160):1})`})}});
-  /* ── show us ──────────────────────────── */
+  /* ── your turn: one folder, then a little more ── */
   open('white',f0-.35,960,540,50);
-  scene('share',f0-.3,e0+.2,s=>{
-    const fo=H('start'),wo=H('works'),re=H('reach'),fu=H('further'),so=H('sort'),pl=H('plan'),mk=H('show')-.72,cm=H('comments'),sh=H('show'),dt=H('dot'),lv=H('love'),o=e0-.45;
+  scene('share',f0-.3,1e9,s=>{
+    const fo=H('start'),wo=H('works'),re=H('reach'),fu=H('further'),so=H('sort'),pl=H('plan'),an=H('and',2),mk=an-.5;
+    const[,w1]=word(s,'Your turn',{size:290,y:375,t:f0+.28,b:fo-.5,arc:200});
     // its reach: first one folder, then a little more
-    const CX=960,CY=560,R=t=>mix(232,486,P(t,re-.1,Math.max(.7,fu-re+.35),io))*P(t,fo-.15,.55,back),rg=add('abs',`<svg width=1920 height=1080 style="overflow:visible"><circle cx=${CX} cy=${CY} r=100 fill="#e4311f0f" stroke="${RED}" stroke-width=7 stroke-dasharray="20 16" stroke-linecap=round /></svg>`,'left:0;top:0',s),cr=rg.querySelector('circle');
-    const fd=add('abs',fold(290),`left:${CX-145}px;top:${CY-142}px`,s);add('abs big','Holiday',`left:0;width:290px;text-align:center;top:236px;font-size:58px`,fd);
+    const CX=960,CY=540,R=t=>mix(232,486,P(t,re-.1,Math.max(.7,fu-re+.35),io))*P(t,fo-.15,.55,back),rg=add('abs',`<svg width=1920 height=1080 style="overflow:visible"><circle cx=${CX} cy=${CY} r=100 fill="#e4311f0f" stroke="${RED}" stroke-width=7 stroke-dasharray="20 16" stroke-linecap=round /></svg>`,'left:0;top:0',s),cr=rg.querySelector('circle');
+    const fd=add('abs',fold(290),`left:${CX-145}px;top:${CY-142}px`,s);add('abs big','One folder',`left:-40px;width:370px;text-align:center;top:236px;font-size:58px`,fd);
     const IC=['<rect x=12 y=28 width=96 height=68 rx=10 /><path d="M14 34l46 36 46-36"/>','<rect x=16 y=22 width=88 height=80 rx=12 /><path d="M16 48h88M40 12v20M80 12v20"/>'],tw=[['Your mail',so,-1],['Your week',pl,1]].map(([n,a,d],i)=>{ev(a+.2,'done');const e=add('abs paper card',`<svg class=abs style="left:82px;top:28px" width=96 height=96 viewBox="0 0 120 120" fill=none stroke="${INK}" stroke-width=9 stroke-linecap=round stroke-linejoin=round >${IC[i]}</svg><div class="abs big" style="left:0;width:260px;text-align:center;top:136px;font-size:50px">${n}</div>`,`left:${CX+d*322-130}px;top:${CY-110}px;width:260px;height:220px`,s),k=add('abs',tick('#2f9e6b',62),'right:-18px;top:-20px',e);return{e,k,a}});
-    ev(fo-.1,'pop');ev(wo,'done');ev(re-.05,'whoosh2');const A0=-.9,at=t=>({x:CX+R(t)*Math.cos(A0),y:CY+R(t)*Math.sin(A0),r:32});go(f0-.1,.35,CX,CY-200,32,60);path(fo-.15,sh-.62-fo+.15,k=>at(fo-.15+k*(sh-.62-fo+.15)));
-    const c=add('abs paper card','<div class="abs big" style="left:64px;top:56px;font-size:76px">Comments</div>','left:310px;top:190px;width:1300px;height:680px',s),row=(y,n,x)=>{const e=add('abs','',`left:0;top:${y}px;width:1300px;height:200px`,c),a=add('abs','',`left:64px;top:10px;width:108px;height:108px;border-radius:54px;background:#17191c1f`,e);add('abs',n,'left:210px;top:0;font-size:40px;font-weight:560;opacity:.6;white-space:nowrap',e);const m=add('abs','','left:210px;top:54px;font-size:62px;font-weight:460;white-space:nowrap',e);return{e,a,m,x}},r1=row(200,'You','Look what I made!'),r2=row(410,'The red dot','Love it.');add('abs mid','<svg width=64 height=64 viewBox="0 0 64 64"><circle cx=32 cy=24 r=12 fill="#17191c66"/><path d="M10 58c2-18 12-22 22-22s20 4 22 22Z" fill="#17191c66"/></svg>','inset:0',r1.a);
-    const T1=sh+.15,T2=lv;for(let i=0;i<17;i+=2)ev(T1+i/20,'key');for(let i=0;i<8;i+=2)ev(T2+i/18,'key');ev(sh-.25,'pop');ev(dt+.25,'pop');go(sh-.6,.5,1560,214,32,120);go(dt-.25,.55,310+118,190+410+64,54,230);path(lv+.1,o-lv-.1,k=>{const q=k*(o-lv-.1);return{x:428,y:664-Math.abs(Math.sin(q*6.2))*46*Math.exp(-q*1.1),r:54}});
-    return t=>{const q=1-P(t,mk,.32,io);cr.setAttribute('r',Math.max(0,R(t)));cr.style.strokeDashoffset=-t*14;rg.style.opacity=q*cl((t-fo+.15)/.15);pop(fd,t,fo-.15,mk);tw.forEach(({e,k,a},i)=>{pop(e,t,fu-.12+i*.14,mk,{s:.8});pop(k,t,a+.1)});pop(c,t,sh-.4,o,{s:.93});show(r1.e,t,sh-.1);r1.m.textContent=r1.x.slice(0,Math.max(0,Math.floor((t-T1)*20)));show(r2.e,t,dt-.1);r2.a.style.opacity=0;r2.m.textContent=r2.x.slice(0,Math.max(0,Math.floor((t-T2)*18)))}});
-  /* ── until next week ──────────────────── */
-  const O=(w,n)=>W('only',w,n), n0=S('end');
-  scene('only',e0-.3,n0+.3,s=>{
-    const tu=O('until',2),a=add('abs big','The only AI video','left:0;top:290px;font-size:200px',s),b=add('abs big','you’ll ever need<b class=e></b>','left:0;top:510px;font-size:200px',s),f=add('abs c','<span style="color:#e4311f;font-weight:700">*</span> until the names change again','top:790px;font-size:72px;font-weight:500',s),f2=add('abs c','So, until next week.','top:890px;font-size:72px;font-weight:500',s);[a,b].forEach(e=>e.style.left=(1920-wide(e))/2-20+'px');const[x,y]=endOf(b,30);go(e0-.1,.5,960,200,34,60);go(O('need')-.2,.55,x+6,y-18,19,220);go(O('least')-.15,.5,x+26,540,17,80);ev(O('need')+.3,'pop');ev(O('least')+.3,'tick');ev(tu,'done');
-    return t=>{const o=n0-.4;show(a,t,O('only')-.2,o);show(b,t,O('youll')-.12,o);show(f,t,O('until')-.15,o);show(f2,t,tu-.15,o)}});
-  /* ── your turn ────────────────────────── */
-  scene('end',n0-.3,1e9,s=>{
-    const hd=X_('hard'),kn=X_('knowing'),dn=X_('dont'),mk=X_('make'),yt=X_('your');
-    const a=add('abs big','What to ask for<b class=e></b>','top:430px;font-size:190px',s);a.style.left=(1920-wide(a)-50)/2+'px';ev(kn+.35,'pop');const [kx,ky]=endOf(a,30);go(n0-.35,.5,960,190,40,120);go(kn-.1,.5,kx,ky-18,18,150);
-    const te=X_('technology'),hp=add('abs c lab','The hard part','top:300px;font-size:64px',s),tc=add('abs c big','The technology','top:430px;font-size:190px;color:#17191c70',s),ts=add('abs','',`left:0;top:548px;height:16px;border-radius:8px;background:${RED};transform-origin:0 50%`,s);tc.style.width='auto';const tw=wide(tc),tx=(1920-tw)/2;tc.style.left=tx+'px';ts.style.left=tx-20+'px';ts.style.width=tw+40+'px';
-    go(te-.1,.14,tx-20,556,26,0);go(te+.06,.34,tx+tw+20,556,26,0,lin);ev(te+.05,'wrong');
-    const [,w1]=word(s,'Don’t just chat',{size:200,y:430,t:dn,b:mk-.32,arc:150}),[,w2]=word(s,'Make something',{size:250,y:400,t:mk,b:yt-.4,arc:180});
-    const [,w,[ex,ey,er]]=word(s,'Your turn',{size:300,y:370,t:yt,arc:260,lead:.3,pd:.65});
-    path(yt+.9,T-yt-.9,k=>({x:ex,y:ey,r:er*(1+.13*Math.sin(k*(T-yt-.9)*3.4)*cl(k*4))}));
-    return t=>{show(hp,t,hd-.1,dn-.45);hp.style.opacity*=.62;show(tc,t,X_('never')-.05,kn-.3);ts.style.transform=`scaleX(${P(t,te+.06,.34,lin)})`;ts.style.opacity=t>te?1-P(t,kn-.3,.3):0;show(a,t,kn-.1,dn-.45);w1(t);w2(t);w(t)}});
+    ev(fo-.1,'pop');ev(wo,'done');ev(re-.05,'whoosh2');const A0=-.9,at=t=>({x:CX+R(t)*Math.cos(A0),y:CY+R(t)*Math.sin(A0),r:32}),g1=fo-.12+.5;{const q=at(g1);go(fo-.12,.5,q.x,q.y,q.r,160)}path(g1,mk-g1,k=>at(g1+k*(mk-g1)));
+    // and the dot is the last full stop
+    const[,w,[ex,ey,er]]=word(s,'And that’s it',{size:260,y:390,t:an,arc:240,lead:.3,pd:.65}),z0=an+.4;
+    path(z0,T-z0,k=>({x:ex,y:ey,r:er*(1+.13*Math.sin(k*(T-z0)*3.4)*cl(k*4))}));
+    return t=>{w1(t);w(t);const q=1-P(t,mk,.32,io);cr.setAttribute('r',Math.max(0,R(t)));cr.style.strokeDashoffset=-t*14;rg.style.opacity=q*cl((t-fo+.15)/.15);pop(fd,t,fo-.15,mk);tw.forEach(({e,k,a},i)=>{pop(e,t,fu-.12+i*.14,mk,{s:.8});pop(k,t,a+.1)})}});
 });

@@ -25,12 +25,15 @@
    "take": "special",
    "gap": 1.0,
    "speed": 1.04,
-   "say": "AlphaZero plays chess. It taught itself, and within hours, it had overtaken a champion program. AlphaFold predicts the shape of proteins, and helped win a Nobel Prize. Neither of them can write you an email.",
+   "say": "AlphaZero plays chess. It taught itself, and within hours, it had overtaken a champion program. AlphaFold predicts the shape of proteins, and helped win a Nobel Prize.",
    "lead": 0.42,
    "rest": {
-    "alphafold": 0.6,
-    "neither": 0.55
-   }
+    "alphafold": 0.6
+   },
+   "cut": [
+    "",
+    "prize"
+   ]
   },
   {
    "id": "kinds",
@@ -86,18 +89,21 @@
   },
   {
    "id": "world",
-   "take": "world2",
+   "take": "world4c",
    "gap": 1.15,
    "speed": 1.04,
-   "say": "Now, look around. Almost everything we've built together runs on words. A loan is a promise, in words. A law is nothing but words. And a marriage only takes two: I do. School, science, medicine: all of it gets written down, and passed on. Take away the words, and the bank is just a nice building.",
+   "say": "Look around. Almost everything we've built together runs on language. A loan is a promise, in numbers. A law is a rule, in words. A marriage is two words, and a form. At school, maths is just another language. And medicine has a name for every bone, and every germ. Today, nearly all of it sits in files, on a screen, where an AI can read it.",
    "lead": 0.42,
    "rest": {
+    "almost": 0.45,
     "a#1": 0.6,
-    "a#3": 0.5,
-    "and": 0.5,
-    "school": 0.58,
-    "take": 0.66
-   }
+    "a#3": 0.55,
+    "a#5": 0.55,
+    "at": 0.58,
+    "and#2": 0.55,
+    "today": 0.66
+   },
+   "tts": "Look around. Almost everything we've built together runs on language. A loan is a promise, in numbers. A law is a rule, in words. A marriage is two words, and a form. At school, maths is just another language. And medicine has a name for every bone, and every germ. Today, nearly all of it sits in files, on a screen, where an A.I. can read it."
   },
   {
    "id": "code",
@@ -145,19 +151,24 @@
    "take": "about1",
    "gap": 1.15,
    "speed": 1.04,
-   "say": "Of course, the chess one is still better at chess. But chess is about chess. Language is about everything. Even about how to ask the chess one for help. So here's a hunch. Whatever can be written down, a machine can learn to write. New medicines. New materials. Things we don't even have a word for yet. So how did it learn to write?",
+   "say": "Of course, the chess one is still better at chess. But chess is about chess. Language is about everything. So here's a hunch. Whatever can be written down, a machine can learn to write. New medicines. New materials. Things we don't even have a word for yet. So how did it learn to write?",
    "lead": 0.42,
    "rest": {
     "but": 0.5,
     "language": 0.5,
-    "even": 0.5,
     "so#1": 0.66,
     "whatever": 0.55,
     "new#1": 0.52,
     "new#2": 0.41,
     "things": 0.45,
     "so#2": 0.72
-   }
+   },
+   "drop": [
+    [
+     "even",
+     "so"
+    ]
+   ]
   },
   {
    "id": "guess",
@@ -301,22 +312,25 @@
    "gap": 1.15,
    "take": "three4a",
    "speed": 1.04,
-   "say": "So how do you use it? You open the app. You press New chat. And you type. Congratulations. For an agent, it's the same on your computer, except you press Codex, or Claude Code. But how do you use it well? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
+   "say": "So how do you use it? You open the app. You press New chat. And you type. Congratulations. But how do you use it well? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
    "lead": 0.45,
    "rest": {
     "you#2": 0.55,
     "you#3": 0.3,
     "and": 0.32,
     "congratulations": 0.46,
-    "for": 0.7,
-    "except": 0.24,
-    "or": 0.24,
     "but": 0.72,
     "think": 0.6,
-    "the#3": 0.59,
-    "the#4": 0.49,
-    "and#2": 0.49
-   }
+    "and#2": 0.49,
+    "the#2": 0.59,
+    "the#3": 0.49
+   },
+   "drop": [
+    [
+     "for",
+     "but"
+    ]
+   ]
   },
   {
    "id": "devices",
@@ -405,14 +419,20 @@
    "take": "memory5",
    "gap": 1.25,
    "speed": 1.04,
-   "say": "Memory: what it always knows. That you run a bakery. That prices are in kroner. And that it must never, ever, write the word artisanal. Type it into the settings yourself, or just say: remember this. Some of it, it picks up on its own. And if it got something wrong, you open the note, and cross it out.",
+   "say": "Memory: what it always knows. That you run a bakery. And that it must never, ever, write the word artisanal. Type it into the settings yourself, or just say: remember this. Some of it, it picks up on its own. And if it got something wrong, you open the note, and cross it out.",
    "lead": 0.42,
    "rest": {
     "that": 0.45,
     "type": 0.62,
     "some": 0.52,
     "and#2": 0.55
-   }
+   },
+   "drop": [
+    [
+     "that#2",
+     "and"
+    ]
+   ]
   },
   {
    "id": "desk",
@@ -428,76 +448,51 @@
   },
   {
    "id": "skill",
-   "take": "skill5",
-   "gap": 1.3,
+   "take": "skill6a",
+   "gap": 1.9,
    "speed": 1.04,
-   "say": "So the rest goes on a shelf. Skills: how to do one certain job. One book for the invoices. One for the weekly menu. It only looks at the titles, until you ask for this week's menu. Then it takes out the right book. And you don't need many. If you've explained the same job twice, just say: make this a skill.",
+   "say": "So the rest goes on a shelf. Skills: one book for each job. It only looks at the titles, until you ask for this week's menu. Then it takes out the right book. And if you've explained the same job twice, just say: make this a skill.",
    "lead": 0.42,
    "rest": {
     "skills": 0.5,
-    "one#2": 0.45,
     "it": 0.5,
     "then": 0.5,
-    "and": 0.72,
-    "if": 0.45
+    "and": 0.66
    }
-  },
-  {
-   "id": "menu",
-   "take": "menu5",
-   "gap": 1.65,
-   "speed": 1.04,
-   "say": "This week's menu, please. Before, it knew nothing about you. Now it knows your shop. It looks the way you like it. And nothing is artisanal.",
-   "lead": 0.42,
-   "rest": {
-    "before": 0.62,
-    "now": 0.62,
-    "it#3": 0.41,
-    "and": 0.46
-   },
-   "cut": [
-    "This",
-    ""
-   ]
   },
   {
    "id": "builtin",
-   "take": "builtin4c",
+   "take": "builtin5a",
    "gap": 1.101,
    "speed": 1.04,
-   "say": "Three. The tools. So now you have a model, in an app, that works your way. It can write almost anything. But it can't reach your calendar, or send an email. That's what tools are for. A few come built in: it can search the web, run code, and build a spreadsheet.",
+   "say": "Three. The tools. Your AI can write almost anything. But it can't reach your calendar, or send an email. That's what tools are for. A few come built in: it can search the web, run code, and build a spreadsheet.",
    "lead": 0.3,
    "rest": {
-    "so": 0.62,
-    "it": 0.5,
+    "the": 0.45,
+    "your": 0.62,
     "but": 0.5,
     "thats": 0.5,
-    "a#2": 0.57,
-    "it#3": 0.45
-   }
+    "a": 0.57,
+    "it#2": 0.45
+   },
+   "tts": "Three. The tools. Your A.I. can write almost anything. But it can't reach your calendar, or send an email. That's what tools are for. A few come built in: it can search the web, run code, and build a spreadsheet."
   },
   {
    "id": "connect",
    "take": "connect5",
    "gap": 1.35,
    "speed": 1.04,
-   "say": "For your mail, your calendar, or your social media, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others.",
-   "tts": "For your mail, your calendar, or your social media, it needs a way in. That's called an A.P.I., and M.C.P. is the standard that lets any A.I. use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others.",
+   "say": "For your mail, your calendar, or your social media, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done.",
    "lead": 0.42,
    "rest": {
     "thats": 0.5,
     "and": 0.5,
-    "in#2": 0.66,
-    "and#2": 0.66
-   }
-  },
-  {
-   "id": "plugin",
-   "take": "plugin1",
-   "gap": 1.55,
-   "speed": 1.04,
-   "say": "And a plugin? That's connections, and the instructions for using them, in one box.",
-   "lead": 0.42
+    "in#2": 0.66
+   },
+   "cut": [
+    "",
+    "done"
+   ]
   },
   {
    "id": "oneplace",
@@ -521,17 +516,19 @@
   },
   {
    "id": "others",
-   "take": "special1",
-   "gap": 1.3,
+   "take": "others2a",
+   "gap": 1.5,
    "speed": 1.04,
-   "say": "Some tools aren't programs at all. They're other AIs. The specialists. And some of them live right next door.",
-   "tts": "Some tools aren't programs at all. They're other A.I.s. The specialists. And some of them live right next door.",
+   "say": "And some tools are other AIs. The specialists.",
+   "tts": "And some tools are other A.I.s. The specialists. Ask ChatGPT for a picture, and it just walks next door, to the model that paints.",
    "lead": 0.42,
    "rest": {
-    "theyre": 0.5,
-    "the": 0.46,
-    "and": 0.55
-   }
+    "the": 0.46
+   },
+   "cut": [
+    "",
+    "specialists"
+   ]
   },
   {
    "id": "inside",
@@ -543,36 +540,29 @@
   },
   {
    "id": "programs",
-   "take": "programs1",
+   "take": "programs2b",
    "gap": 1.45,
    "speed": 1.04,
-   "say": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And then there are the programs people already make things in. Blender, for 3D. Photoshop, for photos. Canva, for posters. Your AI can work in those, too. And if yours isn't on the list, ask your agent. It can often build the connection itself.",
-   "tts": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And then there are the programs people already make things in. Blender, for 3D. Photoshop, for photos. Canva, for posters. Your A.I. can work in those, too. And if yours isn't on the list, ask your agent. It can often build the connection itself.",
+   "say": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And your AI can work in ordinary programs, too, like Blender, Photoshop, or Canva. If yours isn't on the list, ask your agent. It can often build the connection itself.",
+   "tts": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And your A.I. can work in ordinary programs, too, like Blender, Photoshop, or Canva. If yours isn't on the list, ask your agent. It can often build the connection itself.",
    "lead": 0.42,
    "rest": {
     "higgsfield": 0.5,
     "and#2": 0.72,
-    "blender": 0.5,
-    "photoshop": 0.41,
-    "canva": 0.41,
-    "your": 0.52,
-    "and#3": 0.6,
+    "if": 0.66,
     "it": 0.46
    }
   },
   {
    "id": "map",
-   "take": "map7",
+   "take": "map8a",
    "gap": 1.5,
    "speed": 1.04,
-   "say": "So, one more time. In the middle, a model that guesses the next word. Put it in an app, and you can talk to it. Give it a folder, and it can do the work. Give it settings, and it works the way you want. And give it tools, and it reaches your email, your calendar, and the specialists, when you want a film.",
+   "say": "So, give it a folder, and it can do the work. Give it settings, and it works your way. And give it tools, and it can reach the rest.",
    "lead": 0.35,
    "rest": {
-    "in": 0.52,
-    "put": 0.5,
-    "give": 0.45,
-    "give#2": 0.55,
-    "and#4": 0.55
+    "give#2": 0.52,
+    "and#3": 0.52
    }
   },
   {
@@ -633,10 +623,9 @@
   {
    "id": "try3",
    "take": "try3d",
-   "gap": 1.35,
+   "gap": 1.7,
    "speed": 1.04,
-   "tts": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb. And look: you're not just chatting anymore. You're making something.",
-   "say": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb. And look: you're not just chatting anymore. You're making something.",
+   "say": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb.",
    "lead": 0.5,
    "rest": {
     "say": 0.41,
@@ -645,11 +634,12 @@
     "and#2": 0.59,
     "not": 0.66,
     "just": 0.41,
-    "bigger": 0.45,
-    "and#4": 0.66,
-    "youre#2": 0.45,
-    "it#2": 0.45
-   }
+    "bigger": 0.45
+   },
+   "cut": [
+    "",
+    "thumb"
+   ]
   },
   {
    "id": "try4",
@@ -670,54 +660,33 @@
   {
    "id": "try5",
    "take": "try5d",
-   "gap": 1.35,
+   "gap": 2.0,
    "speed": 1.04,
-   "tts": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream. And look at that folder. Your photos, your notes, the website, the film. All in one place, and you're the one in charge.",
-   "say": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream. And look at that folder. Your photos, your notes, the website, the film. All in one place, and you're the one in charge.",
+   "say": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream.",
    "lead": 0.5,
    "rest": {
     "give": 0.41,
     "connect": 0.55,
-    "so": 0.59,
-    "and#3": 0.66,
-    "your#2": 0.46,
-    "all": 0.5
-   }
+    "so": 0.59
+   },
+   "cut": [
+    "",
+    "cream"
+   ]
   },
   {
    "id": "share",
-   "take": "share7a",
-   "gap": 1.227,
+   "take": "share8b",
+   "gap": 0.2,
    "speed": 1.04,
-   "tts": "So start with one folder. And when that works, let it reach a little further: sort your mail, or plan your week. And if you make something, show us in the comments. The dot would love to see it.",
-   "say": "So start with one folder. And when that works, let it reach a little further: sort your mail, or plan your week. And if you make something, show us in the comments. The dot would love to see it.",
+   "say": "Your turn. Start with one folder. And when that works, let it reach a little further: sort your mail, or plan your week. And that's it.",
    "lead": 0.3,
    "rest": {
+    "start": 0.66,
     "and": 0.5,
     "sort": 0.45,
-    "and#2": 0.62,
-    "the#2": 0.46
+    "and#2": 0.8
    }
-  },
-  {
-   "id": "only",
-   "gap": 1.1,
-   "take": "only2",
-   "say": "And that's it. The only AI video you'll ever need. At least, until the names change again. So, until next week.",
-   "lead": 0.3,
-   "rest": {
-    "the": 0.45,
-    "at": 0.49,
-    "so": 0.52
-   }
-  },
-  {
-   "id": "end",
-   "gap": 0.2,
-   "take": "end2",
-   "pause": 0.62,
-   "say": "The hard part was never the technology. It's knowing what to ask for. So don't just chat with it. Make something. Your turn.",
-   "lead": 0.2
   }
  ]
 }

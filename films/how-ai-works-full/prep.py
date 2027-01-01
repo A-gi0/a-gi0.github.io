@@ -5,6 +5,7 @@ a little faster, in the same voice ("speed": 1.03).
 Breathing: a sentence is followed by a short pause, a comma by a shorter one. Where a new picture comes in the middle of a
 scene, "rest": {"word": seconds} gives the silence in front of that word ("word#2" = the second time it is said).
 "turn": {"word#1": seconds} is the same for a page that turns in the middle of a scene.
+"drop": [["word", "word#2"]] takes out what is said from the first word up to the second one, from pause to pause.
 "lead" is how much of the silence in front of a scene the pictures may use: they turn the page before the voice goes on."""
 import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
@@ -52,10 +53,20 @@ def trim(x, ws, first, last):
         b = q[0][0]+.16 if q else w[2]+.05
     return x[int(a*SR):int(b*SR)].copy(), [[w,p-a,q-a] for w,p,q in ws if p >= a-.35 and q <= b+.35]
 
+def drop(x, ws, a, b):
+    """take out what is said from the word `a` up to (not with) the word `b`, each cut at the end of the pause in front of it"""
+    def find(k):
+        w, n = (k.split('#')+['1'])[:2]; i = [i for i,q in enumerate(ws) if norm(q[0])==norm(w)][int(n)-1]
+        q = [s for s in silences(x) if s[0]-.1 <= ws[i][1] and s[1] <= ws[i][2]]
+        return i, (q[-1][1]-.04 if q and q[-1][1] > ws[i][1]-.35 else sys.exit(f'no pause in front of {k}'))
+    (i,u),(j,v) = find(a), find(b)
+    return np.concatenate([x[:int(u*SR)],x[int(v*SR):]]), ws[:i]+[[w,p-v+u,q-v+u] for w,p,q in ws[j:]]
+
 t, parts, scenes = film['lead'], [np.zeros(int(film['lead']*SR),np.float32)], []
 for i,sc in enumerate(film['scenes']):
     v = sc.get('speed',1); x, ws = load(source(sc),v), [[w,a/v,b/v] for w,a,b in words[key(source(sc))]]
     if sc.get('cut'): x, ws = trim(x, ws, *sc['cut'])
+    for q in sc.get('drop',[]): x, ws = drop(x, ws, *q)
     dur = len(x)/SR
     sil = silences(x)
     # a word that whisper starts inside a pause really starts when the pause ends

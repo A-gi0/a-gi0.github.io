@@ -5,19 +5,25 @@ chapters.push(()=>{
   /* ── a street that runs on words ──────── */
   const w0=S('world'), k0=S('code'), X=(w,n)=>W('world',w,n), gr=ground('white',w0-.33,.95,960,540);go(w0-.73,.42,960,540,44,90);ev(w0-.33,'whoosh');label(w0+.3,'A world made of words');
   {
-    const lo=X('loan'),pr=X('promise'),la=X('law'),ma=X('marriage'),id=X('do'),sl=X('school'),sn=X('science'),me=X('medicine'),al=X('all'),tk=X('take'),bk=X('bank'),ni=X('nice'),ru=X('runs');
+    const ru=X('runs'),lo=X('loan'),nu=X('numbers'),la=X('law'),wo=X('words'),ma=X('marriage'),fm=X('form'),sl=X('school'),mt=X('maths'),me=X('medicine'),bo=X('bone'),ge=X('germ'),td=X('today'),fi=X('files'),sn=X('screen'),wh=X('where'),rd=X('read');
     const fr=add('abs','','left:0;top:0;width:4240px;height:2160px;transform-origin:0 0',gr);add('abs','<img src="frames/street/0001.jpg" style="width:4240px;height:2160px;display:block">','inset:0',fr);
     // the camera: what is in the middle, and how close
-    const cx=keyed(2320,[[lo-.75,.95,1290],[la-.55,.8,1700],[ma-.6,.85,2325],[sl-.6,.9,3123],[al-.3,1.3,2320],[bk-.75,1.25,668]]),cy=keyed(1080,[[lo-.75,.95,1190],[al-.3,1.3,1080],[bk-.75,1.25,1400]]),cs=keyed(.5,[[lo-.75,.95,.86],[al-.3,1.3,.5],[bk-.75,1.25,1.45]]);
+    const back_=td-.45,cx=keyed(2320,[[lo-.75,.95,1290],[la-.55,.8,1700],[ma-.6,.85,2325],[sl-.6,.9,3123],[back_,1.25,2320]]),cy=keyed(1080,[[lo-.75,.95,1070],[back_,1.25,1010]]),cs=keyed(.5,[[lo-.75,.95,.86],[back_,1.25,.5]]);
     const pt=(x,y,t)=>[(x-cx(t))*cs(t)+960,(y-cy(t))*cs(t)+540];
-    // the words each of them runs on
-    const bb=[['I’ll pay it back.',933,1090,pr,0],['Stop at red.',1669,917,la+.05,0],['I do.',2320,857,id-.15,0],['2 + 2 = 4',2860,981,sl,0],['E = mc²',3080,790,sn,1],['Femur. E. coli.',3713,1084,me,0]].map(([x,c,y,a,k],i)=>{const e=add('abs bub '+(k?'me':'paper'),x,`left:0;top:${y-172}px;height:172px;line-height:166px;border-radius:86px;padding:0 74px;font-size:96px;font-weight:460;transform-origin:50% 100%`,fr);e.style.left=c-e.offsetWidth/2+'px';ev(a,'pop');ev(tk+.05+i*.07,'tick');return[e,a,tk-.05+i*.07]});
-    const gs=add('scene','','visibility:inherit;display:block',gr),[h,hw]=word(gs,'It all runs on words',{size:170,y:150,t:ru-.35,b:lo-.75,arc:150}),nb=add('abs big','A nice building','left:110px;top:440px;font-size:100px',gs);ev(ni,'tick');ev(tk,'whoosh2');
-    // the dot rolls along the pavement
-    const dx=keyed(1180,[[la-.55,.75,1950],[ma-.6,.8,2600],[sl-.6,.85,3330],[al-.3,1.3,2320],[bk-.75,1.25,560]]),at=t=>{const[x,y]=pt(dx(t),1740,t),r=30+(cs(t)-.5)*26;return{x,y:y-r,r}},t0=lo-.3,t1=k0-.8,sh=[add('abs','','left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#00000050,#0000)',gs),add('abs','','left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#00000070,#0000)',gs)];
-    {const q=at(t0);go(t0-.55,.55,q.x,q.y,q.r,120)}path(t0,t1-t0,k=>at(t0+k*(t1-t0)));
+    // the file behind each house: first its name, then what is in it. Later they line up, and a screen closes around them
+    const CW=620,CH_=400,Y1=430,y3=`left:44px;white-space:nowrap`,big=(x,z=124)=>`<div class="abs big" style="${y3};top:${148+(124-z)*.5}px;font-size:${z}px">${x}</div>`,sub=x=>`<div class=abs style="${y3};top:292px;font-size:60px;font-weight:460;opacity:.62">${x}</div>`;
+    const fl=[['loan.pdf',933,1115,lo,nu-.1,big('$200,000'),sub('over 30 years')],['law.pdf',1669,925,la,wo-.15,big('Stop at red.',106),sub('Section 12')],['form.pdf',2320,862,ma,fm-.1,big(`<svg width=92 height=92 viewBox="0 0 92 92" style="vertical-align:-10px;margin-right:26px"><rect x=5 y=5 width=82 height=82 rx=16 fill=none stroke="${INK}" stroke-width=9 /><path d="M24 47l16 16 30-36" fill=none stroke="${RED}" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>I do`),sub('Sign here, twice')],['maths.pdf',2970,985,sl,mt-.1,big('a² + b² = c²',100),sub('2 + 2 = 4')],['journal.pdf',3713,1090,me,0,big('Femur',104).replace('158px','128px'),`<div class="abs big" style="${y3};top:252px;font-size:104px">E. coli</div>`]].map(([n,c,y,a,a2,h1,h2],i)=>{
+      const e=add('abs paper',`<div class=abs style="left:44px;top:34px;font:560 54px Mono;letter-spacing:-.03em;color:${RED}">${n}</div><div class=abs style="left:28px;right:28px;top:112px;height:272px;border-radius:18px;background:${SUN};transform-origin:0 50%;transform:scaleX(0)"></div>${h1}${h2}`,`left:${c-CW/2}px;top:0;width:${CW}px;height:${CH_}px;border-radius:30px;transform-origin:50% 100%;box-shadow:0 26px 60px #0003`,fr),k=add('abs',tick('#2f9e6b',112),'right:-26px;top:-30px',e),b=i==4?[bo-.15,ge-.15]:[a2,a2+.22];ev(a,'pop');b.forEach(q=>ev(q,'tick'));return{e,mk:e.children[1],h:[e.children[2],e.children[3]],b,k,c,y:y-CH_,a,i}});
+    const FX=556,FW=3528,FY=196,FH=790,sc_=add('abs',`<div class=abs style="left:0;top:0;right:0;height:140px;background:#17191c14"></div>${[0,1,2].map(i=>`<div class=abs style="left:${64+i*62}px;top:52px;width:36px;height:36px;border-radius:50%;background:#17191c40"></div>`).join('')}<div class="abs big" style="left:0;right:0;text-align:center;top:24px;font-size:84px">Files</div>`,`left:${FX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:56px;background:#fff;box-shadow:0 0 0 18px ${INK},0 50px 120px #0004;transform-origin:50% 60%;overflow:hidden`,fr);fr.insertBefore(sc_,fl[0].e);ev(sn-.15,'pop');
+    const gs=add('scene','','visibility:inherit;display:block',gr),[,hw]=word(gs,'It all runs on language',{size:160,y:150,t:ru-.35,b:lo-.75,arc:150});
+    // the dot rolls along the pavement, and then it reads
+    const dx=keyed(1180,[[la-.55,.75,1950],[ma-.6,.8,2600],[sl-.6,.85,3330],[back_,1.25,2960]]),at=t=>{const[x,y]=pt(dx(t),1740,t),r=30+(cs(t)-.5)*26;return{x,y:y-r,r}},t0=lo-.3,t1=wh-.5,r0=wh-.02,r1=Math.max(rd+.3,r0+1.25),rx=k=>mix(FX+40,FX+FW-40,k),ry=Y1+330,rk=t=>cl((t-r0)/(r1-r0)),sh=[add('abs','','left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#00000050,#0000)',gs),add('abs','','left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#00000070,#0000)',gs)];
+    {const q=at(t0);go(t0-.55,.55,q.x,q.y,q.r,120)}path(t0,t1-t0,k=>at(t0+k*(t1-t0)));{const[x,y]=pt(rx(0),ry,r0);go(t1,r0-t1,x,y,24,210)}path(r0,r1-r0,k=>{const[x,y]=pt(rx(k),ry,r1);return{x,y,r:24}});
+    fl.forEach(f=>{f.r=r0+(r1-r0)*cl((f.c+CW/2-rx(0))/(rx(1)-rx(0)));ev(f.r,'tick')});ev(r1,'done');
     draws.push(t=>{if(t<w0-.4||t>k0+1)return;const s=cs(t);fr.style.transform=`translate(${960-cx(t)*s}px,${540-cy(t)*s}px) scale(${s})`;
-      bb.forEach(([e,a,z],i)=>{const k=P(t,a-.12,.5,back),o=P(t,z,.45,x=>x*x);put(e,cl((t-a+.12)/.15)*(1-o),0,-420*o,mix(.7,1,k),(i%2?7:-7)*o)});hw(t);show(nb,t,ni-.15,k0-.7);
+      const u=P(t,sn-.3,.5,back);put(sc_,cl((t-sn+.3)/.18),0,0,mix(.94,1,u));
+      fl.forEach((f,i)=>{const k=P(t,f.a-.1,.5,back),q=P(t,fi-.5+i*.05,.6,io);put(f.e,cl((t-f.a+.1)/.15),0,mix(f.y,Y1,q)+60*(1-P(t,f.a-.1,.5)),mix(.7,1,k));f.h.forEach((h,j)=>{const z=P(t,f.b[j]-.1,.35);h.style.opacity=z*(j&&i<4?.999:1);h.style.transform=`translateY(${26*(1-z)}px)`});
+        f.mk.style.transform=`scaleX(${cl((rx(rk(t))-(f.c-CW/2+28))/(CW-56))*(t>=r0?1:0)})`;const z=P(t,f.r-.05,.35,back);f.k.style.opacity=cl((t-f.r+.05)/.1);f.k.style.transform=`scale(${z})`});hw(t);
       const d=at(t),o=cl((t-t0+.1)/.2)*(1-P(t,t1-.05,.15)),y=d.y+.96*d.r;put(sh[0],o,d.x+d.r*.8,y-d.r*.08);sh[0].style.transform+=` scale(${d.r*2.2/100},${d.r*.6/100})`;put(sh[1],o,d.x+d.r*.1,y);sh[1].style.transform+=` scale(${d.r*1.4/100},${d.r*.3/100})`});
   }
   /* ── and underneath: code ─────────────── */
@@ -79,7 +85,7 @@ chapters.push(()=>{
   /* ── chess is about chess ─────────────── */
   const A=(w,n)=>W('about',w,n), g0=S('guess');
   scene('about',b0-.35,g0+.1,s=>{
-    const st=A('still'),bt=A('better'),bu=A('but'),la=A('language'),ev1=A('everything'),as=A('ask'),hp=A('help'),h0=A('so')-.45;
+    const st=A('still'),bt=A('better'),bu=A('but'),la=A('language'),ev1=A('everything'),h0=A('so')-.45;
     // the board; later one small tile among all the others
     const Z=66,pawn=(x,y,c)=>`<g transform="translate(${x} ${y}) scale(.86)" fill="${c}" stroke="#17191c" stroke-width=3><circle cy=-13 r=12 /><path d="M-9 -4h18l8 26h-34Z"/></g>`,sq=(f,r)=>[(f+.5)*Z,(r+.5)*Z],BS=8*Z,rook=`<svg width=80 height=80 viewBox="-40 -40 80 80"><path fill="${INK}" d="M-25 -29h12v9h8v-9h10v9h8v-9h12v19l-8 7v22h8v10h-50v-10h8v-22l-8 -7Z"/></svg>`;
     const TW=292,TH=140,TX=i=>30+i*312,TY=j=>70+j*160,CI=2,CJ=3,S0=.235;
@@ -88,9 +94,8 @@ chapters.push(()=>{
     const small=add('abs paper mid','Chess',`left:${TX(CI)}px;top:${TY(CJ)}px;width:${TW}px;height:${TH}px;border-radius:26px;font-size:54px;font-weight:560`,s);
     const t1=add('abs big','Still better<br>at chess','left:1010px;top:330px;font-size:128px;line-height:1.05;color:#fff',s),t2=add('abs big','About chess','left:1010px;top:330px;font-size:128px;color:#fff',s),BX=260,BY=190;
     go(b0-.2,.5,BX+BS+40,BY+6,34,140);ev(b0-.1,'pop');ev(st,'tick');ev(bt+.2,'done');ev(bu,'tick');
-    ev(la-.1,'whoosh');for(let i=0;i<9;i++)ev(la+.05+i*.11,'tick');go(la-.2,.6,960,20+Math.max(0,24),24,60);hide(la+.1,as-.45);
-    const cx=TX(CI)+TW-10,cyy=TY(CJ)+6;go(as-.45,.1,cx+260,cyy-240,26,0);go(as-.3,.45,cx,cyy,26,120);ev(as,'pop');ev(hp+.2,'pop');
-    const q1=add('abs bub me','Your move?',`left:${TX(CI)+190}px;top:${TY(CJ)-148}px;height:112px;line-height:108px;border-radius:56px;padding:0 46px;font-size:52px;background:${RED};color:#fff;transform-origin:10% 100%;z-index:4`,s),q2=add('abs bub paper','Rook to d7.',`left:${TX(CI)-250}px;top:${TY(CJ)+TH+28}px;height:112px;line-height:108px;border-radius:56px;padding:0 46px;font-size:52px;transform-origin:80% 0;z-index:4`,s);
+    ev(la-.1,'whoosh');for(let i=0;i<9;i++)ev(la+.05+i*.11,'tick');go(la-.2,.6,960,20+Math.max(0,24),24,60);hide(la+.1,ev1+.12);
+    const cx=TX(CI)+TW-10,cyy=TY(CJ)+6;go(ev1,.1,cx+230,cyy-250,26,0);go(ev1+.14,.45,cx,cyy,26,120);ev(ev1+.56,'pop');
     // what it writes already, and what may come
     const hu=A('hunch'),wv=A('whatever'),wd=A('written'),dn=A('down'),ln=A('learn'),nm=A('medicines'),mt=A('materials'),th=A('things'),wr=A('word'),so2=A('so',2),o2=so2-.45,h=(x,l)=>add('abs',x,`left:${l}px;top:170px;font-size:52px;font-weight:460;color:#fff`,s),h1=h('Written so far',190),h2=h('Maybe next',1040),li=[['Words',190,0,wv+.1],['Code',190,1,wd-.05],['DNA',190,2,dn],['Medicines',1040,0,nm],['Materials',1040,1,mt]].map(([x,l,r,a])=>{const e=add('abs big',x,`left:${l}px;top:${270+r*190}px;font-size:140px;color:#fff`,s);ev(a,'tick');go(a-.3,.36,l+wide(e)+44,270+r*190+112,17,90);return[e,a]});
     const[,hw]=word(s,'A hunch',{size:240,y:410,color:'#fff',t:hu,b:wv-.42,arc:130,lead:.35});
@@ -99,6 +104,6 @@ chapters.push(()=>{
     const hl=add('abs c big','How did it learn to write?','top:450px;font-size:130px;color:#fff',s);go(so2-.25,.5,960,330,34,150);
     return t=>{const k=P(t,la-.25,.6,io),i=P(t,b0-.2,.5,back),o=P(t,h0,.32,io);bd.style.opacity=cl((t-b0+.2)/.15)*(1-P(t,la+.2,.15,lin));bd.style.transform=`translate(${mix(BX,TX(CI)+70,k)}px,${mix(BY,TY(CJ)-10,k)+70*(1-i)}px) scale(${mix(mix(.92,1,i),S0,k)})`;const m=P(t,st-.1,.45,io);put(rk,1,36+mix(R0[0],R1[0],m)-36,36+mix(R0[1],R1[1],m)-36);
       show(t1,t,st-.15,bu-.15,{od:.25});show(t2,t,bu+.15,la-.35,{od:.25});
-      const dim=P(t,as-.35,.35,io);tl.forEach(q=>{pop(q.e,t,q.a,h0,{s:.6});q.e.style.opacity*=1-.68*dim});small.style.opacity=cl((t-la-.2)/.15)*(1-o);small.style.transform=`scale(${1+.1*P(t,as-.1,.35,back)*(1-o)})`;small.style.boxShadow=dim?`0 0 0 ${8*dim}px ${RED},0 18px 40px #0006`:'';pop(q1,t,as-.1,h0);pop(q2,t,hp+.1,h0);
+      tl.forEach(q=>pop(q.e,t,q.a,h0,{s:.6}));small.style.opacity=cl((t-la-.2)/.15)*(1-o);
       hw(t);show(h1,t,wv-.15,o2);h1.style.opacity*=.62;show(h2,t,ln-.15,o2);h2.style.opacity*=.62;li.forEach(([e,a])=>show(e,t,a-.14,o2));em.style.clipPath=`inset(0 ${100-100*P(t,ea,.5,io)}% 0 0)`;em.style.opacity=.8*(1-P(t,o2,.3,io));show(hl,t,so2-.05,g0-.6)}});
 });

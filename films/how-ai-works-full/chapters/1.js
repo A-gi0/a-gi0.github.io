@@ -26,23 +26,21 @@ chapters.push(()=>{
     const a=add('abs big','AlphaZero','left:120px;top:96px;font-size:130px;color:#fff',s),b=add('abs lab','Google DeepMind, 2017','left:126px;top:244px;font-size:44px;color:#fff',s),c=add('abs','','right:120px;top:800px;text-align:right;color:#fff',s);
     c.innerHTML='<div class=big style="font:600 104px Mono;letter-spacing:-.05em">0</div><div class=lab style="margin-top:12px;font-size:44px">games against itself, in training</div>';const n=c.firstChild;ev(sp,'pop');ev(ov+.9,'done');
     return t=>{show(a,t,sp-.1,fo-.4);show(b,t,sp+.25,fo-.4);show(c,t,H('taught')-.15,fo-.4);n.textContent=Math.round(44e6*P(t,H('taught')-.1,ov-H('taught'),x=>x*x*x)).toLocaleString('en-US')}});
-  /* ── proteins, and two terrible emails ── */
-  const sh=H('shape'), nb=H('nobel'), em=H('neither');
+  /* ── proteins ─────────────────────────── */
+  const sh=H('shape'), nb=H('nobel'), fe=ra-.78;
   ground('ink',fo-.1,0,0,0);
   scene('fold',fo-.35,ra+.2,s=>{
     const cv=document.createElement('canvas');cv.width=1920;cv.height=1080;cv.style.cssText='position:absolute;left:0;top:0';s.append(cv);const g=cv.getContext('2d'),N=88;
     const pt=(i,t,p)=>{const u=i/(N-1),a=u*Math.PI*9.2,R=150+70*Math.sin(u*7),R2=120,yaw=t*.55;let x=Math.cos(a)*R+Math.cos(u*6.3)*R2,y=(Math.sin(u*Math.PI*3.1))*175+Math.sin(a)*34,z=Math.sin(a)*R+Math.sin(u*6.3)*R2;
       const X=x*Math.cos(yaw)+z*Math.sin(yaw),Z=-x*Math.sin(yaw)+z*Math.cos(yaw),f=1200/(1200+Z);
       const q=io(cl(p*1.5-u*.5)),lx=150+u*1620,ly=560+Math.sin(u*13+t*1.4)*36*(1-q);return[mix(lx,900+X*f*1.12,q),mix(ly,590+y*f*1.12,q),mix(0,Z,q),mix(1,f,q)]};
-    const d0=fo+.1,d1=em-.45;go(fo-.35,.45,...pt(0,d0,0).slice(0,2),26,60);path(d0,d1-d0,k=>{const t=d0+k*(d1-d0),q=pt(0,t,P(t,sh-.35,1.5,lin));return{x:q[0],y:q[1],r:26*q[3]}});
+    const d0=fo+.1,d1=ra-.8;go(fo-.35,.45,...pt(0,d0,0).slice(0,2),26,60);path(d0,d1-d0,k=>{const t=d0+k*(d1-d0),q=pt(0,t,P(t,sh-.35,1.5,lin));return{x:q[0],y:q[1],r:26*q[3]}});
     const a=add('abs big','AlphaFold','left:120px;top:96px;font-size:130px;color:#fff',s),b=add('abs lab','Google DeepMind','left:126px;top:244px;font-size:44px;color:#fff',s);ev(fo,'pop');ev(sh-.25,'whoosh');
     const md=add('abs','<svg width=320 height=430 viewBox="0 0 320 430"><path d="M96 0h54l22 150h-46Z" fill="#e4311f"/><path d="M224 0h-54l-22 150h46Z" fill="#b01c0d"/><circle cx=160 cy=270 r=138 fill="#cf9738"/><circle cx=160 cy=270 r=122 fill="#e9bd59"/><circle cx=160 cy=270 r=104 fill=none stroke="#cf9738" stroke-width=5 /><path d="M112 318V222l96 96V222" fill=none stroke="#a8741d" stroke-width=17 stroke-linecap=round stroke-linejoin=round /></svg>','left:1430px;top:0;transform-origin:50% 0',s),ml=add('abs lab','Chemistry, 2024','left:1450px;top:466px;font-size:42px;color:#fff',s);ev(nb+.1,'done');
-    const ml2=[['AlphaZero','Dear e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 checkmate',170],['AlphaFold','Dear MVLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFP',980]].map(([n,x,l],i)=>{const e=add('abs paper card',`<div class=abs style="left:48px;top:40px;font-size:44px;white-space:nowrap"><span style="opacity:.5">From</span>&nbsp; ${n}</div><div class=abs style="left:48px;top:108px;font-size:44px;white-space:nowrap"><span style="opacity:.5">To</span>&nbsp; the landlord</div><div class=abs style="left:48px;right:48px;top:182px;height:3px;background:#17191c1f"></div><div class="abs code" style="left:48px;top:220px;width:${i?676:670}px;white-space:pre-wrap;${i?'word-break:break-all;':''}font-size:46px;line-height:70px"></div>`,`left:${l}px;top:230px;width:770px;height:600px`,s);ev(em+i*.18-.1,'pop');return{e,q:e.lastChild,x,a:em-.2+i*.18}});for(let i=0;i<9;i++)ev(em+.35+i*.16,'key');go(em-.4,.5,960,870,34,-60);
-    return t=>{const p=P(t,sh-.35,1.5,lin),o=P(t,em-.4,.35,io),I0=P(t,fo-.25,.6);g.clearRect(0,0,1920,1080);g.globalAlpha=1-o;const q=[];for(let i=0;i<N;i++)q.push([...pt(i,t,p),i]);
+    return t=>{const p=P(t,sh-.35,1.5,lin),o=P(t,fe,.35,io),I0=P(t,fo-.25,.6);g.clearRect(0,0,1920,1080);g.globalAlpha=1-o;const q=[];for(let i=0;i<N;i++)q.push([...pt(i,t,p),i]);
       if(o<1){g.lineCap='round';g.lineWidth=9;for(let i=1;i<N;i++){if(i/N>I0)break;const d=cl(.75-q[i][2]/700,.25,1);g.strokeStyle=`rgba(255,255,255,${.42*d})`;g.beginPath();g.moveTo(q[i-1][0],q[i-1][1]);g.lineTo(q[i][0],q[i][1]);g.stroke()}
       [...q].sort((a,b)=>b[2]-a[2]).forEach(([x,y,z,f,i])=>{if(!i||i/N>I0)return;const r=15*f,d=cl(.8-z/600,.35,1),c=Math.round(250*d);const h=g.createRadialGradient(x-r*.3,y-r*.4,r*.1,x,y,r);h.addColorStop(0,`rgb(${c},${c},${c})`);h.addColorStop(1,`rgb(${c*.72|0},${c*.72|0},${c*.7|0})`);g.fillStyle=h;g.beginPath();g.arc(x,y,r,0,7);g.fill()})}g.globalAlpha=1;
-      show(a,t,fo-.12,em-.4);show(b,t,fo+.2,em-.4);const mi=P(t,nb-.25,.6,back);put(md,cl((t-nb+.25)/.1)*(1-o),0,-440*(1-mi)-60*o,1,Math.sin((t-nb)*2.4)*7*Math.exp(-(t-nb)*.6));show(ml,t,nb+.1,em-.4);
-      ml2.forEach(m=>{show(m.e,t,m.a,ra-.6,{dy:80});m.q.textContent=m.x.slice(0,Math.floor(cl((t-m.a-.3)/1.15)*m.x.length))})}});
+      show(a,t,fo-.12,fe);show(b,t,fo+.2,fe);const mi=P(t,nb-.25,.6,back);put(md,cl((t-nb+.25)/.1)*(1-o),0,-440*(1-mi)-60*o,1,Math.sin((t-nb)*2.4)*7*Math.exp(-(t-nb)*.6));show(ml,t,nb+.1,fe)}});
   /* ── one field after another, and everybody wants the top step ── */
   const R=(w,n)=>W('kinds',w,n), nn=R('googles')-.12, im0=R('images')-.1, by=R('banana'), sr=R('serious'), pe=R('serious',2), oR=al-.45;
   // the same paper podium twice: empty, and with the winner
