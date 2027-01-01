@@ -28,6 +28,15 @@ def silences(x, db=-38, least=0.25):
     return out
 
 norm = lambda w: re.sub(r"[^a-z0-9]",'',w.lower())
+# words that whisper runs together
+SPLIT = {'alone':('a','loan'), 'everyone':('every','one'), 'forever':('for','ever')}
+def apart(ws, mine):
+    out = []
+    for w,a,b in ws:
+        q = SPLIT.get(norm(w)) if norm(w) not in mine else None
+        if q: m = a+(b-a)*len(q[0])/len(q[0]+q[1]); out += [[q[0],a,m],[q[1],m,b]]
+        else: out.append([w,a,b])
+    return out
 source = lambda sc: f"takes/{sc['take']}.mp3"
 try: words = json.load(open('words.json'))
 except FileNotFoundError: words = {}
@@ -65,7 +74,7 @@ for i,sc in enumerate(film['scenes']):
         return s
     # find the script's own words among the ones whisper heard, in the recording's own time
     raw = sc['say'].split(); mine = [norm(w) for w in raw]; at = [None]*len(mine)
-    heard = [(norm(w), snap(a), b) for w,a,b in ws if norm(w)]
+    heard = [(norm(w), snap(a), b) for w,a,b in apart(ws,mine) if norm(w)]
     for bl in difflib.SequenceMatcher(None,mine,[h[0] for h in heard],autojunk=False).get_matching_blocks():
         for k in range(bl.size): at[bl.a+k] = heard[bl.b+k][1:]
     k = 0
@@ -76,6 +85,7 @@ for i,sc in enumerate(film['scenes']):
         lo = at[k-1][1] if k else heard[0][1]; hi = at[j][0] if j < len(mine) else heard[-1][2]
         inside = [h for h in heard if lo-.02 <= h[1] < hi-.02]
         if inside: lo = inside[0][1]
+        elif k and re.search(r'[.?!:]$',raw[k-1]): lo = max([lo]+[b for a,b in sil if lo-.3 <= a and b <= hi])     # a new sentence starts after its pause
         wt = np.cumsum([0]+[len(x)+1 for x in mine[k:j]]); wt = wt/wt[-1]
         for q in range(k,j): at[q] = (lo+(hi-lo)*wt[q-k], lo+(hi-lo)*wt[q-k+1])
         if j-k: print('guessed',sc['id'],mine[k:j],[h[0] for h in inside],file=sys.stderr)

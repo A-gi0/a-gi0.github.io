@@ -74,14 +74,6 @@
    "lead": 0.42
   },
   {
-   "id": "price",
-   "take": "price2",
-   "gap": 1.0,
-   "speed": 1.04,
-   "say": "So now you can sell the sheep to one person, and buy shoes from another. And everything gets a price. Even the sheep.",
-   "lead": 0.42
-  },
-  {
    "id": "paper",
    "take": "paper2",
    "gap": 1.0,
@@ -496,14 +488,6 @@
     "the": 0.6,
     "and": 0.6
    }
-  },
-  {
-   "id": "pattern",
-   "take": "pattern",
-   "gap": 1.0,
-   "speed": 1.04,
-   "say": "See the pattern? Every lock stops some loans for lunch. And some of the ovens, too.",
-   "lead": 0.42
   },
   {
    "id": "robot",
