@@ -40,11 +40,11 @@ chapters.push(()=>{
   ground('white',j0,0,0,0);
   scene('lend',j0-.05,so+.3,s=>{
     const bw=sp(s,'baker',430),ov=sp(s,'oven',300),by=J('baker')-.35;
-    const g=sp(s,'gov',470),b=sp(s,'baker',330),L=[['bank',240,'banks',J('banks')-.2,330],['gov',220,'other countries',J('countries')-.45,640],['granny',270,'people who save',J('people')-.15,970]].map(([n,h,x,a,y],i)=>({e:sp(s,n,h,{seed:i+3}),l:lab(s,x,0,y-h/2-34,54),a,y,k:coin(s,96,'$')})),bo=J('borrows')-.2,jr=jar(s,130,165);L.forEach(q=>{q.l.style.left='1470px';ev(q.a+.5,'pop')});
+    const g=sp(s,'gov',470),b=sp(s,'baker',330),L=[['bank',240,'banks',J('banks')-.2,330],['gov',220,'other countries',J('countries')-.45,640],['granny',270,'people who save',J('people')-.15,970]].map(([n,h,x,a,y],i)=>({e:sp(s,n,h,{seed:i+3}),l:lab(s,x,0,y-h/2-34,54),a,y,k:coin(s,96,'$')})),bo=J('borrows')-.2,jr=jar(s,130,165,'#c3bdb1','#d9d4ca');L.forEach(q=>{q.l.style.left='1470px';ev(q.a+.5,'pop')});
     go(j0-.05,.5,560,270,46,80);const w=tx(s,'It borrows',500,140,120);go(bo-.1,.5,...w.stop,70);
     return t=>{const z=so;live(g,t,j0+.05,z,500,890);show(w,t,bo-.05,z);live(bw,t,by,L[0].a-.25,1290,900,{up:hop(t,by+.4,.4,1,26)});live(ov,t,by+.15,L[0].a-.25,1600,890);b.style.opacity=0;L.forEach(({e,l,a,y,k})=>{live(e,t,a,z,1230,y);show(l,t,a+.05,z,{dx:30,dy:0});const[x,yy,p]=fly(t,a+.4,.7,1090,y-130,560,640,60);put(k,cl((t-a-.35)/.12)*(1-P(t,a+.98,.14)),x,yy,mix(1,.7,p))});put(jr,fade(t,L[2].a+.1,z),1370,970-84)}});
   scene('same',so-.05,n0+.25,s=>{
-    const g=sp(s,'gov',330),d=dark(s,190),j=jar(s,430,540),gr=sp(s,'granny',480),me=sp(s,'you',470),a=tx(s,'one person’s debt',520,880,76),b=tx(s,'another person’s savings',1400,880,76),e=tx(s,'=',960,570,200),an=J('another')-.25,jx=1270,jy=590;
+    const g=sp(s,'gov',330),d=dark(s,190),j=jar(s,430,540,'#c3bdb1','#d9d4ca'),gr=sp(s,'granny',480),me=sp(s,'you',470),a=tx(s,'one person’s debt',520,880,76),b=tx(s,'another person’s savings',1400,880,76),e=tx(s,'=',960,570,200),an=J('another')-.25,jx=1270,jy=590;
     go(so,.55,jx,jy+120,95,160);ev(an+.1,'pop');ev(J('debt')+.05,'pop');ev(q0+.15,'done');
     return t=>{const z=n0-.35;live(g,t,so+.05,z,380,800);put(d,fade(t,J('debt')-.2,z),770,690,mix(.6,1,P(t,J('debt')-.2,.45,back)));show(a,t,J('debt')-.3,z);put(j,fade(t,so+.05,z),jx,jy);show(e,t,an,z);show(b,t,an,z);live(gr,t,so+.15,q0,1660,855);live(me,t,q0+.02,z,1660,855,{up:hop(t,q0+.35,.4,1,40)})}});
 });

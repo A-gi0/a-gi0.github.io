@@ -23,8 +23,8 @@ chapters.push(()=>{
     const lk=A('lock')-.25,fw=A('fewer')-.3,sl=A('still')-.35;go(a1-.05,.5,...T1.stop,120);ev(lk+.3,'tick');ev(fw+.1,'whoosh2');ev(fw+.3,'whoosh2');
     go(bk+.45,.3,GX,KT-250,46,60);[sl,sl+.5].forEach(x=>{go(x-.02,.16,GX,KT-196,46,0,x=>x*x);go(x+.16,.25,GX,KT-270,46,0);ev(x+.14,'wrong')});
     // two: the banks' key
-    const mv=B('lock')-.35,ex=B('only')-.3,no=B('no')-.25,ot=B('but')-.2,ov=B('oven')-.35,gr=sp(g,'granny',350),jr=jar(g,130,160),C_=[...Array(3)].map(()=>coin(g,62,'$')),ba=sp(g,'baker',400),on=sp(g,'oven',230),od=sp(g,'oveno',238,{flat:1}),nc=mid(g,'big mid','+$',120,120,`border-radius:50%;border:5px dashed ${INK};box-sizing:border-box;font-size:52px`),nx=mid(g,'',cross(RED,84),84,84);
-    go(a2-.05,.5,...T2.stop,120);ev(mv+.5,'tick');[0,1,2].forEach(i=>ev(ex+.5+i*.3,'tick'));ev(no+.2,'pop');ev(no+.75,'wrong');ev(ov+.3,'wrong');go(ov-.1,.55,1690,560,34,60);
+    const mv=B('lock')-.35,ex=B('only')-.3,no=B('no')-.25,ot=B('but')-.2,ov=B('oven')-.35,gr=sp(g,'granny',350),jr=jar(g,130,160,'#c3bdb1','#d9d4ca'),C_=[...Array(3)].map(()=>coin(g,62,'$')),ba=sp(g,'baker',400),on=sp(g,'oven',205),od=sp(g,'oveno',212,{flat:1}),nc=mid(g,'big mid','+$',120,120,`border-radius:50%;border:5px dashed ${INK};box-sizing:border-box;font-size:52px`),nx=mid(g,'',cross(RED,84),84,84);
+    go(a2-.05,.5,...T2.stop,120);ev(mv+.5,'tick');[0,1,2].forEach(i=>ev(ex+.5+i*.3,'tick'));ev(no+.2,'pop');ev(no+.75,'wrong');ev(ov+.3,'wrong');go(ov-.1,.55,1802,700,34,60);
     // three: throw it away
     go(a3-.05,.5,...T3.stop,120);ev(th+.1,'whoosh');ev(th+.55,'whoosh2');
     return t=>{const out=P(t,br-.05,.3)*(1-P(t,bk+.35,.35)),z=us;g.style.opacity=(1-out)*(1-P(t,z-.05,.3));
@@ -36,9 +36,9 @@ chapters.push(()=>{
       const kk=P(t,gv,.5,back),fl=P(t,th+.15,.75,x=>x*x),wi=-4*P(t,th-.1,.25,io);put(kb,cl((t-gv)/.15),KX+1500*fl,KY+70*(1-kk)-620*Math.sin(Math.PI*.55*fl),1,(wi+80*fl));gk.press(t,hg);bq.press(t,hb);
       show(T1,t,a1,br-.1);show(T2,t,a2,a3-.2);show(T3,t,a3,z);
       // the padlock drops on one key, then moves to the other
-      const dp=P(t,lk,.4,x=>x<.6?(x/.6)**2:1-.16*Math.sin((x-.6)/.4*Math.PI)),m=P(t,mv,.6,io),sh_=[sl,sl+.5].reduce((a,x)=>a+sway(t,x+.14,.3,4,7),0),pa=cl((t-lk)/.08)*(1-P(t,th-.1,.2));at(pad,mix(GX,BX,m)+178+fl*900,mix(KT-360,KY+62,dp)-170*Math.sin(Math.PI*m),{o:pa,r:sh_,calm:1});
-      const z2=a3-.25;live(gr,t,ex,z2,110,1000);put(jr,fade(t,ex+.1,z2),265,925);C_.forEach((e,i)=>{const a=ex+.45+i*.3,[x,y]=fly(t,a,.8,265,900,1640,660,250);put(e,(t<a?fade(t,ex+.15,z2):1-P(t,a+.72,.1)),t<a?265+(i-1)*36:x,t<a?955-(i==1?40:0):y,1)});
-      live(ba,t,ex+.35,z2,1640,1000,{up:hop(t,ex+1.2,.9,3,16),r:-6*fade(t,ov+.2,z2)});const go_=P(t,ov,.5);live(on,t,ot,z2,1800,985,{o:1-go_});at(od,1800,989,{o:fade(t,ov,z2),calm:1});
+      const dp=P(t,lk,.4,x=>x<.6?(x/.6)**2:1-.16*Math.sin((x-.6)/.4*Math.PI)),m=P(t,mv,.6,io),sh_=[sl,sl+.5].reduce((a,x)=>a+sway(t,x+.14,.3,4,7),0),pa=cl((t-lk)/.08)*(1-P(t,th-.1,.2));at(pad,mix(GX,BX,m)+204+fl*900,mix(KT-360,KY+62,dp)-170*Math.sin(Math.PI*m),{o:pa,r:sh_,calm:1});
+      const z2=a3-.25;live(gr,t,ex,z2,110,1000);put(jr,fade(t,ex+.1,z2),265,925);C_.forEach((e,i)=>{const a=ex+.45+i*.3,[x,y]=fly(t,a,.8,265,900,1622,660,250);put(e,(t<a?fade(t,ex+.15,z2):1-P(t,a+.72,.1)),t<a?265+(i-1)*36:x,t<a?955-(i==1?40:0):y,1)});
+      live(ba,t,ex+.35,z2,1622,1000,{up:hop(t,ex+1.2,.9,3,16),r:-6*fade(t,ov+.2,z2)});const go_=P(t,ov,.5);live(on,t,ot,z2,1802,985,{o:1-go_});at(od,1802,989,{o:fade(t,ov,z2),calm:1});
       pop(nc,t,no,ot,{x:BX,y:KT-180});pop(nx,t,no+.7,ot,{x:BX+66,y:KT-230})}});
   /* ── money nobody can make more of ────── */
   const wd=N('so')-.3;
@@ -50,7 +50,7 @@ chapters.push(()=>{
       show(c,t,ru+.1,z);c.style.opacity*=.75;show(b,t,n21,z);cn.forEach((e,i)=>{const x=426+(i%8)*152,y=310+Math.floor(i/8)*152;if(i<21)pop(e,t,ru+.1+i*.045,z,{x,y});else pop(e,t,ne,z,{x,y})});pop(nx,t,ne+.3,z,{x:426+5*152,y:310+2*152})}});
   ground('white',wd,0,0,0);
   scene('water',wd-.05,c0+.25,s=>{
-    const g=sp(s,'granny',600),j=jar(s,460,580),C_=[...Array(7)].map(()=>mid(s,'big mid','₿',140,140,'border-radius:50%;font-size:80px;color:#fff;background:linear-gradient(150deg,#f7c56b,#e58f1c 60%,#b96c0c);box-shadow:inset 0 0 0 6px #ffffff55,0 8px 14px #0002')),a=tx(s,'Nobody can water it down',960,120,100),ok=mid(s,'',tick(OK,130),130,130);go(wd,.5,...a.stop,80);ev(N('savings')+.1,'done');
+    const g=sp(s,'granny',600),j=jar(s,460,580,'#c3bdb1','#d9d4ca'),C_=[...Array(7)].map(()=>mid(s,'big mid','₿',140,140,'border-radius:50%;font-size:80px;color:#fff;background:linear-gradient(150deg,#f7c56b,#e58f1c 60%,#b96c0c);box-shadow:inset 0 0 0 6px #ffffff55,0 8px 14px #0002')),a=tx(s,'Nobody can water it down',960,120,100),ok=mid(s,'',tick(OK,130),130,130);go(wd,.5,...a.stop,80);ev(N('savings')+.1,'done');
     return t=>{const z=c0-.35;show(a,t,wd,z);live(g,t,wd+.05,z,1300,985,{up:hop(t,N('savings'),.5,1,30)});put(j,fade(t,wd+.05,z),740,690);C_.forEach((e,i)=>{const X=[-90,70,-20,-105,90,10,-50],Y=[900,905,790,770,772,680,600];put(e,fade(t,wd+.1+i*.04,z),740+X[i],Y[i],1,i*17-30)});pop(ok,t,N('savings'),z,{x:945,y:450})}});
   /* ── logical, not proven ──────────────── */
   const ct=C('the')-.25, tw=C('and',1)-.3, lo=C('lovely')-.3;
@@ -101,7 +101,7 @@ chapters.push(()=>{
   const X=(w,n)=>W('four',w,n);
   ground('white',f0,0,0,0);
   scene('cards',f0-.05,pe0+.25,s=>{
-    const Cw=420,cx=i=>96+i*436,I=[['Lock the<br>government','padlock','fewer promises','stuck in a crisis'],['Lock the<br>banks','padlock','no money from nothing','fewer ovens'],['Gold or<br>bitcoin','btc','no one can make more','loans get heavier'],['Robots<br>and AI','robot','far more bread','in time? for everybody?']],on=X('one',1)-.25,no=X('nobody')-.3,pk=X('only')-.35;
+    const Cw=420,cx=i=>96+i*436,I=[['Lock the<br>government','padlock','fewer promises','stuck in a crisis'],['Lock the<br>banks','padlock','no new money','fewer ovens'],['Gold or<br>bitcoin','btc','fixed amount','heavier loans'],['Robots<br>and AI','robot','far more bread','in time? for all?']],on=X('one',1)-.25,no=X('nobody')-.3,pk=X('only')-.35;
     const E=I.map(([h,n,a,b],i)=>{const e=add('abs paper card',`<div class="abs big" style="left:40px;top:38px;font-size:60px;line-height:1.05">${h}</div><div class="abs" style="left:40px;top:500px;width:${Cw-60}px;font-size:37px;font-weight:480;line-height:1.15;display:flex;gap:14px">${tick(OK,40)}<span style="white-space:nowrap;font-size:37px">${a}</span></div><div class="abs" style="left:40px;top:568px;width:${Cw-60}px;font-size:37px;font-weight:480;line-height:1.15;display:flex;gap:14px">${cross('#17191c',40)}<span style="white-space:nowrap;font-size:37px">${b}</span></div>`,`left:${cx(i)}px;top:270px;width:${Cw}px;height:660px`,s);e.querySelectorAll('.abs>svg').forEach(q=>q.style.flex='none');e.querySelectorAll('span').forEach(q=>fit(q,Cw-126));const ic=n=='btc'?mid(e,'big mid','₿',210,210,'border-radius:50%;font-size:130px;color:#fff;background:linear-gradient(150deg,#f7c56b,#e58f1c 60%,#b96c0c);box-shadow:inset 0 0 0 9px #ffffff55,0 14px 24px #0002'):sp(e,n,n=='robot'?290:260);if(n=='btc')put(ic,1,Cw/2,350);return{e,ic,n}});
     const g1=tx(s,'Promise less',96+436+Cw/2,130,92),g2=tx(s,'Bake more',cx(3)+Cw/2-10,130,92),l=svg(s,`<path d="M100 250H1384M1408 250H1820" stroke="${INK}" stroke-width=6 stroke-linecap=round />`),[p1]=l.querySelectorAll('path'),q=tx(s,'Nobody knows which one works',960,130,92);
     go(f0,.5,...g1.stop,60);go(on,.5,...g2.stop,100);go(no,.5,...q.stop,100);[0,1,2].forEach(i=>ev(f0+.1+i*.12,'pop'));ev(on+.15,'pop');const J=.3;path(pk,J*4,k=>{const u=k*3.999,i=Math.floor(u),p=io(cl((u-i)*1.25)),x0=i?cx(i-1)+Cw-50:q.stop[0];return{x:mix(x0,cx(i)+Cw-50,p),y:(i?mix(312,312,p):mix(q.stop[1],312,p))-80*Math.sin(Math.PI*p),r:mix(i?24:q.stop[2],24,p)}});[0,1,2,3].forEach(i=>ev(pk+i*J+.24,'pop'));
