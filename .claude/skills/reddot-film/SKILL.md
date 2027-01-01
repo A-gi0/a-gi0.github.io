@@ -121,6 +121,8 @@ Start from a copy of `films/what-is-money`. Its parts:
 - Everything is timed to spoken words and never to fixed seconds.
 - Things are stacked in the order they're created. Create a ground or a clip *before* the scene that stands on it, or it will cover the scene.
 - Scenes with depth are made first (`node three/render3.mjs <scene> <worker>/<workers>`, with `THREE` = the path of `three.module.js` and `N=12`). They land in `frames/<scene>` and the film plays them like a clip. Their empty floor has exactly the same colour as the flat grounds, so words and paper figures can lie on top, and the dot passes from the scene to the page without a jump.
+- Render on the session's own machine, not in the Higgsfield sandbox: depth scenes come out about eight times faster there, and the sandbox may be busy with another film. What only exists in the sandbox or at Higgsfield (clips, voice, music) moves with `media_upload`, one `curl -X PUT` and `media_confirm`, and is fetched from the returned address. One file of 143 MB went through; 686 MB was refused. The environment has to allow `upload.higgsfield.ai` and the address in the returned link. Needs `pip install numpy opencv-python-headless`.
+- Check the finished depth scenes together with their words on a contact sheet before the whole film is rendered.
 - Banknotes: `note(s,{art:'bill20'})`. The engraved pictures are `bill20`, `bill10`, `pound10` and `billiou` (invented designs, never copies of real notes).
 - Pictures and recordings don't go into the repository.
 
