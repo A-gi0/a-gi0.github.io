@@ -88,7 +88,7 @@ export const SHOTS={
     // a fork and a knife, cut from the same white
     const bar=(w,l,x,z,rx=.5)=>{const s=new THREE.Shape(),a=w/2,b=l/2,c=Math.min(a*.98,rx);s.moveTo(-a+c,-b);s.lineTo(a-c,-b);s.quadraticCurveTo(a,-b,a,-b+c);s.lineTo(a,b-c);s.quadraticCurveTo(a,b,a-c,b);s.lineTo(-a+c,b);s.quadraticCurveTo(-a,b,-a,b-c);s.lineTo(-a,-b+c);s.quadraticCurveTo(-a,-b,-a+c,-b);const o=mesh(S,new THREE.ExtrudeGeometry(s,{depth:.08,bevelEnabled:true,bevelSize:.025,bevelThickness:.025,bevelSegments:2}),wm);o.rotation.x=-Math.PI/2;o.position.set(x,.03,z);return o};
     bar(.24,3.0,-4.75,1.25);bar(.72,.62,-4.75,-.55);[-.27,-.09,.09,.27].forEach(x=>bar(.1,1.5,-4.75+x,-1.35));bar(.25,2.7,4.75,1.35);bar(.42,3.0,4.79,-1.25,.2);
-    return t=>{cam(t);const s=q.note(t);S.ctr.set(s.p[0],Math.max(0,s.p[1]-1.5)*(1-s.k),0);S.reach=6.5;S.ap=.05;n.position.set(...s.p);n.rotation.set(s.r[0],s.r[1],s.r[2],'YXZ');
+    return t=>{cam(t);const s=q.note(t);S.floor.material.uniforms.op.value=P(t,q.eat,.3);S.ctr.set(s.p[0],Math.max(0,s.p[1]-1.5)*(1-s.k),0);S.reach=6.5;S.ap=.05;n.position.set(...s.p);n.rotation.set(s.r[0],s.r[1],s.r[2],'YXZ');
       const a=g.attributes.position.array,c=s.bend;for(let i=0;i<a.length;i+=3){const x=P0[i],y=P0[i+1],u=x*c;a[i]=Math.abs(c)>1e-4?Math.sin(u)/c:x;a[i+1]=y;a[i+2]=(Math.abs(c)>1e-4?(1-Math.cos(u))/c*s.sgn:0)+s.wave*(Math.sin(x*1.05+t*1.5)*.5+.35*Math.sin(x*.6+y*1.4-t*1.1))+s.lie*.05*Math.sin(x*1.4+.6)*Math.cos(y*1.2)}g.attributes.position.needsUpdate=true;g.computeVertexNormals();
       show3(red,(t>q.cut?null:q.dot(t)),.36)}}},
 };

@@ -33,7 +33,7 @@ vec3 ground(){return lin(mix(rad(gA,gB,gC,gk),rad(nA,nB,nC,.5),night));}`;
 const FS={
   // the floor is exactly the colour of the paper scenes' ground; only shadows darken it. Holes sit on a grid: one cell, one hole
   floor:`float hole(vec2 p){vec2 c=(p-hO.xy)/hO.zw,i=floor(c+.5);vec2 n=i+floor(hN.xy*.5);if(hN.x<.5||n.x<0.||n.y<0.||n.x>=hN.x||n.y>=hN.y)return 0.;vec4 h=texture2D(hT,(n+.5)/hN.xy);vec2 d=p-(hO.xy+i*hO.zw+h.yz);return length(d)<h.x?1.:0.;}
-  void main(){if(hole(wp.xz)>.5)discard;if(depth>.5){gl_FragColor=vec4(1.);return;}jitter();float l=.5*vis(keyT,keyM,wp,.0006)+.5*vis(skyT,skyM,wp,.0012);float w=0.;if(ring.w!=0.){float d=length(wp.xz-ring.xy);w=ring.w*exp(-pow((d-ring.z)/.16,2.));}gl_FragColor=vec4(0.,0.,0.,mix(.16,1.,l)+w);}`,
+  void main(){if(hole(wp.xz)>.5)discard;if(depth>.5){gl_FragColor=vec4(1.);return;}jitter();float l=.5*vis(keyT,keyM,wp,.0006)+.5*vis(skyT,skyM,wp,.0012);float w=0.;if(ring.w!=0.){float d=length(wp.xz-ring.xy);w=ring.w*exp(-pow((d-ring.z)/.16,2.));}gl_FragColor=vec4(0.,0.,0.,mix(1.-.84*op,1.,l)+w);}`,
   solid:`
 #ifdef LOAF
 varying vec3 lp;uniform vec3 p0,p1,p2,p3;uniform float half_,cut_;

@@ -95,17 +95,17 @@ PART.race=()=>{
   let k=0;for(let r=0;r<5;r++)for(let c=0;c<5-r;c++)pile[k++]=[(c-(4-r)/2)*1.72,r*.66,r];
   for(let i=I0;i<I1;i++){tp.push(when(p,i+.15));tb.push(when(b,i)+.12)}
   const wide=t=>P(t,T.slow+.2,1.9,io),cx=t=>p(t)*D-4.3-1.3*wide(t);
-  const cam=t=>{const m=P(t,T.go_-.1,1.5,io),w=wide(t),c=mix(.0,cx(t),m);return[[c-mix(0,1.6,m),mix(3.3,4.6,m)+1.0*w,mix(13.5,13.2,m)+2.6*w],[c,mix(1.1,.05,m)-.1*w,0],26]};
+  const cam=t=>{const m=P(t,T.go_-.1,1.5,io),w=wide(t),c=mix(.0,cx(t),m),far=1.1*(1-cl((t-T.a)/(T.go_+1.4-T.a)));return[[c-mix(0,1.6,m),mix(3.3,4.6,m)+1.0*w,mix(13.5+far,13.2,m)+2.6*w],[c,mix(1.1,.05,m)-.1*w,0],26]};
   const help=[];['farmer','you','builder','teacher','shoemaker','granny','woman'].forEach((n,i)=>{const a=T.ppl+i*.1;help.push([n,PH[n]/345*1.95,cx(a)-4.5+i*1.75,a])});['oven','press','robot'].forEach((n,i)=>{const a=T.ma+i*.14;help.push([n,n=='robot'?2.5:2.45,cx(a)+5.6+i*3.3,a])});
   // bread is everything we make: three of the loaves are a house, a haircut and a hospital bed
   const made=[['house',1.5,'houses'],['barber',1.85,'haircuts'],['hospital',1.3,'hospital']].map(([n,h,w])=>[n,h,tb.findIndex(x=>x>Q(w)-.22)]);
   const q=SH.race={...T,s:D,I0,I1,p,bn:b,tp,tb,pile,cam,help,made};
   deep('race','ink');
   scene('race',T.a,T.b,s=>{
-    const l1=tx(s,'Promises',0,0,92,WHITE),l2=tx(s,'Bread',0,0,92,WHITE),l3=tx(s,'Bread = everything we make',960,120,110,WHITE),e3=Q('everything')-.35,ld=lab(s,'the debt mountain',960,905,64,WHITE);l1.style.left=l2.style.left='0';l1.style.top=l2.style.top='0';
+    const l1=tx(s,'Promises',0,0,92,WHITE),l2=tx(s,'Bread',0,0,92,WHITE),l3=tx(s,'Bread = everything we make',960,832,110,WHITE),e3=Q('everything')-.35,ld=lab(s,'the debt mountain',960,905,64,WHITE);l1.style.left=l2.style.left='0';l1.style.top=l2.style.top='0';
     q.dot=chain(t=>fromPx('race',t,960,160,44,.34),[[T.in_,.6,[0,5*.66+.42,0,.34],.5],[T.go_,1.25,t=>{const x=p(t),f=x-Math.floor(x);return[x*D,.34+1.15*f*(1-f),0,.34]},1.2]]);
     ev(T.in_+.1,'pop');ev(T.go_+.1,'whoosh2');for(let i=8;i<46;i++){const t=tp[i-I0];if(t<T.b-.2)ev(t,'tick')}for(let i=I0;i<I1;i++){const t=tb[i-I0];if(t<T.b-.2&&i>p(t)-16)ev(t,'pop')}[T.ppl,T.ma].forEach(a=>ev(a+.2,'pop'));ev(T.slow+1,'wrong');
-    return t=>{const z=T.b-.35,y=840,d=toPx('race',t,[p(t)*D,0,0]),e=toPx('race',t,[Math.max(b(t)-1.5,p(t)-9)*D,0,0]);show(l3,t,e3,Q('as')-.15);show(ld,t,T.in_+.5,T.go_-.05);ld.style.opacity*=.8;const o1=fade(t,T.pr,z),o2=fade(t,T.br+.9,z);put(l1,o1,Math.min(d.x-l1.w*.72,1900-l1.w),y);put(l2,o2,Math.max(110,Math.min(e.x-l2.w/2,d.x-l1.w*.72-l2.w-150)),y)}});
+    return t=>{const z=T.b-.35,y=840,d=toPx('race',t,[p(t)*D,0,0]),e=toPx('race',t,[Math.max(b(t)-1.5,p(t)-9)*D,0,0]);const aw=Q('as')-.15,off=1-Math.min(fade(t,e3-.3,9e9),1)*(1-fade(t,aw+.05,9e9));show(l3,t,e3,aw-.1);show(ld,t,T.in_+.5,T.go_-.05);ld.style.opacity*=.8;const o1=fade(t,T.pr,z)*off,o2=fade(t,T.br+.9,z)*off;put(l1,o1,Math.min(d.x-l1.w*.72,1900-l1.w),y);put(l2,o2,Math.max(110,Math.min(e.x-l2.w/2,d.x-l1.w*.72-l2.w-150)),y)}});
 };
 
 /* ── the note: seven cents, and no good as dinner ─────────────────────────── */
