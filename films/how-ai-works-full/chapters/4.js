@@ -140,7 +140,7 @@ chapters.push(()=>{
     ev(cg-.1,'whoosh2');ev(cg+.5,'done');go(cg-.02,.46,1236,616,62,210);
     // the agent: the same window, on a computer
     const mn=add('abs paper','',`left:26px;top:112px;width:400px;padding:14px;border-radius:30px;transform-origin:30% 0;box-shadow:0 24px 60px #0004`,ap),rw=['ChatGPT','Codex'].map(n=>add('',n,'height:92px;line-height:90px;padding:0 28px;border-radius:20px;font-size:52px;font-weight:540',mn));
-    const mx=WX+40+wide(t1)+16;ev(cu-.05,'pop');go(fr+.1,.55,mx,WY+84,24,120);click(ex+.04,mx,WY+84);go(cx-.36,.34,WX+372,WY+112+14+92+50,24,40);click(cx+.1,WX+372,WY+112+14+92+50);ev(ca-.1,'whoosh2');go(ca-.1,.42,WX+34+150+130,WY+204,24,60);click(co+.14,WX+34+150+130,WY+204);
+    const mx=WX+40+wide(t1)+16;ev(cu-.05,'pop');go(fr+.1,.55,mx,WY+84,24,120);click(ex+.04,mx,WY+84);go(cx-.36,.34,WX+372,WY+112+14+92+50,24,40);click(cx+.1,WX+372,WY+112+14+92+50);ev(ca-.1,'whoosh2');go(ca-.1,.42,WX+332,WY+216,24,60);click(co+.14,WX+332,WY+216);
     const nt=add('abs','Simplified. December 2026','left:1270px;top:970px;font-size:34px;font-weight:460;white-space:nowrap',s);
     // the better question
     const q2=add('abs c big','How do you use it <span style="display:inline-block">well?</span>','top:430px;font-size:150px',s),wl=q2.lastElementChild;go(bu-.12,.55,960,320,32,120);ev(we-.04,'pop');

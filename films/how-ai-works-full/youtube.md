@@ -15,33 +15,33 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 3:10 Something finished, not just an answer
 3:25 The world finals in programming
 3:42 The assistant that picks for you
-3:58 Three compartments: the app, the settings, the tools
-4:10 1. The app: phone, tablet, computer
-4:22 2. The settings: make it yours
-4:44 Your own rules
-4:57 Memory: what it picks up by itself
-5:11 What is really going on: just notes
-5:33 The cloud, or your own computer?
-5:58 Context: everything it has to read
-6:17 Skills: a bookshelf
-6:39 The layers, from the bottom up
-7:01 The same menu, with and without
-7:16 3. The tools
-7:40 Connecting your other programs: API and MCP
-8:06 One AI for all your programs
-8:32 Some of the most used tools
-8:56 Just ask
-9:05 A look ahead: programs you use once
-9:23 DNA is written too
-9:42 AI that works on AI, and a hunch
-10:07 The whole picture
-10:34 How this film was made
-10:54 Try it: make one folder for your photos
-11:13 Open that folder in the app
-11:35 Say what you want: a website
-12:03 Make it a habit: a skill and a rule
-12:23 Give it a tool, and get a film
-12:44 Show us what you made
+3:58 How to use it, and how to use it well
+4:23 1. The app: phone, tablet, computer
+4:37 2. The settings: make it yours
+5:00 Your own rules
+5:12 Memory: what it picks up by itself
+5:26 What is really going on: just notes
+5:49 The cloud, or your own computer?
+6:13 Context: everything it has to read
+6:32 Skills: a bookshelf
+6:54 The layers, from the bottom up
+7:17 The same menu, with and without
+7:31 3. The tools
+7:55 Connecting your other programs: API and MCP
+8:21 One AI for all your programs
+8:48 Some of the most used tools
+9:11 Just ask
+9:21 A look ahead: programs you use once
+9:39 DNA is written too
+9:57 AI that works on AI, and a hunch
+10:22 The whole picture
+10:49 How this film was made
+11:09 Try it: make one folder for your photos
+11:28 Open that folder in the app
+11:51 Say what you want: a website
+12:18 Make it a habit: a skill and a rule
+12:38 Give it a tool, and get a film
+13:00 Show us what you made
 
 The narration, the music, the paper scenes and the holiday photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The rest is animated in code by an AI agent, Claude, made by one of the companies in the film.
 
@@ -75,6 +75,7 @@ Names and numbers were checked on 31 December 2026:
 - Skills, opened only when the job calls for them: https://code.claude.com/docs/en/skills
 - Skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
+- Picking Codex in the ChatGPT app on a computer (checked 1 January 2027): https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app
 - Picking the Code tab and a folder in the desktop app: https://code.claude.com/docs/en/desktop-quickstart
 - Manual, the mode that asks before it changes anything: https://code.claude.com/docs/en/desktop
 - In Manual mode it also asks before it reads or writes outside the folder: https://code.claude.com/docs/en/security

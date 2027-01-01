@@ -6,4 +6,4 @@ node render.mjs tween && python3 tween.py 4
 seq 0 150 $((T-1)) | xargs -P $n -I{} sh -c 'node render.mjs {} $(({}+150)) out/f 2>>out/render.err' && ls out/f/*.jpg | wc -l
 [ $(ls out/f/*.jpg | wc -l) = $T ] || { echo incomplete; exit 1; }
 node render.mjs stills 1 && python3 mix.py &&
-ffmpeg -v error -y -framerate 30 -i out/f/%05d.jpg -i out/mix.wav -vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p" -c:v libx264 -preset medium -crf 19.2 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -shortest -movflags +faststart out/film.mp4 && echo DONE
+ffmpeg -v error -y -framerate 30 -i out/f/%05d.jpg -i out/mix.wav -vf "scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p" -c:v libx264 -preset medium -crf 19.3 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -c:a aac -b:a 256k -shortest -movflags +faststart out/film.mp4 && echo DONE
