@@ -23,7 +23,7 @@
   {
    "id": "special",
    "take": "special",
-   "gap": 1.0,
+   "gap": 0.96,
    "speed": 1.04,
    "say": "AlphaZero plays chess. It taught itself, and within hours, it had overtaken a champion program. AlphaFold predicts the shape of proteins, and helped win a Nobel Prize.",
    "lead": 0.42,
@@ -90,7 +90,7 @@
   {
    "id": "world",
    "take": "world4c",
-   "gap": 1.15,
+   "gap": 1.166,
    "speed": 1.04,
    "say": "Look around. Almost everything we've built together runs on language. A loan is a promise, in numbers. A law is a rule, in words. A marriage is two words, and a form. At school, maths is just another language. And medicine has a name for every bone, and every germ. Today, nearly all of it sits in files, on a screen, where an AI can read it.",
    "lead": 0.42,
@@ -149,7 +149,7 @@
   {
    "id": "about",
    "take": "about1",
-   "gap": 1.15,
+   "gap": 1.18,
    "speed": 1.04,
    "say": "Of course, the chess one is still better at chess. But chess is about chess. Language is about everything. So here's a hunch. Whatever can be written down, a machine can learn to write. New medicines. New materials. Things we don't even have a word for yet. So how did it learn to write?",
    "lead": 0.42,
@@ -309,7 +309,7 @@
   },
   {
    "id": "three",
-   "gap": 1.15,
+   "gap": 1.1,
    "take": "three4a",
    "speed": 1.04,
    "say": "So how do you use it? You open the app. You press New chat. And you type. Congratulations. But how do you use it well? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
@@ -417,7 +417,7 @@
   {
    "id": "memory",
    "take": "memory5",
-   "gap": 1.25,
+   "gap": 1.21,
    "speed": 1.04,
    "say": "Memory: what it always knows. That you run a bakery. And that it must never, ever, write the word artisanal. Type it into the settings yourself, or just say: remember this. Some of it, it picks up on its own. And if it got something wrong, you open the note, and cross it out.",
    "lead": 0.42,
@@ -449,7 +449,7 @@
   {
    "id": "skill",
    "take": "skill6a",
-   "gap": 1.9,
+   "gap": 1.923,
    "speed": 1.04,
    "say": "So the rest goes on a shelf. Skills: one book for each job. It only looks at the titles, until you ask for this week's menu. Then it takes out the right book. And if you've explained the same job twice, just say: make this a skill.",
    "lead": 0.42,
@@ -463,7 +463,7 @@
   {
    "id": "builtin",
    "take": "builtin5a",
-   "gap": 1.101,
+   "gap": 1.136,
    "speed": 1.04,
    "say": "Three. The tools. Your AI can write almost anything. But it can't reach your calendar, or send an email. That's what tools are for. A few come built in: it can search the web, run code, and build a spreadsheet.",
    "lead": 0.3,
@@ -480,7 +480,7 @@
   {
    "id": "connect",
    "take": "connect5",
-   "gap": 1.35,
+   "gap": 1.363,
    "speed": 1.04,
    "say": "For your mail, your calendar, or your social media, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done.",
    "lead": 0.42,
@@ -517,7 +517,7 @@
   {
    "id": "others",
    "take": "others2a",
-   "gap": 1.5,
+   "gap": 1.542,
    "speed": 1.04,
    "say": "And some tools are other AIs. The specialists.",
    "tts": "And some tools are other A.I.s. The specialists. Ask ChatGPT for a picture, and it just walks next door, to the model that paints.",
@@ -541,7 +541,7 @@
   {
    "id": "programs",
    "take": "programs2b",
-   "gap": 1.45,
+   "gap": 1.404,
    "speed": 1.04,
    "say": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And your AI can work in ordinary programs, too, like Blender, Photoshop, or Canva. If yours isn't on the list, ask your agent. It can often build the connection itself.",
    "tts": "Others, you connect. Higgsfield has many of them under one roof: pictures, films, voices and music. And your A.I. can work in ordinary programs, too, like Blender, Photoshop, or Canva. If yours isn't on the list, ask your agent. It can often build the connection itself.",
@@ -556,7 +556,7 @@
   {
    "id": "map",
    "take": "map8a",
-   "gap": 1.5,
+   "gap": 1.54,
    "speed": 1.04,
    "say": "So, give it a folder, and it can do the work. Give it settings, and it works your way. And give it tools, and it can reach the rest.",
    "lead": 0.35,
@@ -623,7 +623,7 @@
   {
    "id": "try3",
    "take": "try3d",
-   "gap": 1.7,
+   "gap": 1.71,
    "speed": 1.04,
    "say": "Step three. Say what you want. Make me a website of our holiday. Pick the best forty, sort them by place, and write a funny line under each. And off it goes. It looks through every photo, drops the blurry ones, and builds the page, right there in your folder. Not quite right? Just say so. Bigger pictures. Less of my thumb.",
    "lead": 0.5,
@@ -660,7 +660,7 @@
   {
    "id": "try5",
    "take": "try5d",
-   "gap": 2.0,
+   "gap": 1.966,
    "speed": 1.04,
    "say": "Step five. Give it a tool. Connect one that makes video and music, and your best photos turn into a little film. So now, everybody gets to see what happened to Grandma's ice cream.",
    "lead": 0.5,
