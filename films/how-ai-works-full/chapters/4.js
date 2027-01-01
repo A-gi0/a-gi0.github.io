@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── Nora: the one example from here on ── */
   const r0=S('nora'), R=(w,n)=>W('nora',w,n), rx=S('folder')-.72;
-  go(r0-.78,.45,470,540,60,120);ground('sun',r0-.33,1,470,540,{name:'shop',t:r0-.3,out:rx+.5,early:.3,zoom:0,max:120,map:track([[r0-.3,0],[r0+4.4,97],[rx+.6,120]])});ev(r0-.33,'whoosh');label(r0+.3,'One example: Nora’s bakery',INK,2.6);
+  go(r0-.78,.45,470,540,60,120);ground('sun',r0-.33,1,470,540,{name:'shop',t:r0-.3,out:rx+.5,early:.3,zoom:0,max:120,map:track([[r0-.3,0],[r0+3,46],[rx+.6,120]])});ev(r0-.33,'whoosh');label(r0+.3,'One example: Nora’s bakery',INK,2.6);
   scene('nora',r0-.25,rx+.7,s=>{
     const no=R('nora')-.05,ba=R('bakery'),wa=R('wants')-.05,ch=R('chat')-.25,tl=R('tell'),bu=R('but')-.1,co=R('code'),an=R('and',2)-.1,wt=R('write'),mk=R('make',2),X=110,Y=200;
     const n1=add('abs big','Nora<b class=e></b>',`left:${X}px;top:360px;font-size:230px`,s),[nx,ny]=endOf(n1,36),n2=add('abs','runs a bakery',`left:${X+10}px;top:610px;font-size:64px;font-weight:460`,s);go(no-.2,.5,nx,ny-21,21,130);ev(no+.28,'pop');ev(ba-.1,'tick');
