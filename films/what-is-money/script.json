@@ -11,7 +11,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "This is a twenty-dollar note. It costs about seven cents to print. You can't eat it, and it makes a terrible blanket. And yet, hand it to a stranger, and they'll cook you dinner. Why?",
-   "lead": 0
+   "lead": 0,
+   "rest": {
+    "and#2": 0.6,
+    "why": 0.55
+   }
   },
   {
    "id": "story",
@@ -19,7 +23,12 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Not because of the paper. Because the cook believes that somebody else will take it tomorrow. Money is a story. One historian calls it the most successful ever told. And it works, as long as we all believe it at once. So who's writing it? And what happens if they write too much?",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "money": 0.6,
+    "and": 0.5,
+    "so": 0.45
+   }
   },
   {
    "id": "favour",
@@ -27,7 +36,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Start with a village, long before money. You help your neighbour fix his roof. He owes you one. Next week, he brings you fish. Nobody writes it down. Everybody knows everybody.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "you": 0.6,
+    "nobody": 0.5
+   }
   },
   {
    "id": "swap",
@@ -35,7 +48,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "With strangers, that doesn't work. They might never come back. So you swap. You have a sheep, and you need shoes. But the shoemaker wants bread. And the baker wants firewood. By evening, you've walked through three villages. And you still have the sheep.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "so": 0.5,
+    "and#3": 0.6
+   }
   },
   {
    "id": "gap",
@@ -43,7 +60,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Two people have to want each other's things, at the same moment. What's missing is one thing that everybody says yes to.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "whats": 0.5
+   }
   },
   {
    "id": "metal",
@@ -67,7 +87,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "But metal is heavy, and easy to steal. So people left it with somebody who had a strong door, and got a receipt. And soon, they just passed on the receipt. That's paper money.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "thats": 0.5
+   }
   },
   {
    "id": "bearer",
@@ -75,7 +98,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Today, the metal is gone. But British banknotes still say: I promise to pay the bearer. Ask the Bank of England to do that, and you'll get another banknote.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "but": 0.5,
+    "ask": 0.5
+   }
   },
   {
    "id": "number",
@@ -83,7 +110,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "And most money isn't even paper. It's a number in a computer. When your salary arrives, nothing moves. One number goes down, and another goes up.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "when": 0.5
+   }
   },
   {
    "id": "plan",
@@ -91,7 +121,11 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "So who gets to type in the number? Mostly, your bank. The baker has a plan. With a second oven, he could bake twice as much bread. But an oven costs ten dollars. It's a small village. And he hasn't got ten dollars.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "mostly": 0.5,
+    "the#2": 0.55
+   }
   },
   {
    "id": "key",
@@ -99,7 +133,10 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "So the bank gives him a loan. And here's the strange part. It doesn't take the ten dollars from somebody else. It types them in. New money. And in the same second, a new debt.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "new": 0.45
+   }
   },
   {
    "id": "vanish",
@@ -107,7 +144,10 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "When he pays it back, both of them disappear. So most of our money is somebody's debt. If everybody paid back everything tomorrow, we'd hardly have any money left.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "so": 0.55
+   }
   },
   {
    "id": "promise",
@@ -115,7 +155,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "It sounds like a trick. But the baker gets his oven today, and pays for it with bread he hasn't baked yet. If he never does, it's the bank's loss. So that's what new money is: a promise about tomorrow's bread.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "if": 0.45,
+    "so": 0.55
+   }
   },
   {
    "id": "circle",
@@ -123,7 +167,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Now follow those ten dollars. The baker pays the builder for the oven. The builder buys shoes. The shoemaker buys bread. And the money is back where it started. Except now there's an oven, a pair of shoes, and lunch.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "except": 0.45
+   }
   },
   {
    "id": "salary",
@@ -131,7 +178,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Two ovens are too much for one man. So he hires you. You sell him your hours, and he pays you a salary. Less than the bread is worth, or he goes broke. But enough, or you'll work for the shoemaker instead.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "less": 0.5
+   }
   },
   {
    "id": "tax",
@@ -139,7 +189,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Some things, nobody buys alone. A road. A school. Somebody to catch the sheep thief. So everybody chips in. That's tax. The government spends it, and round it goes again.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "so": 0.5
+   }
   },
   {
    "id": "jar",
@@ -147,7 +200,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "And when the tax isn't enough, the government does what the baker did. It borrows. From banks, from other countries, and from people saving for their old age. So one person's debt is another person's savings. Quite possibly yours.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "so": 0.55
+   }
   },
   {
    "id": "ten",
@@ -163,7 +219,10 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "In the night, somebody prints ten dollars more. Everybody wakes up with two. Wonderful. They all run to the baker. But there are still only ten loaves.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "everybody": 0.5
+   }
   },
   {
    "id": "raise",
@@ -179,7 +238,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Nobody has more bread than yesterday. Each dollar just buys half as much. That's inflation. It looks as if bread has become expensive. Really, money has become cheap.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "thats": 0.5,
+    "it": 0.5
+   }
   },
   {
    "id": "again",
@@ -196,7 +259,11 @@
    "speed": 1.04,
    "say": "No inflation. So what matters isn't how much money there is. It's how much there is for each loaf of bread. Twice the money, or half the bread, and prices rise. In 2020 and 2021, much of the world did a bit of both.",
    "lead": 0.42,
-   "tts": "No inflation. So what matters isn't how much money there is. It's how much there is for each loaf of bread. Twice the money, or half the bread, and prices rise. In twenty twenty and twenty twenty-one, much of the world did a bit of both."
+   "tts": "No inflation. So what matters isn't how much money there is. It's how much there is for each loaf of bread. Twice the money, or half the bread, and prices rise. In twenty twenty and twenty twenty-one, much of the world did a bit of both.",
+   "rest": {
+    "its": 0.5,
+    "twice": 0.5
+   }
   },
   {
    "id": "lever",
@@ -212,7 +279,10 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "So wouldn't it be best if prices fell? Ask the baker. He earns three dollars a day, and one goes to the bank. Now all prices fall by a third. He earns two. But the bank still wants one.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "ask": 0.5
+   }
   },
   {
    "id": "home",
@@ -220,7 +290,10 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Everything got cheaper, except his debt. So he sends you home. You stop buying shoes. The shoemaker stops buying bread. And the circle slows down.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "so": 0.5
+   }
   },
   {
    "id": "two",
@@ -228,7 +301,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "A little inflation does the opposite. Wages creep up, and the old debt stays where it is. That's one reason most big central banks aim for about two percent a year. Nice, if you owe money. Less nice, if you keep yours in a jar.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "thats": 0.5,
+    "nice": 0.5
+   }
   },
   {
    "id": "owe",
@@ -236,7 +313,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "So that's the machine. And it never stops borrowing. America's government owes more than the whole country makes in a year. Japan owes about two years' worth. So when does it all get paid back? Probably never. And that might be fine.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "americas": 0.5,
+    "so#2": 0.55
+   }
   },
   {
    "id": "retire",
@@ -264,7 +345,10 @@
    "cut": [
     null,
     "three"
-   ]
+   ],
+   "rest": {
+    "sixty": 0.5
+   }
   },
   {
    "id": "lunch",
@@ -288,7 +372,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "Raise the taxes, and it's the ones who work. Spend less, and it's the ones who needed the school. Don't pay, and it's the ones who lent you the money. Or do it quietly. Keep every promise, in money that buys a little less. That's inflation. Nobody has to vote for it. And the bill goes to the one who saved.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "or": 0.5,
+    "thats": 0.5
+   }
   },
   {
    "id": "belief",
@@ -297,7 +385,11 @@
    "speed": 1.04,
    "say": "And it can go wrong fast. In 2022, Britain's government announced big tax cuts, without showing how to pay for them. Within days, borrowing got so expensive that the central bank had to step in. Same debt as the week before. The story had changed.",
    "lead": 0.42,
-   "tts": "And it can go wrong fast. In twenty twenty-two, Britain's government announced big tax cuts, without showing how to pay for them. Within days, borrowing got so expensive that the central bank had to step in. Same debt as the week before. The story had changed."
+   "tts": "And it can go wrong fast. In twenty twenty-two, Britain's government announced big tax cuts, without showing how to pay for them. Within days, borrowing got so expensive that the central bank had to step in. Same debt as the week before. The story had changed.",
+   "rest": {
+    "within": 0.5,
+    "same": 0.55
+   }
   },
   {
    "id": "keys",
@@ -313,7 +405,10 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "One: lock the government's key. A law on how much it may borrow, like Switzerland has. Fewer promises. But when a crisis comes, or a bridge falls down, the key is still locked.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "but": 0.55
+   }
   },
   {
    "id": "lock2",
@@ -329,7 +424,10 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "Three: throw away the keyboard. Use money that nobody can just make more of. That was the point of gold. And it's the idea behind bitcoin. By its own rules, there will never be more than twenty-one million. So nobody can water down your savings.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "use": 0.5
+   }
   },
   {
    "id": "cat",
@@ -337,7 +435,11 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "It's a logical idea. It isn't proven. The price still jumps about like a startled cat. And if the village bakes twice the bread with the same money, prices fall. Lovely, if you save. Hard on the baker, and his loan.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "the": 0.6,
+    "and": 0.6
+   }
   },
   {
    "id": "pattern",
@@ -354,7 +456,12 @@
    "speed": 1.04,
    "say": "So number four leaves the keys alone, and goes after the bread. Robots, and AI. A baker that never sleeps. Some people think it could bake so much that the old promises can be kept after all. If it comes in time. And if everybody gets a slice.",
    "lead": 0.42,
-   "tts": "So number four leaves the keys alone, and goes after the bread. Robots, and A.I. A baker that never sleeps. Some people think it could bake so much that the old promises can be kept after all. If it comes in time. And if everybody gets a slice."
+   "tts": "So number four leaves the keys alone, and goes after the bread. Robots, and A.I. A baker that never sleeps. Some people think it could bake so much that the old promises can be kept after all. If it comes in time. And if everybody gets a slice.",
+   "rest": {
+    "robots": 0.6,
+    "some": 0.6,
+    "if": 0.5
+   }
   },
   {
    "id": "four",
@@ -370,7 +477,12 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "So is it a problem, a debt that never ends? Picture a village where nobody owes anybody anything. It sounds peaceful. But nobody there is building an oven. Because every debt is a bet that tomorrow will be bigger than today.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "picture": 0.6,
+    "but": 0.6,
+    "because": 0.55
+   }
   },
   {
    "id": "thread",
@@ -378,7 +490,11 @@
    "gap": 0.7,
    "speed": 1.04,
    "say": "A favour, a coin, a number. It's still the same story. I do something for you today, because I trust there'll be something for me tomorrow.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "its": 0.5,
+    "i": 0.5
+   }
   },
   {
    "id": "ask",
@@ -386,7 +502,12 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "So when you hear that a country is drowning in debt, don't just ask how big it is. Ask what it's for. Are we baking more bread? Or just making more promises?",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "ask#2": 0.5,
+    "are": 0.55,
+    "or": 0.5
+   }
   },
   {
    "id": "blanket",
@@ -394,7 +515,12 @@
    "gap": 1.0,
    "speed": 1.04,
    "say": "And the twenty-dollar note? Still a terrible blanket. But a pretty good promise. As long as somebody's baking.",
-   "lead": 0.42
+   "lead": 0.42,
+   "rest": {
+    "still": 0.6,
+    "but": 0.6,
+    "as": 0.5
+   }
   }
  ]
 }
