@@ -95,7 +95,7 @@ export class Studio{
       // while the depth pictures are made, nothing may read them
       G.depth.value=1;this.floor.visible=false;const k=G.keyT.value,s=G.skyT.value;G.keyT.value=G.skyT.value=null;r.setRenderTarget(this.kt);r.render(this.scene,this.kc);r.setRenderTarget(this.st);r.render(this.scene,this.sc);G.keyT.value=k;G.skyT.value=s;G.depth.value=0;this.floor.visible=true;
       const p0=cam.position.clone();cam.lookAt(this.aim);cam.updateMatrixWorld();
-      if(this.ap){const q=u[4]*6.2832,ar=Math.sqrt(u[5])*this.ap,rt=V3().setFromMatrixColumn(cam.matrixWorld,0),up=V3().setFromMatrixColumn(cam.matrixWorld,1);cam.position.addScaledVector(rt,Math.cos(q)*ar).addScaledVector(up,Math.sin(q)*ar);cam.lookAt(this.aim)}
+      if(this.ap){const q=u[4]*6.2832,ar=Math.sqrt(u[5])*this.ap*.6,rt=V3().setFromMatrixColumn(cam.matrixWorld,0),up=V3().setFromMatrixColumn(cam.matrixWorld,1);cam.position.addScaledVector(rt,Math.cos(q)*ar).addScaledVector(up,Math.sin(q)*ar);cam.lookAt(this.aim)}
       cam.updateProjectionMatrix();cam.updateMatrixWorld();cam.projectionMatrix.elements[8]+=(u[1]-.5)*2/this.w;cam.projectionMatrix.elements[9]+=(u[2]-.5)*2/this.h;
       r.setRenderTarget(this.one);r.setClearColor(0,1);r.render(this.scene,cam);r.setClearColor(0,0);cam.position.copy(p0);
       r.autoClear=false;this.addM.uniforms.k.value=1/N;this.quad.material=this.addM;r.setRenderTarget(this.sum);r.render(this.qs,this.qc);r.autoClear=true}
