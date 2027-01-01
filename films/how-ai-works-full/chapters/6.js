@@ -60,7 +60,7 @@ chapters.push(()=>{
     const fr=add('abs paper mid','<div class="abs big" style="left:0;width:700px;top:70px;font-size:130px">Plugin</div><div class="abs lab" style="left:0;width:700px;top:212px;font-size:52px;opacity:0">for travel, say</div>','left:610px;top:610px;width:700px;height:310px;border-radius:18px;background:linear-gradient(160deg,#fff,#ece8e0)',s);go(pg-.3,.5,1236,660,26,140);ev(pg,'pop');ev(bx,'done');const fl=fr.lastChild;
     return t=>{fl.style.opacity=.62*P(t,bx-.2,.3);const o=P(t,o0-.65,.3,io),i=P(t,pg-.35,.55);[back_,fr].forEach(e=>put(e,cl((t-pg+.35)/.2)*(1-o),0,80*(1-i)));it.forEach(([e,a],j)=>{const k=P(t,a,.5,x=>x*x*(3-2*x));put(e,cl((t-a)/.15)*(1-o),0,-420*(1-k)+[8,16,-14][j],1,[-3,3,1][j]*(2-k))})}});
   /* ── an AI already inside, in every one ── */
-  const O=(w,n)=>W('oneplace',w,n), n0=S('picks'), N=(w,n)=>W('picks',w,n), u0=S('future'), U=(w,n)=>W('future',w,n), z0=S('map');
+  const O=(w,n)=>W('oneplace',w,n), n0=S('picks'), N=(w,n)=>W('picks',w,n), u0=S('future'), U=(w,n)=>W('future',w,n), z0=S('soon')-.1;
   // typing: one letter after another from a on
   const typed=(e,x,a,t)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*22)))}, keys=(x,a)=>{for(let i=0;i<x.length;i+=2)ev(a+i/22,'key')};
   scene('inbox',o0-.35,O('lately')+.2,s=>{
@@ -97,7 +97,7 @@ chapters.push(()=>{
     return t=>{show(ti,t,n0-.15,o);show(ft,t,N('used'),o,{dy:14});ft.style.opacity*=.7;tl.forEach(([e,a])=>pop(e,t,a-.15,o));rm.forEach(([e,a])=>pop(e,t,a-.12,o));pop(nm,t,hg-.15,o);pop(lt,t,ld-.1,o);const k=P(t,rf-.12,.4,x=>x*x),q=t>rf+.28?Math.sin((t-rf-.28)*26)*8*Math.exp(-(t-rf-.28)*8):0;put(ro,cl((t-rf+.12)/.1)*(1-P(t,o,.32,io)),0,-420*(1-k)+q);
       pop(ds,t,yo-.15,bd+.35);pop(bb,t,as-.12,o);pc.forEach((e,i)=>{const a=bd-.45+rnd(i+5)*.7,k=P(t,a,.35);put(e,cl((t-a)/.1)*(t<bd+.68?1:0),(rnd(i)-.5)*500*(1-k),-300*(1-k),1,(rnd(i+2)-.5)*120*(1-k))});mine.style.visibility=t>bd+.62?'visible':'hidden';put(mine,1-P(t,o,.32,io),0,0,1+.06*Math.sin(Math.PI*cl((t-bd-.62)/.3)))}});
   /* ── just ask ─────────────────────────── */
-  scene('future',u0-.3,z0+.1,s=>{
+  scene('future',u0-.3,z0,s=>{
     const mn=U('menus'),hu=U('hunting'),bt=U('button'),ju=U('just'),ak=U('ask'),o=z0-.45,X=260,Y=150;
     const p=add('abs paper card','',`left:${X}px;top:${Y}px;width:1400px;height:780px`,s),mr=add('abs','','left:60px;top:40px;width:1240px;display:flex;justify-content:space-between',p),m=['File','Edit','View','Insert','Format','Tools','Window','Help'].map(x=>add('',x,'font-size:42px;font-weight:500',mr));add('abs','','left:0;top:128px;width:1400px;height:3px;background:#17191c1f',p);
     const gl=['<circle cx=20 cy=20 r=13 />','<rect x=7 y=7 width=26 height=26 rx=4 />','<path d="M6 12h28M6 20h28M6 28h18"/>','<path d="M20 6v28M6 20h28"/>','<path d="M8 32L20 8l12 24Z"/>','<path d="M8 20l8 9L33 10"/>','<path d="M8 8l24 24M32 8L8 32"/>','<path d="M6 28c8-22 20-22 28 0"/>'];
@@ -107,5 +107,5 @@ chapters.push(()=>{
     [[7,.0],[28,.62],[21,1.24],[38,1.86],[4,2.48]].forEach(([k,d])=>{const a=U('before')+.55+d;if(a<mn-.5)go(a,.44,X+54+(k%12)*109+47,Y+166+Math.floor(k/12)*118+49,24,46)});
     ev(u0,'whoosh2');ev(mn+.1,'whoosh2');hp.forEach(([x,y,a])=>{go(a,.26,x,y,26,60);ev(a+.26,'wrong')});ev(ju-.3,'whoosh2');go(u0+.1,.5,X+1400-40,Y,34,120);
     const f=add('abs paper','','left:460px;top:450px;width:1000px;height:170px;border-radius:85px',s),x=add('abs big','','left:170px;top:46px;font-size:84px',f);go(ju-.35,.55,555,535,34,200);keys('Just ask',ju+.05);ev(ak+.35,'done');
-    return t=>{const i=P(t,u0-.25,.5,back),q=P(t,ju-.35,.35,io);put(p,cl((t-u0+.25)/.15)*(1-q),0,40*q,mix(.92,1,i));m.forEach((e,j)=>{const k=P(t,mn-.05+j*.05,.7,k=>k*k);put(e,1-cl(k*1.2),0,560*k,1,(rnd(j)-.5)*70*k)});bs.forEach((e,j)=>{const k=P(t,bt+.1+rnd(j+9)*.3,.55,k=>k*k);put(e,1-cl(k*1.1),(rnd(j)-.5)*300*k,520*k,1,(rnd(j+4)-.5)*120*k)});pop(f,t,ju-.25,o,{s:.9});x.textContent='Just ask'.slice(0,Math.max(0,Math.floor((t-ju-.05)*16)))}});
+    return t=>{const i=P(t,u0-.25,.5,back),q=P(t,ju-.35,.35,io);put(p,cl((t-u0+.25)/.15)*(1-q),0,40*q,mix(.92,1,i));m.forEach((e,j)=>{const k=P(t,mn-.05+j*.05,.7,k=>k*k);put(e,1-cl(k*1.2),0,560*k,1,(rnd(j)-.5)*70*k)});bs.forEach((e,j)=>{const k=P(t,bt+.1+rnd(j+9)*.3,.55,k=>k*k);put(e,1-cl(k*1.1),(rnd(j)-.5)*300*k,520*k,1,(rnd(j+4)-.5)*120*k)});pop(f,t,ju-.25,1e9,{s:.9});x.textContent='Just ask'.slice(0,Math.max(0,Math.floor((t-ju-.05)*16)))}});
 });

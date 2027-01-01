@@ -61,6 +61,14 @@
    "pause": 0.28
   },
   {
+   "id": "code",
+   "take": "code3",
+   "speed": 1.07,
+   "gap": 0.65,
+   "pause": 0.28,
+   "say": "Now, words can't move a folder on your computer. Or can they? Underneath, nearly everything digital is code. And code is just another language. Change the words, and the folder moves. Websites, spreadsheets, games: all of it is written. Even pictures can be. This red dot? One line of code. So a machine that masters language, can learn to work almost anything with a screen."
+  },
+  {
    "id": "guess",
    "take": "guess2",
    "gap": 0.6,
@@ -122,12 +130,12 @@
    "pause": 0.26
   },
   {
-   "id": "code",
-   "take": "code2",
+   "id": "best",
+   "take": "best1",
+   "speed": 1.06,
    "gap": 0.8,
-   "speed": 1.07,
-   "say": "But how can something that guesses words move your files? Because underneath, nearly everything digital is code. And code is just another language. Change the words, and the folders move. That's why it can do almost anything on a computer. And why most of the interesting things happen here, with the agents.",
-   "pause": 0.26
+   "pause": 0.28,
+   "say": "And agents are getting very good at this. At the 2025 world finals for student programmers, the best team solved eleven of the twelve problems. An AI solved all twelve. So this is where most of the interesting things happen: with the agents."
   },
   {
    "id": "assistant",
@@ -142,7 +150,8 @@
    "gap": 0.8,
    "take": "three2",
    "speed": 1.05,
-   "say": "So how do you use one? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach."
+   "say": "So how do you use one? Think of it as three compartments. The app: where you work. The settings: how it behaves. And the tools: what it can reach.",
+   "pause": 0.3
   },
   {
    "id": "devices",
@@ -153,118 +162,158 @@
     "",
     "them"
    ],
-   "say": "One. The app. Open it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them."
+   "say": "One. The app. Open it in a browser, or install it: on a phone, a tablet, or a computer. Same account, same chats, wherever you left them.",
+   "pause": 0.3
   },
   {
    "id": "two",
    "take": "two3",
    "gap": 0.8,
    "speed": 1.05,
-   "say": "Two. The settings. This is how you teach it to behave. And it goes for chats and agents alike, so it doesn't matter where you type."
+   "say": "Two. The settings. This is how you teach it to behave. And it goes for chats and agents alike, so it doesn't matter where you type.",
+   "pause": 0.3
   },
   {
    "id": "why",
    "gap": 0.6,
    "take": "why",
    "speed": 1.04,
-   "say": "So why is AI brilliant for some people, and useless for others? Mostly, because it knows nothing about them. Left alone, every new chat begins as a very clever stranger."
+   "say": "So why is AI brilliant for some people, and useless for others? Mostly, because it knows nothing about them. Left alone, every new chat begins as a very clever stranger.",
+   "pause": 0.3
   },
   {
    "id": "rules",
    "take": "rules",
    "gap": 0.8,
    "speed": 1.04,
-   "say": "So tell it. There's a box for that in the settings. Always answer in plain words. Always check the price list first. Those are your rules, and they come along every time."
+   "say": "So tell it. There's a box for that in the settings. Always answer in plain words. Always check the price list first. Those are your rules, and they come along every time.",
+   "pause": 0.3
   },
   {
    "id": "memory",
    "take": "memory",
    "gap": 0.8,
    "speed": 1.05,
-   "say": "The rest, it picks up as you go. It notices that you run a bakery, and that you like short answers, and it keeps that in a little notebook, called memory. You can open it, and cross out anything that's wrong."
+   "say": "The rest, it picks up as you go. It notices that you run a bakery, and that you like short answers, and it keeps that in a little notebook, called memory. You can open it, and cross out anything that's wrong.",
+   "pause": 0.3
   },
   {
    "id": "under",
    "take": "under3",
    "gap": 1.0,
    "speed": 1.05,
-   "say": "Underneath, none of this is mysterious. It's text. Notes, that the AI reads before it answers. On your own computer, you can open them yourself: a file, that ends in dot MD. Sounds technical. It's a notepad. Prices in kroner. Keep it friendly. And never, ever, write the word artisanal."
+   "say": "Underneath, none of this is mysterious. It's text. Notes, that the AI reads before it answers. On your own computer, you can open them yourself: a file, that ends in dot MD. Sounds technical. It's a notepad. Prices in kroner. Keep it friendly. And never, ever, write the word artisanal.",
+   "pause": 0.3
   },
   {
    "id": "where",
    "take": "where4",
    "gap": 1.0,
    "speed": 1.08,
-   "say": "So where are the notes kept? On your phone, or in a browser: in the cloud. The work can happen there too, on a borrowed computer, while you sleep. But that one doesn't have your browser, where you're already logged in. Or your files. Or your programs. So for bigger projects, many people use their own computer. And then the notes live there too, right in the project folder."
+   "say": "So where are the notes kept? On your phone, or in a browser: in the cloud. The work can happen there too, on a borrowed computer, while you sleep. But that one doesn't have your browser, where you're already logged in. Or your files. Or your programs. So for bigger projects, many people use their own computer. And then the notes live there too, right in the project folder.",
+   "pause": 0.3
   },
   {
    "id": "desk",
    "take": "desk2",
    "gap": 0.9,
    "speed": 1.06,
-   "say": "Everything it has to read at once is called the context. Your rules. The memory. Your files. And the whole conversation so far. Think of it as a desk. The more it learns, and the more rules you add, the higher the pile. And at some point, it starts losing things."
+   "say": "Everything it has to read at once is called the context. Your rules. The memory. Your files. And the whole conversation so far. Think of it as a desk. The more it learns, and the more rules you add, the higher the pile. And at some point, it starts losing things.",
+   "pause": 0.3
   },
   {
    "id": "skill",
    "take": "skill4",
    "gap": 1.0,
    "speed": 1.06,
-   "say": "That's why there are skills. Think of a bookshelf. One book for the invoices. One for the weekly menu. The AI only looks at the titles. Ask for this week's menu, and it recognises the job, and takes out the right book. Or write: long task, and it finds the one that says: split this up, and call in more agents."
+   "say": "That's why there are skills. Think of a bookshelf. One book for the invoices. One for the weekly menu. The AI only looks at the titles. Ask for this week's menu, and it recognises the job, and takes out the right book. Or write: long task, and it finds the one that says: split this up, and call in more agents.",
+   "pause": 0.3
   },
   {
    "id": "four",
    "take": "four4",
    "gap": 1.0,
    "speed": 1.06,
-   "say": "So, from the bottom up. First, permissions: what it may do with your tools, and your computer. You set those yourself, in the app. Just writing it in the chat won't change them. Then your rules: always there. Then memory: what it picks up by itself. And on top, the skills: taken out only when they're needed."
+   "say": "So, from the bottom up. First, permissions: what it may do with your tools, and your computer. You set those yourself, in the app. Just writing it in the chat won't change them. Then your rules: always there. Then memory: what it picks up by itself. And on top, the skills: taken out only when they're needed.",
+   "pause": 0.3
   },
   {
    "id": "menu",
    "take": "menu3",
    "gap": 1.5,
    "speed": 1.05,
-   "say": "So, does it make a difference? Here's this week's menu, without any of that. It could be anybody's. And here it is with it. It knows your shop, it follows your rules, and it looks the way you like it."
+   "say": "So, does it make a difference? Here's this week's menu, without any of that. It could be anybody's. And here it is with it. It knows your shop, it follows your rules, and it looks the way you like it.",
+   "pause": 0.3
   },
   {
    "id": "builtin",
    "take": "builtin3",
    "gap": 0.8,
    "speed": 1.07,
-   "say": "Three. The tools. So now you have a model, in an app, with your rules and your skills. But on its own, it can still only write. So a few tools come built in. It can search the web, run code, and build a spreadsheet."
+   "say": "Three. The tools. So now you have a model, in an app, with your rules and your skills. But on its own, it can still only write. So a few tools come built in. It can search the web, run code, and build a spreadsheet.",
+   "pause": 0.3
   },
   {
    "id": "inside",
    "take": "inside3",
    "gap": 1.05,
    "speed": 1.04,
-   "say": "Ask ChatGPT for a picture, and it just walks next door, to the model that paints."
+   "say": "Ask ChatGPT for a picture, and it just walks next door, to the model that paints.",
+   "pause": 0.3
   },
   {
    "id": "connect",
    "take": "connect3",
    "gap": 1.05,
    "speed": 1.08,
-   "say": "For all your other programs, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others. This whole video needed just one such connection: Higgsfield. And a plugin? That's several of them, in one box."
+   "say": "For all your other programs, it needs a way in. That's called an API, and MCP is the standard that lets any AI use it. In practice, you pick a program from a list, sign in, done. And now, the app on your phone can work in all the others. This whole video needed just one such connection: Higgsfield. And a plugin? That's several of them, in one box.",
+   "pause": 0.3
   },
   {
    "id": "oneplace",
    "take": "oneplace3",
    "gap": 1.05,
    "speed": 1.07,
-   "say": "Now, some programs come with an AI already inside, like Gemini in Gmail. Handy. But lately, every program has its own. Ten programs, ten little AIs, and none of them knows what the others know. And the closest one isn't always the cleverest. So pick one AI you like, and connect your programs to that. One place to ask, one set of rules, and it already knows you."
+   "say": "Now, some programs come with an AI already inside, like Gemini in Gmail. Handy. But lately, every program has its own. Ten programs, ten little AIs, and none of them knows what the others know. And the closest one isn't always the cleverest. So pick one AI you like, and connect your programs to that. One place to ask, one set of rules, and it already knows you.",
+   "pause": 0.3
   },
   {
    "id": "picks",
    "take": "picks3",
    "gap": 1.1,
    "speed": 1.07,
-   "say": "Some of the most used are the everyday ones: your mail, your calendar, your documents. Then there's Canva, for design. Buffer, for social media. And for pictures, video and sound, Higgsfield: one of the leaders right now, with all of it under one roof. Can't find yours on the list? Ask your agent. It can often build the connection itself."
+   "say": "Some of the most used are the everyday ones: your mail, your calendar, your documents. Then there's Canva, for design. Buffer, for social media. And for pictures, video and sound, Higgsfield: one of the leaders right now, with all of it under one roof. Can't find yours on the list? Ask your agent. It can often build the connection itself.",
+   "pause": 0.3
   },
   {
    "id": "future",
    "take": "future",
-   "gap": 1.2,
+   "gap": 0.7,
    "say": "And before long, that may be how we use computers altogether. No menus. No hunting for the right button. You just ask."
+  },
+  {
+   "id": "soon",
+   "take": "soon1",
+   "speed": 1.05,
+   "gap": 0.95,
+   "pause": 0.3,
+   "say": "And maybe no programs, either. Need one? Your AI writes it on the spot, you use it once, and throw it away. In theory, that goes for anything on a screen. Even a film. Today, the lifelike scenes still need a specialist. But maybe not forever."
+  },
+  {
+   "id": "letters",
+   "take": "letters1",
+   "speed": 1.06,
+   "gap": 0.8,
+   "pause": 0.3,
+   "say": "And why stop at the screen? DNA is written too, with just four letters. So researchers let a model read it, and then asked it to write some. Almost three hundred tries. Sixteen of them worked: tiny bacteria hunters, that nature had never made."
+  },
+  {
+   "id": "itself",
+   "take": "itself1",
+   "speed": 1.05,
+   "gap": 1.0,
+   "pause": 0.3,
+   "say": "And AI is made of code as well. So it can work on itself. One of Google's has already found a way to train Gemini a little faster. So here's a hunch. Whatever can be written down, a machine can learn to write. New medicines. New materials. Things we don't even have a word for yet. It's just a guess, of course. But then, guessing is how we got here."
   },
   {
    "id": "map",
