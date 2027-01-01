@@ -4,6 +4,7 @@ A scene names its recording ("take"), can use only a part of it ("cut": [first w
 a little faster, in the same voice ("speed": 1.03).
 Breathing: a sentence is followed by a short pause, a comma by a shorter one. Where a new picture comes in the middle of a
 scene, "rest": {"word": seconds} gives the silence in front of that word ("word#2" = the second time it is said).
+"turn": {"word#1": seconds} is the same for a page that turns in the middle of a scene.
 "lead" is how much of the silence in front of a scene the pictures may use: they turn the page before the voice goes on."""
 import difflib, json, os, re, subprocess, sys, wave
 import numpy as np
@@ -121,7 +122,8 @@ for i,sc in enumerate(film['scenes']):
     m = lambda s: float(np.interp(s,px,py))
     at = [(t+m(a),t+m(b)) for a,b in at]
     out = [[w, round(float(p),3), round(float(q),3)] for w,(p,q) in zip(mine,at)]
-    leads = {k:round(min(.35,max(0,v0-.38)),3) for k,v0 in want.items()}; leads[0] = sc.get('lead',0)
+    tn = sc.get('turn',{}); nth = lambda k:f'{mine[k]}#{mine[:k+1].count(mine[k])}'
+    leads = {k:round(tn.get(nth(k),min(.35,max(0,v0-.38))),3) for k,v0 in want.items()}; leads[0] = sc.get('lead',0)
     scenes.append({'id':sc['id'],'start':round(t,3),'end':round(t+d,3),'words':out,'leads':leads})
     parts += [y, np.zeros(int(sc['gap']*SR),np.float32)]
     t += d + int(sc['gap']*SR)/SR

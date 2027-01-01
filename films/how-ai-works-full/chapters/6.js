@@ -1,6 +1,6 @@
 chapters.push(()=>{
   /* ── three: the tools ─────────────────── */
-  const b0=S('builtin'), B=(w,n)=>W('builtin',w,n), i0_=S('inside'), fw=B('few')-.25;
+  const b0=S('builtin'), B=(w,n)=>W('builtin',w,n), i0_=S('inside'), fw=B('so',2)-.1;
   open('teal',b0-1.3,1282,324,34);
   // what you have so far, and the one thing still missing
   scene('tools',b0-1.25,fw+.3,s=>{const Y=100,c=cabinet(s,Y),to=B('tools'),so=B('so'),mo=B('model'),ap=B('app'),ru=B('rules'),sk=B('skills'),ow=B('own'),wr=B('only'),e=fw-.4;filled(c,2);
@@ -63,8 +63,8 @@ chapters.push(()=>{
   const O=(w,n)=>W('oneplace',w,n), n0=S('picks'), N=(w,n)=>W('picks',w,n), u0=S('future'), U=(w,n)=>W('future',w,n), z0=S('soon')-.1;
   // typing: one letter after another from a on
   const typed=(e,x,a,t)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*22)))}, keys=(x,a)=>{for(let i=0;i<x.length;i+=2)ev(a+i/22,'key')};
-  scene('inbox',o0-.35,O('lately')+.2,s=>{
-    const op=O('programs')-.1,bt=O('gemini'),as=O('gmail')+.05,dz=O('handy')-.05,o=O('lately')-.3,Y=130,X=560,ask='Tidy up my inbox';
+  scene('inbox',o0-.35,O('but')+.2,s=>{
+    const op=O('programs')-.1,bt=O('gemini'),as=O('gmail')+.05,dz=O('handy')-.05,o=O('but')-.3,Y=130,X=560,ask='Tidy up my inbox';
     const g=add('abs paper card','<div class="abs big" style="left:48px;top:40px;font-size:72px">Gmail</div>',`left:${X}px;top:${Y}px;width:800px;height:800px`,s),f=add('abs','','left:36px;top:690px;width:728px;height:80px;border-radius:40px;background:#fff;box-shadow:inset 0 0 0 3px #17191c2e',g),tx=add('abs','','left:84px;top:14px;font-size:44px;font-weight:460;white-space:nowrap',f);
     const btn=add('abs mid',`<svg width=40 height=40 viewBox="0 0 40 40" style="margin-right:12px"><path d="M20 2c2 11 7 16 18 18-11 2-16 7-18 18-2-11-7-16-18-18C13 18 18 13 20 2Z" fill="${TEAL}"/></svg>Gemini`,'right:36px;top:36px;height:76px;padding:0 30px;border-radius:38px;background:#12393b14;font-size:42px;font-weight:540',g);
     const TG={Bills:[SUN,INK],Family:[TEAL,'#fff'],Offers:['#17191c1c',INK]},to=[0,2,4,1,3,5];
@@ -72,8 +72,8 @@ chapters.push(()=>{
     ev(op,'pop');ev(bt,'pop');keys(ask,as);ev(dz,'done');go(op-.35,.45,X+760,Y,28,130);go(bt-.3,.42,X+764,Y+40,22,60);go(as-.3,.4,X+84,Y+730,20,60);
     return t=>{pop(g,t,op-.15,o,{s:.93});pop(btn,t,bt-.12);typed(tx,ask,as,t);const k=P(t,dz-.15,.7,io);ml.forEach(m=>{const r=mix(m.i,to[m.i],k),f=Math.sin(Math.PI*k)*(to[m.i]-m.i)*7;m.e.style.transform=`translate(${f}px,${150+r*86}px)`;m.tag.style.opacity=cl(k*2-1);m.tag.style.transform=`scale(${mix(.7,1,k)})`})}});
   /* ── one AI for all of them ───────────── */
-  scene('oneplace',O('lately')-.35,n0+.3,s=>{
-    const la=O('lately'),t2=O('ten',2),no=O('none'),cs=O('closest'),pk=O('pick'),cn=O('connect'),o=n0-.45;
+  scene('oneplace',O('but')-.35,n0+.3,s=>{
+    const la=O('but'),t2=O('ten',2),no=O('none'),cs=O('closest'),pk=O('pick'),cn=O('connect'),o=n0-.45;
     const tl=['Mail','Calendar','Notes','Photos','Maps','Shop','Music','Bank','Documents','Travel'].map((n,i)=>{const x=110+(i%5)*345,y=i<5?120:620,a=la+.05+i*.11,b=t2+i*.07;ev(a,'tick');ev(b,'pop');const e=add('abs paper card mid',n,`left:${x}px;top:${y}px;width:320px;height:170px;font-size:50px;font-weight:540`,s),q=add('abs','',`left:${x+274}px;top:${y-22}px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0,#c9d2d1 55%,#8fa19f 100%);box-shadow:0 6px 14px #0004`,s);return{e,q,a,b,x:x+160,y:i<5?290:620}});
     const bb=[[330,340],[1190,360],[520,484]].map(([x,y],i)=>{ev(no+i*.32,'pop');return[add('abs bub paper','And you are?',`left:${x}px;top:${y}px;height:96px;line-height:92px;border-radius:48px;padding:0 42px;font-size:44px;transform-origin:${i==2?'50% 100%':'50% 0'}`,s),no-.1+i*.32]});
     const [,cq]=word(s,'The closest one isn’t always the cleverest',{size:84,y:402,color:'#fff',t:cs,b:pk-.6,arc:110});

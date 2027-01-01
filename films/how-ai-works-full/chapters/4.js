@@ -41,7 +41,7 @@ chapters.push(()=>{
   const dk=add('abs','<svg width=160 height=160 viewBox="0 0 160 160"><path d="M40 84l28 28 54-62" fill=none stroke="#fff" stroke-width=17 stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="1 1"/></svg>','left:880px;top:465px;z-index:9');const dkp=dk.querySelector('path');
   draws.push(t=>{const a=L('done')-.02,on=t>=a&&t<re-.1;dk.style.visibility=on?'visible':'hidden';if(on){dkp.style.strokeDashoffset=1-P(t,a,.3,io);dk.style.opacity=1-P(t,re-.4,.2)}});
   /* ── something finished ───────────────── */
-  const Q=(w,n)=>W('result',w,n), ans=re, fin=Q('something'), fr=Q('four');
+  const Q=(w,n)=>W('result',w,n), ans=re, fin=Q('something'), fr=Q('or');
   scene('made',ans-.35,fr+.2,s=>{
     const an=add('abs bub paper','First, choose a name. Then…','left:560px;top:454px;transform-origin:0 100%',s), wb=an.getBoundingClientRect();an.style.left=(1920-wb.width)/2+30+'px';
     const bx=(1920-wb.width)/2-32;go(ans-.25,.5,bx,524,26,80);
