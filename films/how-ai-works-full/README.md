@@ -1,7 +1,7 @@
 # How to AI
 
 The code behind the longer (10:55) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
-Many kinds of AI, all of which learn by guessing; language models, which read what you write and guess the next word; why language is the special one (loans, laws, chemistry, DNA and code are all written, and so is AI); how an agent differs from a chat, what the assistant is for (a Dot in ChatGPT, Duet in Claude), and the model behind all three.
+Many kinds of AI, all of which learn by guessing; language models, which read what you write and guess the next word; why language is the special one (loans, laws, science, medicine, DNA and code are all written, and so is AI); how an agent differs from a chat, what the assistant is for (a Dot in ChatGPT, Duet in Claude), and the model behind all three.
 From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (a folder on your computer, or the same in the cloud), the tools (connectors to your programs, and other AIs) and the settings (permissions, which are part of the app's code, notes, which are plain text in .md files that it reads before it starts, and skills). It ends with a first project, step by step: a bakery folder as the template, and next to it an empty folder for the viewer's own idea.
 
 | File | What it does |
