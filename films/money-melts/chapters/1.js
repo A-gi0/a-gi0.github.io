@@ -8,8 +8,8 @@ chapters.push(()=>{
     hide(-1,.02);go(-.2,.1,...h.stop,0);go(lk+.1,.42,...kn,38,120);go(op+.2,.5,...h2.stop,160);ev(.9,'whoosh2');ev(lk+.05,'wrong');ev(lk+.5,'key');for(let i=0;i<12;i++)ev(co+.3+i*.13,'tick');ev(op+.05,'whoosh2');for(let i=0;i<5;i++)ev(D('still')-.3+i*.09,'tick');
     // the notes hang over the open drawer, go down into it, and come up again as they were
     const up=t=>{const a=P(t,D('dollars')-.1,.9,io),b=P(t,op+.1,.75,back);return 1-a+(t>lk?b:0)};
-    return t=>{const shut=t>=lk&&t<op,z=bu,o=1-P(t,z,.3),sq=1-.05*Math.sin(Math.PI*cl((t-lk)/.3))-.05*Math.sin(Math.PI*cl((t-op)/.3));
-      at(dO,X,Y,{o:shut?0:o,calm:1,sy:t<op?1:sq});at(dC,X,Y,{o:shut?o:0,calm:1,sy:sq,up:0});
+    return t=>{const c_=P(t,lk,.16,lin)*(1-P(t,op,.16,lin)),shut=c_>.5,z=bu,o=1-P(t,z,.3),sq=1-.05*Math.sin(Math.PI*cl((t-lk)/.3))-.05*Math.sin(Math.PI*cl((t-op)/.3));
+      at(dO,X,Y,{o:o*(1-c_),calm:1,sy:t<op?1:sq});at(dC,X,Y,{o:o*c_,calm:1,sy:sq,up:0});
       N_.forEach((e,i)=>{const k=up(t-i*.05),y=mix(Y-170,Y-545+Math.abs(i-2)*16,k),x=X+(i-2)*mix(58,t<lk?190:250,k);put(e,shut?0:o,x,y-(t<lk?6*Math.sin(t*1.7+i):0),mix(.86,1,k),(i-2)*mix(1.5,5,k))});
       show(h,t,-1,lk-.1);show(h2,t,op+.25,z);live(cal,t,co,op+.05,1560,800)}});
   // the same hundred dollars, half the shopping

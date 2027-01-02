@@ -10,6 +10,8 @@ Two things never change: **the dot and the voice.** The look may vary from film 
 Work in this order, and show the owner the result of each step before the next one: idea → script → voice → pictures → animation → film.
 Nothing goes public without a clear yes. Uploads to YouTube start as private.
 
+Read [lessons.md](lessons.md) too: what went wrong in earlier films, and how several films share one toolkit.
+
 ## 1. The idea comes before the script
 
 - The viewers are smart adults. Take something complex and make it simple. Don't explain something simple.

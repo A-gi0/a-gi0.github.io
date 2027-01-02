@@ -52,7 +52,7 @@ chapters.push(()=>{
   scene('older',ak-.05,ai+.3,s=>{
     const aw=B('kept')-.35,lo=B('looks')-.35,st=stars(s,50),h1=tx(s,'30 years ago',460,150,104,WHITE),h2=tx(s,'Today',960,64,116,WHITE),a=sp(s,'woman',330),b=sp(s,'granny',610),ho=sp(s,'house',330),d=dark(s,500),w=add('abs big','<div style="font-size:132px">$800</div><div style="font-size:54px;font-weight:460;margin-top:10px">a month</div>','inset:0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1',d),l=lab(s,'the same $800 a month',1400,965,60,WHITE);d.style.boxShadow='0 30px 60px #0006, inset 0 0 0 3px #ffffff22';
     go(ak+.05,.5,...h1.stop,80);go(lo+.1,.5,...h2.stop,80);ev(B('house')-.1,'pop');ev(aw+.1,'wrong');ev(lo+.1,'whoosh2');ev(lo+1.0,'done');
-    return t=>{const z=ai,k=P(t,lo,1.0,io),sh=3*Math.sin(t*16)*fade(t,aw,lo,.3);show(h1,t,ak+.15,lo-.1);show(h2,t,lo+.25,z);st.draw(t,fade(t,aw-.1,lo));live(ho,t,B('bought')-.3,z,420,960);live(a,t,ak+.1,lo+.2,1010,960,{sy:1-.1*P(t,aw,.3)*(1-k),o:1-k});live(b,t,lo+.1,z,900,960,{s:mix(.56,1,k)});
+    return t=>{const z=ai,k=P(t,lo,1.0,io),sh=3*Math.sin(t*16)*fade(t,aw,lo,.3);show(h1,t,ak+.15,lo-.1);show(h2,t,lo+.25,z);st.draw(t,fade(t,aw-.1,lo));live(ho,t,B('bought')-.3,z,420,960);live(a,t,ak+.1,lo+.25,mix(1010,900,k),960,{sy:1-.1*P(t,aw,.3)*(1-k),s:mix(1,1.5,k)});live(b,t,lo+.2,z,mix(1010,900,k),960,{s:mix(.56,1,k)});
       const o=cl((t-aw+.05)/.2)*(1-P(t,z,.3)),y=mix(376,690,k)-130*(1-P(t,aw-.05,.4,x=>1-(1-x)**2));put(d,o,mix(1010,1290,k)+sh,y-120*Math.sin(Math.PI*k),mix(1,.34,k));show(l,t,lo+.9,z)}});
   // the ground ends at nought: behind that edge, prices fall
   scene('edge',ai-.05,o0+1,s=>{
