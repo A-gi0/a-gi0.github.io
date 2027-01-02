@@ -69,7 +69,7 @@ chapters.push(()=>{
   const ba=L('bacteria'),bu=L('they'),lb=L('lab'),so_=L('some');
   enter('ink','phage',ph,[947,884,54],[947,884,54],k0-.62,{zoom:0,arc:150,max:120,map:track([[ph+.28,0],[vi+.15,14],[ba+.5,45],[bu-.05,54],[lb+.35,104],[so_+.5,114],[k0-.7,119]])});
   scene('virus',ph,k0+.1,s=>{
-    const wk=L('worked'),o=k0-.95,c1=add('abs c big','Written by an AI','top:130px;font-size:160px;color:#fff',s),c2=add('abs c big','Some of them worked','top:130px;font-size:160px;color:#fff',s),ft=add('abs c','Bacteriophages: they only infect bacteria. Published in Science, 2026','top:992px;font-size:34px;font-weight:440;color:#fff',s),ok=[[1,0],[4,1],[7,2]].map(([i,j])=>{const[x,y]=[[276,475],[494,584],[685,432],[899,520],[1111,432],[1336,584],[1554,475]][i===1?1:i===4?4:6],a=wk-.05+j*.14;ev(a,j==2?'done':'tick');return[add('abs',tick('#2f9e6b',84),`left:${x-42}px;top:${y-132}px`,s),a]});
+    const wk=L('worked'),o=k0-.95,c1=add('abs c big','Written by an AI','top:142px;font-size:136px;color:#fff',s),c2=add('abs c big','Some of them worked','top:142px;font-size:136px;color:#fff',s),ft=add('abs c','Bacteriophages: they only infect bacteria. Published in Science, 2026','top:992px;font-size:34px;font-weight:440;color:#fff',s),ok=[[1,0],[4,1],[7,2]].map(([i,j])=>{const[x,y]=[[276,475],[494,584],[685,432],[899,520],[1111,432],[1336,584],[1554,475]][i===1?1:i===4?4:6],a=wk-.05+j*.14;ev(a,j==2?'done':'tick');return[add('abs',tick('#2f9e6b',84),`left:${x-42}px;top:${y-132}px`,s),a]});
     return t=>{show(c1,t,vi+.05,so_-.35);show(c2,t,so_-.1,o);ok.forEach(([e,a])=>pop(e,t,a-.1,o));show(ft,t,ba-.1,o,{dy:10});ft.style.opacity*=.6}});
   /* ── and behind every screen: code ────── */
   const K=(w,n)=>W('code',w,n);

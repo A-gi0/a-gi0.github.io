@@ -177,6 +177,6 @@ chapters.push(()=>{
   const A2=(w,n)=>W('around',w,n), t0=S('tools'), cx_=t0-.62;
   enter('teal','around',ar0-.35,[942,762,66],[942,762,66],cx_,{zoom:0,arc:80,map:track([[A2('programs')-.75,0],[A2('it')+.1,58],[cx_-.1,118]])});
   scene('around',ar0-.1,t0+.1,s=>{
-    const one=A2('one')-.1,kn=A2('know')-.2,pr=A2('programs')-.1,h=add('abs c big','One AI','top:110px;font-size:220px;color:#fff',s),h2=add('abs c','and your programs come to it','top:340px;font-size:60px;font-weight:460;color:#fff',s),b=add('abs bub paper','Mum: not a customer.','left:1030px;top:616px;height:108px;line-height:104px;border-radius:54px;padding:0 46px;font-size:54px;transform-origin:0 100%',s);ev(one,'pop');ev(kn,'pop');[0,1,2,3,4].forEach(i=>ev(pr+.2+i*.4,'tick'));ev(cx_-.5,'done');
-    return t=>{show(h,t,one-.1,cx_-.05);show(h2,t,pr,cx_-.05,{dy:16});h2.style.opacity*=.8;pop(b,t,kn-.1,pr-.15)}});
+    const one=A2('one')-.1,kn=A2('know')-.2,pr=A2('programs')-.1,h=add('abs c big','One AI','top:110px;font-size:220px;color:#fff',s),h2=add('abs c','and your programs come to it','top:340px;font-size:60px;font-weight:460;color:#fff',s),b=add('abs bub paper','Mum: not a customer.','left:990px;top:600px;height:108px;line-height:104px;border-radius:54px;padding:0 46px;font-size:54px;transform-origin:0 100%',s);ev(one,'pop');ev(kn,'pop');[0,1,2,3,4].forEach(i=>ev(pr+.2+i*.4,'tick'));ev(cx_-.5,'done');
+    return t=>{show(h,t,one-.1,cx_-.05);show(h2,t,pr,cx_-.05,{dy:16});h2.style.opacity*=.8;pop(b,t,kn-.1,pr-.5)}});
 });
