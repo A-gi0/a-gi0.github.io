@@ -1,8 +1,8 @@
 # How to AI
 
-The code behind the longer (10:57) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
-Many kinds of AI, all of which learn by guessing; language models, which read what you write and guess the next word; why language is the special one (loans, laws, science, medicine, DNA and code are all written, and so is AI); how an agent differs from a chat, what the assistant is for (a Dot in ChatGPT, Duet in Claude), and the model behind all three.
-From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (a folder on your computer, or the same in the cloud, which is a data centre), the tools (connectors to your programs, and other AIs) and the settings (permissions, which are part of the app's code, notes, which are plain text in .md files that it reads before it starts, and skills). It ends with a first project, step by step: a bakery folder as the template, and next to it an empty folder for the viewer's own idea.
+The code behind the longer (11:04) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
+Many kinds of AI, all of which learn by guessing; language models, which read what you write and guess the next word; why language is the special one (loans, laws, science, medicine, DNA and code are all written, and so is AI); how an agent differs from a chat.
+From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (a tab for the chat and one for the agent, the assistant for half an idea, which is a Dot in ChatGPT and Duet in Claude, the model behind all three, and a folder on your computer, or the same in the cloud, which is a data centre), the tools (connectors to your programs, and other AIs) and the settings (permissions, which are part of the app's code, notes, which are plain text in .md files that it reads before it starts, and skills, each a folder with its name and a `SKILL.md` in it). It ends with a first project, step by step: a bakery folder as the template, and next to it an empty folder for the viewer's own idea.
 
 | File | What it does |
 | --- | --- |
@@ -13,6 +13,7 @@ From there one example runs through the whole film: Nora, who has a bakery and w
 | `noise.py`, `env.py` | The picture that appears out of noise, and the loudness curve the dot speaks with |
 | `street.py` | More empty wall beside the paper street, so that the camera can stop at the hospital |
 | `noball.py` | Takes the filmed ball out of the clip with the laptop and the data centre, so that the drawn dot makes the jump |
+| `qa/` | Looks through the whole film: `stale.mjs` finds pictures drawn before their clip pictures were ready, `flash.py` blinks, `held.py` clips in which something moves only in every second picture |
 | `mix.py` | Narration, music and synthesised sound effects, plus `captions.srt` |
 | `tween.py` | Pictures in between two pictures of a clip, so clips that are stretched to fit the voice stay smooth |
 | `render.mjs`, `full.sh` | Renders every frame with headless Chromium and encodes the film |

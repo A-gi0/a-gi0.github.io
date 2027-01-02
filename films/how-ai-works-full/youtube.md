@@ -14,29 +14,29 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 2:49 A chat or an agent?
 3:04 Meet Nora: a website for a bakery
 3:18 A folder and a loop
-3:43 Only half an idea? The assistant
-4:05 The model behind them, and how strong
-4:20 How to use it, and how to use it well
-4:41 The app: where you work
-5:04 One AI that knows you, or ten that don't
-5:27 The tools: what it can reach
-5:47 Four hundred receipts
-6:00 Other AIs as tools
-6:23 The settings: how it works your way
-6:32 Permissions: what it may do
-6:54 Notes: plain text it reads before it starts
-7:12 The main one: CLAUDE.md or AGENTS.md
-7:26 Memory: notes it writes itself
-7:38 Skills: one thing, just the way you like it
-8:19 Change them by hand
-8:35 Or just say it in the chat
-8:45 All you have to do: talk to it
-8:54 The whole picture
-9:06 Try it: a folder, the app, and what you want
-9:51 Now with your own folder
-10:01 How this film was made
-10:32 A hunch
-10:44 Your turn
+3:43 How to use it, and how to use it well
+4:05 The app: where you work
+4:14 Only half an idea? The assistant
+4:38 The model behind them, and how strong
+5:07 One AI that knows you, or ten that don't
+5:30 The tools: what it can reach
+5:50 Four hundred receipts
+6:02 Other AIs as tools
+6:25 The settings: how it works your way
+6:39 Permissions: what it may do
+7:01 Notes: plain text it reads before it starts
+7:19 The main one: CLAUDE.md or AGENTS.md
+7:33 Memory: notes it writes itself
+7:45 Skills: one thing, just the way you like it
+8:26 Change them by hand
+8:42 Or just say it in the chat
+8:53 All you have to do: talk to it
+9:01 The whole picture
+9:13 Try it: a folder, the app, and what you want
+9:59 Now with your own folder
+10:08 How this film was made
+10:39 A hunch
+10:51 Your turn
 
 The narration, the music, the paper scenes and the food photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 

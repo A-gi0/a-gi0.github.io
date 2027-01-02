@@ -79,6 +79,7 @@ Pictures
 - [ ] With the sound off, each picture still shows the idea.
 - [ ] Things from real life look real. Names in app windows are the real ones.
 - [ ] No lag, no jerks, no hard cuts, and boxes that stand still once they're open.
+- [ ] No blinks: the blink and lag checks (`qa/` in `films/how-ai-works-full`) are run on the **whole** film, every time, not only on what changed.
 - [ ] Order and names are the same in the menu, the parts, the examples and the summary.
 
 File
