@@ -105,14 +105,14 @@ chapters.push(()=>{
   open('teal',g0-.35,1198,814,44,{arc:0});
   const PX=650,PY=120,PWD=1160,PHT=840;
   scene('many',g0-.3,y0+.2,s=>{s.style.isolation='isolate';
-    const me_=G('claude')-.05,no=G('painter')-.15,bw=G('borrows')-.1,cn=G('connection')-.35,sm=G('some')-.15,dz=G('dozens')-.1,al=G('once'),pi=G('pictures')-.05,fl=G('film')-.1,mu=G('music')-.1,vo=G('voices')-.1,o=y0-.5;
+    const me_=G('claude')-.05,no=G('painter')-.15,bw=G('borrows')-.1,cn=G('one')-.15,sm=G('some')-.15,dz=G('dozens')-.1,al=G('once'),pi=G('pictures')-.05,fl=G('film')-.1,mu=G('music')-.1,vo=G('voices')-.1,o=y0-.5;
     // Claude, and next to it nobody
-    const me=add('abs paper card mid','<div><div class=big style="font-size:84px">Claude</div><div id=or style="font-size:42px;font-weight:440;margin-top:12px">or any other AI</div></div>',`left:100px;top:400px;width:400px;height:280px`,s),or=me.querySelector('#or'),em=add('abs','<svg width=360 height=280 fill=none stroke="#ffffff90" stroke-width=6><rect x=4 y=4 width=352 height=272 rx=30 stroke-dasharray="22 20"/></svg><div class=abs style="left:0;width:360px;text-align:center;top:108px;font-size:48px;font-weight:460;color:#ffffffc0">nobody home</div>','left:540px;top:400px;width:360px;height:280px',s);ev(me_,'pop');ev(no,'wrong');
+    const me=add('abs paper card mid','<div><div class=big style="font-size:84px">Claude</div><div style="position:relative;height:52px;font-size:42px;font-weight:440;margin-top:12px"><div id=o1 class=abs style="left:-60px;right:-60px;top:0">good with words</div><div id=or class=abs style="left:-60px;right:-60px;top:0">or any other AI</div></div></div>',`left:100px;top:400px;width:400px;height:280px`,s),or=me.querySelector('#or'),o1_=me.querySelector('#o1'),em=add('abs','<svg width=360 height=280 fill=none stroke="#ffffff90" stroke-width=6><rect x=4 y=4 width=352 height=272 rx=30 stroke-dasharray="22 20"/></svg><div class=abs style="left:0;width:360px;text-align:center;top:108px;font-size:48px;font-weight:460;color:#ffffffc0">nobody home</div>','left:540px;top:400px;width:360px;height:280px',s);ev(me_,'pop');ev(no,'wrong');
     go(me_-.1,.5,470,412,30,140);go(no-.4,.5,870,414,30,120);
     // one of them, through one connection
     const ln=add('abs',`<svg width=1920 height=1080 fill=none stroke="#fff" stroke-width=14 stroke-linecap=round><path d="M500 540H1100"/></svg>`,'left:0;top:0',s),lp=ln.querySelector('path');s.prepend(ln);
     const B0={x:1100,y:250,w:600,h:470},on=add('abs','<img src="frames/bakery/0003.jpg" style="width:100%;height:100%;object-fit:cover;display:block">','left:0;top:0;overflow:hidden;box-shadow:0 30px 70px #0005;z-index:3',s),nb=add('abs big','Nano Banana',`left:${B0.x}px;width:${B0.w}px;text-align:center;top:${B0.y+B0.h+36}px;font-size:76px;color:#fff`,s);
-    go(bw-.25,.45,500,540,26,90);go(cn,.55,B0.x,540,26,0);ev(cn,'whoosh2');ev(cn+.5,'done');
+    go(bw-.35,.4,500,540,26,90);go(cn,.55,B0.x,540,26,0);ev(cn,'whoosh2');ev(cn+.5,'done');
     // four kinds, eight models each
     const p=add('abs paper card','<div class="abs big" style="left:48px;top:44px;font-size:88px">One connection</div>',`left:${PX}px;top:${PY}px;width:${PWD}px;height:${PHT}px;background:#fff`,s),eg=add('abs','For example Higgsfield,<br>fal or Hugging Face','left:104px;top:720px;font-size:42px;line-height:1.3;font-weight:440;color:#fff;white-space:nowrap',s);
     const KD=[['Pictures',pi],['Film',fl],['Music',mu],['Voices',vo]],TW_=121,TH=128,Y0=262,tl=[];
@@ -125,7 +125,7 @@ chapters.push(()=>{
       const first=!c&&!i,d=dz+(i*4+c)*.022;tl.push({e,c,i,g:ca&&ca.getContext('2d'),d,a,first});if((i*4+c)%4==0)ev(d+.1,'tick')}
     KD.forEach(([,a])=>ev(a,'pop'));ev(sm+.1,'whoosh2');for(let i=0;i<8;i++)ev(al-.3+i*.07,'tick');
     const fly=sm+.05,fd=.6,T1={x:PX+48,y:PY+Y0,w:TW_,h:TH};go(fly-.1,.5,PX+PWD-44,PY+20,32,120);go(vo+.55,.5,PX+PWD-44,PY+20,32,90);
-    return t=>{const z=P(t,o,.35,io);pop(me,t,me_-.1,o);or.style.opacity=.62*P(t,sm+.1,.4);{const i=P(t,no-.15,.4),x=P(t,bw-.1,.3,io);em.style.opacity=i*(1-x)}
+    return t=>{const z=P(t,o,.35,io);pop(me,t,me_-.1,o);or.style.opacity=.62*P(t,sm+.25,.3);o1_.style.opacity=.62*(1-P(t,sm,.25));{const i=P(t,no-.15,.4),x=P(t,bw-.1,.3,io);em.style.opacity=i*(1-x)}
       {const u=P(t,cn,.55,io),v=P(t,fly,fd,io),x=mix(1100,PX,v);lp.setAttribute('d',`M500 540H${mix(500,x,u)}`);lp.style.opacity=u>0?1-z:0;
        const i=P(t,cn+.35,.5,back),q=k=>mix(B0[k],T1[k],v);on.style.opacity=cl((t-cn-.35)/.15)*(t<fly+fd+.02?1:0);on.style.width=q('w')+'px';on.style.height=q('h')+'px';on.style.borderRadius=mix(30,18,v)+'px';on.style.transform=`translate(${q('x')}px,${q('y')}px) scale(${mix(.8,1,i)})`;on.style.boxShadow=`0 30px 70px rgba(0,0,0,${.33*(1-v)})`;show(nb,t,cn+.5,sm-.05,{dy:16})}
       {const i=P(t,sm-.05,.5,back);put(p,cl((t-sm+.05)/.15)*(1-z),0,-16*z,mix(.93,1,i))}hd.forEach((e,c)=>{show(e,t,KD[c][1]-.1,1e9,{dy:14})});show(eg,t,dz+.5,o,{dy:14});eg.style.opacity*=.8;
