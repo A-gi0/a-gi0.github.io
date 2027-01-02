@@ -72,6 +72,54 @@ chapters.push(()=>{
     ev(cb-.1,'pop');go(cb-.25,.5,cx1,cy,46,150);for(let i=0;i<8;i++)ev(ty+i*.09,'key');const g1=wk-.28,g2=sa-.82;ev(g1-.05,'done');ev(g1,'whoosh2');go(g1-.12,.12,cx1,cy,38);path(g1,g2-g1,k=>{const t=k*(g2-g1),j=P(t,0,.22,io),[x,y]=rim(R*Math.PI/2*(1-j)+t*2100-.22*2100*.5*Math.min(1,t/.22));return{x:mix(cx1,x,j),y:mix(cy,y,j),r:mix(46,26,j)}});
     return t=>{aw(t);ch.forEach(({e,x,y,a},i)=>{const k=P(t,a-.1,.6,back),q=P(t,z+i*.012,.34,x=>x*x),d=(1+.035*(t-a))*k*(1-q);put(e,cl((t-a+.1)/.12)*(1-cl((q-.7)/.3)),x*d,y*d,mix(.4,1,k)*(1-.7*q))});
       pop(bx,t,cb-.3,o,{s:.9});const n=Math.floor((t-ty+.05)*24);tx.textContent=n>0?T.slice(0,n):'Ask anything';tx.style.opacity=n>0?1:.38;show(cap,t,cb+.25,o);cap.style.opacity*=.75;const u=P(t,g1+.1,.9,io);rp.style.strokeDashoffset=1-u;rp.style.opacity=u?1-P(t,o,.3):0}});
+  /* ── how to use it, and how to use it well ── */
+  const d0=S('app'), w0=S('own'), H=(w,n)=>W('three',w,n), D=(w,n)=>W('app',w,n);
+  header(['App','Tools','Settings'],[d0-.15,S('tools')-.2,S('settings')-.2],S('map')-.15);
+  open('white',h3-.33,960,540,46);
+  // first the easy answer: open it, choose, type. Then the better question
+  scene('three',h3-.3,d0+.5,s=>{
+    const o1=H('you',2),a1=H('app'),c1=H('chat'),c2=H('codex'),ty=H('type'),cg=H('congratulations'),bu=H('but'),we=H('well'),th=H('three'),ta=H('app',2);
+    const click=(t,x,y,r=24)=>{go(t-.04,.07,x,y,r*.68);go(t+.05,.16,x,y,r);ev(t,'tick')},WX=260,WY=84;
+    const q=add('abs c big','How do you use it?','top:430px;font-size:150px',s);go(h3+.2,.5,960,320,32,90);
+    // the icon, then the window
+    const ic=add('abs ik','<svg class=abs style="left:72px;top:80px" width=216 height=204 viewBox="0 0 180 170"><path d="M34 8h112a30 30 0 0 1 30 30v56a30 30 0 0 1-30 30H92l-44 38v-38H34A30 30 0 0 1 4 94V38A30 30 0 0 1 34 8Z" fill="#fff"/></svg>','left:780px;top:340px;width:360px;height:360px;border-radius:82px',s);
+    ev(o1+.1,'pop');go(a1-.36,.4,1092,652,30,90);click(a1+.14,1092,652,30);
+    const ap=add('abs paper card','',`left:${WX}px;top:${WY}px;width:1400px;height:780px;background:#fff;transform-origin:700px 430px`,s),sb=add('abs','','left:0;top:0;width:380px;height:780px;border-radius:30px 0 0 30px;background:#17191c0d',ap);
+    add('abs big','ChatGPT','left:40px;top:36px;font-size:60px',sb);
+    const sg=add('abs','','left:30px;top:128px;width:320px;height:92px;border-radius:30px;background:#17191c12',sb),kn=add('abs','',`left:8px;top:8px;width:150px;height:76px;border-radius:24px;background:${INK}`,sg),tb=['Chat','Codex'].map((n,i)=>add('abs mid',n,`left:${8+i*154}px;top:8px;width:150px;height:76px;font-size:46px;font-weight:560`,sg));
+    // below it: old chats, or folders
+    const l1=add('abs','','inset:0',sb),l2=add('abs','','inset:0',sb);[0,1,2,3,4].forEach(i=>{add('abs','',`left:40px;top:${276+i*72}px;width:${[250,200,270,180,230][i]}px;height:26px;border-radius:13px;background:#17191c14`,l1);if(i<4)add('abs',`<div class=abs style="left:0;top:0;width:58px;height:46px">${FOLDER}</div><div class=abs style="left:80px;top:10px;width:${[170,130,190,110][i]}px;height:26px;border-radius:13px;background:#17191c14"></div>`,`left:40px;top:${264+i*84}px;width:280px;height:50px`,l2)});
+    const hd=['Ask me anything','What shall we make?'].map(n=>add('abs big',n,'left:380px;width:1020px;text-align:center;top:236px;font-size:88px',ap)),bx=add('abs','','left:450px;top:400px;width:880px;height:130px;border-radius:65px;box-shadow:inset 0 0 0 4px #17191c2e;padding:34px 50px;font-size:50px;line-height:62px;font-weight:440;white-space:nowrap',ap),X='A menu for my bakery, please';
+    go(c1-.4,.42,WX+113,WY+228,20,0);click(c1+.1,WX+113,WY+228,20);go(c2-.3,.36,WX+267,WY+228,20,-34);click(c2+.12,WX+267,WY+228,20);ev(c2+.18,'done');go(ty-.5,.4,WX+1276,WY+412,24,30);for(let i=0;i<X.length;i+=2)ev(ty-.12+i/34,'key');
+    // straight faced: a certificate, and the dot is the seal
+    const ct=add('abs paper card','<div class="abs big" style="left:0;width:900px;text-align:center;top:84px;font-size:140px">Certificate</div><div class=abs style="left:0;width:900px;text-align:center;top:248px;font-size:58px;font-weight:440">for typing in a box</div><div class=abs style="left:90px;top:420px;width:330px;height:4px;background:#17191c50"></div><svg class=abs style="left:640px;top:396px" width=150 height=150 viewBox="0 0 150 150"><path d="M44 0L18 132l32-20 20 32L84 8ZM106 0l26 132-32-20-20 32L66 8Z" fill="#b3261a"/></svg>','left:510px;top:236px;width:900px;height:520px',s);
+    ev(cg-.1,'whoosh2');ev(cg+.5,'done');go(cg-.02,.46,1236,616,62,210);
+    const nt=add('abs','Simplified. Codex in ChatGPT = Code in Claude','left:0;width:1660px;text-align:right;top:900px;font-size:40px;font-weight:460;white-space:nowrap',s);
+    // the better question
+    const q2=add('abs c big','How do you use it <span style="display:inline-block">well?</span>','top:430px;font-size:150px',s),wl=q2.lastElementChild;go(bu-.12,.55,960,320,32,120);ev(we-.04,'pop');
+    const[,w]=word(s,'Three compartments',{size:184,y:430,t:th,b:ta-.4,arc:160});
+    const c=cabinet(s),at=[[ta,H('where')],[H('tools'),H('what')],[H('settings'),H('how',3)]];c.forEach((k,i)=>{const[a,a2]=at[i];k.e.style.transformOrigin='0 0';ev(a-.05,'pop');ev(a2,'tick');go(a-.34,.45,k.x+510,150,26,i?70:160)});
+    return t=>{show(q,t,h3+.35,o1-.12,{od:.25});pop(ic,t,o1+.08,a1+.24);
+      const e1=bu-.18,a0=a1+.26,k1=t>c1+.1,z=P(t,c2+.12,.24,io),n=P(t,c2+.14,.25);pop(ap,t,a0,e1,{s:.35});ap.style.opacity*=1-.72*P(t,cg-.12,.25);
+      kn.style.opacity=P(t,c1+.08,.12);kn.style.transform=`translateX(${154*z}px)`;tb.forEach((e,i)=>e.style.color=k1&&(z>.5?i:!i)?'#fff':'#17191c99');l1.style.opacity=1-n;l2.style.opacity=n;hd[0].style.opacity=P(t,a0+.1,.25)*(1-P(t,c2+.1,.16));hd[1].style.opacity=P(t,c2+.22,.25);
+      const L=Math.max(0,Math.floor((t-ty+.12)*34));bx.innerHTML=!L?'<span style="opacity:.42">In your own words …</span>':X.slice(0,L);
+      pop(ct,t,cg-.12,e1,{s:.8,r:-2.5});show(nt,t,a0+.5,cg-.15,{dy:10});nt.style.opacity*=.6;
+      show(q2,t,bu+.06,th-.42);const v=P(t,we-.1,.4,back);wl.style.opacity=cl((t-we+.1)/.12);wl.style.transform=`scale(${mix(.7,1,v)})`;
+      w(t);c.forEach((k,i)=>{pop(k.e,t,at[i][0]-.12);const u=P(t,d0-.4+i*.05,.55,io);if(u>0)put(k.e,1-u,(96+i*160-k.x)*u,-92*u,mix(1,.12,u));show(k.l,t,at[i][1]-.1);k.l.style.opacity*=.7})}});
+  /* ── the app: one program, on every screen ── */
+  const op=D('place')+.05,a9=S('assistant'),dx0=a9-.62;
+  scene('app',d0-.2,op+.3,s=>{const[,w]=word(s,'The app',{size:330,y:360,t:D('app'),b:op-.5,arc:170});return w});
+  enter('white','devices',op-.35,[527,864,44],[527,864,44],dx0,{zoom:0,filter:'brightness(1.04)',map:track([[D('browser'),0],[D('phone')-.3,6],[D('phone')+.3,24],[D('phone')+.36,25],[D('computer')-.28,40],[D('computer')-.22,41],[D('computer')+.45,66],[dx0,120]])});
+  scene('devices',op,a9+.3,s=>{
+    const ta=D('talk'),br=D('browser'),ph=D('phone'),cm=D('computer'),e=add('abs paper','','left:420px;top:150px;width:1080px;height:420px;border-radius:30px;overflow:hidden',s);e.innerHTML='<div class=abs style="left:0;top:0;width:1080px;height:104px;background:#e3e0da"></div><div class=abs style="left:32px;top:42px;width:20px;height:20px;border-radius:50%;background:#bdb9b1;box-shadow:34px 0 #bdb9b1,68px 0 #bdb9b1"></div><div class="abs" style="left:160px;top:22px;width:880px;height:60px;border-radius:30px;background:#fff;font-size:38px;line-height:57px;padding-left:32px;font-weight:460"></div>';const url=e.children[2],U=['chatgpt.com','claude.ai','gemini.google.com'];
+    // it is where you talk to it
+    const b1=add('abs me','What can I do with old bread?','right:50px;top:150px;height:92px;line-height:88px;border-radius:46px;padding:0 40px;font-size:46px;font-weight:440;white-space:nowrap;transform-origin:100% 100%',e),b2=add('abs','Bread pudding.','left:50px;top:270px;height:92px;line-height:88px;border-radius:46px;padding:0 40px;font-size:46px;font-weight:440;background:#17191c12;white-space:nowrap;transform-origin:0 100%',e);
+    ev(op+.05,'pop');ev(ta+.05,'pop');ev(ta+.75,'pop');ev(br,'tick');ev(br+.28,'tick');ev(ph,'tick');ev(cm,'tick');
+    // the same chat on all three screens
+    const SM=[ph+.25,cm-.38,cm+.32],R=[[288,429,173,313,15],[608,325,310,416,25],[1077,384,507,328,26]].map(([x,y,w,h,f],i)=>{const e=add('abs','',`left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;font-size:${f}px;line-height:1.25;font-weight:480`,s);
+      const top=add('abs','Your AI',`left:${f*.8}px;top:${f*.6}px;font-weight:600`,e);let y0=f*2.7;
+      const b=[['Old bread?',1],['Bread pudding.',0],['Genius.',1],['I know.',0]].map(([m,me],j)=>{const q=add('abs',m,`${me?'right':'left'}:${f*.7}px;top:${y0}px;padding:${f*.38}px ${f*.7}px;border-radius:${f*1.1}px;white-space:nowrap;transform-origin:${me?100:0}% 100%;${me?`background:${INK};color:#fff`:'background:#fff;box-shadow:0 2px 8px #0002'}`,e);y0+=f*2.35;return[q,SM[i]+j*.13]});return{e,top,b,i}});SM.forEach((a,i)=>{for(let j=0;j<4;j+=i<2?2:1)ev(a+j*.13+.06,i==2&&j==3?'done':'tick')});
+    return t=>{const o=ph-.48,u=dx0+.1;show(e,t,op+.02,o);url.textContent=U[t<br-.02?0:t<br+.26?1:2];pop(b1,t,ta-.05);pop(b2,t,ta+.65);R.forEach(r=>{put(r.e,1-P(t,u,.2));show(r.top,t,SM[r.i]-.1,1e9,{dy:8});r.b.forEach(([q,a])=>pop(q,t,a))})}});
   /* ── only half an idea: that is what the assistant is for ── */
   const B=(w,n)=>W('assistant',w,n), v0=S('assistant'), z0=S('strength'), ta=B('thats')-.1, tD=B('chatgpt')-.1, yt=B('you',2)-.1, hf=B('but')-.2;
   // a light bulb in two halves; the right one can be missing. The dot is its light
@@ -150,54 +198,6 @@ chapters.push(()=>{
       NM.forEach(({l,a,q,n})=>{show(l,t,a,o,{dy:10});l.style.opacity*=.6*q+.05;n.forEach((e,i)=>{show(e,t,a+.05+i*.07,o,{dy:20});const on=i==3?P(t,fa-.1,.3):i==2?P(t,op-.1,.3)*(1-P(t,fa-.1,.3)):0,any=P(t,op-.1,.3);e.style.opacity*=q*mix(1,mix(.42,1,on),any)})});
       ch.forEach(([e,a])=>{pop(e,t,a-.05,o);e.style.opacity*=1-.62*P(t,fa-.1,.35)});show(nt,t,op+.25,o,{dy:10});nt.style.opacity*=.5;
       const u=P(t,mk_,.75,io),a=P(t,fa+.15,.5),w=(t-fa)*1.3;if(a>0){let d='';for(let i=0;i<=N;i++){const q=i/N,g=q*Math.PI*2,kx=X[3]+Math.sin(g*5+w*.5)*150*(.55+.45*Math.cos(g*2+.6))+24*Math.sin(g*11),ky=190+Math.cos(g*4+w*.35)*92*(.6+.4*Math.sin(g*3+1))+15*Math.cos(g*13);d+=(i?'L':'M')+mix(kx,X[3]-190+380*q,u).toFixed(1)+' '+mix(ky,230,u).toFixed(1)}kp.setAttribute('d',d)}kn.style.opacity=a*(1-P(t,o,.3))}});
-  /* ── how to use it, and how to use it well ── */
-  const d0=S('app'), w0=S('own'), H=(w,n)=>W('three',w,n), D=(w,n)=>W('app',w,n);
-  header(['App','Tools','Settings'],[d0-.15,S('tools')-.2,S('settings')-.2],S('map')-.15);
-  open('white',h3-.33,960,540,46);
-  // first the easy answer: open it, choose, type. Then the better question
-  scene('three',h3-.3,d0+.5,s=>{
-    const o1=H('you',2),a1=H('app'),c1=H('chat'),c2=H('codex'),ty=H('type'),cg=H('congratulations'),bu=H('but'),we=H('well'),th=H('three'),ta=H('app',2);
-    const click=(t,x,y,r=24)=>{go(t-.04,.07,x,y,r*.68);go(t+.05,.16,x,y,r);ev(t,'tick')},WX=260,WY=84;
-    const q=add('abs c big','How do you use it?','top:430px;font-size:150px',s);go(h3+.2,.5,960,320,32,90);
-    // the icon, then the window
-    const ic=add('abs ik','<svg class=abs style="left:72px;top:80px" width=216 height=204 viewBox="0 0 180 170"><path d="M34 8h112a30 30 0 0 1 30 30v56a30 30 0 0 1-30 30H92l-44 38v-38H34A30 30 0 0 1 4 94V38A30 30 0 0 1 34 8Z" fill="#fff"/></svg>','left:780px;top:340px;width:360px;height:360px;border-radius:82px',s);
-    ev(o1+.1,'pop');go(a1-.36,.4,1092,652,30,90);click(a1+.14,1092,652,30);
-    const ap=add('abs paper card','',`left:${WX}px;top:${WY}px;width:1400px;height:780px;background:#fff;transform-origin:700px 430px`,s),sb=add('abs','','left:0;top:0;width:380px;height:780px;border-radius:30px 0 0 30px;background:#17191c0d',ap);
-    add('abs big','ChatGPT','left:40px;top:36px;font-size:60px',sb);
-    const sg=add('abs','','left:30px;top:128px;width:320px;height:92px;border-radius:30px;background:#17191c12',sb),kn=add('abs','',`left:8px;top:8px;width:150px;height:76px;border-radius:24px;background:${INK}`,sg),tb=['Chat','Codex'].map((n,i)=>add('abs mid',n,`left:${8+i*154}px;top:8px;width:150px;height:76px;font-size:46px;font-weight:560`,sg));
-    // below it: old chats, or folders
-    const l1=add('abs','','inset:0',sb),l2=add('abs','','inset:0',sb);[0,1,2,3,4].forEach(i=>{add('abs','',`left:40px;top:${276+i*72}px;width:${[250,200,270,180,230][i]}px;height:26px;border-radius:13px;background:#17191c14`,l1);if(i<4)add('abs',`<div class=abs style="left:0;top:0;width:58px;height:46px">${FOLDER}</div><div class=abs style="left:80px;top:10px;width:${[170,130,190,110][i]}px;height:26px;border-radius:13px;background:#17191c14"></div>`,`left:40px;top:${264+i*84}px;width:280px;height:50px`,l2)});
-    const hd=['Ask me anything','What shall we make?'].map(n=>add('abs big',n,'left:380px;width:1020px;text-align:center;top:236px;font-size:88px',ap)),bx=add('abs','','left:450px;top:400px;width:880px;height:130px;border-radius:65px;box-shadow:inset 0 0 0 4px #17191c2e;padding:34px 50px;font-size:50px;line-height:62px;font-weight:440;white-space:nowrap',ap),X='A menu for my bakery, please';
-    go(c1-.4,.42,WX+113,WY+228,20,0);click(c1+.1,WX+113,WY+228,20);go(c2-.3,.36,WX+267,WY+228,20,-34);click(c2+.12,WX+267,WY+228,20);ev(c2+.18,'done');go(ty-.5,.4,WX+1276,WY+412,24,30);for(let i=0;i<X.length;i+=2)ev(ty-.12+i/34,'key');
-    // straight faced: a certificate, and the dot is the seal
-    const ct=add('abs paper card','<div class="abs big" style="left:0;width:900px;text-align:center;top:84px;font-size:140px">Certificate</div><div class=abs style="left:0;width:900px;text-align:center;top:248px;font-size:58px;font-weight:440">for typing in a box</div><div class=abs style="left:90px;top:420px;width:330px;height:4px;background:#17191c50"></div><svg class=abs style="left:640px;top:396px" width=150 height=150 viewBox="0 0 150 150"><path d="M44 0L18 132l32-20 20 32L84 8ZM106 0l26 132-32-20-20 32L66 8Z" fill="#b3261a"/></svg>','left:510px;top:236px;width:900px;height:520px',s);
-    ev(cg-.1,'whoosh2');ev(cg+.5,'done');go(cg-.02,.46,1236,616,62,210);
-    const nt=add('abs','Simplified. Codex in ChatGPT = Code in Claude','left:0;width:1660px;text-align:right;top:900px;font-size:40px;font-weight:460;white-space:nowrap',s);
-    // the better question
-    const q2=add('abs c big','How do you use it <span style="display:inline-block">well?</span>','top:430px;font-size:150px',s),wl=q2.lastElementChild;go(bu-.12,.55,960,320,32,120);ev(we-.04,'pop');
-    const[,w]=word(s,'Three compartments',{size:184,y:430,t:th,b:ta-.4,arc:160});
-    const c=cabinet(s),at=[[ta,H('where')],[H('tools'),H('what')],[H('settings'),H('how',3)]];c.forEach((k,i)=>{const[a,a2]=at[i];k.e.style.transformOrigin='0 0';ev(a-.05,'pop');ev(a2,'tick');go(a-.34,.45,k.x+510,150,26,i?70:160)});
-    return t=>{show(q,t,h3+.35,o1-.12,{od:.25});pop(ic,t,o1+.08,a1+.24);
-      const e1=bu-.18,a0=a1+.26,k1=t>c1+.1,z=P(t,c2+.12,.24,io),n=P(t,c2+.14,.25);pop(ap,t,a0,e1,{s:.35});ap.style.opacity*=1-.72*P(t,cg-.12,.25);
-      kn.style.opacity=P(t,c1+.08,.12);kn.style.transform=`translateX(${154*z}px)`;tb.forEach((e,i)=>e.style.color=k1&&(z>.5?i:!i)?'#fff':'#17191c99');l1.style.opacity=1-n;l2.style.opacity=n;hd[0].style.opacity=P(t,a0+.1,.25)*(1-P(t,c2+.1,.16));hd[1].style.opacity=P(t,c2+.22,.25);
-      const L=Math.max(0,Math.floor((t-ty+.12)*34));bx.innerHTML=!L?'<span style="opacity:.42">In your own words …</span>':X.slice(0,L);
-      pop(ct,t,cg-.12,e1,{s:.8,r:-2.5});show(nt,t,a0+.5,cg-.15,{dy:10});nt.style.opacity*=.6;
-      show(q2,t,bu+.06,th-.42);const v=P(t,we-.1,.4,back);wl.style.opacity=cl((t-we+.1)/.12);wl.style.transform=`scale(${mix(.7,1,v)})`;
-      w(t);c.forEach((k,i)=>{pop(k.e,t,at[i][0]-.12);const u=P(t,d0-.4+i*.05,.55,io);if(u>0)put(k.e,1-u,(96+i*160-k.x)*u,-92*u,mix(1,.12,u));show(k.l,t,at[i][1]-.1);k.l.style.opacity*=.7})}});
-  /* ── the app: one program, on every screen ── */
-  const op=D('place')+.05,a9=S('assistant'),dx0=a9-.62;
-  scene('app',d0-.2,op+.3,s=>{const[,w]=word(s,'The app',{size:330,y:360,t:D('app'),b:op-.5,arc:170});return w});
-  enter('white','devices',op-.35,[527,864,44],[527,864,44],dx0,{zoom:0,filter:'brightness(1.04)',map:track([[D('browser'),0],[D('phone')-.3,6],[D('phone')+.3,24],[D('phone')+.36,25],[D('computer')-.28,40],[D('computer')-.22,41],[D('computer')+.45,66],[dx0,120]])});
-  scene('devices',op,a9+.3,s=>{
-    const ta=D('talk'),br=D('browser'),ph=D('phone'),cm=D('computer'),e=add('abs paper','','left:420px;top:150px;width:1080px;height:420px;border-radius:30px;overflow:hidden',s);e.innerHTML='<div class=abs style="left:0;top:0;width:1080px;height:104px;background:#e3e0da"></div><div class=abs style="left:32px;top:42px;width:20px;height:20px;border-radius:50%;background:#bdb9b1;box-shadow:34px 0 #bdb9b1,68px 0 #bdb9b1"></div><div class="abs" style="left:160px;top:22px;width:880px;height:60px;border-radius:30px;background:#fff;font-size:38px;line-height:57px;padding-left:32px;font-weight:460"></div>';const url=e.children[2],U=['chatgpt.com','claude.ai','gemini.google.com'];
-    // it is where you talk to it
-    const b1=add('abs me','What can I do with old bread?','right:50px;top:150px;height:92px;line-height:88px;border-radius:46px;padding:0 40px;font-size:46px;font-weight:440;white-space:nowrap;transform-origin:100% 100%',e),b2=add('abs','Bread pudding.','left:50px;top:270px;height:92px;line-height:88px;border-radius:46px;padding:0 40px;font-size:46px;font-weight:440;background:#17191c12;white-space:nowrap;transform-origin:0 100%',e);
-    ev(op+.05,'pop');ev(ta+.05,'pop');ev(ta+.75,'pop');ev(br,'tick');ev(br+.28,'tick');ev(ph,'tick');ev(cm,'tick');
-    // the same chat on all three screens
-    const SM=[ph+.25,cm-.38,cm+.32],R=[[288,429,173,313,15],[608,325,310,416,25],[1077,384,507,328,26]].map(([x,y,w,h,f],i)=>{const e=add('abs','',`left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden;font-size:${f}px;line-height:1.25;font-weight:480`,s);
-      const top=add('abs','Your AI',`left:${f*.8}px;top:${f*.6}px;font-weight:600`,e);let y0=f*2.7;
-      const b=[['Old bread?',1],['Bread pudding.',0],['Genius.',1],['I know.',0]].map(([m,me],j)=>{const q=add('abs',m,`${me?'right':'left'}:${f*.7}px;top:${y0}px;padding:${f*.38}px ${f*.7}px;border-radius:${f*1.1}px;white-space:nowrap;transform-origin:${me?100:0}% 100%;${me?`background:${INK};color:#fff`:'background:#fff;box-shadow:0 2px 8px #0002'}`,e);y0+=f*2.35;return[q,SM[i]+j*.13]});return{e,top,b,i}});SM.forEach((a,i)=>{for(let j=0;j<4;j+=i<2?2:1)ev(a+j*.13+.06,i==2&&j==3?'done':'tick')});
-    return t=>{const o=ph-.48,u=dx0+.1;show(e,t,op+.02,o);url.textContent=U[t<br-.02?0:t<br+.26?1:2];pop(b1,t,ta-.05);pop(b2,t,ta+.65);R.forEach(r=>{put(r.e,1-P(t,u,.2));show(r.top,t,SM[r.i]-.1,1e9,{dy:8});r.b.forEach(([q,a])=>pop(q,t,a))})}});
   /* ── a folder on your computer, and the same one in the cloud ── */
   const O=(w,n)=>W('own',w,n), n0=S('inbuilt'), ox=n0-.62, so=O('so'), th=O('there');
   // the cloud is a data centre: a paper cloud on a row of server racks. The lid closes, and the drawn dot makes the jump (noball.py)
