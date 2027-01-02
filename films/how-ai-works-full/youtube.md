@@ -5,38 +5,38 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 0:00 What is an AI actually doing?
 0:12 Chess, proteins, film and pictures
 0:40 How a machine learns: trial and error
-0:56 Language models guess the next word
-1:19 Why all the fuss? Language
-1:33 Almost everything runs on language
-1:53 DNA is a language too
-2:10 So is code, and AI itself
-2:35 Who makes them, and two to stick with
-2:56 A chat or an agent?
-3:13 Meet Nora: a website for a bakery
-3:26 A folder and a loop
-3:59 How to use it, and how to use it well
-4:21 The app: where you work
-4:44 One AI that knows you, or ten that don't
-5:07 The tools: what it can reach
-5:27 Four hundred receipts
-5:40 Other AIs as tools
-6:10 The settings: how it works your way
-6:21 Permissions: what it may do
-6:43 Notes: plain text it reads before it starts
-7:00 The main one: CLAUDE.md or AGENTS.md
-7:15 Memory: notes it writes itself
-7:28 Skills: one thing, just the way you like it
-8:08 Change them by hand
-8:24 Or just say it in the chat
-8:35 All you have to do: talk to it
-8:43 The whole picture
-8:56 Try it, step one: make a folder
-9:12 Step two: open it in the app
-9:26 Step three: say what you want
-9:46 Now with your own folder
-9:59 How this film was made
-10:30 A hunch
-10:42 Your turn
+0:56 Language models read, and guess the next word
+1:10 Why all the fuss? Language
+1:24 Almost everything runs on language
+1:44 DNA is a language too
+2:02 So is code, and AI itself
+2:26 Who makes them, and two to stick with
+2:48 A chat or an agent?
+3:03 Meet Nora: a website for a bakery
+3:16 A folder and a loop
+3:42 Only half an idea? The assistant
+4:04 The model behind them, and how strong
+4:19 How to use it, and how to use it well
+4:40 The app: where you work
+5:03 One AI that knows you, or ten that don't
+5:26 The tools: what it can reach
+5:46 Four hundred receipts
+5:59 Other AIs as tools
+6:22 The settings: how it works your way
+6:31 Permissions: what it may do
+6:53 Notes: plain text it reads before it starts
+7:10 The main one: CLAUDE.md or AGENTS.md
+7:24 Memory: notes it writes itself
+7:37 Skills: one thing, just the way you like it
+8:17 Change them by hand
+8:33 Or just say it in the chat
+8:44 All you have to do: talk to it
+8:53 The whole picture
+9:05 Try it: a folder, the app, and what you want
+9:50 Now with your own folder
+10:00 How this film was made
+10:31 A hunch
+10:43 Your turn
 
 The narration, the music, the paper scenes and the food photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 
@@ -46,27 +46,29 @@ Names and numbers were checked between 31 December 2026 and 2 January 2027:
 - Kling belongs to Kuaishou: https://www.scmp.com/tech/article/3353214/kuaishou-stock-surges-reports-kling-ai-unit-spin
 - Seedance belongs to ByteDance, the company behind TikTok: https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/
 - Bacteriophages written by a model trained on DNA, 16 of almost 300 worked (Science, 2026): https://www.science.org/doi/10.1126/science.aec2657
-- Penicillin G is C16H18N2O4S (worked out from its structure with RDKit)
+- Penicillin G: C16H18N2O4S
 - More than 80% of the new code at Anthropic was written by Claude, as of May 2026: https://www.anthropic.com/institute/recursive-self-improvement
 - AlphaZero: https://arxiv.org/abs/1712.01815
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
+- Language models guess the next word, and learn from feedback: https://docs.anthropic.com/en/docs/about-claude/glossary
+- A Dot in ChatGPT: https://help.openai.com/en/articles/20001530-getting-started-with-your-dot
+- Duet in Claude: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
+- Opus for most work, Fable for the hardest: https://platform.claude.com/docs/en/models/overview
+- Opus and Fable need a paid plan: https://claude.com/pricing
+- Models in ChatGPT: https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt
 - Chat, Work and Codex in ChatGPT: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
-- Custom instructions written under Personalization are kept in an AGENTS.md file: https://developers.openai.com/codex/app/settings
-- Custom instructions in ChatGPT: https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions
+- Personalization is kept in an AGENTS.md file: https://developers.openai.com/codex/app/settings
 - Instructions in Claude, used in all conversations: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features
 - Memory in ChatGPT: https://help.openai.com/en/articles/8590148-memory-in-chatgpt-faq
 - Memory in Claude: https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-conversations
-- AGENTS.md: https://agents.md/
-- CLAUDE.md, read at the start of every session, and able to point to other notes: https://code.claude.com/docs/en/memory
-- The list of connectors, and what each may do (always allow, needs approval, blocked): https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp
+- CLAUDE.md, read at the start, and able to point to other notes: https://code.claude.com/docs/en/memory
+- Connectors, and what each may do: https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp
 - Plugins in ChatGPT: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt
-- Gmail in Claude: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
 - Gemini in Gmail: https://support.google.com/mail/answer/14355636
-- Adding a connection of your own: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
 - Skills, opened only when the job calls for them: https://code.claude.com/docs/en/skills
 - The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
 - Picking the Code tab and a folder in the desktop app: https://code.claude.com/docs/en/desktop-quickstart
-- Permissions are lines of code, applied by the app itself and not by the model: https://code.claude.com/docs/en/permissions
+- Permissions are applied by the app, not by the model: https://code.claude.com/docs/en/permissions
 - Photoshop, Blender and other creative programs as connections in Claude: https://www.anthropic.com/news/claude-for-creative-work
 
-These rest on search results, because the pages themselves could not be opened: the bacteriophages, the 80 percent, and the pages from OpenAI.
+Checked through search results only: the bacteriophages, the 80 percent, the glossary and the pages from OpenAI.
