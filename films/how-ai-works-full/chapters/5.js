@@ -68,7 +68,7 @@ chapters.push(()=>{
     const L=[['ChatGPT',640,930,cg,1],['ChatGPT Images',1222,930,Z('own')+.1,1]].map(([n,x,y,a,k])=>{const e=add('abs big',n,`left:0;top:${y}px;font-size:58px;color:#fff`,s);e.style.left=x-wide(e)/2+'px';ev(a,'tick');return[e,a,k]});
     return t=>{const k=P(t,dr+.05,.6,lin);cv.style.opacity=k*(1-P(t,oI-.26,.22,io));pop(b,t,as-.08,oI-.1);L.forEach(([e,a])=>show(e,t,a-.1,oI-.1,{dy:18}))}});
   /* ── dozens of them, behind one connection ── */
-  const G=(w,n)=>W('higgs',w,n), y0=S('yours'), e0=S('settings');
+  const G=(w,n)=>W('higgs',w,n), y0=S('settings');
   open('teal',g0-.35,1198,814,44,{arc:0});
   const PX=650,PY=120,PWD=1160,PHT=840;
   scene('higgs',g0-.3,y0+.2,s=>{
@@ -90,21 +90,4 @@ chapters.push(()=>{
     return t=>{const z=P(t,o,.35,io);{const i=P(t,hi-.1,.5,back);put(p,cl((t-hi+.1)/.15)*(1-z),0,-16*z,mix(.93,1,i))}hd.forEach((e,c)=>{show(e,t,KD[c][1]-.1,1e9,{dy:14})});pop(me,t,cn-.05,o);const u=P(t,ai+.08,.42,io);lp.style.strokeDashoffset=1-u;lp.style.opacity=u?1-z:0;
       const qu=(t>dz+.9);tl.forEach(({e,c,i,g,d,a})=>{const k=P(t,d,.4,back),on=P(t,a,.3),all=Math.exp(-(((t-al+.25-(c*2+(i>>1))*.055)/.12)**2));put(e,cl((t-d)/.1)*mix(.42,1,on),0,0,mix(.5,1,k)*(1+.09*all+.06*Math.exp(-(((t-a-.08-i*.02)/.1)**2))));
         if(g){g.clearRect(0,0,TW_,TH);const A=on;g.lineCap='round';if(c==2){g.fillStyle='#fff';const n=5;for(let j=0;j<n;j++){const h=12+70*A*(.5+.5*Math.sin(t*(5+rnd(i*7+j)*4)+rnd(i+j*3)*6))*(.55+.45*rnd(i*3+j));g.fillStyle=j==i%5?'#ff6b57':'#fff';g.beginPath();g.roundRect(17+j*19,TH-22-h,11,h,5);g.fill()}}else{g.strokeStyle=INK;g.lineWidth=7;const n=7;for(let j=0;j<n;j++){const h=5+42*A*Math.abs(Math.sin(t*(3+rnd(i)*2)+j*.9+i))*(1-Math.abs(j-3)/4.6);g.beginPath();g.moveTo(16+j*15,TH/2-h);g.lineTo(16+j*15,TH/2+h);g.stroke()}}}})}});
-  /* ── and if it isn't there, it gets built ── */
-  const Y=(w,n)=>W('yours',w,n);
-  scene('yours',y0-.3,e0+.1,s=>{
-    const pr=Y('program')-.1,li=Y('list')-.12,as=Y('ask')-.1,bd=Y('build')-.05,o=e0-.52,LY=640;
-    const me=add('abs paper card mid','<div><div class=big style="font-size:84px">Claude</div><div style="font-size:42px;font-weight:440;opacity:.62;margin-top:12px">your agent</div></div>',`left:110px;top:440px;width:420px;height:300px`,s);
-    // the oldest till in town
-    const KY=(x,y,c)=>`<circle cx=${x} cy=${y} r=17 fill="${c}"/><circle cx=${x} cy=${y-3} r=17 fill="${c}" style="filter:brightness(1.15)"/>`;
-    const tl=add('abs',`<svg width=520 height=560 viewBox="0 0 520 560" style="overflow:visible;filter:drop-shadow(0 30px 40px #0006)"><g id=tk><rect x=150 y=8 width=220 height=92 rx=18 fill="#17191c"/><text x=260 y=72 text-anchor=middle font-family=Mono font-weight=600 font-size=52 fill="#ffd97a">$0.00</text><rect x=240 y=96 width=40 height=40 fill="#c9952b"/></g><path d="M90 132h340a26 26 0 0 1 26 22l34 220H30L64 154a26 26 0 0 1 26-22Z" fill="#fff"/><path d="M90 132h340a26 26 0 0 1 26 22l4 26H60l4-26a26 26 0 0 1 26-22Z" fill="#e9e5db"/>${[0,1,2].map(r=>[0,1,2,3,4].map(c=>KY(150+c*56-r*4*(2-c)/2,222+r*52,c==4?SUN:r==1?'#2f6b6d':'#17191c')).join('')).join('')}<rect x=14 y=374 width=492 height=150 rx=18 fill="#e9e5db"/><g id=dw><rect x=36 y=394 width=448 height=110 rx=12 fill="#fff" stroke="#17191c22" stroke-width=4 /><rect x=214 y=440 width=92 height=18 rx=9 fill="#17191c"/></g></svg><div class=big style="position:absolute;left:0;width:520px;text-align:center;top:574px;font-size:58px;color:#fff">my old till</div>`,`left:1290px;top:220px;width:520px;height:560px;transform-origin:50% 90%`,s),dw=tl.querySelector('#dw'),dt=tl.querySelector('text');
-    // the page of connectors has never heard of it
-    const ls=add('abs paper card',`<div class=abs style="left:30px;top:30px;right:30px;height:100px;border-radius:50px;box-shadow:inset 0 0 0 4px #17191c2e"></div><svg class=abs style="left:58px;top:56px" width=50 height=50 viewBox="0 0 50 50"><circle cx=21 cy=21 r=15 fill=none stroke="${INK}" stroke-width=6 /><path d="M33 33l12 12" stroke="${INK}" stroke-width=7 stroke-linecap=round /></svg><div class=abs style="left:126px;top:50px;font-size:50px;font-weight:480;white-space:nowrap"></div><div class="abs mid" style="left:0;right:0;top:160px;font-size:50px;font-weight:440">No results</div>`,`left:610px;top:180px;width:600px;height:260px`,s),q=ls.children[2],nr=ls.children[3];
-    const b=add('abs bub paper','Can you connect it?','left:120px;top:800px;height:116px;line-height:110px;border-radius:58px;padding:0 50px;font-size:58px;transform-origin:20% 0',s);
-    // piece by piece, a bridge
-    const N_=14,X0=544,X1=1300,pw=(X1-X0)/N_,pc=Array.from({length:N_},(_,i)=>{const a=bd+.1+i*.125;ev(a+.18,'tick');return{e:add('abs','',`left:${X0+i*pw+3}px;top:${LY}px;width:${pw-6}px;height:34px;border-radius:8px;background:${i%2?'#f2cd72':SUN};box-shadow:0 12px 20px #0005;z-index:-1`,s),a}}),dh=add('abs',`<svg width=1920 height=1080><path d="M${X0} ${LY+17}H${X1}" stroke="#fff8" stroke-width=7 stroke-dasharray="4 26" stroke-linecap=round /></svg>`,'left:0;top:0;z-index:-2',s),bE=bd+.1+N_*.125+.1;s.style.isolation='isolate';
-    keys('my old till',pr+.35,20);ev(pr-.1,'pop');ev(pr+.1,'pop');ev(li+.1,'wrong');ev(as+.05,'pop');ev(bE+.05,'done');
-    go(pr-.35,.5,1180,196,30,150);go(as-.2,.5,500,456,32,160);go(bd-.28,.36,X0+10,LY-26,26,40);path(bd+.1,bE-bd-.1,k=>({x:mix(X0+10,X1+4,k),y:LY-26-9*Math.abs(Math.sin(k*N_*Math.PI)),r:26}));
-    return t=>{pop(tl,t,pr-.15,o,{s:.9});pop(ls,t,pr,as-.05,{s:.93});typed(q,'my old till',pr+.35,t,20);show(nr,t,li,1e9,{dy:10});nr.style.opacity*=.65;pop(me,t,as-.15,o);pop(b,t,as-.02,o);dh.style.opacity=P(t,as+.3,.3)*(1-P(t,bE-.2,.3))*.8;
-      pc.forEach(({e,a})=>{const k=P(t,a,.3);put(e,cl((t-a)/.1)*(1-P(t,o,.3,io)),0,-130*(1-k),1,(1-k)*14)});const c=P(t,bE,.35,back),j=t>bE?Math.exp(-(t-bE)*6)*Math.sin((t-bE)*34)*7:0;dw.style.transform=`translate(0,${34*c}px) scale(1.0)`;tl.style.transform+=` rotate(${j*.3}deg)`;dt.textContent=t>bE?'hello!':'$0.00';dt.setAttribute('font-size',t>bE?50:52)}});
 });

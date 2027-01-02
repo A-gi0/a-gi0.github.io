@@ -17,7 +17,7 @@ chapters.push(()=>{
 
   /* ── one: a folder, and copies of what she has ── */
   scene('try1',s1-.3,s2+.2,s=>{
-    const st=A('step'),mk=A('new')-.1,clk=A('folder')+.05,nm=A('computer')-.05,hv=A('have')-.2,me=A('menu'),pr=A('prices'),pt=A('photos'),nx=A('next')-.15,yo=A('yours')-.1,id=A('idea')-.2,o=s2-.42;
+    const st=A('step'),mk=A('new')-.1,clk=A('folder')+.05,nm=A('computer')-.05,hv=A('have')-.2,me=A('menu'),pr=A('prices'),pt=A('photos'),nx=A('put')-.05,yo=nx+.25,id=nx+.55,no=A('nora'),o=s2-.42;
     const[,w]=word(s,'Let’s try it',{size:240,y:400,t:A('try')-.15,b:st-.32,arc:120});
     const SX=210,SY=112,sc_=add('abs',`<div class=abs style="left:0;top:0;width:1500px;height:800px;border-radius:36px;border:20px solid ${INK};background:linear-gradient(160deg,#fff,#e9e5db);box-shadow:0 30px 70px #0003"></div><div class=abs style="left:680px;top:798px;width:140px;height:60px;background:${INK}"></div><div class=abs style="left:500px;top:852px;width:500px;height:24px;border-radius:12px;background:${INK}"></div>`,`left:${SX}px;top:${SY}px;width:1500px;height:880px`,s);
     // what she has already, on the left
@@ -30,7 +30,7 @@ chapters.push(()=>{
     // and the one beside it
     const qi=add('abs','Your own idea',`left:1130px;top:520px;width:320px;text-align:center;font-size:46px;font-weight:460;white-space:nowrap`,sc_),qx=1130,qf=add('abs',mine(320),`left:${qx}px;top:${FY}px;width:320px;height:252px;transform-origin:50% 90%`,sc_),qn=add('abs mid','Yours',`left:${qx-10}px;top:418px;width:340px;height:96px;font-size:68px;font-weight:560;letter-spacing:-.02em`,sc_);
     ev(st-.05,'pop');ev(mk,'tick');ev(clk,'pop');for(let i=0;i<6;i++)ev(nm+i*.06,'key');ev(nx,'pop');ev(yo,'tick');ev(id+.05,'done');
-    go(st-.15,.5,SX+1460,SY+14,30,140);go(mk-.35,.42,SX+800+330,SY+150+58,26,90);go(clk+.08,.45,SX+FX+312,SY+FY+34,28,60);go(nm-.3,.38,SX+FX+334,SY+466,24,40);go(hv-.1,.5,SX+PX+606,SY+PY+14,26,140);go(me-.1,.55,SX+FX+312,SY+FY+34,30,170);go(nx-.2,.6,SX+qx+312,SY+FY+34,32,190);
+    go(st-.15,.5,SX+1460,SY+14,30,140);go(mk-.35,.42,SX+800+330,SY+150+58,26,90);go(clk+.08,.45,SX+FX+312,SY+FY+34,28,60);go(nm-.3,.38,SX+FX+334,SY+466,24,40);go(nx-.2,.5,SX+qx+312,SY+FY+34,30,120);go(no-.3,.55,SX+PX+606,SY+PY+14,26,120);go(me-.1,.55,SX+FX+312,SY+FY+34,30,170);
     return t=>{w(t);pop(sc_,t,st-.1,o,{s:.94});pop(mn,t,mk-.1,clk+.06,{s:.85});mn.firstChild.style.background=t>mk+.12?'#e9bd59a0':'transparent';pop(fd,t,clk);
       let b=0;fl.forEach(({e,a,dx,dy,sm,i})=>{const k=P(t,a,.55,io);put(e,k>0&&k<1?1:0,dx*k,dy*k-150*Math.sin(Math.PI*k),mix(1,sm*.6,k),(i%2?7:-7)*Math.sin(Math.PI*k));b+=Math.exp(-(((t-a-.56)/.07)**2))});fd.style.transform+=` scale(${1+.04*Math.min(1.4,b)})`;
       tx.textContent=t<nm-.02?'New folder':'Bakery'.slice(0,Math.max(1,Math.floor(cl((t-nm+.02)/.38)*6)));show(nb,t,clk+.1,1e9,{dy:10});const ed=t<nm+.8;nb.style.background=ed?'#fff':'transparent';nb.style.boxShadow=ed?`inset 0 0 0 5px ${RED}`:'none';tx.style.opacity=t<nm-.02?.45:1;tx.style.fontSize=t<nm-.02?'52px':'68px';
@@ -106,22 +106,20 @@ chapters.push(()=>{
 
   /* ── and the other folder: the same steps, other words ── */
   scene('try4',s4-.25,d0+.2,s=>{
-    const wh=D('whatever'),bu=D('budget'),cb=D('family'),gm=D('game')-.1,bd_=D('birthday'),sm=D('same'),on=D('only'),wd=D('words')-.1,o=d0-.55;
+    const wh=D('whatever'),bu=D('budget'),cb=D('family'),gm=D('game')-.1,bd_=D('birthday'),o=d0-.55;
     // what you say
-    const rq=add('abs bub me','<span>Make </span><b style="font-weight:600;color:#ff8a78"></b>','left:110px;top:726px;height:116px;line-height:112px;border-radius:58px;padding:0 54px;font-size:60px;transform-origin:0 100%',s),vr=rq.lastChild,LN=[[s4-.1,'a website for my bakery.'],[wh-.1,'whatever you like.'],[bu-.3,'me a budget.'],[cb-.3,'a family cookbook.'],[D('little')-.25,'a birthday game.']],L2=[[wd-.02,'a website for my bakery.'],[wd+.3,'me a budget.'],[wd+.62,'a family cookbook.'],[wd+.94,'whatever you like.']];[...LN,...L2].forEach(([a])=>ev(a+.03,'key'));
+    const rq=add('abs bub me','<span>Make </span><b style="font-weight:600;color:#ff8a78"></b>','left:110px;top:726px;height:116px;line-height:112px;border-radius:58px;padding:0 54px;font-size:60px;transform-origin:0 100%',s),vr=rq.lastChild,LN=[[s4-.1,'a website for my bakery.'],[wh-.1,'whatever you like.'],[bu-.3,'me a budget.'],[cb-.3,'a family cookbook.'],[D('little')-.25,'a birthday game.']];LN.forEach(([a])=>ev(a+.03,'key'));
     // what comes out: three windows, empty at first
     const em=[0,1,2].map(i=>{ev(wh+i*.12,'tick');return add('abs mid','<span class=big style="font-size:170px;color:#17191c40">?</span>',`left:${110+i*580}px;top:130px;width:540px;height:550px;border-radius:30px;border:5px dashed #17191c40`,s)});
     const X=i=>110+i*580,win=(i,t0)=>{const e=add('abs paper card','',`left:${X(i)}px;top:130px;width:540px;height:550px;overflow:hidden;background:#fffdf8`,s);add('abs','','left:0;top:0;width:100%;height:50px;background:#17191c12',e);[0,1,2].forEach(j=>add('abs','',`left:${24+j*28}px;top:17px;width:16px;height:16px;border-radius:8px;background:#17191c3a`,e));ev(t0+.05,'pop');return e};
     const w1=win(0,bu);add('abs big','Our budget','left:38px;top:80px;font-size:62px',w1);const br=[['Home',1,'$1,450'],['Food',.48,'$690'],['Car',.24,'$350'],['Fun',.06,'$85']].map(([n,v,p],i)=>{add('abs',n,`left:40px;top:${180+i*86}px;font-size:42px;font-weight:480`,w1);add('abs',p,`right:40px;top:${180+i*86}px;font-size:42px;font-weight:560`,w1);return add('abs','',`left:40px;top:${236+i*86}px;width:${460*v}px;height:20px;border-radius:10px;background:${i==3?RED:'#2f6b6d'};transform-origin:0 50%`,w1)});
     const w2=win(1,cb);add('abs',pic_(2,'width:540px;height:226px;object-position:50% 58%'),'left:0;top:50px',w2);add('abs big','Grandma’s buns','left:38px;top:300px;font-size:62px',w2);['500 g flour','Butter. Then more butter.','Bake for 12 minutes'].forEach((x,i)=>add('abs',x,`left:40px;top:${376+i*46}px;font-size:36px;font-weight:440;white-space:nowrap`,w2));
     // the game: the dot is in it
-    const w3=win(2,gm),cv=document.createElement('canvas');cv.width=540;cv.height=500;cv.style.cssText='position:absolute;left:0;top:50px';w3.append(cv);const g=cv.getContext('2d'),HX=150,GY=392,R_=26,JP=.62,g1=gm+.28,N=Math.max(2,Math.round((D('the')-.35-g1)/JP)),g2=g1+N*JP,V=430,jump=t=>{const p=((t-g1)/JP)%1;return 4*150*p*(1-p)};
+    const w3=win(2,gm),cv=document.createElement('canvas');cv.width=540;cv.height=500;cv.style.cssText='position:absolute;left:0;top:50px';w3.append(cv);const g=cv.getContext('2d'),HX=150,GY=392,R_=26,JP=.62,g1=gm+.28,N=Math.max(2,Math.round((bd_+.3-g1)/JP)),g2=g1+N*JP,V=430,jump=t=>{const p=((t-g1)/JP)%1;return 4*150*p*(1-p)};
     go(g1-.5,.5,X(2)+HX,180+GY-R_,R_,120);path(g1,g2-g1,k=>({x:X(2)+HX,y:180+GY-R_-(k>=1?0:jump(g1+k*(g2-g1))),r:R_}));for(let i=0;i<N;i++){ev(g1+i*JP,'pop');ev(g1+(i+.5)*JP,'tick')}ev(g2+.05,'done');
-    // the steps, once more: one, two, three; and then the words
-    const hs=[...document.querySelectorAll('.hd')].at(-1),hx=[...hs.children].map(e=>{const r=e.getBoundingClientRect();return r.left+r.width/2});ev(sm-.3,'tick');ev(sm-.05,'tick');ev(sm+.2,'tick');go(g2+.02,.42,hx[0],112,13,60);go(sm-.18,.24,hx[1],112,13,26);go(sm+.07,.24,hx[2],112,13,26);
-    const bw=x=>{vr.textContent=x;return wide(rq)},wl=L2.map(l=>bw(l[1])),w00=LN.map(l=>bw(l[1]));go(on-.05,.55,110+w00[4]-14,742,28,60);LN.slice(0,4).forEach(([a],i)=>go(i?a-.03:s4+.1,i?.3:.55,110+w00[i]-14,742,28,i?24:120));hsteps.push([g2+.2,sm-.06,0],[sm-.06,sm+.2,1]);L2.forEach(([a],i)=>go(a-.03,.26,110+wl[i]-14,742,28,24));
-    const pick=t=>{let x=LN[0][1];LN.forEach(([a,v])=>{if(t>=a)x=v});L2.forEach(([a,v])=>{if(t>=a)x=v});return x};
-    return t=>{pop(rq,t,s4-.05,o);vr.textContent=pick(t);let b=0;[...LN.slice(1),...L2].forEach(([a])=>{b+=Math.exp(-(((t-a-.05)/.07)**2))});rq.style.transform+=` scale(${1+.03*b})`;
+    const bw=x=>{vr.textContent=x;return wide(rq)},w00=LN.map(l=>bw(l[1]));LN.slice(0,4).forEach(([a],i)=>go(i?a-.03:s4+.1,i?.3:.55,110+w00[i]-14,742,28,i?24:120));
+    const pick=t=>{let x=LN[0][1];LN.forEach(([a,v])=>{if(t>=a)x=v});return x};
+    return t=>{pop(rq,t,s4-.05,o);vr.textContent=pick(t);let b=0;LN.slice(1).forEach(([a])=>{b+=Math.exp(-(((t-a-.05)/.07)**2))});rq.style.transform+=` scale(${1+.03*b})`;
       em.forEach((e,i)=>{pop(e,t,wh-.1+i*.12,1e9,{s:.9});e.style.opacity*=1-P(t,[bu,cb,gm][i]-.1,.2)});pop(w1,t,bu-.1,o,{s:.88});br.forEach((e,i)=>e.style.transform=`scaleX(${P(t,bu+.15+i*.08,.6)})`);pop(w2,t,cb-.1,o,{s:.88});pop(w3,t,gm-.1,o,{s:.88});
       // the dot jumps over one birthday candle after the other
       const tt=Math.min(t,g2+.25);g.fillStyle='#12393b';g.fillRect(0,0,540,500);g.fillStyle='#f2cd72';for(let i=0;i<16;i++){const x=((rnd(i)*640-(tt-g1)*40*(.4+rnd(i+3)))%640+640)%640-50;g.globalAlpha=.5;g.beginPath();g.arc(x,40+rnd(i+7)*230,3+rnd(i+5)*4,0,7);g.fill()}g.globalAlpha=1;

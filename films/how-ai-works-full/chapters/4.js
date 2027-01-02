@@ -41,7 +41,7 @@ chapters.push(()=>{
       const f1=t>ru+.3&&t<mi-.02;good.textContent=t<mi-.02?'buton':'button';good.style.cssText=f1?'color:#d42615;text-decoration:underline wavy #d42615 3px;text-underline-offset:9px':t>=mi-.02?`background:rgba(120,215,160,${.75*(1-P(t,mi+.7,.5))});border-radius:8px`:'';
       put(bar,P(t,ru-.1,.35),0,30*(1-P(t,ru-.1,.4)));put(msgs[0],t>=ru&&t<ru+.3||t>=mi+.12&&t<mi+.4?1:0);put(msgs[1],t>=ru+.3&&t<mi+.12?1:0);put(msgs[2],t>=mi+.4?1:0)}});
   /* ── the loop ─────────────────────────── */
-  const re=S('result'), L=(w,n)=>W('loop',w,n), ag=L('agent');
+  const re=S('best'), L=(w,n)=>W('loop',w,n), ag=L('agent');
   scene('chatwaits',l0-.3,ag+.3,s=>{
     const q=add('abs bub me','How do I make a website?','right:330px;top:300px;transform-origin:100% 100%',s),a=add('abs bub paper','First, choose a name. Good luck!','left:330px;top:500px;transform-origin:0 100%',s),w=L('waits');
     go(l0-.12,.5,276,570,28,120);ev(l0-.1,'tick');ev(L('answers'),'pop');[0,1].forEach(i=>go(w-.05+i*.42,.36,276,570,28,30,lin));
@@ -56,26 +56,9 @@ chapters.push(()=>{
   // the tick is drawn on the dot itself
   const dk=add('abs','<svg width=160 height=160 viewBox="0 0 160 160"><path d="M40 84l28 28 54-62" fill=none stroke="#fff" stroke-width=17 stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray="1 1"/></svg>','left:880px;top:465px;z-index:9');const dkp=dk.querySelector('path');
   draws.push(t=>{const a=L('done')-.02,on=t>=a&&t<re-.1;dk.style.visibility=on?'visible':'hidden';if(on){dkp.style.strokeDashoffset=1-P(t,a,.3,io);dk.style.opacity=1-P(t,re-.4,.2)}});
-  /* ── something finished ───────────────── */
-  const Q=(w,n)=>W('result',w,n), ans=re, fin=Q('something'), sy=S('best'), fr=sy-.45;
-  scene('made',ans-.35,fr+.2,s=>{
-    const an=add('abs bub paper','First, choose a name. Then…','left:560px;top:454px;transform-origin:0 100%',s), wb=an.getBoundingClientRect();an.style.left=(1920-wb.width)/2+30+'px';
-    const bx=(1920-wb.width)/2-32;go(ans-.25,.5,bx,524,26,80);
-    const Y=250,web=add('abs paper','',`left:150px;top:${Y}px;width:720px;height:500px;border-radius:22px;overflow:hidden`,s), app=add('abs paper','',`left:940px;top:${Y-50}px;width:290px;height:600px;border-radius:44px`,s), game=add('abs paper','',`left:1300px;top:${Y}px;width:470px;height:500px;border-radius:22px;overflow:hidden`,s);
-    web.innerHTML='<div class=abs style="left:26px;top:20px;width:14px;height:14px;border-radius:9px;background:#cfccc6;box-shadow:24px 0 #cfccc6,48px 0 #cfccc6"></div><div class=abs style="left:0;top:54px;width:720px;height:446px;background:#e9bd59"></div><div class="abs big" style="left:44px;top:120px;font-size:70px">Nora’s<br>Bakery</div><div class=abs style="left:46px;top:282px;font-size:28px">Fresh bread from 7 am</div><div class=abs style="left:46px;top:352px;font-size:27px;font-weight:500;background:#17191c;color:#fff;padding:15px 28px;border-radius:40px">Order a cake</div><svg class=abs style="left:392px;top:128px" width=300 height=300 viewBox="0 0 300 300"><ellipse cx=150 cy=236 rx=128 ry=20 fill="#b98524" opacity=.5 /><path d="M30 190C20 110 80 70 150 70s130 40 120 120c-3 34-32 42-120 42S33 224 30 190Z" fill="#a8622a"/><path d="M44 176C40 116 90 86 150 86s110 30 106 90" fill="none" stroke="#c98648" stroke-width=16 stroke-linecap=round /><path d="M92 122l28 50M142 108l28 54M192 114l24 48" stroke="#f4d9ae" stroke-width=13 stroke-linecap=round /></svg>';
-    app.innerHTML='<div class=abs style="left:14px;top:14px;width:262px;height:572px;border-radius:32px;background:#12393b"></div><div class="abs" style="left:38px;top:54px;color:#fff;font-size:34px;font-weight:560">Today</div>'+[['Bread','07:00'],['Buns','08:30'],['Cakes','11:00'],['Coffee','all day']].map(([a,b],i)=>`<div class="abs paper ap" style="left:32px;top:${120+i*104}px;width:226px;height:88px;border-radius:18px;padding:14px 20px;font-size:29px;font-weight:520">${a}<div style="font-size:22px;font-weight:400;color:#17191c99">${b}</div></div>`).join('');
-    game.innerHTML='<div class=abs style="inset:14px;border-radius:14px;background:#17191c;overflow:hidden"><div id=wd class=abs style="left:0;top:0"></div><div id=scr class=abs style="right:24px;top:16px;color:#fff;font:600 34px Mono">0</div></div>';
-    const wd=game.querySelector('#wd'),scr=game.querySelector('#scr'),ap=[...app.querySelectorAll('.ap')];
-    wd.innerHTML=Array.from({length:9},(_,i)=>`<div class=abs style="left:${250+i*175}px;top:${330-(i%3)*18}px;width:46px;height:${72+(i%3)*18}px;background:#e9bd59;border-radius:8px 8px 0 0"></div>`).join('')+'<div class=abs style="left:-400px;top:402px;width:4000px;height:80px;background:#2f7a74"></div>';
-    const tw=Q('website')-.15,ta=Q('app')-.1,tg=Q('game')-.15,gx=1300+14+96,gy=Y+14+402-21;
-    [tw,ta,tg].forEach(x=>ev(x+.15,'pop'));
-    const sf=add('abs big','Something finished<b class=e></b>','left:0;top:430px;font-size:170px;color:#fff',s);sf.style.left=(1920-sf.getBoundingClientRect().width-50)/2+'px';const[sx,sy]=endOf(sf,30);go(fin-.05,.55,sx,sy-18,18,170);ev(fin+.45,'pop');go(tw-.1,.5,510,830,22,60);go(ta-.1,.45,1085,870,22,70);go(tg-.05,.42,gx,gy,21,150);
-    const hop=.62; for(let k=0;k<1;k++)go(tg+.42+k*hop,hop-.14,gx,gy,21,118,x=>x);
-    return t=>{s.style.opacity=1-P(t,fr-.22,.25,io);const o=P(t,fin-.12,.3,io),i=P(t,ans-.1,.5,back);show(sf,t,fin+.08,tw-.3,{od:.3});put(an,cl((t-ans+.1)/.2)*(1-o),0,60*o,mix(.8,1,i)-.12*o);
-      [[web,tw,-4],[app,ta,3],[game,tg,4]].forEach(([e,a,r])=>{const k=P(t,a,.6,back);put(e,cl((t-a)/.18),0,110*(1-P(t,a,.6)),mix(.86,1,k),r*(1-k))});
-      ap.forEach((e,k)=>show(e,t,ta+.12+k*.07));wd.style.transform=`translateX(${-(t-tg)*282}px)`;scr.textContent=Math.max(0,Math.floor((t-tg-.55)/hop)+1)}});
+  const sy=re;
   /* ── something done? the agent. And that is a chat box too ── */
-  const B2=(w,n)=>W('best',w,n), sa=S('three');
+  const B2=(w,n)=>W('best',w,n), sa=S('assistant');
   scene('best',sy-.6,sa+.3,s=>{
     const mo=B2('if')-.15,us=B2('use'),ag=B2('agent'),z=us-.5,cb=B2('chat'),ty=cb+.1,wk=ty+1.05,o=sa-.5,BX=330,BY=500,BW=1260,BH=190;
     // what people want done; all of it goes into the dot
@@ -89,8 +72,73 @@ chapters.push(()=>{
     ev(cb-.1,'pop');go(cb-.25,.5,cx1,cy,46,150);for(let i=0;i<8;i++)ev(ty+i*.09,'key');const g1=wk-.28,g2=sa-.82;ev(g1-.05,'done');ev(g1,'whoosh2');go(g1-.12,.12,cx1,cy,38);path(g1,g2-g1,k=>{const t=k*(g2-g1),j=P(t,0,.22,io),[x,y]=rim(R*Math.PI/2*(1-j)+t*2100-.22*2100*.5*Math.min(1,t/.22));return{x:mix(cx1,x,j),y:mix(cy,y,j),r:mix(46,26,j)}});
     return t=>{aw(t);ch.forEach(({e,x,y,a},i)=>{const k=P(t,a-.1,.6,back),q=P(t,z+i*.012,.34,x=>x*x),d=(1+.035*(t-a))*k*(1-q);put(e,cl((t-a+.1)/.12)*(1-cl((q-.7)/.3)),x*d,y*d,mix(.4,1,k)*(1-.7*q))});
       pop(bx,t,cb-.3,o,{s:.9});const n=Math.floor((t-ty+.05)*24);tx.textContent=n>0?T.slice(0,n):'Ask anything';tx.style.opacity=n>0?1:.38;show(cap,t,cb+.25,o);cap.style.opacity*=.75;const u=P(t,g1+.1,.9,io);rp.style.strokeDashoffset=1-u;rp.style.opacity=u?1-P(t,o,.3):0}});
+  /* ── only half an idea: that is what the assistant is for ── */
+  const B=(w,n)=>W('assistant',w,n), v0=S('assistant'), z0=S('strength'), ta=B('thats')-.1, tD=B('in')-.1, yt=B('you',2)-.1;
+  // a light bulb in two halves; the right one can be missing. The dot is its light
+  const GL='M105 290C105 245 30 215 30 140A120 120 0 0 1 270 140C270 215 195 245 195 290Z',bulb=(w,css,s)=>{const e=add('abs',`<svg width=${w} height=${w*1.3} viewBox="0 0 300 390" style="overflow:visible"><defs><clipPath id=hl><path d="M0 -20H150V400H0Z"/></clipPath><clipPath id=hr><path d="M150 -20H320V400H150Z"/></clipPath></defs><g clip-path="url(#hl)"><path d="${GL}" fill="#fffdf6" stroke="${INK}" stroke-width=9 /><rect x=103 y=302 width=94 height=22 rx=11 fill="${INK}"/><rect x=103 y=332 width=94 height=22 rx=11 fill="${INK}"/><rect x=124 y=362 width=52 height=18 rx=9 fill="${INK}"/></g><g clip-path="url(#hr)" class=miss fill=none stroke="${INK}" stroke-opacity=.38 stroke-width=7 stroke-dasharray="3 19" stroke-linecap=round><path d="${GL}"/><rect x=103 y=302 width=94 height=22 rx=11 /><rect x=103 y=332 width=94 height=22 rx=11 /></g><g clip-path="url(#hr)" class=full opacity=0><path d="${GL}" fill="#fffdf6" stroke="${INK}" stroke-width=9 /><rect x=103 y=302 width=94 height=22 rx=11 fill="${INK}"/><rect x=103 y=332 width=94 height=22 rx=11 fill="${INK}"/><rect x=124 y=362 width=52 height=18 rx=9 fill="${INK}"/></g><path d="M150 26V290" class=cutl stroke="${INK}" stroke-width=9 stroke-linecap=round /></svg>`,css,s);return e};
+  open('sun',v0-.33,960,540,46);
+  scene('half',v0-.3,ta+.3,s=>{
+    const al=B('all')-.1,ide=B('idea')-.1,cl_=B('clue')-.1,ca=B('chat')-.2,ag=B('agent')-.2,o=ta-.42;
+    const b=bulb(340,'left:790px;top:120px;width:340px;height:442px;transform-origin:50% 90%',s),q=add('abs bub me','Something for dogs …','left:0;top:210px;height:116px;line-height:112px;border-radius:58px;padding:0 50px;font-size:56px;transform-origin:100% 60%',s);q.style.left=720-wide(q)+'px';
+    const C=[['Chat?','paper',330,ca],['Agent?','tl',1190,ag]].map(([n,c,x,a])=>{ev(a,'pop');return[add('abs mid '+c,n,`left:${x}px;top:760px;width:400px;height:150px;border-radius:75px;font-size:80px;font-weight:580;letter-spacing:-.025em`,s),a]});
+    ev(al,'pop');ev(ide,'pop');go(al-.3,.5,960,120+140*340/300,50,40);go(ca-.3,.5,530,716,44,40);go(ag-.32,.55,1390,716,44,110);
+    return t=>{pop(b,t,al-.1,o,{s:.7});pop(q,t,ide-.05,o);C.forEach(([e,a])=>pop(e,t,a-.1,o))}});
+  enter('sun','assistant',ta,[1024,434,51],[1023,393,51],tD-.2,{map:track([[ta+.25,0],[tD-.1,88]])}); label(ta+.45,'The assistant',INK,Math.max(1,tD-ta-1.2));
+  scene('twins',tD-.3,yt+.2,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
+    const d=mk('ChatGPT','Dot',260),c=mk('Claude','Duet',1060),t1=B('dot')-.12,no=B('no',2)-.02,t2=B('claude')-.1,t3=B('duet')-.12,o=yt-.35,e1=endOf(d[1],38),e2=endOf(c[1],38);ev(tD+.05,'tick');go(tD-.16,.5,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');ev(t2+.05,'tick');
+    // no relation: the red one shakes its head
+    path(no,.85,k=>({x:e1[0]+Math.sin(k*Math.PI*6)*19*Math.sin(Math.PI*k),y:e1[1]-23,r:23}));[0,1,2].forEach(i=>ev(no+.1+i*.26,'tick'));
+    go(t3-.3,.5,e2[0],e2[1]-23,23,190);ev(t3+.15,'pop');const nt=add('abs','Needs a paid plan, and isn’t in every country yet',`left:1070px;top:712px;font-size:36px;font-weight:460;color:#17191ca8;white-space:nowrap`,s);
+    return t=>{show(d[0],t,tD-.05,o);show(d[1],t,t1,o);show(c[0],t,t2,o);show(c[1],t,t3,o);show(nt,t,t3+.35,o)}});
+  // the bridge: you on one side, the agents on the other, and the assistant in between
+  scene('bridge',yt-.35,z0+.3,s=>{
+    const lo=B('loud')-.15,tg=B('together')+.05,wh=B('when')-.15,bc=B('becomes'),jb=B('job')-.1,it=B('does')-.1,or=B('or',2)-.05,an=B('agent',2)-.15,wi=B('will')-.1,o=z0-.6,DX=960;
+    const sv=add('abs','<svg width=1920 height=1080 style="overflow:visible;filter:drop-shadow(0 26px 34px #7a520c50)"><defs><linearGradient id=bg x1=0 y1=0 x2=.3 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#ece8e0"/></linearGradient></defs><path fill="url(#bg)" d="M540 980 Q960 360 1380 980 L1270 980 Q960 560 650 980 Z"/></svg>','left:0;top:0;transform-origin:960px 980px',s);
+    const ty=x=>{const u=(x-540)/840;return (1-u)*(1-u)*980+2*u*(1-u)*360+u*u*980},DY=ty(DX)-44;
+    const L=[['You',96,yt],['Agents',1400,or]].map(([n,x,a])=>[add('abs lab',n,`left:${x}px;top:110px;font-size:48px`,s),a]);
+    const bb=(x,c,css,or_)=>add('abs bub '+c,x,`height:112px;line-height:${c=='me'?109:107}px;border-radius:56px;padding:0 48px;font-size:54px;transform-origin:${or_};${css}`,s),q1=bb('Something for dogs …','me','left:90px;top:210px','0 100%'),q2=bb('Birthday cakes?','paper','left:0;top:400px','50% 100%'),q3=bb('For dogs. Yes!','me','left:90px;top:590px','0 100%');q2.style.left=DX-wide(q2)/2+'px';
+    go(yt-.45,.4,540,ty(540)-44,44,60);path(yt-.05,.7,k=>{const x=540+420*out(k);return{x,y:ty(x)-44-Math.sin(k*Math.PI)*20,r:44}});ev(yt-.3,'whoosh2');ev(yt+.05,'pop');ev(lo+.05,'pop');ev(tg+.05,'pop');
+    // the idea gets its other half, and turns into two jobs
+    const bl=bulb(230,`left:${DX-115}px;top:190px;width:230px;height:299px;transform-origin:50% 90%`,s),hf=bl.querySelector('.full'),ms=bl.querySelector('.miss'),ct=bl.querySelector('.cutl'),gw=add('abs','',`left:${DX-420}px;top:-120px;width:840px;height:840px;border-radius:50%;background:radial-gradient(closest-side,#fff9,#fff0)`,s);s.prepend(gw);ev(wh+.05,'tick');ev(bc+.3,'done');
+    const PAW=c=>`<g fill="${c}"><ellipse cx=50 cy=64 rx=24 ry=20 /><ellipse cx=19 cy=42 rx=10 ry=13 transform="rotate(-20 19 42)"/><ellipse cx=39 cy=24 rx=10 ry=14 /><ellipse cx=61 cy=24 rx=10 ry=14 /><ellipse cx=81 cy=42 rx=10 ry=13 transform="rotate(20 81 42)"/></g>`;
+    const W1=300,H1=380,j1=add('abs',`<div class=abs style="inset:0;border-radius:22px;background:linear-gradient(160deg,#1c5254,#0f3638);box-shadow:0 20px 44px #0004"></div><div class="abs big c" style="width:${W1}px;top:38px;font-size:58px;color:#fff;line-height:1.02;white-space:normal">Cakes<br>for dogs</div><svg class=abs style="left:75px;top:184px" width=150 height=130 viewBox="0 0 100 90">${PAW('#f2cd72')}</svg><div class=abs style="left:0;width:${W1}px;text-align:center;top:322px;font-size:30px;color:#fffc;font-weight:480">from Nora’s Bakery</div>`,`left:0;top:0;width:${W1}px;height:${H1}px`,s),tk=add('abs',tick('#2f9e6b',76),`right:-26px;top:-28px;line-height:0`,j1);
+    const W2=430,H2=300,j2=add('abs',`<div class=abs style="inset:0;border-radius:22px;background:#fff;box-shadow:0 20px 44px #0004;overflow:hidden"><div class=abs style="left:22px;top:17px;width:12px;height:12px;border-radius:9px;background:#cfccc6;box-shadow:20px 0 #cfccc6,40px 0 #cfccc6"></div><div class=pg style="position:absolute;left:0;top:46px;width:${W2}px;height:${H2-46}px;background:#f2cd72"><div class="abs big" style="left:30px;top:30px;font-size:44px">Order here</div><div class=abs style="left:30px;top:96px;font-size:30px;font-weight:460">Dog cake, $24</div><div class=abs style="left:30px;top:166px;height:56px;line-height:54px;border-radius:28px;padding:0 30px;background:${INK};color:#fff;font-size:28px;font-weight:520">Order</div><svg class=abs style="left:262px;top:76px" width=140 height=126 viewBox="0 0 100 90">${PAW('#a8622a')}</svg></div></div>`,`left:0;top:0;width:${W2}px;height:${H2}px`,s);
+    ev(jb+.1,'pop');ev(it+.15,'done');ev(it+.3,'whoosh2');
+    // over on the other side
+    const LP='<svg width=70 height=70 viewBox="0 0 250 250" style="display:block"><path d="M214 92A96 96 0 1 0 221 125" fill=none stroke="#fff" stroke-width=30 stroke-linecap=round /><path d="M226 40v62h-62" fill=none stroke="#fff" stroke-width=30 stroke-linecap=round stroke-linejoin=round /></svg>',AG=[0,1,2].map(i=>{const a=or-.05+i*.1;ev(a+.05,'tick');return[add('abs tl card',`<div class=lp style="position:absolute;left:34px;top:36px;transform-origin:35px 35px">${LP}</div><div class="abs big" style="left:128px;top:40px;font-size:62px">Agent</div>`,`left:1400px;top:${200+i*166}px;width:410px;height:142px`,s),a]}),me_=bb('I will.','paper','left:0;top:0;height:104px;line-height:99px;border-radius:52px;font-size:56px','0 100%');me_.style.left='1150px';me_.style.top='250px';me_.style.transformOrigin='100% 100%';ev(wi+.02,'pop');ev(wi+.5,'done');
+    return t=>{const z=P(t,o,.32,io),k=P(t,yt-.3,.7,back);put(sv,cl((t-yt+.3)/.15)*(1-z));sv.style.transform=`scaleY(${mix(.1,1,k)})`;show(L[0][0],t,L[0][1],o);show(L[1][0],t,L[1][1],o);L.forEach(([e])=>e.style.opacity*=.62);
+      pop(q1,t,yt-.02,wh-.05);pop(q2,t,lo,wh-.1);pop(q3,t,tg,wh);
+      const f=P(t,bc+.15,.4,io);pop(bl,t,wh-.02,jb-.05,{s:.7});hf.setAttribute('opacity',f);ms.setAttribute('opacity',1-f);ct.setAttribute('opacity',1-f);bl.style.transform+=` scale(${1+.1*Math.exp(-(((t-bc-.38)/.13)**2))})`;gw.style.opacity=f*(1-P(t,jb+.1,.5));
+      // the poster: done here, and handed to you; the page: over the bridge
+      const a=P(t,jb-.02,.45,back),m1=P(t,it+.38,.6,io),m2=P(t,an-.05,.7,io);
+      put(j1,cl((t-jb+.02)/.12)*(1-z),mix(DX-W1-40,150,m1),mix(96,250,m1)-70*Math.sin(Math.PI*m1)-16*z,mix(.55,1,a)*mix(.98,1.18,m1),mix(0,-4,m1));pop(tk,t,it+.08);
+      put(j2,cl((t-jb+.02)/.12)*(1-z),mix(DX+20,1390,m2),mix(140,640,m2)-120*Math.sin(Math.PI*m2)-16*z,mix(.55,1,a)*mix(1,.98,m2),4*Math.sin(Math.PI*m2));
+      AG.forEach(([e,a],i)=>{pop(e,t,a-.05,o,{s:.85});const on=i==0;e.style.opacity*=on?1:1-.55*P(t,wi-.1,.3);if(on)e.firstChild.style.transform=`rotate(${360*Math.max(0,t-wi)*.9}deg)`});pop(me_,t,wi-.05,o)}});
+  /* ── and behind all three, a model ────── */
+  const K=(w,n)=>W('strength',w,n), h3=S('three');
+  open('ink',z0-.33,960,620,64);
+  scene('strength',z0-.3,h3+.2,s=>{
+    const al=K('behind')-.1,md=K('model')-.15,pk=K('you')-.05,sg=K('strong'),sm=K('small')-.1,qk=K('quick')-.15,bi=K('big')-.1,hd=K('harder')-.25,cd=K('claude')-.1,op=K('opus')-.1,mo=K('most')-.15,fa=K('fable')-.1,mk_=K('make')+.1,o=h3-.55;
+    const PL=[['Chat','paper',430],['Agent','tl',960],['Assistant','',1490]].map(([n,c,x],i)=>{const a=al+i*.12;ev(a+.05,'tick');return[add('abs mid '+c,n,`left:${x-210}px;top:150px;width:420px;height:140px;border-radius:70px;font-size:74px;font-weight:580;letter-spacing:-.025em;${c?'':`background:${SUN};color:${INK}`}`,s),a]});
+    const ln=add('abs',`<svg width=1920 height=1080 fill=none stroke="#fff" stroke-opacity=.45 stroke-width=7 stroke-linecap=round>${[430,960,1490].map(x=>`<path d="M960 620C960 440 ${x} 480 ${x} 300" pathLength=1 stroke-dasharray="1 1"/>`).join('')}</svg>`,'left:0;top:0',s),lp=[...ln.querySelectorAll('path')],ml=add('abs big','The model','left:0;top:760px;font-size:130px;color:#fff',s);ml.style.left=960-wide(ml)/2+'px';ev(md+.1,'pop');
+    path(md-.05,.5,k=>({x:960,y:620,r:64+34*Math.sin(Math.PI*k)+16*k}));
+    // four strengths: the dot grows from one to the next
+    const X=[430,740,1130,1610],R=[38,64,100,150],Y=500,rg=X.map((x,i)=>{ev(pk+.15+i*.1,'tick');return add('abs','',`left:${x-R[i]-14}px;top:${Y-R[i]-14}px;width:${2*R[i]+28}px;height:${2*R[i]+28}px;border-radius:50%;box-shadow:inset 0 0 0 5px #ffffff38;background:#ffffff0a`,s)});
+    const at=k=>{const u=cl(k)*3,i=Math.min(2,Math.floor(u)),f=u-i;return{x:mix(X[i],X[i+1],f),y:Y,r:mix(R[i],R[i+1],f)}};
+    go(pk-.1,.5,X[0],Y,R[0],60);path(pk+.42,sm-.36-pk-.42,k=>at(io(k)));go(sm-.34,.42,X[0],Y,R[0],150);go(bi-.28,.5,X[3],Y,R[3],130);go(op-.3,.45,X[2],Y,R[2],70);go(fa-.3,.45,X[3],Y,R[3],60);
+    const qt=[0,1,2].map(i=>{const a=qk+i*.13;ev(a+.03,'tick');return[add('abs',tick('#2f9e6b',62),`left:${X[0]-107+i*76}px;top:${Y-R[0]-120}px;line-height:0`,s),a]}),dt=[0,1,2].map(i=>add('abs','',`left:${X[3]-73+i*58}px;top:${Y-R[3]-84}px;width:30px;height:30px;border-radius:50%;background:#fff`,s));
+    const NM=[['Claude',['Haiku','Sonnet','Opus','Fable'],[62,72,88,112],690,cd,1],['ChatGPT',['Luna','Terra','Sol','Astra'],[44,48,56,68],850,cd+.3,.6]].map(([c,n,z,y,a,q])=>{const l=add('abs',c,`left:96px;top:${y+(q<1?6:24)}px;font-size:46px;font-weight:460;color:#fff;white-space:nowrap`,s);return{l,a,q,n:n.map((x,i)=>{const e=add('abs big',x,`left:0;top:${y+(q<1?58-z[i]:96-z[i])}px;font-size:${z[i]}px;color:#fff`,s);e.style.left=X[i]-wide(e)/2+'px';return e})}});ev(cd,'pop');ev(cd+.3,'tick');
+    const ch=['Write the menu','Do the sums','Build a website'].map((x,i)=>{const a=mo+i*.16;ev(a+.05,'pop');const e=add('abs paper',`${tick('#2f9e6b',48)}<span style="margin-left:18px">${x}</span>`,`left:0;top:${86+i*96}px;height:82px;border-radius:41px;padding:0 34px 0 20px;display:flex;align-items:center;font-size:44px;font-weight:520;white-space:nowrap`,s);e.style.left=X[2]-wide(e)/2+'px';return[e,a]});
+    const nt=add('abs','Opus and Fable need a paid plan','left:0;top:966px;font-size:38px;font-weight:440;color:#fff;white-space:nowrap',s);nt.style.left=X[3]+150-wide(nt)+'px';
+    // the kind that makes your head hurt: a knot, until the big one has thought about it
+    const kn=add('abs','<svg width=1920 height=1080><path fill=none stroke="#fff" stroke-width=9 stroke-linecap=round stroke-linejoin=round /></svg>','left:0;top:0',s),kp=kn.querySelector('path'),N=150;ev(fa+.3,'whoosh2');ev(mk_+.55,'done');
+    return t=>{PL.forEach(([e,a])=>pop(e,t,a-.05,pk-.15));lp.forEach((p,i)=>{p.style.strokeDashoffset=1-P(t,md-.15+i*.05,.45,io);p.style.opacity=(t>md-.15?1:0)*(1-P(t,pk-.15,.3))});show(ml,t,md,pk-.15);
+      rg.forEach((e,i)=>pop(e,t,pk+.1+i*.1,o,{s:.6}));qt.forEach(([e,a])=>pop(e,t,a,bi-.1));dt.forEach((e,i)=>{const q=P(t,hd-.1+i*.1,.25)*(1-P(t,cd-.1,.3));put(e,q,0,-16*Math.max(0,Math.sin((t-hd)*6-i*.9)))});
+      NM.forEach(({l,a,q,n})=>{show(l,t,a,o,{dy:10});l.style.opacity*=.6*q+.05;n.forEach((e,i)=>{show(e,t,a+.05+i*.07,o,{dy:20});const on=i==3?P(t,fa-.1,.3):i==2?P(t,op-.1,.3)*(1-P(t,fa-.1,.3)):0,any=P(t,op-.1,.3);e.style.opacity*=q*mix(1,mix(.42,1,on),any)})});
+      ch.forEach(([e,a])=>{pop(e,t,a-.05,o);e.style.opacity*=1-.62*P(t,fa-.1,.35)});show(nt,t,op+.25,o,{dy:10});nt.style.opacity*=.5;
+      const u=P(t,mk_,.75,io),a=P(t,fa+.15,.5),w=(t-fa)*1.3;if(a>0){let d='';for(let i=0;i<=N;i++){const q=i/N,g=q*Math.PI*2,kx=X[3]+Math.sin(g*5+w*.5)*150*(.55+.45*Math.cos(g*2+.6))+24*Math.sin(g*11),ky=190+Math.cos(g*4+w*.35)*92*(.6+.4*Math.sin(g*3+1))+15*Math.cos(g*13);d+=(i?'L':'M')+mix(kx,X[3]-190+380*q,u).toFixed(1)+' '+mix(ky,230,u).toFixed(1)}kp.setAttribute('d',d)}kn.style.opacity=a*(1-P(t,o,.3))}});
   /* ── how to use it, and how to use it well ── */
-  const h3=S('three'), d0=S('app'), w0=S('own'), H=(w,n)=>W('three',w,n), D=(w,n)=>W('app',w,n);
+  const d0=S('app'), w0=S('own'), H=(w,n)=>W('three',w,n), D=(w,n)=>W('app',w,n);
   header(['App','Tools','Settings'],[d0-.15,S('tools')-.2,S('settings')-.2],S('map')-.15);
   open('white',h3-.33,960,540,46);
   // first the easy answer: open it, choose, type. Then the better question

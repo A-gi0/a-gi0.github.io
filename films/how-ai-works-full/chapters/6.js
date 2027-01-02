@@ -4,7 +4,7 @@ chapters.push(()=>{
   const ENV_='<svg width=180 height=122 viewBox="0 0 180 122" style="display:block;filter:drop-shadow(0 12px 16px #0005)"><rect x=2 y=2 width=176 height=118 rx=12 fill="#fff"/><path d="M6 10l84 62 84-62" fill=none stroke="#17191c55" stroke-width=6 stroke-linejoin=round /></svg>';
   /* ── the settings: a switch and a notebook ── */
   const G=(w,n)=>W('settings',w,n), e0=G('so')+.42, al=G('allowed'), kn=G('know'), gx=q0-.62;
-  open('ink',g0-.35,1304,614,26,{arc:0});
+  open('ink',g0-.35,650,540,24,{arc:0});
   scene('settingstitle',g0-.3,e0+.3,s=>{const[,w]=word(s,'The settings',{size:290,y:380,color:'#fff',t:G('settings'),b:e0-.5,arc:150});return w});
   enter('ink','settings',e0,[198,870,48],[1430,828,46],gx,{zoom:0,map:track([[G('just'),0],[al-.3,36],[al+.15,47],[kn-.45,80],[kn-.1,86],[kn+.8,108],[gx,118]])});
   scene('settings',e0+.1,q0+.1,s=>{
@@ -90,7 +90,7 @@ chapters.push(()=>{
     // … and the others it points to
     const SM=[['photos.md','Use our own<br>photos.',840,us,1],['prices.md','Prices in<br>dollars.',1340,pc,2]].map(([n,x,l,a,i],j)=>{const b=pt+.25+j*.3;ev(b,'pop');ev(a+.1,'done');const e=add('abs paper',`<div class=abs style="left:34px;top:24px;font:560 44px Mono;letter-spacing:-.04em;color:${RED}">${n}</div><div class=abs style="left:34px;top:96px;font-size:62px;line-height:1.1;font-weight:520;white-space:nowrap">${x}</div>`,`left:${l}px;top:680px;width:470px;height:270px;border-radius:26px;transform-origin:50% 0`,s);return{e,x:e.children[1],b,a,l}});
     const lk=add('abs',`<svg width=1920 height=1080 fill=none stroke="#fff" stroke-width=8 stroke-linecap=round><path d="M1000 564V680" pathLength=1 stroke-dasharray="1 1"/><path d="M1500 564V680" pathLength=1 stroke-dasharray="1 1"/></svg>`,'left:0;top:0',s),lp=[...lk.querySelectorAll('path')];
-    go(pt-.1,.4,840+440,692,28,60);go(pt+.35,.4,1340+440,692,28,80);
+    go(pt-.1,.4,840+440,692,28,-90);go(pt+.35,.4,1340+440,692,28,80);
     return t=>{hw(t);pop(fd,t,pr-.1,o,{s:.85});fd.style.transform+=` scale(${1+.07*Math.exp(-(((t-fd_-.18)/.15)**2))})`;const up=P(t,mn,.55,io);nt.forEach((e,i)=>{const k=P(t,fo-.05+i*.13,.5,back);put(e,cl((t-fo+.05-i*.13)/.1)*(1-P(t,o,.3))*(i==1?1-P(t,mn+.35,.2):1),FX+[150,270,390][i]+(i==1?420*up:0),mix(FY+150,FY+[12,-14,20][i],k)-(i==1?200*Math.sin(Math.PI*up*.6):0),1,[-8,2,9][i])});
       pop(sh,t,mn+.35,o,{s:.7});show(cf,t,J('codex')-.15,rd-.1,{dy:10});tb.forEach((e,i)=>{const a=i?am:cm,k=P(t,a-.05,.25),sel=i?P(t,am-.05,.25)*(1-P(t,rd-.3,.3)):P(t,cm-.05,.25)*(1-P(t,am-.05,.25)*(1-P(t,rd-.3,.3)));e.style.opacity=mix(.0,1,k)*mix(.38,1,sel);e.style.background=sel>.5?'#e9bd5980':'#17191c0a'});
       ln.forEach((e,i)=>{e.style.opacity=P(t,mn+.6+i*.08,.3);let h=0;[[rd,.42],[ey+.1,.3]].forEach(([a,d])=>{h=Math.max(h,P(t,a+i*d,.12)*(1-P(t,a+(i+1)*d,.25)))});SM.forEach((q,j)=>{if(j+1==i)h=Math.max(h,P(t,q.b-.2,.2)*(1-P(t,pc+.5,.3)))});e.style.background=`rgba(233,189,89,${.75*h})`});
