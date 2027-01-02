@@ -84,7 +84,7 @@ const setIcon=(i,w=100)=>`<svg width=${w} height=${w} viewBox="0 0 100 100" styl
 const CAB=[['App','where you work',[['A folder','where the agent works'],['GitHub','the same, in the cloud']]],['Tools','what it can reach',[['Connectors','mail, calendar, files'],['Your own','for any other program'],['Other AIs','pictures, film, voices']]],['Settings','so it works your way',SETS]];
 function cabinet(s,y=132){return CAB.map(([n,d,rows],i)=>{const x=110+i*580,e=add('abs paper card',`<div class="abs big" style="left:42px;top:32px;font-size:84px">${n}</div>`,`left:${x}px;top:${y}px;width:540px;height:700px`,s),l=add('abs',d,'left:44px;top:124px;font-size:48px;font-weight:440;white-space:nowrap;opacity:0',e);
   // two, three or four drawers fill the same space
-  const [dy,H,t1,f1,t2,f2]={2:[240,226,24,70,112,46],3:[160,146,14,56,82,42],4:[120,108,5,48,60,38]}[rows.length];
+  const [dy,H,t1,f1,t2,f2]={2:[240,226,24,70,112,43],3:[160,146,14,56,82,42],4:[120,108,5,48,60,38]}[rows.length];
   const r=rows.map(([a,b],j)=>{const q=add('abs','',`left:28px;top:${206+j*dy}px;width:484px;height:${H}px;border-radius:22px;background:#17191c0c`,e);
     return add('abs',`<div class=abs style="left:26px;top:${t1}px;font-size:${f1}px;font-weight:560">${a}</div><div class=abs style="left:28px;top:${t2}px;font-size:${f2}px;line-height:1.2;font-weight:440;opacity:.62">${b}</div>`,'inset:0;border-radius:22px;white-space:nowrap;opacity:0',q)});
   return{e,l,r,x,y}})}
