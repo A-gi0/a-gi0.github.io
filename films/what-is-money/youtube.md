@@ -58,6 +58,7 @@ Numbers and sources:
 - British mortgages with a fixed rate for a few years: https://www.gov.scot/publications/scottish-housing-market-review-q4-2025/pages/7/
 - The rescue of 2023: https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312a.htm
 - Greece in 2012: https://www.esm.europa.eu/content/what-was-private-sector-debt-restructuring-march-2012
+- Greece's pension cuts: https://www.imf.org/-/media/files/publications/wp/2021/english/wpiea2021188-print-pdf.pdf.md
 - America and gold, until 1971: https://www.stlouisfed.org/publications/regional-economist/first-quarter-2020/changing-relationship-trade-americas-gold-reserves
 - Switzerland's debt brake, and its exception for emergencies: https://www.efd.admin.ch/en/the-debt-brake
 - Banks that only lend money that already exists: https://www.imf.org/en/publications/wp/issues/2016/12/31/the-chicago-plan-revisited-26178
