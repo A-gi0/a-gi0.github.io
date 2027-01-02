@@ -67,7 +67,7 @@ chapters.push(()=>{
       const X=1040+(i?60:44)+14,Y=y+122+2*82+i*12+44;go(a-.42,.42,X,Y,17,120);path(a,d,k=>({x:X+14+(ls[2]._w-28)*k,y:Y+5*Math.sin(k*44),r:17}));return{e,ls,nw,a,d,b:op+i*.25}});ev(op+.05,'pop');ev(op+.3,'pop');go(u0-.05,.5,1040+770-30,148,30,130);
     // what she says, as she goes; and then somebody asks
     const bb=(x,me,y,a)=>{const e=add('abs '+(me?'me':''),x,`${me?'right':'left'}:36px;top:${y}px;height:112px;line-height:106px;border-radius:56px;padding:0 44px;font-size:56px;font-weight:440;white-space:nowrap;transform-origin:${me?100:0}% 100%;${me?'':`background:${SUN};font-weight:540;`}`,C);ev(a+.05,'pop');return[e,a]},Q=[bb('We deliver now.',1,128,js),bb('Add that to CLAUDE.md.',1,256,ad),bb('On Fridays, soup. Always.',1,452,up-.72),bb('Update the menu skill.',1,580,up)],R=[bb('Do we deliver?',1,128,nx),bb('We do.',0,290,kn)];ev(nx-.3,'whoosh2');
-    go(F[0].a+F[0].d+.12,.45,1040+770-30,148,30,90);go(F[1].a+F[1].d+.1,.45,1040+770-30,568,30,90);go(kn-.38,.45,110+36+wide(R[1][0])+6,130+290+10,28,150);go(kn+.75,.5,1780,148,30,130);
+    go(F[0].a+F[0].d+.12,.45,1040+770-30,148,30,90);go(F[1].a+F[1].d+.1,.45,1040+770-30,568,30,90);go(kn-.38,.45,110+36+wide(R[1][0])+6,130+290+10,28,-20);go(kn+.75,.5,1780,148,30,130);
     return t=>{pop(C,t,u0-.05,o,{s:.94});F.forEach(({e,ls,nw,a,d,b},i)=>{pop(e,t,b,o,{s:.92});typed(ls[2],nw,a,t,26);const h=P(t,a+d,.2)*(1-P(t,a+d+1.1,.5)),h2=i?0:P(t,kn-.2,.25);ls[2].style.background=`rgba(233,189,89,${.75*Math.max(h,h2)})`});
       const z=nx-.35;Q.forEach(([e,a])=>pop(e,t,a,z));R.forEach(([e,a])=>pop(e,t,a));ti.textContent=t>z+.2?'New chat':'Chat'}});
 });
