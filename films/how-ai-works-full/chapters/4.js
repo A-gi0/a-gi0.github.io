@@ -210,7 +210,7 @@ chapters.push(()=>{
     const f0=O('a',3)-.15;ev(fo-.1,'pop');[0,1,2].forEach(i=>{ev(fi-.1+i*.12,'tick');ev(f2-.05+i*.12,'tick')});ev(gh,'pop');ev(f0,'whoosh2');ev(f0+.75,'done');
     return t=>{s.style.transform=`scale(${zk(t)})`;const a=P(t,fo-.25,.4),o=1-P(t,lo,.3,io),z=P(t,f0,.8,io),out_=1-P(t,ox-.05,.25,io);A.e.style.opacity=a*o;
       const wv=i=>Math.exp(-(((t-f2+.02-i*.12)/.13)**2));A.k.forEach((e,i)=>{pop(e,t,fi-.15+i*.12);e.style.transform+=` scale(${1+.1*wv(i)})`});B.k.forEach((e,i)=>e.style.transform=`scale(${1+.14*wv(i)})`);
-      LI.forEach(l=>{const a=t-f0-.72-l.d,h=k=>{const v=Math.sin(l.n*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)},u=a*3.2+h(0),n=Math.floor(u),on=m=>h(m+1)>.42?1:.12;l.e.style.opacity=a<0?0:out_*cl(a/.08)*Math.max(1-a/.5,mix(on(n-1),on(n),cl((u-n)*4)))});
+      LI.forEach(l=>{const a=t-f0-.72-l.d,h=k=>{const v=Math.sin(l.n*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)},u=a*3.2+h(0),n=Math.floor(u),on=m=>h(m+1)>.42?1:.12;l.e.style.opacity=a<0?0:(1-P(t,ox-.28,.2,io))*cl(a/.08)*Math.max(1-a/.5,mix(on(n-1),on(n),cl((u-n)*4)))});
       const s0=.57,x=mix(426,GX-W_*Z/2,z),y=mix(440,266,z)-230*Math.sin(Math.PI*z),k=mix(s0,Z,z);B.e.style.opacity=cl((t-f0)/.12)*out_;B.e.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${4*Math.sin(Math.PI*z)}deg)`;
       show(G,t,gh-.1,ox-.05);show(cl_,t,on-.05,ox-.05,{dy:14});cl_.style.opacity*=.75}});
   /* ── an AI in every program, and none of them talk ── */
