@@ -32,14 +32,15 @@ def even(q):                                                          # lift the
 for f,a0,b0,fr in P:
     q=load(f'music/{f}.mp3'); n=min(int((b0+X-a0)*SR),N-int(a0*SR)); d=len(q)/SR; end=fr is None; fr=max(0,d-n/SR-.5) if end else fr; q=q[int(fr*SR):int(fr*SR)+n]; lack=n-len(q)
     tail=np.sqrt(np.mean(q[-2*SR:]**2))/np.sqrt(np.mean(q**2)); q=q if end else even(q)
-    q=q*.05/np.sqrt(np.mean(q**2)); k=int(X*SR); r=np.sin(np.linspace(0,np.pi/2,k))[:,None]
+    q=q*.044/np.sqrt(np.mean(q**2)); k=int(X*SR); r=np.sin(np.linspace(0,np.pi/2,k))[:,None]
     if a0: q[:k]*=r
     if b0<ev['total']-X-1: q[-k:]*=r[::-1]
     m[int(a0*SR):int(a0*SR)+len(q)]+=q; print(f,f'{d:.0f}s long,',round(a0,1),'to',round(a0+len(q)/SR,1),'SHORT' if lack>SR else 'ends quiet' if tail<.5 and not end else '')
 # duck the music under speech, slowly
 b=SR//100; act=np.sqrt(np.mean(vo[:N//b*b].reshape(-1,b,2)**2,axis=(1,2)))>.012; g=np.zeros(len(act)); lv=1.
-for i,a in enumerate(act): tgt=.5 if a or act[i:i+18].any() else 1.; lv+=(tgt-lv)*(.10 if tgt<lv else .018); g[i]=lv
+for i,a in enumerate(act): tgt=.58 if a or act[i:i+18].any() else 1.; lv+=(tgt-lv)*(.10 if tgt<lv else .018); g[i]=lv
 m*=np.interp(np.arange(N)/b,np.arange(len(g)),g)[:,None]
+b=SR//20; e=np.sqrt(np.mean(m[:N//b*b].reshape(-1,b,2)**2,axis=(1,2)))+1e-9; h=np.hanning(13); e=np.sqrt(np.convolve(e**2,h/h.sum(),'same')); q=1.7*np.median(e); g=np.minimum(1,(q/e)**.6); h=np.hanning(17); g=np.convolve(np.pad(g,8,'edge'),h/h.sum(),'valid'); m*=np.interp(np.arange(N)/b-.5,np.arange(len(g)),g)[:,None]   # short swells are held back a little
 fade=np.ones(N); k=int(.4*SR); fade[:k]=np.linspace(0,1,k); k=int(2.2*SR); fade[-k:]=np.cos(np.linspace(0,np.pi/2,k))**1.4; m*=fade[:,None]
 x=(vo+m+s[:N])*1.0; pk=np.abs(x).max(); x*=min(1,.89/pk)
 subprocess.run('mkdir -p out',shell=True)
