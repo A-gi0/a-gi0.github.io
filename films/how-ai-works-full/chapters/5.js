@@ -9,7 +9,7 @@ chapters.push(()=>{
   scene('tools',on0+.1,r0+.1,s=>{
     const wr=T_('write')-.1,ml=T_('mail')-.08,ca=T_('calendar')-.08,pg=PL('page')-.15,nm=PL('plugins')-.1,co=PL('connectors')-.1,ea=PL('each')-.1,pk=PL('pick')-.05,o=rx-.02;
     // it can write almost anything
-    const b=add('abs bub ik','','left:1060px;top:812px;height:112px;line-height:106px;border-radius:56px;padding:0 48px;font-size:56px;transform-origin:0 50%',s),X='A poem. A contract. A love letter …';keys(X,wr+.15);ev(wr,'pop');
+    const b=add('abs bub ik','','left:1052px;top:818px;height:100px;line-height:94px;border-radius:50px;padding:0 42px;font-size:47px;transform-origin:0 50%',s),X='A poem. A contract. A love letter …';keys(X,wr+.15);ev(wr,'pop');
     // but not open these two
     const lb=[['Mail',800,268,ml],['Calendar',1148,420,ca]].map(([n,x,y,a])=>{const e=add('abs big',n,`left:0;top:${y}px;font-size:62px`,s);e.style.left=x-wide(e)/2+'px';ev(a+.05,'wrong');return[e,a]});
     const sn=[`<svg width=150 height=150 viewBox="0 0 150 150"><circle cx=75 cy=75 r=72 fill="${INK}"/><rect x=30 y=62 width=90 height=26 rx=6 fill="#fff"/></svg>`,tick('#2f9e6b',150)].map(h=>add('abs',h,'left:193px;top:420px;width:150px;height:150px',s));ev(cn+.05,'pop');
