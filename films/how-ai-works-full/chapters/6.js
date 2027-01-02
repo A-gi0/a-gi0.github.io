@@ -3,9 +3,7 @@ chapters.push(()=>{
   const typed=(e,x,a,t,v=24)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*v)))}, keys=(x,a,v=24)=>{for(let i=0;i<x.length;i+=2)ev(a+i/v,'key')};
   const ENV_='<svg width=180 height=122 viewBox="0 0 180 122" style="display:block;filter:drop-shadow(0 12px 16px #0005)"><rect x=2 y=2 width=176 height=118 rx=12 fill="#fff"/><path d="M6 10l84 62 84-62" fill=none stroke="#17191c55" stroke-width=6 stroke-linejoin=round /></svg>';
   /* ── the settings: a switch and a notebook ── */
-  const G=(w,n)=>W('settings',w,n), e0=G('so')+.42, al=G('allowed'), kn=G('know'), gx=q0-.62;
-  open('ink',g0-.35,650,540,24,{arc:0});
-  scene('settingstitle',g0-.3,e0+.3,s=>{const[,w]=word(s,'The settings',{size:290,y:380,color:'#fff',t:G('settings'),b:e0-.5,arc:150});return w});
+  const G=(w,n)=>W('settings',w,n), e0=g0-.3, al=G('allowed'), kn=G('know'), gx=q0-.62;
   enter('ink','settings',e0,[198,870,48],[1430,828,46],gx,{zoom:0,map:track([[G('just'),0],[al-.3,36],[al+.15,47],[kn-.45,80],[kn-.1,86],[kn+.8,108],[gx,118]])});
   scene('settings',e0+.1,q0+.1,s=>{
     const ch=[['The app',G('app')],['A folder',G('folder')],['Some tools',G('tools')]].map(([n,a],i)=>{ev(a,'tick');return[add('abs mid',`${tick('#2f9e6b',58)}<span style="margin-left:20px">${n}</span>`,`left:${150+i*560}px;top:170px;width:500px;height:124px;border-radius:62px;background:#fff;font-size:60px;font-weight:540;box-shadow:0 16px 36px #0006`,s),a]}),b=G('now')+.35;
