@@ -87,7 +87,7 @@ chapters.push(()=>{
   /* ── memory: what it picks up by itself ── */
   const M=(w,n)=>W('memory',w,n);
   open('sun',m0-.35,DX,DY,18,{arc:0});
-  scene('memory',m0-.3,k0+.2,s=>{
+  scene('memory',m0-.3,k0+.2,s=>{s.style.isolation='isolate';
     const tl=M('tell')-.1,me=M('memory')-.12,pk=M('picks')-.12,it=M('itself')-.05,nr=M('nora')-.15,cm=M('closed')-.05,nd=M('noted')-.1,sh=M('she')-.1,st=M('stand')-.1,ar=M('artisanal')-.05,als=M('also')-.1,o=k0-.48,b1=nr-.3;
     // first the difference between the two
     const two=[[1,540,m0+.25,tl],[2,1380,me,pk]].map(([i,X,a,b])=>{const ic=add('abs',setIcon(i,300),`left:${X-150}px;top:200px;transform-origin:50% 50%`,s),n=add('abs big',SETS[i][0],'left:0;top:560px;font-size:128px',s),d=add('abs',SETS[i][1],'left:0;top:716px;font-size:72px;font-weight:440;white-space:nowrap',s);n.style.left=X-wide(n)/2+'px';d.style.left=X-wide(d)/2+'px';ev(a+.05,'pop');ev(b+.05,'tick');return{ic,n,d,a,b,X}});
