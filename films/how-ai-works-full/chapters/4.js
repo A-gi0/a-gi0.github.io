@@ -83,7 +83,10 @@ chapters.push(()=>{
     const C=[['Chat?','paper',330,ca],['Agent?','tl',1190,ag]].map(([n,c,x,a])=>{ev(a,'pop');return[add('abs mid '+c,n,`left:${x}px;top:760px;width:400px;height:150px;border-radius:75px;font-size:80px;font-weight:580;letter-spacing:-.025em`,s),a]});
     ev(al,'pop');ev(ide,'pop');go(al-.3,.5,960,120+140*340/300,50,40);go(ca-.3,.5,530,716,44,40);go(ag-.32,.55,1390,716,44,110);
     return t=>{pop(b,t,al-.1,o,{s:.7});pop(q,t,ide-.05,o);C.forEach(([e,a])=>pop(e,t,a-.1,o))}});
-  enter('sun','helper',ta,[1132,442,53],[1017,366,48],tD-.2,{map:track([[ta+.3,0],[tD-.62,50],[tD+.2,53]])}); label(ta+.45,'The assistant',INK,Math.max(1,tD-ta-1.2));
+  // the cloud of the assistant, on the same servers; the drawn dot rolls up it, right on top of the filmed ball
+  const HF=track([[ta+.3,0],[tD-.62,50],[tD+.2,53]]),[HX,HY,HR]=[1,2,3].map(j=>track([[0,1132,442,55],[4,1124,428,54],[8,1117,414,52],[12,1110,403,50],[16,1101,393,49],[20,1090,386,48],[24,1079,379,48],[28,1068,374,48],[32,1057,371,48],[36,1047,368,48],[40,1038,367,48],[44,1029,366,48],[48,1022,366,48],[54,1015,366,48]].map(p=>[p[0],p[j]])));
+  go(ta-.46,.46,1132,442,55,130);ground('sun',ta,1,1132,442,{name:'helper',t:ta+.28,out:tD-.2,early:.26,at:[1017,366],zoom:.06,map:HF});ev(ta,'whoosh');
+  path(ta,tD-.2-ta,k=>{const t=ta+(tD-.2-ta)*k,i=cl(HF(t),0,54),z=1+.06*cl((t-ta-.28)/(tD-.48-ta));return{x:1017+(HX(i)-1017)*z,y:366+(HY(i)-366)*z,r:HR(i)*z}}); label(ta+.45,'The assistant',INK,Math.max(1,tD-ta-1.2));
   scene('twins',tD-.3,yt+.2,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
     const d=mk('ChatGPT','Dot',260),c=mk('Claude','Duet',1060),t1=B('dot')-.12,no=B('no',2)-.02,t2=B('claude')-.1,t3=B('duet')-.12,o=yt-.35,e1=endOf(d[1],38),e2=endOf(c[1],38);ev(tD+.05,'tick');go(tD-.16,.5,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');ev(t2+.05,'tick');
     // no relation: the red one shakes its head
