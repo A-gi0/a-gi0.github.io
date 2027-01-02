@@ -49,22 +49,20 @@ Names and numbers were checked between 31 December 2026 and 2 January 2027:
 - More than 80% of the new code at Anthropic was written by Claude, as of May 2026: https://www.anthropic.com/institute/recursive-self-improvement
 - AlphaZero: https://arxiv.org/abs/1712.01815
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
-- Chat, Work and Codex in ChatGPT (search results, 1 January 2027): https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
-- Custom instructions written under Personalization are kept in an AGENTS.md file (search results, 2 January 2027): https://developers.openai.com/codex/app/settings
+- Chat, Work and Codex in ChatGPT: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
+- Custom instructions written under Personalization are kept in an AGENTS.md file: https://developers.openai.com/codex/app/settings
 - Custom instructions in ChatGPT: https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions
 - Instructions in Claude, used in all conversations: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features
 - Memory in ChatGPT: https://help.openai.com/en/articles/8590148-memory-in-chatgpt-faq
 - Memory in Claude: https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-conversations
 - AGENTS.md: https://agents.md/
 - CLAUDE.md, read at the start of every session, and able to point to other notes: https://code.claude.com/docs/en/memory
-- Canva as a connection in Claude: https://claude.com/marketplace/connectors/canva
 - The list of connectors, and what each may do (always allow, needs approval, blocked): https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp
-- Plugins in ChatGPT: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt and https://learn.chatgpt.com/docs/plugins
+- Plugins in ChatGPT: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt
 - Gmail in Claude: https://support.claude.com/en/articles/10166901-use-google-workspace-connectors
 - Gemini in Gmail: https://support.google.com/mail/answer/14355636
 - Adding a connection of your own: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
 - Skills, opened only when the job calls for them: https://code.claude.com/docs/en/skills
-- Skills in Claude: https://support.claude.com/en/articles/12512180-use-skills-in-claude
 - The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
 - Picking the Code tab and a folder in the desktop app: https://code.claude.com/docs/en/desktop-quickstart
 - Permissions are lines of code, applied by the app itself and not by the model: https://code.claude.com/docs/en/permissions
