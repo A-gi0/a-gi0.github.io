@@ -2,9 +2,11 @@ chapters.push(()=>{
   /* ── the tools: what it cannot reach, and the page that lets it in ── */
   const t0=S('tools'), p0=S('plugins'), r0=S('receipts'), o0=S('others'), T_=(w,n)=>W('tools',w,n), PL=(w,n)=>W('plugins',w,n);
   const typed=(e,x,a,t,v=24)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*v)))}, keys=(x,a,v=24)=>{for(let i=0;i<x.length;i+=2)ev(a+i/v,'key')};
-  const on0=T_('your')-.05, cn=T_('cant')-.1, dn=PL('done'), sg=PL('sign'), rx=r0-.62;
+  const on0=T_('without')-.05, cn=T_('cant')-.1, dn=PL('done'), sg=PL('sign'), rx=r0-.62;
   open('white',t0-.35,942,762,66,{arc:0});
-  scene('toolstitle',t0-.3,on0+.3,s=>{const[,w]=word(s,'The tools',{size:330,y:360,t:T_('tools'),b:on0-.5,arc:-100});return w});
+  // the programs that just came to it get their name
+  scene('toolstitle',t0-.3,on0+.3,s=>{const[,w]=word(s,'The tools',{size:330,y:300,t:T_('tools')+.05,b:on0-.5,arc:-100}),q=['Mail','Calendar','Photos','Music','Shop','Numbers'].map(n=>{const e=add('abs paper',n,'left:0;top:862px;height:112px;line-height:106px;border-radius:56px;padding:0 50px;font-size:54px;font-weight:540;white-space:nowrap',s);return{e,w:wide(e)}}),W_=q.reduce((a,r)=>a+r.w,0)+26*(q.length-1);let x=(1920-W_)/2;
+    q.forEach((r,i)=>{r.e.style.left=x+'px';x+=r.w+26;r.a=T_('programs')-.12+i*.07;ev(r.a,'tick')});return t=>{w(t);q.forEach(r=>pop(r.e,t,r.a,on0-.5))}});
   enter('white','barrier',on0,[943,868,67],[1024,704,54],rx,{zoom:0,map:track([[on0,0],[sg-.05,38],[sg+.75,76],[rx-.46,120]]),filter:'brightness(1.03)'});
   scene('tools',on0+.1,r0+.1,s=>{
     const wr=T_('write')-.1,ml=T_('mail')-.08,ca=T_('calendar')-.08,pg=PL('page')-.15,nm=PL('plugins')-.1,co=PL('connectors')-.1,ea=PL('each')-.1,pk=PL('pick')-.05,o=rx-.02;
