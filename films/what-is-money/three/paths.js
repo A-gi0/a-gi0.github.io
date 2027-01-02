@@ -182,19 +182,19 @@ PART.war=()=>{
 PART.tax=()=>{
   const Q=(w,n)=>W('behind',w,n),T={a:S('behind')-.05,ask:Q('debt')-.3,ten:Q('ten')-.35,vil:Q('village')-.25,k:[Q('goes')-.35,Q('two')-.45,Q('three')-.3],less:Q('less')-.2,sch:Q('school')-.2,doc:Q('doctor')-.2,more:Q('even')-.35,pay:Q('pay')-.3,self:Q('debt',2)-.2,b:S('spot')+.0};
   const steps=[T.k[0]+.2,T.k[1]+.2,T.k[2]+.2,T.more+.5,T.pay+.5],r=t=>.85+.18*P(t,T.ask,1.2,io)+steps.reduce((a,x)=>a+.17*P(t,x,.5,back),0)+1.55*P(t,T.self,2.2,x=>x*x*(3-2*x));
-  const cam=camera([0,5.4,18.6,0,1.2,0,26],[[T.a,T.self-T.a,[0,5.1,17.4,0,1.2,0,26],0,lin],[T.self,2.6,[-.9,5.0,18.4,-.9,1.6,0,26],0,io]]);
-  const S0=.84,lx=i=>-1.1+(i%5)*1.72,lz=i=>i<5?2.9:1.15,ORDER=[0,5,1],q=SH.tax={...T,r,cam,flat:1,S0,lx,lz,ORDER,BX:-4.9,steps};q.hand=T.b-.3;deep('tax','ink');
+  const cam=camera([0,5.4,18.6,0,1.2,0,26],[[T.a,T.self-T.a,[0,5.1,17.4,0,1.2,0,26],0,lin],[T.self,2.6,[-.72,5.3,20.2,-.72,1.55,0,26],0,io]]);
+  const S0=.84,lx=i=>-1.35+(i%5)*1.58,lz=i=>i<5?2.9:1.15,ORDER=[0,5,1],q=SH.tax={...T,r,cam,flat:1,S0,lx,lz,ORDER,BX:-4.9,steps};q.hand=T.b-.3;deep('tax','ink');
   scene('tax3',T.a,T.b,s=>{
-    const w=quest(s,'What if the debt grows faster?',960,80,110,WHITE),y=tx(s,'Year 1',960,80,120,WHITE),g=tx(s,'The debt grows all by itself',960,80,110,WHITE),u=x=>toPx('tax',T.less,x),a=lab(s,'for old promises',u([-4.9,0,3]).x,950,62,WHITE),b=lab(s,'for the school and the doctor',u([2.3,0,3]).x,950,62,WHITE),c=lab(s,'the debt',0,0,50,WHITE),x=lab(s,'ten loaves in tax',u([2.3,0,3]).x,950,62,WHITE);c.style.left='0';c.style.top='0';
+    const w=quest(s,'What if the debt grows faster?',960,80,110,WHITE),y=tx(s,'Year 3',960,80,120,WHITE),g=tx(s,'The debt grows all by itself',960,905,110,WHITE),u=x=>toPx('tax',T.less,x),a=lab(s,'for old promises',u([-4.9,0,0]).x,950,62,WHITE),b=lab(s,'for the school and the doctor',u([2.3,0,3]).x,950,62,WHITE),c=lab(s,'the debt',0,0,50,WHITE),x=lab(s,'ten loaves in tax',u([2.3,0,3]).x,950,62,WHITE);c.style.left='0';c.style.top='0';
     go(T.a+.2,.5,...w.pt,90);go(T.k[0]-.05,.5,...y.stop,90);go(T.self-.1,.55,...g.stop,110);for(let i=0;i<10;i+=2)ev(T.ten+.3+i*.05,'pop');T.k.forEach(a=>{ev(a+.55,'pop');ev(a+.1,'whoosh2')});ev(T.sch+.1,'wrong');ev(T.doc+.1,'wrong');ev(T.more+.45,'pop');ev(T.pay+.45,'pop');ev(T.self+.2,'whoosh');
-    return t=>{const z=T.b-.35,k=T.k.findLastIndex(a=>t>=a-.05);show(w,t,T.a+.15,T.vil);show(x,t,T.ten+.1,T.k[0]-.1);if(k>=0&&y._k!==k){y._k=k;y.firstChild.textContent='Year '+(k+1)}show(y,t,T.k[0]-.05,T.self-.1);show(g,t,T.self+.05,z);show(a,t,T.k[0]+.3,T.self);show(b,t,T.k[0]+.3,T.self);
+    return t=>{const z=T.b-.35,k=T.k.findLastIndex(a=>t>=a-.05);show(w,t,T.a+.15,T.vil);show(x,t,T.ten+.1,T.k[0]-.1);if(k>=0&&y._k!==k){y._k=k;y.firstChild.textContent='Year '+(k+1)}show(y,t,T.k[0]-.05,T.self-.1);show(g,t,T.self+.3,z);show(a,t,T.k[0]+.3,T.self-.1);show(b,t,T.k[0]+.3,T.self-.1);
       const p=toPx('tax',t,[q.BX,2*r(t),-1.2]);put(c,fade(t,T.ask+.2,T.self-.3)*.85,p.x-c.w/2,p.y-72)}});
 };
 
 /* ── since the year 2000: three times the bread, seven times the promises ─── */
 PART.fact=()=>{
   const Q=(w,n)=>W('fact',w,n),T={a:S('fact')-.05,one:Q('america')-.35,mk:Q('makes')-.3,three:Q('three')-.55,ow:Q('owes')-.35,seven:Q('seven')-.95,b:Q('and')-.25},X0=-5.5,DX=1.84;
-  const cam=camera([0,6.6,18.4,0,.35,.2,26],[[T.a,T.b-T.a,[0,6.3,17.5,0,.35,.2,26],0,lin]]),q=SH.fact={...T,X0,DX,Z:[-2.3,2.4],cam,flat:1};q.hand=T.b-.3;deep('fact','ink');
+  const cam=camera([0,21.4,34.4,0,.25,.5,13.4],[[T.a,T.b-T.a,[0,20.6,33.1,0,.25,.5,13.4],0,lin]]),q=SH.fact={...T,X0,DX,Z:[-2.1,2.9],cam,flat:1};q.hand=T.b-.3;deep('fact','ink');
   scene('fact3',T.a,T.b,s=>{
     const h=quest(s,'Which one is winning?',960,70,110,WHITE),y=tx(s,'America since the year 2000',960,70,96,WHITE),u=(z,y_)=>toPx('fact',T.three,[X0-.85,y_,z]),A=u(q.Z[0],1.5),B=u(q.Z[1],1.45),a=lab(s,'What it makes in a year',0,A.y-40,56,WHITE),b=lab(s,'What its government owes',0,B.y-40,56,WHITE),p=i=>toPx('fact',T.seven+1.5,[X0+i*DX,.3,q.Z[i==2.95?0:1]]),c=tx(s,'3×',0,0,150,WHITE),d=tx(s,'7×',0,0,150,WHITE);a.style.left=b.style.left=A.x+'px';b.style.left=B.x+'px';
     const pc=toPx('fact',T.three+1,[X0+2*DX+1.9,.3,q.Z[0]]),pd={x:1668,y:B.y-20};const put_=(e,x,y)=>{e.style.left=x-e.w/2+'px';e.style.top=y-75+'px';e.stop=[x+e.w/2+18,y+75-22,13]};put_(c,pc.x,pc.y);put_(d,pd.x,pd.y);
