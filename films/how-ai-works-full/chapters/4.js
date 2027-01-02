@@ -73,7 +73,7 @@ chapters.push(()=>{
     return t=>{aw(t);ch.forEach(({e,x,y,a},i)=>{const k=P(t,a-.1,.6,back),q=P(t,z+i*.012,.34,x=>x*x),d=(1+.035*(t-a))*k*(1-q);put(e,cl((t-a+.1)/.12)*(1-cl((q-.7)/.3)),x*d,y*d,mix(.4,1,k)*(1-.7*q))});
       pop(bx,t,cb-.3,o,{s:.9});const n=Math.floor((t-ty+.05)*24);tx.textContent=n>0?T.slice(0,n):'Ask anything';tx.style.opacity=n>0?1:.38;show(cap,t,cb+.25,o);cap.style.opacity*=.75;const u=P(t,g1+.1,.9,io);rp.style.strokeDashoffset=1-u;rp.style.opacity=u?1-P(t,o,.3):0}});
   /* ── how to use it, and how to use it well ── */
-  const d0=S('app'), w0=S('own'), H=(w,n)=>W('three',w,n), D=(w,n)=>W('app',w,n);
+  const d0=S('app'), w0=S('own'), h3=S('three'), H=(w,n)=>W('three',w,n), D=(w,n)=>W('app',w,n);
   header(['App','Tools','Settings'],[d0-.15,S('tools')-.2,S('settings')-.2],S('map')-.15);
   open('white',h3-.33,960,540,46);
   // first the easy answer: open it, choose, type. Then the better question
@@ -174,7 +174,7 @@ chapters.push(()=>{
       put(j2,cl((t-jb+.02)/.12)*(1-z),mix(DX-22,1390,m2),mix(140,372,m2)-60*Math.sin(Math.PI*m2)-16*z,mix(.55,1,a)*mix(1,.98,m2),4*Math.sin(Math.PI*m2));
       AG.forEach(([e,a],i)=>{pop(e,t,a-.05,o,{s:.85});const on=i==0;e.style.opacity*=on?1:1-P(t,an+.1,.35);if(on)e.firstChild.style.transform=`rotate(${360*Math.max(0,t-wi)*.9}deg)`});pop(me_,t,wi-.05,o);pg2.style.opacity=P(t,wi+.38,.35)}});
   /* ── and behind all three, a model ────── */
-  const K=(w,n)=>W('strength',w,n), h3=S('three'), w9=S('own');
+  const K=(w,n)=>W('strength',w,n), w9=S('own');
   open('ink',z0-.33,960,620,64);
   scene('strength',z0-.3,w9+.2,s=>{
     const al=K('behind')-.1,md=K('model')-.15,pk=K('you')-.05,sg=K('strong'),sm=K('small')-.1,qk=K('quick')-.15,bi=K('big')-.1,hd=K('harder')-.25,cd=K('claude')-.1,op=K('opus')-.1,mo=K('most')-.15,fa=K('fable')-.1,mk_=K('make')+.1,o=w9-.55;
