@@ -21,20 +21,18 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 5:07 One AI that knows you, or ten that don't
 5:30 The tools: what it can reach
 5:50 Four hundred receipts
-6:02 Other AIs as tools
-6:25 The settings: how it works your way
-6:39 Permissions: what it may do
-7:01 Notes: plain text it reads before it starts
-7:19 The main one: CLAUDE.md or AGENTS.md
-7:33 Memory: notes it writes itself
-7:45 Skills: one thing, just the way you like it
-8:26 Change them by hand
-8:42 Or just say it in the chat
-8:53 All you have to do: talk to it
-9:01 The whole picture
-9:13 How this film was made
-9:45 A hunch
-9:56 Your turn: from idea to agent
+6:02 Your own connection: API and MCP
+6:24 Other AIs as tools
+6:49 The settings: how it works your way
+7:11 Permissions: what it may do
+7:32 Instructions: what you tell it (CLAUDE.md, AGENTS.md)
+7:58 Memory: what it picks up by itself
+8:12 Skills: how to do one job
+8:53 Change it all by just asking
+9:07 The whole picture
+9:20 How this film was made
+9:51 A hunch
+10:03 Your turn: from idea to agent
 
 The narration, the music, the paper scenes and the food photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 
@@ -44,7 +42,6 @@ Names and numbers were checked between 31 December 2026 and 2 January 2027:
 - Kling belongs to Kuaishou: https://www.scmp.com/tech/article/3353214/kuaishou-stock-surges-reports-kling-ai-unit-spin
 - Seedance belongs to ByteDance, the company behind TikTok: https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/
 - Bacteriophages written by a model trained on DNA, 16 of almost 300 worked (Science, 2026): https://www.science.org/doi/10.1126/science.aec2657
-- Penicillin G: C16H18N2O4S
 - More than 80% of the new code at Anthropic was written by Claude, as of May 2026: https://www.anthropic.com/institute/recursive-self-improvement
 - AlphaZero: https://arxiv.org/abs/1712.01815
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
@@ -52,20 +49,23 @@ Names and numbers were checked between 31 December 2026 and 2 January 2027:
 - A Dot in ChatGPT: https://help.openai.com/en/articles/20001530-getting-started-with-your-dot
 - Duet in Claude: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet
 - Opus for most work, Fable for the hardest: https://platform.claude.com/docs/en/models/overview
-- Opus and Fable need a paid plan: https://claude.com/pricing
 - Models in ChatGPT: https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt
 - Chat, Work and Codex in ChatGPT: https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
-- Personalization is kept in an AGENTS.md file: https://developers.openai.com/codex/app/settings
 - Instructions in Claude, used in all conversations: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features
 - Memory in ChatGPT: https://help.openai.com/en/articles/8590148-memory-in-chatgpt-faq
 - Memory in Claude: https://support.claude.com/en/articles/11817273-using-claude-s-chat-search-and-memory-to-build-on-previous-conversations
-- CLAUDE.md, read at the start, and able to point to other notes: https://code.claude.com/docs/en/memory
+- CLAUDE.md is what you write, memory is what it writes: https://code.claude.com/docs/en/memory
+- Instructions, memory and skills in Codex: https://developers.openai.com/codex/concepts/customization
 - Connectors, and what each may do: https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp
+- A connection of your own, in Claude: https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp
+- Letting the agent build it (mcp-server-dev): https://code.claude.com/docs/en/mcp
+- And in ChatGPT: https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt
+- A cash register with an API and MCP, Square: https://developer.squareup.com/docs/mcp.md
+- Claude borrows its painter: https://support.claude.com/en/articles/9002504-can-claude-produce-images
 - Plugins in ChatGPT: https://help.openai.com/en/articles/20001256-plugins-in-chatgpt
 - Gemini in Gmail: https://support.google.com/mail/answer/14355636
 - Skills, opened only when the job calls for them: https://code.claude.com/docs/en/skills
-- The desktop app, and which plans can work in your own folders: https://claude.com/download and https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork
-- Picking the Code tab and a folder in the desktop app: https://code.claude.com/docs/en/desktop-quickstart
+- The desktop app: https://claude.com/download
 - Permissions are applied by the app, not by the model: https://code.claude.com/docs/en/permissions
 - Photoshop, Blender and other creative programs as connections in Claude: https://www.anthropic.com/news/claude-for-creative-work
 

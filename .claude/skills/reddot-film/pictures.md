@@ -32,6 +32,7 @@ Ask for each idea: *what would a smart friend draw on a napkin?* Then make that,
 
 - **The idea, not the sentence.** A list of ideas should happen to *one* picture that stays on screen, so that they can be compared.
 - **The same thing looks the same** every time it comes back: same shape, same colour, same place.
+- **A group has one set of small drawings**, one for each part, kept in one place in the code. The opening, the parts, the summary and the ending all use it, in the same order.
 - Everything shown is true and typical. A wrong label is as bad as a wrong sentence.
 - Common mistakes: rows of tiny symbols, small things on a large empty ground, a card with a word on it in place of the thing itself, a picture that misleads if you stop to read it.
 

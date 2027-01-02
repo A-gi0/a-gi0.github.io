@@ -18,6 +18,8 @@ The grouping is the heart of a RedDot film. It doesn't have to be the only possi
 - Let the groups answer the questions a beginner has, in the order they come up: where does it happen, what can it reach, how do I make it mine?
 - Inside a group, sort again in the same spirit: by how far something reaches, from large to small, from automatic to by hand.
 - Same names, same order, everywhere. After moving a part, go through every later scene, the menu at the top, the summary and the video description.
+- Every new name (a file, a folder, a page in an app) is something the viewer has to remember. Four names for a whole subject are better than ten, and the rest can be one line of text.
+- Two things that are easily mixed up get one short line each, side by side, before any example: "Instructions are what you tell it. Memory is what it picks up by itself."
 - The narrator never announces the structure ("remember this, it comes back", "there are three things"). The pictures show it.
 
 **The summary** comes once, when all the groups have been shown. It uses pictures the viewer has already seen and adds nothing new. It says what each part *gives you*, not what it's called once more. If the film is under three minutes, one sentence is enough.
@@ -47,6 +49,7 @@ The grouping is the heart of a RedDot film. It doesn't have to be the only possi
 - Say each point once, and each example once.
 - No lists read out one by one. Name two or three and let the picture show the rest.
 - No fear-mongering, no warnings nobody asked for, no lecturing.
+- No advertising. Say a product's name once, where it's needed, and show that there are others. Then speak about what it does.
 - Advice is concrete and friendly ("start with one folder"), never an order.
 - Dry humour, in few words, with a straight face and a short pause after it ("Serious company. Serious people."). A joke has to be obvious, and it never stands in the way of the point.
 - Say "some people think" unless the owner wants a name in the film.
