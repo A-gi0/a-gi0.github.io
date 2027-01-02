@@ -1,8 +1,8 @@
 # How to AI
 
-The code behind the longer (11:04) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
+The code behind the longer (10:19) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
 Many kinds of AI, all of which learn by guessing; language models, which read what you write and guess the next word; why language is the special one (loans, laws, science, medicine, DNA and code are all written, and so is AI); how an agent differs from a chat.
-From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (a tab for the chat and one for the agent, the assistant for half an idea, which is a Dot in ChatGPT and Duet in Claude, the model behind all three, and a folder on your computer, or the same in the cloud, which is a data centre), the tools (connectors to your programs, and other AIs) and the settings (permissions, which are part of the app's code, notes, which are plain text in .md files that it reads before it starts, and skills, each a folder with its name and a `SKILL.md` in it). It ends with a first project, step by step: a bakery folder as the template, and next to it an empty folder for the viewer's own idea.
+From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (a tab for the chat and one for the agent, the assistant for half an idea, which is a Dot in ChatGPT and Duet in Claude, the model behind all three, and a folder on your computer, or the same in the cloud, which is a data centre), the tools (connectors to your programs, and other AIs) and the settings (permissions, which are part of the app's code, notes, which are plain text in .md files that it reads before it starts, and skills, each a folder with its name and a `SKILL.md` in it). It ends with this film as an example, a hunch, and one quick run-through for the viewer's own idea: app, agent, folder, model, type, tools, and save what works.
 
 | File | What it does |
 | --- | --- |
