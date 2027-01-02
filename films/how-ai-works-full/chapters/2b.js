@@ -47,7 +47,7 @@ chapters.push(()=>{
     ev(ch,'pop');ev(wa+.12,'tick');ev(wa+.3,'tick');ev(h2-.05,'done');ev(pe-.1,'whoosh2');for(let i=0;i<10;i++)ev(pe+.52+i*.07,'tick');ev(pe+1.35,'done');
     const gs=add('scene','','visibility:inherit;display:block',gr),[,hw]=word(gs,'It all runs on language',{size:160,y:150,t:ru,b:lo-.75,arc:150});
     // the dot rolls along the pavement, and then up into the word
-    const dx=glide([[b0,1180],[la+.3,1950],[ma+.45,2600],[mt+.3,3330],[c1+.1,3985]]),at=t=>{const[x,y]=pt(dx(t),1740,t),r=30+(cs(t)-.5)*26;return{x,y:y-r,r}},t0=lo-.3,t1=ch+.38,ox=t=>{const[mx,my,z]=mc(t),[x,y]=pos(22,t),[X,Y]=pt(mx+x*z,my+y*z,t);return{x:X,y:Y,r:.56*z*cs(t)}};
+    const dx=glide([[b0,1180],[la+.3,1950],[ma+.45,2600],[mt+.3,3330],[c1+.1,3985]]),at=t=>{const[x,y]=pt(dx(t),1740,t),r=30+(cs(t)-.5)*26;return{x,y:y-r,r}},t0=lo-.3,t1=ch+.15,ox=t=>{const[mx,my,z]=mc(t),[x,y]=pos(22,t),[X,Y]=pt(mx+x*z,my+y*z,t);return{x:X,y:Y,r:.56*z*cs(t)}};
     const sh=[add('abs','','left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#00000050,#0000)',gs),add('abs','','left:-50px;top:-50px;width:100px;height:100px;border-radius:50%;background:radial-gradient(closest-side,#00000070,#0000)',gs)];
     {const q=at(t0);go(t0-.55,.55,q.x,q.y,q.r,120)}path(t0,t1-t0,k=>at(t0+k*(t1-t0)));{const q=ox(t1+.5);go(t1,.5,q.x,q.y,q.r,120)}path(t1+.5,tz-t1-.5,k=>ox(t1+.5+k*(tz-t1-.5)));
     draws.push(t=>{if(t<w0-.4||t>l0+1)return;const s=cs(t);fr.style.transform=`translate(${960-cx(t)*s}px,${540-cy(t)*s}px) scale(${s})`;

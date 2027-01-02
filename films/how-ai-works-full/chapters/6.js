@@ -116,7 +116,7 @@ chapters.push(()=>{
     // the main one
     const SX=840,SY=124,SW=970,sh=add('abs paper','',`left:${SX}px;top:${SY}px;width:${SW}px;height:440px;border-radius:30px;transform-origin:0 50%`,s),tb=[['CLAUDE.md',0,cm],['AGENTS.md',470,am]].map(([n,x,a],i)=>{ev(a,'pop');return add('abs mid',`<span>${n}</span>`,`left:${x+14}px;top:14px;width:${i?472:456}px;height:106px;border-radius:22px;font:580 60px Mono;letter-spacing:-.05em;white-space:nowrap`,sh)}),cf=add('abs','for Codex',`right:30px;top:456px;font-size:46px;font-weight:460;color:#fff;white-space:nowrap`,sh);
     const LT=['# Nora’s bakery','For photos, see photos.md','For prices, see prices.md'],ln=LT.map((x,i)=>add('abs',x,`left:44px;top:${148+i*92}px;height:82px;line-height:78px;padding:0 14px;border-radius:18px;font:${i?480:620} 52px/78px Mono;letter-spacing:-.05em;white-space:nowrap`,sh)),lw=ln.map(wide);
-    ev(mn+.05,'whoosh2');go(mn+.02,.42,FX+600,FY+64,30,90);go(cm-.35,.5,SX+456,SY-4,26,140);go(am-.3,.45,SX+SW-16,SY-4,26,50);
+    ev(mn+.05,'whoosh2');go(mn+.02,.46,FX+600,FY+64,30,-190);go(cm-.35,.5,SX+456,SY-4,26,140);go(am-.3,.5,SX+SW+2,SY+130,26,170);
     keys(LT[2],ri,30);go(ri-.42,.42,SX+76,SY+148+184+44,16,60);path(ri,LT[2].length/30,k=>({x:SX+76+(lw[2]-22)*k,y:SY+148+184+44+5*Math.sin(k*40),r:16}));ev(fd_+.1,'tick');
     const row=i=>SY+148+i*92+40,read=(a,d)=>LT.forEach((_,i)=>{go(a+i*d-.1,Math.min(.24,d*.7),SX+44+lw[i]+30,row(i),18,i?-24:70);ev(a+i*d+.05,'tick')});read(rd,.42);read(ey+.1,.3);
     // … and the others it points to
