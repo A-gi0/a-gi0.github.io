@@ -111,8 +111,8 @@ chapters.push(()=>{
       const f=P(t,bc+.15,.4,io);pop(bl,t,wh-.02,jb-.05,{s:.7});hf.setAttribute('opacity',f);ms.setAttribute('opacity',1-f);ct.setAttribute('opacity',1-f);bl.style.transform+=` scale(${1+.1*Math.exp(-(((t-bc-.38)/.13)**2))})`;gw.style.opacity=f*(1-P(t,jb+.1,.5));
       // the poster: done here, and handed to you; the page: over the bridge
       const a=P(t,jb-.02,.45,back),m1=P(t,it+.38,.6,io),m2=P(t,an-.05,.7,io);
-      put(j1,cl((t-jb+.02)/.12)*(1-z),mix(DX-W1-40,150,m1),mix(96,250,m1)-70*Math.sin(Math.PI*m1)-16*z,mix(.55,1,a)*mix(.98,1.18,m1),mix(0,-4,m1));pop(tk,t,it+.08);
-      put(j2,cl((t-jb+.02)/.12)*(1-z),mix(DX+20,1390,m2),mix(140,372,m2)-60*Math.sin(Math.PI*m2)-16*z,mix(.55,1,a)*mix(1,.98,m2),4*Math.sin(Math.PI*m2));
+      put(j1,cl((t-jb+.02)/.12)*(1-z),mix(DX-W1-62,150,m1),mix(96,250,m1)-70*Math.sin(Math.PI*m1)-16*z,mix(.55,1,a)*mix(.98,1.18,m1),mix(0,-4,m1));pop(tk,t,it+.08);
+      put(j2,cl((t-jb+.02)/.12)*(1-z),mix(DX-22,1390,m2),mix(140,372,m2)-60*Math.sin(Math.PI*m2)-16*z,mix(.55,1,a)*mix(1,.98,m2),4*Math.sin(Math.PI*m2));
       AG.forEach(([e,a],i)=>{pop(e,t,a-.05,o,{s:.85});const on=i==0;e.style.opacity*=on?1:1-P(t,an+.1,.35);if(on)e.firstChild.style.transform=`rotate(${360*Math.max(0,t-wi)*.9}deg)`});pop(me_,t,wi-.05,o);pg2.style.opacity=P(t,wi+.38,.35)}});
   /* ── and behind all three, a model ────── */
   const K=(w,n)=>W('strength',w,n), h3=S('three');
