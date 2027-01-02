@@ -136,7 +136,7 @@ Start from a copy of `films/what-is-money`. Its parts:
 - [ ] No lag (`qa_hold.py`): nothing with people or things in it stands still, and no clip repeats a picture. Plain text may rest for half a second.
 - [ ] No hard cuts (`qa_hold.py` lists jumps): the only large changes are worlds that open from the dot.
 - [ ] One title leaves before the next one comes. Two never show on top of each other (`qa_overlap.mjs` lists every such moment).
-- [ ] The dot doesn't jump, above all where a clip begins or ends (`qa_exits.sh`).
+- [ ] The dot doesn't jump or blink, above all where a clip or a scene with depth begins or ends (`qa_exits.sh`, `qa_dot.py`).
 - [ ] All pauses are as asked for (`qa_pauses.py`).
 - [ ] The transcript matches the script, and captions are made.
 - [ ] Every fact has been read on its original page, or the owner is told which ones haven't.

@@ -24,7 +24,7 @@ const racer=name=>({kind:'ink',async make(S){
     const O=[...Array(n)].map(ol),lg=loafGeo(),lm=BREAD.map(l=>mat('solid',{loaf:l})),L=[...Array(n)].map((_,i)=>mesh(S,lg,lm[(i*7+(i>>2))%3]));
     const MK=await Promise.all(q.made.map(h=>card(S,h[0],h[1]))),mk=q.made.map(h=>h[2]);
     return t=>{cam(t);const[,a]=q.cam(t);S.ctr.set(a[0],0,0);S.reach=name=='spot'?15:11;S.ap=.09;show3(red,(t>q.cut?null:q.dot(t)),.34);
-      for(let k=0;k<n;k++){const i=k+I0,X=i*D,near=Math.abs(X-a[0])<(name=='spot'?20:15),o=O[k],l=L[k],m=pile[k],y=drop(t,tb[k]-.3,2.6,.3);
+      for(let k=0;k<n;k++){const i=k+I0,X=i*D,near=Math.abs(X-a[0])<(name=='spot'?20:15),o=O[k],l=L[k],m=pile[k],y=drop(t,tb[k]-.3,name=='spot'?1.5:2.6,.3);
         l.visible=near&&y>=0;if(y>=0){l.position.set(X,y,0);l.rotation.y=.1*Math.sin(i*7.3);const sq=cl(1-Math.abs(t-tb[k]-.02)/.09)*.1;l.scale.set(1+sq,1-sq,1+sq);const j=mk.indexOf(k);if(j>=0){l.visible=false;const c=MK[j];c.visible=near;c.position.set(X,y+.005,.05);c.scale.set(1+sq,1-sq,1)}}else if(mk.includes(k))MK[mk.indexOf(k)].visible=false;
         const u=o.material.uniforms.op;if(m){const g=P(t,q.go_+k*.012,.75,io),b=q.in_+m[2]*.11+(k%5)*.02,e=P(t,b,.35,back);o.visible=t>b&&near&&t<tb[k]+.1;o.position.set(mix(m[0],X,g),mix(m[1],0,g)+1.1*Math.sin(Math.PI*g)*(1-m[2]/8),.0);o.scale.setScalar(mix(.5,1,e));u.value=cl((t-b)/.15)*(1-P(t,tb[k]-.06,.14))}
         else{const e=P(t,tp[k],.3,back);o.visible=t>tp[k]&&near&&t<tb[k]+.1;o.position.set(X,0,0);o.scale.setScalar(mix(.6,1,e));u.value=cl((t-tp[k])/.1)*(1-P(t,tb[k]-.06,.14))}}}}});

@@ -24,7 +24,7 @@ chapters.push(()=>{
   ground('ink',r0,0,0,0);
   scene('retire',r0-.05,ra0+.25,s=>{
     const y=sp(s,'you',520),o=sp(s,'old',570),sl=slip(s,'Your loan',330),ok=mid(s,'',tick(OK,84),84,84),st=R('stop')-.35,ba=R('back')-.2,co=R('a')-.3,ol=R('old')-.2,al=R('all')-.3,g=sp(s,'gov',470),K=[2026,2036,2046,2056].map(n=>slip(s,'Loan '+n,370)),v=svg(s,'<path d="M900 130V960" stroke="#fff" stroke-width=4 stroke-dasharray="4 18" stroke-linecap=round opacity=.4 />'),w=tx(s,'Only the interest',1400,74,92,WHITE);
-    const T_=[co+.35,ol+.35,ol+1.25,ol+2.15];go(r0-.05,.5,606,170,20,60);ev(ba+.3,'done');ev(st+.3,'whoosh2');go(co+.1,.55,1560,255,20,120);go(al,.55,...w.stop,80);ev(al+.45,'done');T_.slice(1).forEach(a=>{ev(a,'whoosh2');ev(a+.3,'pop')});
+    const T_=[co+.35,ol+.35,ol+1.25,ol+2.15];go(r0-.05,.5,606,170,20,60);ev(ba+.3,'done');ev(st+.3,'whoosh2');go(co+.1,.55,1560,255,20,120);go(al,.55,...w.stop,80);go(ra0-.5,.44,959,159,44,60);ev(al+.45,'done');T_.slice(1).forEach(a=>{ev(a,'whoosh2');ev(a+.3,'pop')});
     return t=>{const z=ra0-.35;live(y,t,r0+.05,st,470,940,{up:hop(t,ba+.1,.4,1,30)});live(o,t,st+.05,z,470,950);put(sl,fade(t,r0+.1,z),470,215,1,-3+1.5*Math.sin(t));pop(ok,t,ba+.2,z,{x:640,y:285});v.style.opacity=fade(t,co,z);live(g,t,co,z,1400,930);show(w,t,al,z);
       K.forEach((e,i)=>{const a=T_[i],b=T_[i+1]??1e9,k=P(t,a,.45,back),u=P(t,b-.02,.45,x=>x*x);put(e,cl((t-a)/.12)*(1-u)*(1-P(t,z,.3)),1400-420*u,mix(120,300,k)+120*u,1,2-22*u);e.style.zIndex=i})}});
   /* ── not a mountain, a race ───────────── */

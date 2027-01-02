@@ -43,7 +43,7 @@ chapters.push(()=>{
   scene('today',bk_-.05,in0+.25,s=>{
     const b=sp(s,'baker',330),o=sp(s,'oven',290),me=sp(s,'you',290),ho=sp(s,'house',300),D=[...Array(5)].map(()=>sp(s,'loafw',80,{flat:1})),K_=[...Array(5)].map(()=>clock(s,104,WHITE)),h1=tx(s,'Today',490,60,88,WHITE),h2=tx(s,'Tomorrow',1410,60,88,WHITE),v=svg(s,`<path d="M960 90V1000" stroke="#fff" stroke-width=5 stroke-dasharray="4 20" stroke-linecap=round opacity=.5 /><path d="M120 590H1800" stroke="#fff" stroke-width=3 opacity=.22 />`),[v1,v2]=v.querySelectorAll('path');
     const ov=Q('oven')-.3,br=Q('bread')-.35,hs=Q('house')-.3,wk=Q('work')-.3,Y1=540,Y2=990,DX=i=>1120+i*155;
-    go(bk_+.25,.5,...h1.stop,60);go(br-.15,.5,...h2.stop,120);go(yo,.5,...h1.stop,120);go(wk-.15,.5,...h2.stop,120);ev(ov+.1,'pop');ev(hs+.1,'pop');for(let i=0;i<5;i++){ev(br+i*.09,'tick');ev(wk+i*.09,'tick')}
+    go(bk_+.25,.5,...h1.stop,60);go(br-.15,.5,...h2.stop,120);go(yo,.5,...h1.stop,120);go(wk-.15,.5,...h2.stop,120);go(in0-.5,.44,959,149,44,60);ev(ov+.1,'pop');ev(hs+.1,'pop');for(let i=0;i<5;i++){ev(br+i*.09,'tick');ev(wk+i*.09,'tick')}
     const l1=lab(s,'bread he hasn’t baked',1430,496,50,WHITE),l2=lab(s,'work you haven’t done',1430,944,50,WHITE);
     return t=>{iris(s,t,bk_,.95,1150,322);const z=in0-.35;live(b,t,bk_+.25,z,300,Y1,{up:hop(t,ov+.2,.4,1,26)});live(o,t,ov,z,660,Y1);live(me,t,yo+.05,z,300,Y2,{up:hop(t,hs+.2,.4,1,26)});live(ho,t,hs,z,660,Y2);show(h1,t,bk_+.2,z);show(h2,t,br-.25,z);v1.style.opacity=.5*fade(t,bk_+.3,z);v2.style.opacity=.22*fade(t,yo,z);
       D.forEach((e,i)=>at(e,DX(i),Y1-80,{o:.95*P(t,br+i*.09,.22)*(1-P(t,z,.3)),s:mix(.8,1,P(t,br+i*.09,.35,back)),calm:1}));K_.forEach((e,i)=>put(e,.95*P(t,wk+i*.09,.22)*(1-P(t,z,.3)),DX(i),Y2-120,mix(.8,1,P(t,wk+i*.09,.35,back))));

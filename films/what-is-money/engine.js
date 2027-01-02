@@ -100,6 +100,6 @@ function start(){window.seek=seek;window.ready=(async()=>{
     // a hop never leaves the top of the picture
     if(!m.fn)for(let q=0;q<40&&m.arc>0&&[.2,.3,.4,.5,.6,.7,.8,.9].some(p=>{const k=m.e(p);return mix(m.f.y,m.y,k)-m.arc*Math.sin(Math.PI*p)-mix(m.f.r,m.r,k)<14});q++)m.arc*=.88;
     moves.push(m)}
-  stage.append(dot);await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode().catch(()=>console.error('missing',i.src))));return{total:T,chapters:CH,exits:EXITS,events:EVENTS.sort((a,b)=>a.t-b.t)}})();
+  stage.append(dot);await Promise.all([...document.images].filter(i=>i.getAttribute('src')).map(i=>i.decode().catch(()=>console.error('missing',i.src))));return{total:T,chapters:CH,exits:EXITS,deep:typeof SH=='undefined'?[]:Object.entries(SH).map(([n,q])=>[n,q.a,q.b]),events:EVENTS.sort((a,b)=>a.t-b.t)}})();
   // film.html#play in a browser, through a local web server, plays it with sound
   ready.then(()=>{if(location.hash==='#play'){const a=new Audio('out/mix.wav');addEventListener('click',()=>a.play(),{once:true});(function f(){seek(a.currentTime).then(()=>requestAnimationFrame(f))})()}})}

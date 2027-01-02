@@ -82,8 +82,8 @@ chapters.push(()=>{
   scene('whopays',e0-.05,sv+.3,s=>{const q=quest(s,'Who pays, if the bread falls behind?',960,430,104,WHITE);go(e0+.1,.55,...q.pt,80);return t=>show(q,t,e0+.15,sv)});
   scene('cupboard',sv-.05,sy+.3,s=>{
     const l1=tx(s,'Your savings',520,150,84,WHITE),l2=tx(s,'Your pension',1400,150,84,WHITE),F=[0,1].map(i=>mid(s,'paper','',560,26,'border-radius:10px')),B_=[...Array(6)].map((_,i)=>sp(s,'loaf',110,{flat:1,seed:i})),no=mid(s,'',cross(RED,170),170,170),T_=[ticket(s,540),ticket(s,540)],D=[0,1].map(()=>sp(s,'loafw',170,{flat:1})),pe=X('pension')-.3,ar=X('bread',2)-.6,ti=X('tickets')-.35,so=X('somebody')-.3;
-    go(sv,.5,...l1.stop,60);go(pe,.5,...l2.stop,110);ev(pe+.4,'pop');ev(ar+.5,'wrong');ev(ti+.1,'whoosh2');ev(ti+.45,'pop');ev(so+.1,'tick');
-    return t=>{const z=sy,X2=[520,1400];show(l1,t,sv,z);show(l2,t,pe,z);F.forEach((f,i)=>{const a=i?pe+.15:sv+.3;put(f,fade(t,a,ti),X2[i],640+26*(1-P(t,a,.45)))});B_.forEach((e,i)=>at(e,X2[i<3?0:1]-180+(i%3)*180,627,{o:fade(t,ar-.15+i*.03,ti),calm:1}));pop(no,t,ar+.45,ti,{x:960,y:560});
+    go(sv,.5,...l1.stop,60);go(pe,.5,...l2.stop,110);go(sy-.5,.44,960,150,40,60);ev(pe+.4,'pop');ev(ar+.5,'wrong');ev(ti+.1,'whoosh2');ev(ti+.45,'pop');ev(so+.1,'tick');
+    return t=>{const z=sy-.42,X2=[520,1400];show(l1,t,sv,z);show(l2,t,pe,z);F.forEach((f,i)=>{const a=i?pe+.15:sv+.3;put(f,fade(t,a,ti),X2[i],640+26*(1-P(t,a,.45)))});B_.forEach((e,i)=>at(e,X2[i<3?0:1]-180+(i%3)*180,627,{o:fade(t,ar-.15+i*.03,ti),calm:1}));pop(no,t,ar+.45,ti,{x:960,y:560});
       T_.forEach((e,i)=>pop(e,t,ti+i*.1,z,{x:X2[i],y:500,r:-3+5*i+Math.sin(t*1.3+i)}));D.forEach((e,i)=>at(e,X2[i],930,{o:cl((t-so-i*.1)/.25)*(1-P(t,z,.3)),s:mix(.8,1,P(t,so+i*.1,.4,back)),calm:1}))}});
   PART.tickets();
   /* ── who gets less? ───────────────────── */
