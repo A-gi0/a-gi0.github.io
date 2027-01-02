@@ -30,11 +30,42 @@ chapters.push(()=>{
     q.style.left='1160px';return t=>{iris(s,t,x0,.9,960,300);e.draw(t);show(q,t,x0+.3);[e.d1,e.g1,e.p1].forEach(x=>x.style.opacity=1);[e.d2,e.g2].forEach(x=>x.style.opacity=.8);show(e.p2,t,nn);at(e.bank,560,1370);e.gold.forEach((c,i)=>{put(c,.28,560+((i*37)%15-7),2010-i*c.k);c.style.zIndex=i});e.no.style.zIndex=9;put(e.no,1,560,1940);at(e.bk,560,2860,{up:hop(t,nn+.1,.45,1,40)});put(e.ck,1,1190,2790);e.lo.forEach((l,i)=>at(l,e.X[i],2850,{calm:1}))}});
   // a promise can build a house
   open('ink',bu,960,640,52,{arc:0});
-  scene('build',bu-.05,t0+.25,s=>{
+  const g0=S('forget');
+  scene('build',bu-.05,g0+.25,s=>{
     const o=sp(s,'housew',640,{flat:1}),h=sp(s,'house',610),y=sp(s,'farmer',500),bl=E_('build')-.3,as=E_('as')-.35,kp=E_('keeps')-.2,ck=clock(s,190,WHITE),ck2=clock(s,190,WHITE,0),l=tx(s,'A promise',960,90,120,WHITE);ck2.querySelector('circle').setAttribute('fill','#2f343b');
     go(bu+.1,.5,...l.stop,90);for(let i=0;i<5;i++)ev(bl+.1+i*.28,'tick');ev(kp+.15,'done');
-    return t=>{const z=t0-.35,k=P(t,bl,1.5,lin);show(l,t,bu+.1,z);at(o,1120,972,{o:cl((t-bu-.15)/.25)*(1-P(t,z,.3))*(1-P(t,bl+1.45,.3)),calm:1});at(h,1120,960,{o:k>0?1-P(t,z,.3):0,calm:1});h.b.style.clipPath=`inset(${100-100*k}% -5% -5% -5%)`;h.sh.style.opacity=k;live(y,t,bu+.2,z,480,960,{up:k>0&&k<1?Math.abs(Math.sin((t-bl)*9))*22:hop(t,kp,.4,1,36)});
+    return t=>{const z=g0-.35,k=P(t,bl,1.5,lin);show(l,t,bu+.1,z);at(o,1120,972,{o:cl((t-bu-.15)/.25)*(1-P(t,z,.3))*(1-P(t,bl+1.45,.3)),calm:1});at(h,1120,960,{o:k>0?1-P(t,z,.3):0,calm:1});h.b.style.clipPath=`inset(${100-100*k}% -5% -5% -5%)`;h.sh.style.opacity=k;live(y,t,bu+.2,z,480,960,{up:k>0&&k<1?Math.abs(Math.sin((t-bl)*9))*22:hop(t,kp,.4,1,36)});
       put(ck,fade(t,as,kp+.1,.25),1680,620,mix(.8,1,P(t,as,.4,back)));put(ck2,cl((t-kp)/.15)*(1-P(t,z,.3)),1680,620,mix(.8,1,P(t,kp,.4,back)))}});
+  /* ── everybody forgets ────────────────── */
+  {const G=(w,n)=>W('forget',w,n), mo=G('in')-.4, nt=G('only')-.3, so=G('so')-.4, ag=G('its')-.3, s0=S('start'), A=(w,n)=>W('start',w,n), he=A('he')-.3, th=A('then')-.35, st=A('so',2)-.4, ki=A('the',5)-.25, fo=G('forgets')-.15;
+  let Q;
+  // night: the dot is the moon. Above every house hangs what it owes, until nobody remembers
+  label(g0+.3,'What if we all forgot?',WHITE);
+  scene('night2',g0-.05,mo+.95,s=>{const k=stars(s),v=street(s);go(g0,.7,960,190,66,60);for(let i=0;i<5;i++){ev(g0+.35+i*.1,'tick');ev(fo+.1+i*.16,'pop')}ev(fo,'whoosh2');return t=>{k.draw(t,P(t,g0,.6));v.draw(t,g0+.05,1e9,fo)}});
+  // morning: the moon becomes the sun, and the same street is still there
+  ground('sun',mo,1,960,190);ev(mo,'whoosh');
+  scene('morning',mo-.05,so+.3,s=>{
+    const v=street(s),no=G('not')-.3,mi=G('missing')-.3,h1=tx(s,'Not one brick is missing',0,76,96),h2=tx(s,'Only the numbers are gone',960,76,96),K=STREET.map(()=>mid(s,'',tick(OK,76),76,76)),E_=STREET.map((_,i)=>svg(s,`<rect x=${STREET[i][2]-(i==4?150:135)} y=${v.top(i)-46} width=${i==4?300:270} height=92 rx=20 fill=none stroke="${INK}" stroke-width=5 stroke-dasharray="14 12" opacity=.5 />`)),W_=['you','baker'].map(n=>sp(s,n,PH[n]*.62));h1.style.left='136px';
+    go(mo+.1,1.1,1730,150,84,0);go(nt,.55,...h2.stop,90);K.forEach((_,i)=>ev(mi-.5+i*.13,'pop'));ev(nt+.25,'wrong');
+    return t=>{const z=so;v.draw(t,mo,z,mo-9,{still:1,up:i=>hop(t,mi-.5+i*.13,.35,1,16)});show(h1,t,no,nt-.2);show(h2,t,nt+.12,z);K.forEach((q,i)=>pop(q,t,mi-.5+i*.13,nt-.1,{x:STREET[i][2]+STREET[i][1]*.42,y:930-STREET[i][1]*.98}));E_.forEach((q,i)=>q.style.opacity=fade(t,nt+.1+i*.07,z));[[720,1035],[1120,1030]].forEach(([x,y],i)=>{const r=walk(t,mo+.5,2.4,i?1900:-60,x,8,16);live(W_[i],t,mo+.4,z,r.x,y,{up:r.up,r:r.r})})}});
+  // not a thing: an agreement, and the number in it is one we made up
+  scene('agreement',so-.05,s0+.95,s=>{
+    const a=sp(s,'baker',600),b=sp(s,'banker',600),pa=mid(s,'paper','<div class="abs big" style="left:56px;top:54px;font-size:92px">I owe you</div><div class="abs n" style="left:56px;top:190px;font:600 112px Mono;letter-spacing:-.07em;white-space:nowrap"></div>',700,370,'border-radius:30px'),n=pa.querySelector('.n'),h1=tx(s,'A debt was never a thing',960,76,104),h2=tx(s,'It’s an agreement',960,76,104),nu=G('numbers',2)-.3,V_=['$210,000','$7','$999,999','$38,412','$5,000,000','$64','$120,000','$1,000,000'],to=G('up')+.25;go(so,.5,...h1.stop,80);go(ag,.5,...h2.stop,80);Q=h2.stop;ev(ag+.2,'pop');for(let i=0;i<7;i++)ev(nu+i*(to-nu)/7,'key');
+    return t=>{const z=1e9,sh=Math.sin(t*6)*3*fade(t,ag+.2,ag+.9);live(a,t,so+.1,z,330,990,{up:hop(t,ag+.15,.4,1,24)});live(b,t,so+.18,z,1590,990,{up:hop(t,ag+.3,.4,1,24)});show(h1,t,so+.2,ag-.2);show(h2,t,ag+.12,z);put(pa,P(t,ag-.1,.35),960,590+sh,mix(.86,1,P(t,ag-.1,.5,back)),-1.5);const i=t<nu?0:Math.min(7,Math.floor((t-nu)/(to-nu)*7)+1);if(n._x!==i)n.textContent=V_[n._x=i]}});
+  /* ── and still, it builds things ──────── */
+  open('teal',s0,...Q,50,{arc:0});
+  scene('reason',s0-.05,st+.3,s=>{
+    const bk=A('bricks')-.4,bd=A('builder')-.4,il=A('ill')-.3,br=sp(s,'bricks',330),bu2=sp(s,'builder',430),ok=sp(s,'baker',520),o=sp(s,'ovenw',560,{flat:1}),h=sp(s,'oven',535),h1=tx(s,'And still, it builds things',960,76,104,WHITE),h2=tx(s,'But no reason to start',960,76,104,WHITE),h3=tx(s,'A promise',960,76,104,WHITE),q=says(s,'I’ll bake.',440,160,100,-10,80),T0=il+.35,D=st-.5-T0,bl=A('builds')-.35,BT=['house','school','factory'].map((n,i)=>sp(s,n,[400,400,440][i]));[0,1,2].forEach(i=>ev(bl+.1+i*.16,'pop'));
+    go(s0+.15,.55,...h1.stop,90);go(he,.5,...h2.stop,80);go(th,.5,...h3.stop,80);ev(bk+.1,'pop');ev(bd+.1,'pop');ev(il,'pop');for(let i=0;i<5;i++)ev(T0+.1+i*D/5,'tick');ev(st-.5,'done');
+    return t=>{const z=st,k=P(t,T0,D,lin);show(h1,t,s0+.15,he-.2);show(h2,t,he+.12,th-.2);show(h3,t,th+.12,z);live(br,t,bk,z,300,960);br.b.style.clipPath=`inset(${100*Math.min(1,k*1.02)}% -5% -5% -5%)`;br.sh.style.opacity=1-k;
+      at(o,1050,972,{o:fade(t,bk+.35,z)*(1-P(t,st-.55,.3)),calm:1});at(h,1050,960,{o:k>0?1-P(t,z,.3):0,calm:1});h.b.style.clipPath=`inset(${100-100*k}% -5% -5% -5%)`;h.sh.style.opacity=k;
+      live(bu2,t,bd,z,620,985,{up:k>0&&k<1?Math.abs(Math.sin((t-T0)*9))*24:0,r:t<th?-5*P(t,he,.5):-5*(1-P(t,th,.4))});const w=walk(t,th,.95,2050,1590,4,26);live(ok,t,th-.1,z,w.x,985,{up:w.up+hop(t,il+.1,.4,1,26),r:w.r});BT.forEach((e,i)=>live(e,t,bl+i*.16,bk-.15,[420,960,1500][i],960));think_(q,t,il,z,1590,452)}});
+  // a story about tomorrow: the words are there first, the bread has to be baked afterwards
+  scene('story',st-.05,t0+.25,s=>{
+    const b=sp(s,'book',660,{shade:.4}),h=tx(s,'A debt is a story',960,60,104,WHITE),l1=tx(s,'Tomorrow,',690,560,88),l2=tx(s,'I’ll bake.'.replace('.',''),690,665,88),D=loaves(s,4,104,'loafo'),L=loaves(s,4,100),bk=sp(s,'baker',470),to=A('tomorrow')-.35,mk=A('make')-.35,X=i=>1120+(i%2)*205+(i>1?8:0),Y=i=>i>1?860:700;
+    go(st,.5,...h.stop,80);go(to+.1,.55,...l2.stop,120);ev(to+.05,'pop');for(let i=0;i<4;i++){ev(to+.3+i*.08,'tick');ev(mk+.1+i*.3,'pop')}ev(mk+1.25,'done');
+    return t=>{const z=t0-.35;live(b,t,st+.05,z,960,1030);show(h,t,st+.2,z);show(l1,t,to-.1,z);show(l2,t,to+.1,z);live(bk,t,ki,z,1770,1030,{up:hop(t,mk+.1,1.2,4,26)});D.forEach((e,i)=>at(e,X(i),Y(i),{o:fade(t,to+.3+i*.08,z),calm:1}));L.forEach((e,i)=>{const a=mk+.1+i*.3,[x,y]=fly(t,a,.45,1700,800,X(i),Y(i)-3,120);at(e,x,y,{o:cl((t-a)/.08)*(1-P(t,z,.3)),s:mix(.5,1,P(t,a,.45)),calm:1})})}});
+  }
   /* ── what nobody buys alone ───────────── */
   const T=(w,n)=>W('tax',w,n), ch=T('so')-.35, j0=S('jar');
   open('white',t0,960,420,50,{arc:0});

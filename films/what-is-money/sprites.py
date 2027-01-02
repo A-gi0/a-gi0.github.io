@@ -2,7 +2,7 @@
 A solid loaf is baked, a dashed one is only promised."""
 import glob, json, os, sys
 import cv2, numpy as np
-H = dict(loaf=300, salt=420, oven=640, fish=300, shoes=300, wood=300, lunch=420, shells=420, cow=560, sheep=560, offended=560, barrow=560, counter=420, press=600, old=760, bakery=800, house=700, shop=800, bank=800, gov=700, school=600, tv=640, plate=700, padlock=700, cap=440, holiday=640, hospital=560, barber=700, car=420, bigbakery=900, bigben=900, calendar=700, cbank=560, factory=640, leverbase=520, pagoda=800, tank=560, temple=640)
+H = dict(loaf=300, salt=420, oven=640, fish=300, shoes=300, wood=300, lunch=420, shells=420, cow=560, sheep=560, offended=560, barrow=560, counter=420, press=600, old=760, bakery=800, house=700, shop=800, bank=800, gov=700, school=600, tv=640, plate=700, padlock=700, cap=440, holiday=640, hospital=560, barber=700, car=420, bigbakery=900, bigben=900, calendar=700, cbank=560, factory=640, leverbase=520, pagoda=800, tank=560, temple=640, bricks=420, book=560, gradcap=420, pedestal=560, beach=640)
 SKIP = {'people', 'village', 'bed', 'lever', 'cat', 'bridge', 'robotbake'}
 os.makedirs('art', exist_ok=True)
 # pictures made earlier keep their sizes, so new ones can be added with only the new files in pics/

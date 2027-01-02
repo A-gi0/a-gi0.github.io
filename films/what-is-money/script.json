@@ -251,6 +251,36 @@
 "lead": 0.42
 },
 {
+"id": "forget",
+"take": "forget_5",
+"say": "Now try something strange. Tonight, everybody on Earth forgets every debt. In the morning, not one brick is missing. Only the numbers are gone. So a debt was never a thing. It's an agreement, written down in numbers we made up.",
+"rest": {
+"tonight": 0.6,
+"in": 0.7,
+"only": 0.5,
+"so": 0.65,
+"its": 0.5
+},
+"gap": 1.0,
+"speed": 1.02,
+"lead": 0.42
+},
+{
+"id": "start",
+"take": "start_5",
+"say": "And still, it builds things. Before the loan, the bricks were already there, and so was the builder. He just had no reason to start. Then the baker made a promise: I'll bake. So a debt is a story about tomorrow. The kind that somebody has to make come true.",
+"rest": {
+"before": 0.6,
+"he": 0.5,
+"then": 0.6,
+"so#2": 0.7,
+"the#5": 0.5
+},
+"gap": 0.9,
+"speed": 1.02,
+"lead": 0.42
+},
+{
 "id": "tax",
 "take": "tax_k",
 "gap": 1.0,
@@ -779,6 +809,58 @@
 "lead": 0.42
 },
 {
+"id": "reset",
+"take": "reset_5",
+"say": "But say America's debt keeps growing, until it's too heavy to carry. Why not press reset? Delete it all, and start again. Not one brick would be missing. But every debt is somebody's savings. So savings and pensions go down with it. And the next morning, America asks for a new loan. Would you say yes?",
+"rest": {
+"why": 0.6,
+"delete": 0.5,
+"not#2": 0.6,
+"but#2": 0.6,
+"so": 0.5,
+"and#3": 0.65,
+"would#2": 0.6
+},
+"gap": 1.0,
+"speed": 1.02,
+"lead": 0.42
+},
+{
+"id": "smaller",
+"take": "smaller_5",
+"say": "So nobody wants the big button. But there's a small one: let the dollar buy less. And America has pressed it. Until 1971, it promised other countries gold for their dollars. Then it stopped. Ten years later, a dollar bought less than half as much. The loans were still paid back. In those dollars.",
+"rest": {
+"but": 0.5,
+"let": 0.5,
+"and": 0.5,
+"until": 0.6,
+"then": 0.5,
+"ten": 0.6,
+"the#3": 0.6,
+"in": 0.55
+},
+"gap": 0.9,
+"speed": 1.02,
+"lead": 0.42,
+"tts": "So nobody wants the big button. But there's a small one: let the dollar buy less. And America has pressed it. Until nineteen seventy-one, it promised other countries gold for their dollars. Then it stopped. Ten years later, a dollar bought less than half as much. The loans were still paid back. In those dollars."
+},
+{
+"id": "trust",
+"take": "trust_5",
+"say": "Is that a problem? Press it gently, and most people barely notice. Press it too hard, and nobody wants your next promise. And nobody knows exactly where that line is. Greece owed less than Japan does now, for its size, and the lenders still walked away. So the limit isn't a number. It's trust.",
+"rest": {
+"press#1": 0.6,
+"press#2": 0.55,
+"and#3": 0.5,
+"greece": 0.6,
+"so": 0.65,
+"its#2": 0.5
+},
+"gap": 0.9,
+"speed": 1.02,
+"lead": 0.42
+},
+{
 "id": "keys",
 "take": "keys_4",
 "say": "So can it be fixed? Governments make new debt when they borrow. Banks make new money when they lend. So the first ideas are about who gets to touch the keyboard.",
@@ -861,16 +943,16 @@
 },
 {
 "id": "peace",
-"take": "peace_4",
-"say": "So is it a problem, a debt that never ends? Picture a village where nobody owes anybody anything. It sounds peaceful. But everybody there is still saving up for an oven. A debt is a bet on tomorrow. It only goes wrong when we promise faster than we bake.",
+"take": "peace_5",
+"say": "So is it a problem, a debt that never ends? Picture a village where nobody owes anybody anything. It sounds peaceful. But everybody there is still saving up for an oven. So no, debt isn't the problem. Promising faster than we bake is.",
 "rest": {
 "picture": 0.6,
 "but": 0.55,
-"a#4": 0.6,
-"it#3": 0.5
+"so#2": 0.65,
+"promising": 0.55
 },
 "gap": 0.9,
-"speed": 1.04,
+"speed": 1.02,
 "lead": 0.42
 },
 {
@@ -886,6 +968,50 @@
 "or": 0.5
 },
 "keep": 1
+},
+{
+"id": "mine",
+"take": "mine_5",
+"say": "And ask your own loans the same thing. You don't have to be afraid of debt. Just ask it: are you an oven, or are you lunch? A course that gets you a better job can be an oven. A holiday on a credit card is lunch. Lovely, but eaten. Pay nothing back, at twenty percent interest, and the bill doubles in less than four years.",
+"rest": {
+"you#1": 0.5,
+"just": 0.45,
+"are#1": 0.4,
+"a#1": 0.65,
+"a#3": 0.6,
+"lovely": 0.5,
+"pay": 0.6
+},
+"gap": 0.9,
+"speed": 1.02,
+"lead": 0.42
+},
+{
+"id": "pot",
+"take": "pot_5",
+"say": "And your savings? A number in the bank can melt a little every year. So keep what you'll need soon there, and enough for a few bad months. The rest can be a tiny slice of hundreds of companies that bake. Their prices fall sometimes, too. So give them years.",
+"rest": {
+"a#1": 0.6,
+"so#1": 0.6,
+"the#2": 0.6,
+"their": 0.55,
+"so#2": 0.5
+},
+"gap": 0.9,
+"speed": 1.02,
+"lead": 0.42
+},
+{
+"id": "skill",
+"take": "skill_5",
+"say": "But the best oven you'll ever own is what you know how to do. Inflation can't melt it. And if every number disappeared tonight, people would still want bread in the morning.",
+"rest": {
+"inflation": 0.55,
+"and": 0.6
+},
+"gap": 0.9,
+"speed": 1.02,
+"lead": 0.42
 },
 {
 "id": "blanket",

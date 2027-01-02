@@ -102,3 +102,14 @@ function lever(s,x=206,y=540,k=.95){const e=add('abs','','left:0;top:0;width:0;h
 const pull=(l,t,d,a0,a1,r=52)=>path(t,d,k=>{const[x,y]=l.ball(mix(a0,a1,io(k)));return{x,y,r}});
 // words on a page of the paper calendar
 const page_=(s,h,txt,size,o)=>{const e=sp(s,'calendar',h,o);e.t=add('abs big',txt,`left:0;width:${e.w}px;top:${h*.25}px;height:${h*.56}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${size}px;line-height:1.08`,e.b);return e};
+
+// the village street with what everybody owes written above the houses. It is the same street by night and by day.
+// e.draw(t,a,b,gone): in at a, out at b; the numbers leave from `gone`
+const STREET=[['house',270,190],['shop',320,545],['house',290,905],['bakery',350,1290],['bank',330,1690]],OWED=['$210,000','$40,000','$185,000','$90,000','$2,000,000'];
+function street(s,y=930){const B=STREET.map(([n,h],i)=>sp(s,n,h,{seed:i})),N=OWED.map(x=>mid(s,'paper mid big',x,x.length>9?300:270,92,'border-radius:20px;font-size:54px')),e={B,N,y};
+  e.top=i=>y-STREET[i][1]-90;
+  e.draw=(t,a,b,gone=1e9,{still=0,up=()=>0}={})=>{B.forEach((q,i)=>still?at(q,STREET[i][2],y,{o:1-P(t,b,.3),up:up(i)}):live(q,t,a+i*.08,b,STREET[i][2],y,{up:up(i)}));N.forEach((q,i)=>{const k=P(t,gone+i*.16,.9,x=>x*x),j=a+.35+i*.1;put(q,cl((t-j)/.2)*(1-k)*(1-P(t,b,.3)),STREET[i][2],e.top(i)-110*k+3*Math.sin(t*1.3+i*2),mix(.8,1,P(t,j,.45,back))*(1+.12*k),(i%2?1:-1)*1.5+(i%2?7:-7)*k)})};return e}
+// a night sky: small stars, never red
+const stars=(s,n=46)=>{const v=svg(s,[...Array(n)].map((_,i)=>`<circle cx=${60+rnd(i*3)*1800} cy=${40+rnd(i*5+1)*400} r=${1.6+rnd(i*7)*2.6} fill="#fff"/>`).join('')),c=[...v.querySelectorAll('circle')];v.draw=(t,o)=>{v.style.opacity=o;c.forEach((q,i)=>q.setAttribute('opacity',.45+.35*Math.sin(t*1.4+i*1.9)))};return v};
+// what somebody says: a paper bubble whose tail points down at (tx,ty)
+function says(s,str,w,h,size,tx_,ty){const e=add('abs','','left:0;top:0;width:0;height:0;transform-origin:0 0',s);add('abs',`<svg width=90 height=90 viewBox="0 0 90 90" style="display:block"><path d="M0 0H70L${45+tx_} ${ty}Z" fill="#f4f2ee"/></svg>`,`left:-45px;top:-96px;overflow:visible`,e).firstChild.style.overflow='visible';e.b=add('abs paper mid big',str,`left:${-w/2}px;top:${-h-90}px;width:${w}px;height:${h}px;border-radius:${Math.min(70,h*.42)}px;font-size:${size}px;line-height:1.08`,e);return e}
