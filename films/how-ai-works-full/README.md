@@ -20,4 +20,6 @@ From there one example runs through the whole film: Nora, who has a bakery and w
 The filmed paper scenes, the bakery photos, the music and the narration were generated with Higgsfield and are not stored here
 (`clips/`, `frames/`, `music/`, `takes/`), so the film cannot be rendered from this folder alone.
 
+The notes in Japanese, Arabic and Hindi use a few letters cut out of the Noto Sans fonts (SIL Open Font License, see `fonts/NOTO-OFL.txt`).
+
 Product names were checked between 31 December 2026 and 2 January 2027. They will not stay right for long, which the film says too.

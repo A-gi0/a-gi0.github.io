@@ -90,7 +90,7 @@ async function seek(t){
 }
 function start(){window.seek=seek;window.ready=(async()=>{
   F=await(await fetch('timing.json')).json();T=F.total;try{ENV=await(await fetch('env.json')).json()}catch{}
-  await Promise.all([document.fonts.load('500 40px Outfit'),document.fonts.load('500 40px Mono')]);
+  await Promise.all([document.fonts.load('500 40px Outfit'),document.fonts.load('500 40px Mono'),document.fonts.load('500 40px World','日本語العربيةहिन्दी')]);
   for(const c of chapters)c();
   moves.sort((a,b)=>a.t-b.t);const all=moves;moves=[];for(const m of all){m.f=dotAt(m.t);
     // a hop never leaves the top of the picture
