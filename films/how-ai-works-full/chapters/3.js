@@ -26,7 +26,7 @@ chapters.push(()=>{
       c.forEach(({e,k,g:tg,a,i,x0})=>{{const b=fc+.05+i*.12,q=P(t,b,.5,back),m=P(t,mv,.6,io),z=P(t,o,.32,io),h=Math.sin(Math.PI*cl((t-a+.06)/.34));put(e,cl((t-b)/.15)*(1-z),x0*(1-m),-16*z,mix(.78*mix(.7,1,q),1,m)*(1+.05*h))}const b=bs-.12+i*.14,q=P(t,b,.45,x=>x*x*(3-2*x));put(k,cl((t-b)/.1)*(1-P(t,o,.32,io)),0,-260*(1-q),1,(i?5:-5)*q);pop(tg,t,wk-.12+i*.14,o,{r:-5})});
       const u=P(t,so-.25,.6,back);put(g,(t>so-.3?1:0)*(1-P(t,o,.32,io)),0,330*(1-u),1,-3*u);pop(bb,t,so+.45,o)}});
   open('white',z0-.35,740,768,34);
-  /* ── two things: a chat and an agent ──── */
+  /* ── a chat and an agent ──────────────── */
   const V=(w,n)=>W('ways',w,n);
   scene('ways',w0-.25,V('whats')+.2,s=>{const o=V('so')-.1,ca=V('chat'),ag=V('agent');
     const C=[['Chat','to talk to','paper',150,ca,V('talk')],['Agent','goes off and does the work','tl',990,ag,V('goes')]].map(([n,d,k,x,a,b],i)=>{const e=add('abs card '+k,`<div class="abs big" style="left:60px;top:48px;font-size:118px">${n}</div>`,`left:${x}px;top:240px;width:780px;height:600px`,s),q=add('abs',d,'left:64px;top:184px;font-size:50px;font-weight:440;white-space:nowrap',e);ev(a,'pop');return{e,q,a,b}});
