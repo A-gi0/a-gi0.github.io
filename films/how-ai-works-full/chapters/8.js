@@ -21,7 +21,7 @@ chapters.push(()=>{
     const[,w]=word(s,'Let’s try it',{size:240,y:400,t:A('try')-.15,b:st-.32,arc:120});
     const SX=210,SY=112,sc_=add('abs',`<div class=abs style="left:0;top:0;width:1500px;height:800px;border-radius:36px;border:20px solid ${INK};background:linear-gradient(160deg,#fff,#e9e5db);box-shadow:0 30px 70px #0003"></div><div class=abs style="left:680px;top:798px;width:140px;height:60px;background:${INK}"></div><div class=abs style="left:500px;top:852px;width:500px;height:24px;border-radius:12px;background:${INK}"></div>`,`left:${SX}px;top:${SY}px;width:1500px;height:880px`,s);
     // what she has already, on the left
-    const PX=76,PY=70,pw=add('abs paper','<div class="abs big" style="left:37px;top:30px;font-size:58px">Nora’s files</div>',`left:${PX}px;top:${PY}px;width:620px;height:650px;border-radius:24px`,sc_);
+    const PX=76,PY=70,pw=add('abs paper','<div class="abs big" style="left:37px;top:30px;font-size:58px">Nora’s files</div>',`left:${PX}px;top:${PY}px;width:620px;height:590px;border-radius:24px`,sc_);
     const IT=[[menu(262,258),37,124,262,258,me],[prices(262,258),321,124,262,258,pr],...[1,2,3,4].map((n,i)=>[pic_(n,`width:128px;height:128px;border-radius:14px;object-position:${[38,50,50,20][i]}% 50%`),37+i*139.5,414,128,128,pt+i*.09])];IT.forEach(([h,x,y])=>add('abs',h,`left:${x}px;top:${y}px`,pw));
     // a new folder, on the right
     const mn=add('abs paper',['New folder','Paste','Sort by'].map((n,i)=>`<div style="height:84px;line-height:82px;padding:0 36px;font-size:48px;font-weight:${i?440:540};border-radius:18px;opacity:${i?.45:1}">${n}</div>`).join(''),'left:800px;top:150px;width:420px;height:284px;padding:16px;border-radius:26px;transform-origin:0 0',sc_);
