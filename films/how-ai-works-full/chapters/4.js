@@ -140,8 +140,8 @@ chapters.push(()=>{
   /* ── a folder on your computer, and the same one in the cloud ── */
   const O=(w,n)=>W('own',w,n), n0=S('inbuilt'), ox=n0-.62, so=O('so'), th=O('there');
   const FR=track([[so-.35,0],[so+.25,30],[th+.05,68],[ox-.25,100],[ox,112]]),BOB=[...Array(30).fill(0),7,7,7,8,8,9,9,10,10,10,11,11,11,12,12,12,13,13,13,14,14,14,14,14,14,15,14,15,14,16,27,39,48,54,59,63,64,64,63,61,58,55,45,40,34,28,22,16,12,8,5,2,0,-1,-1,-1,-1,-1,0,0,1,1,2,3,4,4,6,7,8,8,9,9,10,11,11,11,12,12,12,12,12,12,11,11,11,10,10,10,9,9,8];
-  enter('sun','laptop',w0-.35,[772,735,58],[1338,173,56],ox,{zoom:0,map:FR});ev(th+.05,'pop');ev(so+.55,'whoosh2');
-  scene('own',w0-.1,n0+.1,s=>{
+  enter('sun','laptop',w0-.35,[772,735,58],[1338,173,56],ox,{zoom:.03,map:FR});ev(th+.05,'pop');ev(so+.55,'whoosh2');
+  scene('own',w0-.1,n0+.1,s=>{s.style.transformOrigin='1338px 173px';const zs=w0-.07;   // the drawings move with the slow camera
     const ins=O('inside'),fo=O('folder'),fi=O('files'),gh=O('github'),thg=O('thing'),f2=O('files',2),on=O('only'),cd=O('cloud'),W_=640,H_=420,lo=so-.5;
     const TL=[['menu',`<svg width=92 height=104 viewBox="0 0 92 104"><rect x=4 y=4 width=84 height=96 rx=10 fill="#fff" stroke="#17191c" stroke-width=6 /><path d="M22 34h48M22 54h48M22 74h30" stroke="${RED}" stroke-width=7 stroke-linecap=round /></svg>`],['prices',`<svg width=92 height=104 viewBox="0 0 92 104"><rect x=4 y=4 width=84 height=96 rx=10 fill="#fff" stroke="#17191c" stroke-width=6 /><path d="M4 32h84" stroke="#2f7a74" stroke-width=16 /><path d="M22 56h22M22 78h22M62 56h10M62 78h10" stroke="#17191c" stroke-width=7 stroke-linecap=round /></svg>`],['photos','<img src="frames/bakery/0002.jpg" style="width:112px;height:104px;object-fit:cover;border-radius:12px;display:block">']];
     const win=par=>{const e=add('abs','',`left:0;top:0;width:${W_}px;height:${H_}px;border-radius:22px;background:#fffdf8;transform-origin:0 0;box-shadow:0 0 0 5px #17191c22`,par);add('abs',`<div style="width:104px;height:82px">${FOLDER}</div><div class=big style="font-size:74px">Bakery</div>`,'left:30px;top:26px;display:flex;align-items:center;gap:24px',e);const k=TL.map(([n,h],i)=>add('abs',`<div style="height:108px;display:flex;justify-content:center">${h}</div><div style="text-align:center;font-size:42px;font-weight:520;margin-top:8px">${n}</div>`,`left:${30+i*200}px;top:170px;width:180px`,e));return{e,k}};
@@ -150,7 +150,7 @@ chapters.push(()=>{
     // the same one, in the cloud: it flies over and stays
     const B=win(s),Z=.41,G=add('abs big','GitHub','left:0;top:520px;font-size:96px',s);G.style.left=1342-wide(G)/2+'px';const cl_=add('abs','the same folder, in the cloud','left:0;top:626px;font-size:44px;font-weight:460;white-space:nowrap;opacity:0',s);cl_.style.left=1342-wide(cl_)/2+'px';
     const f0=O('a',3)-.15;ev(fo-.1,'pop');[0,1,2].forEach(i=>{ev(fi-.1+i*.12,'tick');ev(f2-.05+i*.12,'tick')});ev(gh,'pop');ev(f0,'whoosh2');ev(f0+.75,'done');
-    return t=>{const a=P(t,fo-.25,.4),o=1-P(t,lo,.3,io),z=P(t,f0,.8,io),out_=1-P(t,ox-.05,.25,io),bb=BOB[Math.round(cl(FR(t),0,119))]||0;A.e.style.opacity=a*o;
+    return t=>{s.style.transform=`scale(${1+.03*cl((t-zs)/(ox-zs))})`;const a=P(t,fo-.25,.4),o=1-P(t,lo,.3,io),z=P(t,f0,.8,io),out_=1-P(t,ox-.05,.25,io),bb=BOB[Math.round(cl(FR(t),0,119))]||0;A.e.style.opacity=a*o;
       const wv=i=>Math.exp(-(((t-f2+.02-i*.12)/.13)**2));A.k.forEach((e,i)=>{pop(e,t,fi-.15+i*.12);e.style.transform+=` scale(${1+.1*wv(i)})`});B.k.forEach((e,i)=>e.style.transform=`scale(${1+.14*wv(i)})`);
       const s0=.6,x=mix(440,1342-W_*Z/2,z),y=mix(480,288,z)-230*Math.sin(Math.PI*z)+bb*(z>=1),k=mix(s0,Z,z);B.e.style.opacity=cl((t-f0)/.12)*out_;B.e.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${4*Math.sin(Math.PI*z)}deg)`;
       show(G,t,gh-.1,ox-.05);show(cl_,t,on-.05,ox-.05,{dy:14});cl_.style.opacity*=.75}});
@@ -175,7 +175,7 @@ chapters.push(()=>{
       gd.forEach(([e,a],i)=>{pop(e,t,a,o,{s:.3});const sh=i&&t>ot?Math.sin((t-ot)*13)*5*Math.exp(-(t-ot)*1.6):0;e.style.transform+=` translateX(${sh}px)`});pop(q0,t,te-.1,o);pop(q1,t,N('one',2)-.1,o);pop(q2,t,ot,o)}});
   /* ── and turned around: one AI, and the programs come to it ── */
   const A2=(w,n)=>W('around',w,n), t0=S('tools'), cx_=t0-.62;
-  enter('teal','around',ar0-.35,[942,762,66],[942,762,66],cx_,{zoom:0,arc:80,map:track([[A2('programs')-.75,0],[A2('it')+.1,58],[cx_-.1,118]])});
+  enter('teal','around',ar0-.35,[942,762,66],[942,762,66],cx_,{zoom:.045,arc:80,map:track([[A2('programs')-.75,0],[A2('it')+.1,58],[cx_-.1,118]])});
   scene('around',ar0-.1,t0+.1,s=>{
     const one=A2('one')-.1,kn=A2('know')-.2,pr=A2('programs')-.1,h=add('abs c big','One AI','top:110px;font-size:220px;color:#fff',s),h2=add('abs c','and your programs come to it','top:340px;font-size:60px;font-weight:460;color:#fff',s),b=add('abs bub paper','Mum: not a customer.','left:990px;top:600px;height:108px;line-height:104px;border-radius:54px;padding:0 46px;font-size:54px;transform-origin:0 100%',s);ev(one,'pop');ev(kn,'pop');[0,1,2,3,4].forEach(i=>ev(pr+.2+i*.4,'tick'));ev(cx_-.5,'done');
     return t=>{show(h,t,one-.1,cx_-.05);show(h2,t,pr,cx_-.05,{dy:16});h2.style.opacity*=.8;pop(b,t,kn-.1,pr-.5)}});
