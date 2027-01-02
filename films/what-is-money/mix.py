@@ -22,10 +22,10 @@ for e in ev['events']:
     f,g=fx[e['type']]; x=f()*g*(1+.15*rng.uniform(-1,1)); i=max(0,int(e['t']*SR)); p=rng.uniform(-.25,.25); n=min(len(x),len(s)-i)
     s[i:i+n]+=np.stack([x*(1-p),x*(1+p)],1)[:n]
 vo=load('narration.wav')[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0))); vo*=.12/np.sqrt(np.mean(vo[np.abs(vo).max(1)>.02]**2))
-# stretches of music: file, from / to (s in the film), from (s in the file); neighbours overlap by X and crossfade
+# stretches of music (script.json "music"): file, the scene it starts with, from (s in the file, null = so that it ends with the film); neighbours overlap by X and crossfade
 at={q['id']:q['start'] for q in tm['scenes']}; X=3.5; m=np.zeros((N,2))
-Q=[('a',0,0),('b','favour',0),('c','key',0),('g','exist',0),('e','ten',0),('h','spare',0),('f','war',0),('d','mortgage',0),('c','crack',20),('g','reset',85),('e','keys',65),('h','peace',None)]
-P=[(f,at.get(a,0),at[Q[i+1][1]] if i+1<len(Q) else ev['total']-X,fr) for i,(f,a,fr) in enumerate(Q)]
+Q=film.get('music') or [('a',0,0),('b','favour',0),('c','key',0),('g','exist',0),('e','ten',0),('h','spare',0),('f','war',0),('d','mortgage',0),('c','crack',20),('g','reset',85),('e','keys',65),('h','peace',None)]
+P=[(f,at[a] if i else 0,at[Q[i+1][1]] if i+1<len(Q) else ev['total']-X,fr) for i,(f,a,fr) in enumerate(Q)]
 for f,a0,b0,fr in P:
     q=load(f'music/{f}.mp3'); n=min(int((b0+X-a0)*SR),N-int(a0*SR)); d=len(q)/SR; fr=max(0,d-n/SR-.5) if fr is None else fr; q=q[int(fr*SR):int(fr*SR)+n]; lack=n-len(q)
     q=q*.05/np.sqrt(np.mean(q**2)); k=int(X*SR); r=np.sin(np.linspace(0,np.pi/2,k))[:,None]

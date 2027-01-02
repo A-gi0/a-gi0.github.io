@@ -1,0 +1,79 @@
+{
+ "title": "Your money isn't there",
+ "fps": 30,
+ "voice": "Cillian (Higgsfield preset)",
+ "lead": 0.5,
+ "tail": 2.8,
+ "music": [
+  [
+   "a",
+   "note",
+   0
+  ],
+  [
+   "b",
+   "favour",
+   0
+  ],
+  [
+   "d",
+   "belief",
+   0
+  ],
+  [
+   "c",
+   "plan",
+   0
+  ],
+  [
+   "g",
+   "houses",
+   0
+  ],
+  [
+   "e",
+   "real",
+   0
+  ],
+  [
+   "h",
+   "skill",
+   null
+  ]
+ ],
+ "scenes": [
+{"id": "note", "take": "note_k", "gap": 1.0, "speed": 1, "say": "This is a twenty-dollar note. It costs about seven cents to print. You can't eat it, and it makes a terrible blanket. And yet, hand it to a stranger, and they'll cook you dinner. Why?", "lead": 0, "rest": {"and#2": 0.6, "why": 0.55}, "keep": 1},
+{"id": "story", "take": "story_k", "gap": 1.0, "speed": 1, "say": "Not because of the paper. Because the cook believes that somebody else will take it tomorrow. And that's the money you can hold. The money in your bank is stranger still. It isn't there.", "lead": 0.42, "rest": {"and": 0.55, "the#4": 0.5, "it#2": 0.7}, "keep": 1},
+{"id": "favour", "take": "favour_k", "gap": 1.0, "speed": 1, "say": "Start with a village, long before money. You help your neighbour fix his roof. He owes you one. Next week, he brings you fish. Nobody writes it down. Everybody knows everybody.", "lead": 0.42, "rest": {"you": 0.6, "nobody": 0.5}, "keep": 1},
+{"id": "swap", "take": "swap_4", "say": "With strangers, that doesn't work. They might never come back. So you swap. You have a sheep, and you need shoes. But the shoemaker wants bread. And the baker wants firewood. By evening, you still have the sheep.", "rest": {"so": 0.5, "by": 0.55}, "gap": 0.9, "speed": 1.04, "lead": 0.42},
+{"id": "rent", "say": "Imagine doing that today. You cut hair, and the rent is due. So you need a landlord who wants fifty haircuts. Every month.", "take": "rent_7", "rest": {"so": 0.5, "every": 0.75}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "metal", "take": "metal_k", "gap": 1.0, "speed": 1, "say": "So people looked for one thing that everybody says yes to. Shells. Salt. Cattle. But again and again, they ended up with silver and gold. They don't rot. And they're rare, so nobody can turn up with a wheelbarrow full, and buy the whole village.", "lead": 0.42, "rest": {"shells": 0.5, "but": 0.5}, "keep": 1},
+{"id": "paper", "take": "paper_k", "gap": 1.0, "speed": 1, "say": "But metal is heavy, and easy to steal. So people left it with somebody who had a strong door, and got a receipt. And soon, they just passed on the receipt. That's paper money.", "lead": 0.42, "rest": {"thats": 0.5}, "keep": 1},
+{"id": "bearer", "take": "bearer_k", "gap": 1.0, "speed": 1, "say": "Today, the metal is gone. But British banknotes still say: I promise to pay the bearer. Ask the Bank of England to do that, and you'll get another banknote.", "lead": 0.42, "rest": {"but": 0.5, "ask": 0.5}, "keep": 1},
+{"id": "belief", "say": "So what holds it up? We do. The historian Yuval Noah Harari calls money the most successful story ever told, because it's the only one everybody believes. Two people can argue about religion, politics and football. But hold up a twenty, and suddenly they agree.", "take": "belief_6", "rest": {"we": 0.5, "the#1": 0.6, "two": 0.7, "but": 0.6}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "card", "say": "So what do you really have, when you have twenty dollars? Think of a gift card. It isn't a coffee. It's a coffee that somebody has promised you. And money is a gift card for other people's work. You fix one stranger's roof. And another stranger cooks you dinner.", "take": "card_7", "rest": {"think": 0.65, "it": 0.5, "its": 0.45, "and#1": 0.75, "you#4": 0.75, "and#2": 0.5}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "bank", "say": "And the money in your bank? There's no drawer with your name on it. There's just a number on a screen. In Britain, only three pounds in every hundred are notes and coins. All the rest is numbers.", "take": "bank_7", "rest": {"theres#1": 0.5, "theres#2": 0.55, "in#2": 0.6}, "gap": 1.0, "speed": 1.02, "lead": 0.42},
+{"id": "owes", "say": "So what is that number? It's a promise, too. It's what the bank owes you. Like a gift card, with the bank's name on it.", "take": "owes_7", "rest": {"its#1": 0.6, "its#2": 0.45, "like": 0.55}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "plan", "take": "plan_k", "gap": 0.7, "speed": 1, "say": "So who gets to type in the number? Mostly, your bank. The baker has a plan. With a second oven, he could bake twice as much bread. But an oven costs ten dollars. It's a small village. And he hasn't got ten dollars.", "lead": 0.42, "rest": {"mostly": 0.5, "the#2": 0.55}, "keep": 1},
+{"id": "key", "take": "key_k", "gap": 0.9, "speed": 1, "say": "So he borrows them. And here's the strange part. You'd think the bank takes ten dollars from somebody else, and hands them over. It doesn't. It types them in. Ten new dollars. And in the same second, a new debt of ten dollars.", "lead": 0.42, "rest": {"youd": 0.55, "it#1": 0.6, "ten#2": 0.6, "and#3": 0.5, "it#2": 0.75}, "keep": 1},
+{"id": "swapped", "say": "Look at what just happened. Two promises changed hands. The baker promised to pay the bank. That's his debt. And the bank promised to pay the baker. That's his money.", "take": "swapped_7", "rest": {"two": 0.55, "the#1": 0.6, "thats#1": 0.5, "and": 0.65, "thats#2": 0.5}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "picky", "say": "Then why not type in a million for everybody? Because if the baker never pays, the bank has to cover the hole itself. So it's picky about whose promise it takes.", "take": "picky_7", "rest": {"because": 0.7, "so": 0.65}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "house", "gap": 0.9, "lead": 0.42, "take": "house_k", "say": "It's the same when you buy a house. The bank types three hundred thousand into your account. Nobody else's account goes down. That money is new. And so is your mortgage.", "rest": {"the#2": 0.6, "nobody": 0.55, "that": 0.6}, "speed": 1, "keep": 1},
+{"id": "chain", "take": "chain_4", "say": "And new money doesn't sit still. Your neighbour borrows to buy a house. The seller buys a car. The car maker pays you a salary, and you save some of it. So the savings in your account began as your neighbour's mortgage. And behind that mortgage, there are thirty years of getting up in the morning.", "rest": {"your#1": 0.55, "the#1": 0.5, "the#2": 0.5, "so": 0.7, "and#3": 0.65}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "vanish", "take": "vanish_4", "say": "And when you pay it back, it works in reverse. The debt disappears, and the money disappears with it. So if everybody paid everything back tomorrow, the houses would still be there. Most of the money would be gone.", "rest": {"the#1": 0.5, "so": 0.65, "most": 0.55}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "promise", "take": "promise_4", "say": "So look in the bank again. The vault isn't empty after all. It's full of promises to pay. The baker gets his oven today, and pays with bread he hasn't baked yet. You get your house today, and pay with work you haven't done yet.", "rest": {"the#2": 0.55, "its": 0.5, "the#3": 0.7, "you": 0.65}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "interest", "take": "interest_4", "say": "But a promise like that isn't free. The baker borrows ten dollars, and pays back eleven. The extra dollar is called interest. It's the price of getting the oven now, instead of saving up for years.", "rest": {"the#1": 0.55, "the#2": 0.6, "its": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42, "cut": [null, "years"]},
+{"id": "houses", "say": "It's the same with your house. Borrow three hundred thousand dollars at six percent, for thirty years. You pay back about six hundred and fifty thousand. You get one house, and you pay for two.", "take": "houses_7", "rest": {"borrow": 0.5, "you#1": 0.6, "you#2": 0.7}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "extra", "say": "So where does the baker find his extra dollar? In the extra bread. If the new oven earns more than the loan costs, everybody wins. If it earns less, he's in trouble.", "take": "extra_7", "rest": {"in": 0.5, "if#1": 0.55, "if#2": 0.55}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "asset", "say": "And a good oven keeps earning, long after the loan is gone. That's what people call an asset. A course that gets you a better job can be one, too.", "take": "asset_7", "rest": {"thats": 0.55, "a#2": 0.7}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "cost", "say": "A holiday on a credit card is just a cost. It's lovely, and then it's over. It never earns a cent, but the bill is still there. And at twenty percent interest, a bill you never pay doubles in less than four years.", "take": "cost_7", "rest": {"its#1": 0.55, "it": 0.55, "and#2": 0.75}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "between", "say": "A house is somewhere in between. It doesn't pay you anything while you live in it. But it saves you the rent.", "take": "between_7", "rest": {"it#1": 0.5, "but": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "ask", "say": "So debt isn't something to be afraid of. But it is a promise that your future self has to keep. So before you borrow, ask one question. Will this pay me back? Or will I just be paying it back?", "take": "ask_7", "rest": {"but": 0.55, "so#2": 0.65, "will#1": 0.65, "or": 0.65}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "real", "say": "So is any of it real? Dig all the way down, and you won't find gold. You'll find a promise. That somebody will get up tomorrow, and bake the bread.", "take": "real_7", "rest": {"dig": 0.65, "youll": 0.6, "that": 0.4}, "gap": 1.0, "speed": 1.02, "lead": 0.42},
+{"id": "forget", "take": "forget_5", "say": "Now try something strange. Tonight, everybody on Earth forgets every debt. In the morning, not one brick is missing. Only the numbers are gone. So a debt was never a thing. It's an agreement, written down in numbers we made up.", "rest": {"tonight": 0.6, "in": 0.7, "only": 0.5, "so": 0.65, "its": 0.5}, "gap": 1.0, "speed": 1.02, "lead": 0.42},
+{"id": "start", "take": "start_5", "say": "And still, it builds things. Before the loan, the bricks were already there, and so was the builder. He just had no reason to start. Then the baker made a promise: I'll bake. So a debt is a story about tomorrow. The kind that somebody has to make come true.", "rest": {"before": 0.6, "he": 0.5, "then": 0.6, "so#2": 0.7, "the#5": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "sides", "say": "Money is what others have promised you. Debt is what you've promised others. It's the same promise, seen from two sides.", "take": "sides_7", "rest": {"debt": 0.6, "its": 0.65}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "skill", "say": "So the best asset you'll ever own isn't in the bank. It's what you know how to do. Nobody can steal it, and nobody can delete it. If every number disappeared tonight, people would still want bread in the morning.", "take": "skill_7", "rest": {"its": 0.55, "nobody#1": 0.6, "if": 0.7}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "blanket", "take": "blanket_k", "gap": 1.0, "speed": 1, "say": "And the twenty-dollar note? Still a terrible blanket. But a pretty good promise. As long as somebody's baking.", "lead": 0.42, "rest": {"still": 0.6, "but": 0.6, "as": 0.5}, "keep": 1}
+]
+}

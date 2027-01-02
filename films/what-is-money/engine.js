@@ -20,6 +20,8 @@ const W=(id,w,n=1)=>{const s=sc(id),q=s.words.map((x,i)=>x[0]===norm(w)?i:-1).fi
 const ev=(t,type)=>EVENTS.push({t:+t.toFixed(3),type});
 const go=(t,d,x,y,r,arc=0,e=io)=>moves.push({t,d,x,y,r,arc,e});
 const path=(t,d,fn)=>moves.push({t,d,fn});                       // fn(0..1) -> {x,y,r}
+// where the last move leaves the dot: [x,y,r], so that the next world can open from there
+const here=()=>{const m=moves.reduce((a,b)=>b.t>=a.t?b:a),s=m.fn?m.fn(1):m;return[s.x,s.y,s.r]};
 const hide=(a,b)=>hidden.push([a,b]);
 const endOf=(e,gap)=>{const q=e.querySelector('b.e').getBoundingClientRect();return[q.left+gap,q.bottom]};
 const wide=e=>e.getBoundingClientRect().width;

@@ -29,6 +29,17 @@ const racer=name=>({kind:'ink',async make(S){
         const u=o.material.uniforms.op;if(m){const g=P(t,q.go_+k*.012,.75,io),b=q.in_+m[2]*.11+(k%5)*.02,e=P(t,b,.35,back);o.visible=t>b&&near&&t<tb[k]+.1;o.position.set(mix(m[0],X,g),mix(m[1],0,g)+1.1*Math.sin(Math.PI*g)*(1-m[2]/8),.0);o.scale.setScalar(mix(.5,1,e));u.value=cl((t-b)/.15)*(1-P(t,tb[k]-.06,.14))}
         else{const e=P(t,tp[k],.3,back);o.visible=t>tp[k]&&near&&t<tb[k]+.1;o.position.set(X,0,0);o.scale.setScalar(mix(.6,1,e));u.value=cl((t-tp[k])/.1)*(1-P(t,tb[k]-.06,.14))}}}}});
 const BREAD=[['#c07a38','#d99a55','#a25c27','#f7e6c4'],['#cb8a45','#e0a865','#ac672e','#fbeed2'],['#b56d30','#cd8b48','#95521f','#f3ddb4']];
+// the bank lends ten dollars (interest), and the same place when they never come back (cover)
+const lend=name=>({kind:'teal',async make(S){
+    const q=SH[name],{R,OX,OZ,DX}=q,cam=look(S,name),red=ball(S,R,mat('dot')),wm=mat('solid',{color:'#f6f3ee',spec:.1}),H=S.holes(5,2,DX,DX,OX,OZ),bowl=new THREE.SphereGeometry(1,40,20,0,Math.PI*2,Math.PI/2,Math.PI/2),bm=mat('hollow',{color:'#0b2224'}),cut=aside(R);
+    const B=[...Array(10)].map(()=>ball(S,R,wm)),D=B.map((_,i)=>{const o=mesh(S,bowl,bm);o.position.set(q.at(i)[0],-.001,q.at(i)[1]);return o}),hole=(i,r)=>{H.set(i,r);D[i].visible=r>.004;D[i].scale.setScalar(Math.max(r,.004))};
+    const bank=await card(S,'bank',q.BH),baker=await card(S,'baker',2.5),oven=await card(S,'oven',2.5),roll=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
+    return t=>{cam(t);S.ctr.set(0,0,0);S.reach=9.5;S.ap=.06;show3(red,q.off(t)?null:q.dot(t),R);const late=q.late||q.gap&&t>q.gap[0]+.5;
+      bank.position.set(OX,.005,q.BZ);bank.stand(t,late?-9:q.a+.1);baker.position.set(-3.1,.005+hop(t,q.out+.75,.4,1,.18),-1.9);baker.stand(t,late?-9:q.a+.22);oven.position.set(-5.6,.005,-2.3);oven.stand(t,late?-9:q.out+.95);tint(baker,late?1-.5*P(t,q.never,.5):1);tint(oven,late?1-.5*P(t,q.never,.5):1);
+      B.forEach((o,i)=>{const[x,z]=q.at(i),[hx,hz]=q.his(i),d=(i%5)*.045+(i>4?.03:0);
+        if(late){const a=q.cover+.1+i*.075,p=cl((t-a)/.55);if(t<a||i==7){hole(i,i==7?(t<q.lastIn?R:cut(mix(R,-R,P(t,q.lastIn,.3,x=>x*x)))):R);o.visible=false;return}const[c]=arc3(t,a,.55,[OX,.9,q.BZ+.3],[x,R,z],1.5),f=P(t,a+.55,.28,x=>x*x);if(f>0)c[1]=mix(R,-R,f);o.visible=f<1;o.position.set(...c);hole(i,f>=1?0:f>0?cut(c[1]):R);return}
+        const a=q.pop+d,u=P(t,a,.55,back),g=P(t,q.out+d,.85,roll),b=P(t,q.home+d,.85,roll),f=P(t,q.home+d+.82,.3,x=>x*x),c=f>0?mix(R,-R,f):mix(-R,R,u),k=g-b;
+        o.visible=t>a&&f<1;o.position.set(mix(x,hx,k),c,mix(z,hz,k));hole(i,t<a||f>=1?0:cut(c))})}}});
 export const SHOTS={
   debt:{kind:'teal',async make(S){
     const q=SH.debt,{R,NX,NZ,DX,DZ,C0,CASH,ME}=q,cam=look(S,'debt'),red=ball(S,R,mat('dot')),wm=mat('solid',{color:'#f6f3ee',spec:.1}),H=S.holes(NX,NZ,DX,DZ),bowl=new THREE.SphereGeometry(1,40,20,0,Math.PI*2,Math.PI/2,Math.PI/2),bm=mat('hollow',{color:'#0b2224'});
@@ -38,7 +49,7 @@ export const SHOTS={
     const rnd_=A.map((_,i)=>rnd(i+3)),S0=.62,V=await Promise.all(q.town.map(v=>card(S,v[0],v[1])));
     return t=>{cam(t);V.forEach((o,i)=>{const[,,x,z]=q.town[i];o.stand(t,q.wide+.55+i*.07);o.position.set(x,.005+hop(t,q.stay+i*.05,.42,1,.42),z)});S.ctr.set(0,0,0);S.reach=t<q.wide?7:17;S.ap=t<q.wide?.05:.08;
       if(t<q.wide){for(let i=0;i<N;i++){if(B[i])B[i].visible=false;hole(i,0)}show3(red,q.off(t)?null:q.one(t),R);
-        if(t>q.rise&&t<q.gone){const c=q.one(t)[1];hole(C0,t<q.roll?cut(c):t<q.fall?R:cut(c))}
+        if(t>q.rise&&t<q.gone){const c=q.one(t)[1];hole(C0,(t<q.roll?cut(c):t<q.fall?R:cut(c))*(q.gaps||[]).reduce((m,g)=>t>=g[1]-.01?m*P(t,g[1],.4):m,1))}
         const k=cl((t-q.gone+.05)/.8),k2=cl((t-q.rise)/.9);S.ring(0,0,k>0&&k<1?.4+2.6*out(k):.3+2.2*out(k2),k>0&&k<1?.5*(1-k)**2:k2>0&&k2<1?.35*(1-k2)**2:0);return}
       S.ring(0,0,0,0);show3(red,(t>q.cut?null:q.dot(t)),R);
       for(let i=0;i<N;i++){const[x,z]=A[i],cash=CASH.includes(i);if(i==ME){hole(i,0);continue}
@@ -100,16 +111,7 @@ export const SHOTS={
       show3(red,(t>q.cut?null:q.dot(t)),.36)}}},
 
   // ten dollars leave ten holes in front of the bank. They come back and close them, and one more comes along: the interest
-  interest:{kind:'teal',async make(S){
-    const q=SH.interest,{R,OX,OZ,DX}=q,cam=look(S,'interest'),red=ball(S,R,mat('dot')),wm=mat('solid',{color:'#f6f3ee',spec:.1}),H=S.holes(5,2,DX,DX,OX,OZ),bowl=new THREE.SphereGeometry(1,40,20,0,Math.PI*2,Math.PI/2,Math.PI/2),bm=mat('hollow',{color:'#0b2224'}),cut=aside(R);
-    const B=[...Array(10)].map(()=>ball(S,R,wm)),D=B.map((_,i)=>{const o=mesh(S,bowl,bm);o.position.set(q.at(i)[0],-.001,q.at(i)[1]);return o}),hole=(i,r)=>{H.set(i,r);D[i].visible=r>.004;D[i].scale.setScalar(Math.max(r,.004))};
-    const bank=await card(S,'bank',q.BH),baker=await card(S,'baker',2.5),oven=await card(S,'oven',2.5),roll=x=>x<.5?2*x*x:1-2*(1-x)*(1-x);
-    return t=>{cam(t);S.ctr.set(0,0,0);S.reach=9.5;S.ap=.06;show3(red,q.off(t)?null:q.dot(t),R);const late=t>q.gap[0]+.5;
-      bank.position.set(OX,.005,q.BZ);bank.stand(t,late?-9:q.a+.1);baker.position.set(-3.1,.005+hop(t,q.out+.75,.4,1,.18),-1.9);baker.stand(t,late?-9:q.a+.22);oven.position.set(-5.6,.005,-2.3);oven.stand(t,late?-9:q.out+.95);tint(baker,late?1-.5*P(t,q.never,.5):1);tint(oven,late?1-.5*P(t,q.never,.5):1);
-      B.forEach((o,i)=>{const[x,z]=q.at(i),[hx,hz]=q.his(i),d=(i%5)*.045+(i>4?.03:0);
-        if(late){const a=q.cover+.1+i*.075,p=cl((t-a)/.55);if(t<a||i==7){hole(i,i==7?(t<q.lastIn?R:cut(mix(R,-R,P(t,q.lastIn,.3,x=>x*x)))):R);o.visible=false;return}const[c]=arc3(t,a,.55,[OX,.9,q.BZ+.3],[x,R,z],1.5),f=P(t,a+.55,.28,x=>x*x);if(f>0)c[1]=mix(R,-R,f);o.visible=f<1;o.position.set(...c);hole(i,f>=1?0:f>0?cut(c[1]):R);return}
-        const a=q.pop+d,u=P(t,a,.55,back),g=P(t,q.out+d,.85,roll),b=P(t,q.home+d,.85,roll),f=P(t,q.home+d+.82,.3,x=>x*x),c=f>0?mix(R,-R,f):mix(-R,R,u),k=g-b;
-        o.visible=t>a&&f<1;o.position.set(mix(x,hx,k),c,mix(z,hz,k));hole(i,t<a||f>=1?0:cut(c))})}}},
+  interest:lend('interest'),cover:lend('cover'),
   // the oven's loaves turn into coins, next to what the loan costs
   extra:{kind:'teal',async make(S){
     const q=SH.extra,{CS,CT,LX,RX,Z0,tc}=q,cam=look(S,'extra'),red=ball(S,.42,mat('dot')),mk=coins(S),A=[...Array(10)].map(mk),C=tc.map(mk),lg=loafGeo(),L=tc.map((_,i)=>mesh(S,lg,mat('solid',{loaf:BREAD[i%3]}))),oven=await card(S,'oven',2.9),baker=await card(S,'baker',2.35),jig=i=>[.05*Math.sin(i*5.1),.05*Math.cos(i*3.7)];

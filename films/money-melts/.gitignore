@@ -1,0 +1,16 @@
+# the toolkit is linked from ../what-is-money; recordings, pictures and everything that is made from them stay out
+art
+music
+pics
+takes
+words.json
+frames/
+out/
+tween/
+tween.json
+env.json
+events.json
+timing.json
+narration.wav
+vo.json
+look/

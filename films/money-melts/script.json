@@ -1,0 +1,68 @@
+{
+ "title": "Your money is melting. On purpose.",
+ "fps": 30,
+ "voice": "Cillian (Higgsfield preset)",
+ "lead": 0.5,
+ "tail": 2.8,
+ "music": [
+  [
+   "e",
+   "drawer",
+   0
+  ],
+  [
+   "b",
+   "auction",
+   0
+  ],
+  [
+   "d",
+   "lever",
+   0
+  ],
+  [
+   "f",
+   "up",
+   0
+  ],
+  [
+   "g",
+   "gap",
+   85
+  ],
+  [
+   "c",
+   "pot",
+   null
+  ]
+ ],
+ "scenes": [
+{"id": "drawer", "say": "Put a hundred dollars in a drawer, and lock it. Come back in thirty-five years. Every dollar is still there. But together, they only buy about half as much.", "take": "drawer_6", "rest": {"come": 0.55, "every": 0.6, "but": 0.45}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "aim", "say": "Nobody broke in. And it isn't a mistake. It's what the people in charge of money are aiming for. So who got the other half? And why would anybody want that?", "take": "aim_6", "rest": {"and#1": 0.45, "its": 0.45, "so": 0.65, "and#2": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "ten", "say": "To see it, shrink the world. Ten people, with one dollar each. Ten loaves of bread. So a loaf costs one dollar.", "take": "small_6", "rest": {"ten#1": 0.6, "ten#2": 0.5, "so": 0.5}, "gap": 0.70633, "speed": 1.02, "lead": 0.42},
+{"id": "night", "take": "night_k", "gap": 0.7, "speed": 1, "say": "In the night, somebody prints ten dollars more. Everybody wakes up with two. Wonderful. They all run to the baker. But there are still only ten loaves.", "lead": 0.42, "rest": {"everybody": 0.5}, "keep": 1},
+{"id": "raise", "take": "raise_k", "gap": 0.9, "speed": 1, "say": "So the baker can ask two dollars for a loaf, and still sell every one.", "lead": 0.42, "rest": {}, "keep": 1},
+{"id": "cheap", "take": "cheap_k", "gap": 1.0, "speed": 1, "say": "Nobody has more bread than yesterday. Each dollar just buys half as much. That's inflation. It looks as if bread has become expensive. Really, money has become cheap.", "lead": 0.42, "rest": {"thats": 0.5, "it": 0.5}, "keep": 1},
+{"id": "again", "take": "again_4", "say": "Now try it again. But this time, the ten new dollars go to the baker, for his second oven. Once it's baking, there are twenty dollars, and twenty loaves. So what does a loaf cost? One dollar.", "rest": {"once": 0.5, "so": 0.55, "one": 0.5}, "gap": 0.7, "speed": 1.02, "lead": 0.42},
+{"id": "each", "say": "No inflation. There's new money, but there's new bread, too. So what counts is how much money there is for each loaf. Twice the money, or half the bread, and prices rise.", "take": "each_7", "rest": {"theres#1": 0.5, "so": 0.55, "twice": 0.65}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "auction", "say": "Think of an auction. One old guitar, and ten people who want it. Now give everybody twice the cash. The guitar doesn't get any better. It just sells for twice as much.", "take": "auction_7", "rest": {"one": 0.5, "now": 0.65, "the#2": 0.6, "it#2": 0.5}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "cars", "say": "In the pandemic, we got some of both. Governments handed out new money. And factories stood still. New cars couldn't be finished, because the computer chips were missing. So everybody wanted the used ones. And in America, they got about forty percent more expensive, in a single year.", "take": "cars_7", "rest": {"governments": 0.55, "and#1": 0.5, "new#2": 0.6, "so": 0.55, "and#2": 0.65}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "fast", "say": "And what if it goes really fast? A loaf costs one dollar today, two next month, and four the month after. So you spend your pay the day you get it. Nobody saves. And nobody lends, because what they get back buys almost nothing. So nobody gets an oven, either. The notes look the same. But nobody believes in them any more.", "take": "run_6", "rest": {"a#1": 0.55, "so#1": 0.6, "nobody#1": 0.5, "so#2": 0.5, "the#3": 0.65, "but": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "typed", "say": "Of course, nobody prints it in the night. Most new money is made when somebody borrows. You get a loan for a house, and the bank types the number into your account. It isn't taken from anybody. It's new. So the more we borrow, the more money there is.", "take": "typed_6", "rest": {"most": 0.5, "you": 0.6, "it#2": 0.5, "its": 0.45, "so": 0.6}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "lever", "take": "lever_4", "say": "Somebody has to watch the speed. That's the central bank: the bank for the banks. It can't bake bread. But it has a lever, and the lever is interest. Down, and loans are cheap. More people borrow, and more new money gets typed in. Up, and loans get expensive. Fewer people borrow, and prices calm down.", "rest": {"thats": 0.5, "it#1": 0.5, "but": 0.45, "down#1": 0.65, "up": 0.65}, "gap": 0.8, "speed": 1.02, "lead": 0.42},
+{"id": "spare", "take": "spare_4", "say": "And in an emergency, it has a keyboard of its own. Then it types in new money itself.", "rest": {"then": 0.45}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "fall", "take": "fall_4", "say": "So wouldn't it be best if prices fell? Think of your own month. Food costs less. But your boss sells for less too. So sooner or later, your pay is lower. And the mortgage hasn't moved. So you stop buying shoes. The shoemaker stops buying bread. And everything slows down.", "rest": {"think": 0.6, "food": 0.55, "but": 0.6, "so#2": 0.5, "and#1": 0.55, "so#3": 0.7}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "two", "say": "A little inflation does the opposite. Prices creep up, and usually, your pay does too. But the mortgage stays where it is. Ask somebody who bought a house thirty years ago. The payment that kept them awake back then looks small today. That's why most big central banks aim for about two percent a year. It's a safe distance from falling prices.", "take": "two_7", "rest": {"prices#1": 0.55, "but": 0.5, "ask": 0.65, "the#3": 0.45, "thats": 0.7, "its": 0.5}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "up", "say": "So when prices rise too fast, it pushes the lever up. Done? Not quite. Because that lever is connected to your house.", "take": "wired_6", "rest": {"done": 0.6, "not": 0.5, "because": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "mortgage", "take": "mortgage_4", "say": "Now look at your own month. You need three hundred thousand for a house. At three percent, that's about thirteen hundred dollars a month. At seven percent, it's two thousand. For the very same house.", "rest": {"you": 0.55, "at#2": 0.55, "at#3": 0.7, "for#2": 0.55}, "gap": 0.8, "speed": 1.02, "lead": 0.42},
+{"id": "hurt", "take": "hurt_4", "say": "So you don't buy the shoes. The shoemaker has to let somebody go. And the baker never orders his oven. Prices do calm down. But so does the baking.", "rest": {"the#2": 0.5, "and#1": 0.5, "prices": 0.65, "but": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42, "cut": [null, "baking"]},
+{"id": "down", "say": "So make loans cheap again? Then the oven gets built. But now, everybody can borrow more for a house, too. And it's the auction all over again. More money, but the same houses. So the price goes up.", "take": "down_7", "rest": {"then": 0.6, "but#1": 0.55, "and": 0.6, "more#2": 0.5, "so#2": 0.55}, "gap": 0.9, "speed": 1.0, "lead": 0.42},
+{"id": "gap", "take": "gap_4", "say": "Nice, if you own one. Take two neighbours, with the same job and the same pay. One owns a house. The other is saving up for one. House prices double. Now the first one is rich, and hasn't done a thing. The other is further away than ever, and hasn't done anything wrong.", "rest": {"take": 0.55, "one#2": 0.5, "the#3": 0.5, "house#2": 0.6, "now": 0.6, "the#5": 0.6}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "rich", "take": "rich_4", "say": "And the more you own, the more you gain. Say everything goes up ten percent. Own a million, and you just got a hundred thousand. Own nothing, and you got nothing. If American families had a hundred shares between them, the richest tenth would own eighty-eight. The poorer half wouldn't even have one.", "rest": {"say": 0.55, "own#2": 0.6, "own#3": 0.55, "if": 0.7, "the#4": 0.6}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "trap", "say": "So there's no perfect place for the lever. Too high, and the baking slows. Too low, and savings melt, and the gap grows. So they aim for a little inflation, and keep adjusting.", "take": "place_6", "rest": {"too#1": 0.55, "too#2": 0.6, "so#2": 0.65}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "moved", "say": "Two percent a year sounds like nothing. But after thirty-five years, it's half of what's in your drawer. And that half didn't disappear. It moved. Because every loan got lighter too. So it went from the ones who saved money, to the ones who owed it.", "take": "moved_6", "rest": {"but": 0.5, "and": 0.6, "it": 0.5, "because": 0.55, "so": 0.6}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "dose", "say": "Is that theft? Some people think so. Others call it oil for the machine. Maybe it's a question of how much. A few drops, and everything runs. A bucketful, and everything slips.", "take": "dose_6", "rest": {"some": 0.5, "others": 0.5, "maybe": 0.6, "a#2": 0.6, "a#3": 0.55}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "pot", "say": "So what about your own drawer? Keep what you'll need soon, and enough for a few bad months. The rest can be a tiny slice of hundreds of companies that bake. So if bread gets more expensive, you own a bit of the bakery. Slices like that can fall in price, too. So give them years.", "take": "yours_6", "rest": {"keep": 0.6, "the": 0.6, "so#2": 0.55, "slices": 0.6, "so#3": 0.5}, "gap": 0.9, "speed": 1.02, "lead": 0.42},
+{"id": "sleep", "say": "And maybe that's what the melting is for. Money that melts a little doesn't sleep in a drawer. It goes out, and builds an oven.", "take": "sleep_6", "rest": {"money": 0.6, "it": 0.5}, "gap": 1.0, "speed": 1.02, "lead": 0.42}
+]
+}

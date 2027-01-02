@@ -1,0 +1,78 @@
+chapters.push(()=>{
+  const m0=S('moved'),M=(w,n)=>W('moved',w,n),d0=S('dose'),D=(w,n)=>W('dose',w,n),p0=S('pot'),Q=(w,n)=>W('pot',w,n),s0=S('sleep'),Z=(w,n)=>W('sleep',w,n);
+  /* ── two per cent, for thirty-five years ─ */
+  const bu=M('but')-.35,ha=M('half')-.3,an=M('and')-.35,it=M('it')-.35,be=M('because')-.35,so=M('so')-.35;
+  open('teal',m0,...here(),{arc:0});label(m0+.3,'Two percent a year',WHITE);
+  scene('pie',m0-.05,an+.3,s=>{
+    const R=300,X=960,Y=640,gh=mid(s,'','',2*R,2*R,'border-radius:50%;border:6px dashed #ffffff88'),pie=mid(s,'','',2*R,2*R,'border-radius:50%'),c=mid(s,'mid','<div style="text-align:center;line-height:1.05"><div class="big" style="font-size:118px"></div><div style="font-size:46px;font-weight:460;margin-top:6px">what it buys</div></div>',360,360,'border-radius:50%;background:#123f41;color:#fff'),v=c.querySelector('.big'),h1=tx(s,'2% a year',960,70,130,WHITE),h2=tx(s,'Half, after 35 years',960,70,130,WHITE),cal=page_(s,330,'Year 1',62),y1=M('years')+.35,n=t=>t<bu+.2?P(t,M('percent')-.1,.5):1+34*cl((t-bu-.2)/(y1+.5-bu-.2));
+    go(m0+.45,.5,...h1.stop,70);go(ha,.5,...h2.stop,80);ev(M('percent')-.05,'tick');for(let i=0;i<17;i++)ev(bu+.25+i*(y1+.2-bu)/17,'tick');ev(ha+.35,'done');
+    return t=>{const z=an,k=n(t),f=1.02**-k,o=fade(t,m0+.2,z);show(h1,t,m0+.3,ha-.12);show(h2,t,ha+.12,z);put(gh,o,X,Y);put(pie,o,X,Y,mix(.94,1,P(t,m0+.2,.5)));pie.style.background=`conic-gradient(#f0c75e 0,#e0ab36 ${f*360}deg,transparent ${f*360}deg)`;put(c,o,X,Y);const x='$'+Math.round(100*f);if(v.textContent!==x)v.textContent=x;live(cal,t,bu,z,1560,830);cal.t.textContent='Year '+Math.max(1,Math.round(k))}});
+  // the other half moved over to those who owe
+  scene('wander',an-.05,d0+1,s=>{
+    const dr=sp(s,'drawero',520),box=add('abs','','inset:0;clip-path:inset(0 0 '+(1080-(930-520*.395))+'px 0)',s),me=sp(s,'granny',430),yo=sp(s,'you',430),ho=sp(s,'house',400),d=dark(s,330),w=add('abs big','their loan','inset:0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:56px',d),C=[...Array(10)].map((_,i)=>coin(i<5?box:s,104,'$10')),h1=tx(s,'It didn’t disappear',640,70,112,WHITE),h2=tx(s,'It moved',640,60,140,WHITE),l1=lab(s,'who saved money',480,985,60,WHITE),l2=lab(s,'who owed it',1440,985,60,WHITE),mv=i=>it+.25+(i-5)*.2,DX=620;
+    go(an+.1,.5,...h1.stop,70);go(it,.5,...h2.stop,80);for(let i=5;i<10;i++){ev(mv(i),'pop');ev(mv(i)+.9,'tick')}ev(be+.3,'whoosh2');ev(M('lighter')+.3,'done');
+    return t=>{show(h1,t,an+.15,it-.12);show(h2,t,it+.12);live(me,t,an+.1,1e9,210,945,{r:-4*P(t,it+.5,.5)+4*P(t,so,.5)});live(dr,t,an+.05,1e9,DX,930);live(yo,t,it-.1,1e9,1190,945,{up:hop(t,M('lighter')-.1,.5,1,44)});live(ho,t,it-.05,1e9,1650,945);
+      const k=P(t,M('lighter')-.35,.8,io);put(d,cl((t-it)/.2),mix(1400,1400,k),mix(330,390,k)+6*Math.sin(t*1.6),mix(1,.5,k));
+      C.forEach((e,i)=>{const x0=DX-130+(i%5)*65,y0=i<5?655:640-(i%2)*14,a=mv(i);if(i<5){put(e,cl((t-an-.15)/.2),x0,y0,1,i*23-40);return}const[x,y,p]=fly(t,a,.95,x0,y0,1400,390,300);put(e,cl((t-an-.15)/.2)*(1-P(t,a+.72,.22)),x,y,mix(1,.7,p),i*31-200+360*p)});
+      show(l1,t,M('ones')-.35);show(l2,t,M('ones',2)-.35)}});
+  /* ── theft, or oil? ───────────────────── */
+  const mb=D('maybe')-.35,fw=D('few')-.35,bk=D('bucketful')-.35,sl=D('slips')-.3;
+  open('ink',d0,...here(),{arc:0});label(d0+.3,'Theft, or oil?',WHITE);
+  scene('theft',d0-.05,mb+.3,s=>{
+    const q=quest(s,'Is that theft?',960,70,140,WHITE),a=sp(s,'granny',470),b=sp(s,'banker',520),b1=says(s,'Yes.',300,140,84,30,40),b2=says(s,'No, it’s oil.',500,140,84,-30,40),yy=D('some')-.25,oo=D('call')-.3;
+    go(d0+.45,.5,...q.pt,70);ev(yy+.2,'pop');ev(oo+.2,'pop');
+    return t=>{const z=mb;show(q,t,d0+.15,z);live(a,t,d0+.2,z,560,960,{up:hop(t,yy,.4,1,24)});live(b,t,d0+.3,z,1360,960,{up:hop(t,oo,.4,1,24)});pop(b1,t,yy,z,{x:600,y:545});pop(b2,t,oo,z,{x:1330,y:500})}});
+  // the machine: three wheels that turn with a few drops, and slide apart with a bucketful
+  const gear=(s,n,r)=>{let d='';const a=2*Math.PI/n,R=r*1.0,q=r-34;for(let i=0;i<n;i++){const u=i*a,f=(x,y)=>`${(300+x*Math.cos(y)).toFixed(1)} ${(300+x*Math.sin(y)).toFixed(1)}`;d+=`${i?'L':'M'}${f(q,u-.27*a)}L${f(R,u-.16*a)}L${f(R,u+.16*a)}L${f(q,u+.27*a)}`}
+    return mid(s,'',`<svg width=600 height=600 viewBox="0 0 600 600" style="display:block;overflow:visible;filter:drop-shadow(0 16px 18px #0004)"><defs><linearGradient id=gg${n} x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color="#fffefb"/><stop offset=1 stop-color="#d8d2c6"/></linearGradient></defs><path d="${d}Z" fill="url(#gg${n})"/><circle cx=300 cy=300 r=${q*.72} fill=none stroke="#00000014" stroke-width=10 />${[0,1,2,3,4].map(i=>`<circle cx=${300+q*.46*Math.cos(i*1.2566)} cy=${300+q*.46*Math.sin(i*1.2566)} r=${q*.15} fill="#00000012"/>`).join('')}</svg>`,600,600)};
+  const drop_=(s,h)=>mid(s,'',`<svg width=${h*.72} height=${h} viewBox="0 0 72 100" style="display:block;overflow:visible"><path d="M36 2C50 30 68 46 68 66a32 32 0 0 1-64 0C4 46 22 30 36 2Z" fill="#e0ab36"/><path d="M20 66a16 16 0 0 0 12 16" stroke="#fff6dc" stroke-width=6 stroke-linecap=round fill=none opacity=.8 /></svg>`,h*.72,h);
+  scene('machine',mb-.05,p0+1,s=>{
+    const q=quest(s,'How much?',960,64,130,WHITE),h1=tx(s,'A few drops',960,64,130,WHITE),h2=tx(s,'A bucketful',960,64,130,WHITE),N=[20,14,16],r=N.map(n=>n*12.4),X0=790,Y0=650,GX=[X0,X0+r[0]+r[1]-30,0],GY=[Y0,Y0-70,0];GX[1]=X0+Math.sqrt((r[0]+r[1]-32)**2-90**2);GY[1]=Y0-90;GX[2]=GX[1]+Math.sqrt((r[1]+r[2]-32)**2-130**2);GY[2]=GY[1]+130;
+    const pud=mid(s,'','',1700,150,'border-radius:50%;background:radial-gradient(closest-side,#e9bd59,#e0ab36 82%,#e0ab3600)'),G=N.map((n,i)=>gear(s,n,r[i])),W_=N.map((_,i)=>mid(s,'paper','',i?74:96,i?74:96,'border-radius:50%')),DR=[0,1,2].map(()=>drop_(s,86)),BG=[...Array(34)].map((_,i)=>drop_(s,70+rnd(i)*60)),ba=sp(s,'baker',400),L_=loaves(s,3,84);
+    // how far the large wheel has turned, in radians
+    const go_=fw+.75,A=t=>{const a=Math.max(0,t-go_),b=Math.max(0,t-bk-.35);return Math.min(a,.6)**2/1.2*.9+Math.max(0,a-.6)*.9+1.9*b*b*(b<1.2?1:1.2/b)};
+    go(mb+.1,.5,...q.pt,70);go(fw,.5,...h1.stop,80);go(bk,.5,...h2.stop,80);DR.forEach((_,i)=>ev(fw+.35+i*.18,'tick'));ev(go_+.1,'done');for(let i=0;i<8;i++)ev(bk+.25+i*.06,'pop');ev(bk+.3,'whoosh2');ev(sl+.25,'wrong');for(let i=0;i<3;i++)ev(go_+.35+i*.33,'pop');
+    return t=>{const z=1e9,w=A(t),k=P(t,sl-.1,1.5,x=>x*x);show(q,t,mb+.1,fw-.12);show(h1,t,fw+.12,bk-.12);show(h2,t,bk+.12,z);
+      G.forEach((e,i)=>{const o=cl((t-mb-.15-i*.07)/.2),d=[w,-w*N[0]/N[1]+Math.PI/N[1],w*N[0]/N[2]][i],base=[0,.10,.05][i],sx=[-250,90,420][i]*k,sy=[300,560,380][i]*k*k;put(e,o,GX[i]+sx,GY[i]+sy+40*(1-P(t,mb+.15+i*.07,.5)),1,(d+base)*57.2958+[-40,60,90][i]*k);put(W_[i],o,GX[i]+sx,GY[i]+sy+40*(1-P(t,mb+.15+i*.07,.5)))});
+      DR.forEach((e,i)=>{const a=fw+.1+i*.18,p=cl((t-a)/.42);put(e,p>0&&p<1?1:0,GX[i]-10,mix(270,GY[i]-r[i]*.55,p*p),mix(1,.7,p))});
+      BG.forEach((e,i)=>{const a=bk+.12+rnd(i*3)*.75,p=cl((t-a)/.5);put(e,p>0&&p<1?1:0,380+rnd(i*7)*1180,mix(260,930,p*p),1)});put(pud,P(t,bk+.45,.5)*.95,960,985,mix(.3,1,P(t,bk+.45,1.1)));
+      const f=P(t,sl,.5,x=>x*x);live(ba,t,mb+.35,z,410+70*f,985-20*f,{r:-82*f,up:hop(t,go_,.5,1,24)});L_.forEach((e,i)=>{const a=go_+.3+i*.33;live(e,t,a,z,[120,255,190][i]+[-60,40,160][i]*k,[1030,1040,965][i]-250*0+30*k,{o:1-.0*k,r:60*k})})}});
+  /* ── your own drawer ──────────────────── */
+  const kp=Q('keep')-.4,re=Q('the')-.4,ba_=Q('so',2)-.35,fa=Q('slices')-.35,gi=Q('so',3)-.35;let YS;
+  open('teal',p0,...here(),{arc:0});label(p0+.3,'Something to take home',WHITE);
+  scene('yours',p0-.05,kp+.3,s=>{const q=quest(s,'And your own drawer?',960,90,130,WHITE),d=sp(s,'drawer',470),me=sp(s,'you',520);go(p0+.45,.5,...q.pt,80);ev(p0+.7,'pop');return t=>{const z=kp;show(q,t,p0+.15,z);live(d,t,p0+.2,z,1060,930,{up:hop(t,Q('drawer')-.15,.4,1,22)});live(me,t,p0+.3,z,470,950)}});
+  // what you need soon stays in the drawer
+  scene('badmonths',kp-.05,re+.3,s=>{
+    const en=Q('enough')-.35,bm=Q('bad')-.3,h1=tx(s,'Keep what you’ll need soon',960,76,104,WHITE),h2=tx(s,'and a few bad months',960,76,104,WHITE),dr=sp(s,'drawero',610),box=add('abs','','inset:0;clip-path:inset(0 0 '+(1080-(940-610*.395))+'px 0)',s),C=[...Array(12)].map(()=>coin(box,112,'$')),P3=[0,1,2].map(()=>page_(s,300,'Bad<br>month',58)),k3=[0,1,2].map(()=>mid(s,'',tick(OK,92),92,92)),pos=i=>[500+((i%6)-2.5)*82,i>5?622:668];
+    go(kp+.05,.5,...h1.stop,90);go(en,.5,...h2.stop,80);for(let i=0;i<12;i+=2)ev(kp+.35+i*.1,'tick');[0,1,2].forEach(i=>{ev(en+.2+i*.16,'pop');ev(bm+.45+i*.2,'pop')});
+    return t=>{const z=re;show(h1,t,kp+.2,en-.12);show(h2,t,en+.12,z);live(dr,t,kp+.05,z,500,940);C.forEach((e,i)=>{const j=i<6?i+6:i-6,a=kp+.35+i*.1,[x,y]=pos(j),k=P(t,a,.4,x=>x*x);put(e,cl((t-a)/.08)*(1-P(t,z,.3)),x,mix(250,y,k),1,i*31%40-20)});P3.forEach((e,i)=>live(e,t,en+.2+i*.16,z,1060+i*285,900,{r:-2+i*2}));k3.forEach((e,i)=>pop(e,t,bm+.45+i*.2,z,{x:1150+i*285,y:610}))}});
+  // a tiny slice of very many
+  scene('slices',re-.05,ba_+.3,s=>{
+    const KN=['bakery','factory','shop','house','bigbakery','hospital','school'],NX=14,NY=6,tn=Q('tiny')-.35,hu=Q('hundreds')-.35,B_=[...Array(NX*NY)].map((_,i)=>{const n=KN[(i*3+(i/NX|0)*2)%7];return sp(s,n,n=='school'?66:n=='factory'?72:86,{seed:i,shade:.2})}),pc=mid(s,'paper','',270,270,'border-radius:50%'),L=[...Array(NX*NY)].map(()=>mid(s,'',`<svg width=34 height=34 viewBox="0 0 34 34" style="display:block"><path d="M3 30L17 3L31 30Q17 36 3 30Z" fill="#e9bd59" stroke="#fff6dc" stroke-width=2 stroke-linejoin=round /></svg>`,34,34)),h1=tx(s,'A tiny slice',330,80,104,WHITE),h2=tx(s,'of hundreds of companies',1240,80,104,WHITE),y=sp(s,'you',500),X=i=>760+(i%NX)*83,Y=i=>360+Math.floor(i/NX)*122;
+    go(re+.05,.5,...h1.stop,90);go(hu,.5,...h2.stop,110);for(let i=0;i<10;i++){ev(re+.15+i*.06,'tick');ev(tn+.3+i*.12,'tick')}ev(tn+.2,'whoosh2');
+    return t=>{const z=ba_;show(h1,t,re+.25,z);show(h2,t,hu,z);live(y,t,re+.1,z,200,985);put(pc,fade(t,tn-.1,z),480,660);B_.forEach((e,i)=>live(e,t,re+.15+((i%NX)+(i/NX|0)*2)*.03,z,X(i),Y(i)));L.forEach((e,i)=>{const a=tn+.15+((i*37)%84)*.016,g=i*2.39996,r=10.5*Math.sqrt(i),[x,y_,p]=fly(t,a,.7,X(i),Y(i)-40,480+r*Math.cos(g),660+r*Math.sin(g),90);put(e,cl((t-a)/.1)*(1-P(t,z,.3)),x,y_,mix(1,.8,p),(g*57.3+90)*p)})}});
+  // dearer bread is good news for whoever owns a bit of the bakery
+  scene('ownbit',ba_-.05,fa+.3,s=>{
+    const ow=Q('own',2)-.4,lo=sp(s,'loaf',210),tg=tag(s,300,176,124),H=600,bk_=sp(s,'bigbakery',H),me=sp(s,'you',470),h1=tx(s,'Bread gets more expensive',960,70,112,WHITE),h2=tx(s,'and you own a bit of the bakery',960,70,112,WHITE),w=H*778/883,BX=1180,BY=960,pb=Q('expensive')-.5,g=add('abs',`<div style="position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden"><img src="art/bigbakery.png" style="position:absolute;left:${-w*.60}px;top:0;width:${w}px;height:${H}px;filter:sepia(1) saturate(3.4) hue-rotate(-6deg) brightness(.93)"></div>`,`left:${BX-w/2+w*.60}px;top:${BY-H}px;width:${w*.09}px;height:${H}px`,s),l=lab(s,'yours',0,BY+18,60,'#f3c84e'),C=[0,1,2,3].map(()=>coin(s,90,'$1'));l.style.left=BX-w/2+w*.645-l.w/2+'px';
+    go(ba_+.05,.5,...h1.stop,90);go(ow,.5,...h2.stop,80);for(let i=0;i<3;i++)ev(pb+.1+i*.2,'tick');ev(ow+.35,'done');C.forEach((_,i)=>ev(ow+.7+i*.16,'pop'));
+    return t=>{const z=fa;show(h1,t,ba_+.2,ow-.12);show(h2,t,ow+.12,z);live(lo,t,ba_+.1,z,300,760);tg.set('$'+(2+cl(Math.floor((t-pb)/.2),0,3)));pop(tg,t,ba_+.25,z,{x:300,y:330,r:3*Math.sin(t*2)});live(bk_,t,ba_+.15,z,BX,BY);at(me,1700,960,{o:0});live(me,t,ow-.1,z,1690,960,{up:hop(t,ow+.9,.45,1,30)});g.style.opacity=fade(t,ow+.1,z);show(l,t,ow+.25,z);
+      C.forEach((e,i)=>{const a=ow+.6+i*.16,[x,y,p]=fly(t,a,.7,BX-w/2+w*.645,BY-H*.55,1690,450,150);put(e,cl((t-a)/.1)*(1-P(t,a+.55,.15))*(1-P(t,z,.3)),x,y,mix(.7,1,p),200*p)})}});
+  // the price shakes. Over one bad year it only looks like a fall
+  scene('years3',fa-.05,s0+1,s=>{
+    const f=x=>.14+.62*x+.10*Math.sin(x*9.5)+.045*Math.sin(x*23+1)-.20*Math.exp(-(((x-.30)/.045)**2))-.17*Math.exp(-(((x-.70)/.05)**2)),N=240,x0=.245,x1=.303,v=svg(s,`<path class=g fill=none stroke="#fff" stroke-width=3 opacity=.22 /><path class=c fill=none stroke="#fff" stroke-width=13 stroke-linejoin=round stroke-linecap=round />`),g=v.querySelector('.g'),p=v.querySelector('.c'),h1=tx(s,'Their prices can fall, too',960,70,110,WHITE),h2=tx(s,'So give them years',960,70,110,WHITE),zo=t=>P(t,gi-.1,1.5,io),win=t=>{const k=zo(t);return[mix(x0,0,k),mix(x1,1,k)]},yr_=t=>{const k=zo(t);return[mix(.15,0,k),mix(.36,1,k)]},pt=(t,x)=>{const[a,b]=win(t),[c,d]=yr_(t);return[200+(x-a)/(b-a)*1520,930-(f(x)-c)/(d-c)*640]},hd=t=>mix(x0,x1,P(t,fa+.35,gi-fa-.5,io))+(1-x1)*P(t,gi+.1,1.35,io),l1=lab(s,'one bad year',960,975,60,WHITE),l2=lab(s,'many years',960,975,60,WHITE);
+    YS=[...pt(1e9,1),46];go(fa,.35,...pt(fa,x0),46,60);path(fa+.35,s0-.42-fa-.35,k=>{const t=fa+.35+k*(s0-.42-fa-.35),[x,y]=pt(t,hd(t));return{x,y,r:46}});ev(fa+.5,'whoosh2');ev(gi-.3,'wrong');ev(gi,'whoosh');ev(gi+1.5,'done');
+    return t=>{const z=1e9;show(h1,t,fa+.2,gi-.2);show(h2,t,gi+.1,z);show(l1,t,fa+.3,gi-.1);show(l2,t,gi+.3,z);const H=hd(t),[a]=win(t);let d='';for(let i=0;i<=N;i++){const x=mix(Math.max(0,a-.02),H,i/N),[X_,Y_]=pt(t,x);d+=(i?'L':'M')+X_.toFixed(1)+' '+Y_.toFixed(1)}p.setAttribute('d',d);p.style.opacity=P(t,fa+.2,.3);g.setAttribute('d',[0,1,2,3].map(i=>`M160 ${930-i*213}H1760`).join(''))}});
+  /* ── money that doesn't sleep ─────────── */
+  const mo=Z('money')-.35,ds=Z('doesnt')-.35,ou=Z('it')-.3,bd=Z('builds')-.45;
+  open('sun',s0,...YS,{arc:0});
+  scene('sleep',s0-.05,F.total+1,s=>{
+    const DX=420,DY=950,dC=sp(s,'drawer',376),dO=sp(s,'drawero',520),h1=tx(s,'Money that melts a little',960,70,112),h2=tx(s,'doesn’t sleep in a drawer',960,70,112),ZZ=[0,1,2].map(i=>add('abs big','z','left:0;top:0;font-size:'+(90+i*34)+'px',s)),OX=1330,OY=950,OH=620,od=sp(s,'oveno',OH,{flat:1}),os=sp(s,'oven',OH),n=14,C=[...Array(n)].map(()=>coin(s,92,'$')),ca=i=>ou+.25+i*.11,gl=mid(s,'','',520,520,'border-radius:50%;background:radial-gradient(closest-side,#ff8a3c88,#ff8a3c00)'),fx=OX+6,fy=OY-208,L=loaves(s,3,104),fi=Math.max(bd+1.5,ca(n-1)+.75),kn=[960,DY-376*.465];
+    go(s0+.5,.5,...kn,30,120);go(mo,.5,...h1.stop,90);go(ds,.5,...h2.stop,80);go(fi-.5,.55,fx,fy,62,200);ev(ou+.1,'whoosh2');C.forEach((_,i)=>{if(i%2==0)ev(ca(i)+.75,'tick')});ev(fi+.05,'pop');ev(fi+.5,'done');L.forEach((_,i)=>ev(fi+.45+i*.25,'pop'));
+    return t=>{const DT=mix(960,DX,P(t,ou-.6,.65,io)),op=t>=ou+.1,sq=1-.05*Math.sin(Math.PI*cl((t-ou-.1)/.3)),z=1e9;show(h1,t,mo+.15,ds-.12);show(h2,t,ds+.12,ou-.02+1.2);live(dC,t,s0+.15,z,DT,DY,{o:op?0:1,sy:1-.012*(1+Math.sin(t*2.2)),calm:1});at(dO,DX,DY,{o:op?1:0,calm:1,sy:sq});
+      ZZ.forEach((e,i)=>{const u=(t-s0-.9-i*.5)/2.4,p=((u%1)+1)%1;put(e,u>0&&t<ou?.7*cl(p/.2)*cl((1-p)/.3):0,DT+150+70*p+20*Math.sin(p*6),DY-420-190*p,.7+.5*p,12*Math.sin(p*5))});
+      at(od,OX,OY+5,{o:P(t,ou-.2,.4)*(1-P(t,fi-.2,.3)),calm:1});
+      // every coin that lands adds a layer to the oven
+      const k=C.reduce((a,_,i)=>a+P(t,ca(i)+.68,.25),0)/n;at(os,OX,OY,{o:k>0?1:0,calm:1,up:hop(t,fi+.05,.4,1,16)});os.b.style.clipPath=`inset(${(100*(1-k)).toFixed(2)}% 0 0 0)`;os.sh.style.opacity=.7*k;
+      C.forEach((e,i)=>{const a=ca(i),[x,y,p]=fly(t,a,.75,DX-120+(i%5)*60,DY-300,OX-180+((i*5)%7)*60,OY-OH*(i+.5)/n,260);put(e,cl((t-a)/.08)*(1-P(t,a+.66,.12)),x,y,mix(.8,1,p),300*p)});
+      put(gl,P(t,fi+.02,.5)*(.8+.12*Math.sin(t*7)+.08*Math.sin(t*11)),fx,fy);L.forEach((e,i)=>{const a=fi+.4+i*.25,[x,y]=fly(t,a,.55,fx,fy+50,[820,965,890][i],[980,985,895][i],300);at(e,x,y,{o:cl((t-a)/.08),s:mix(.4,1,P(t,a,.5)),calm:1})})}});
+});

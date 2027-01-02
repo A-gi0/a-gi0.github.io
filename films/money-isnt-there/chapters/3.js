@@ -1,0 +1,51 @@
+chapters.push(()=>{
+  /* ── metal ────────────────────────────── */
+  const m0=S('metal'), M=(w,n)=>W('metal',w,n), a0=M('silver')-.95, r0=M('rare')-.55, p0=S('paper');
+  open('white',m0,1000,330,40,{arc:0});
+  // one thing that everybody says yes to: the dot, and a yes from each of them
+  scene('yes',m0-.05,M('shells')+.2,s=>{
+    const N=['you','shoemaker','baker','farmer','woman'],X=[320,640,960,1280,1600],e=N.map(n=>sp(s,n,PH[n]*1.08)),k=e.map(()=>mid(s,'',tick(OK,84),84,84)),ev_=M('everybody')-.3,o=[2,1,3,0,4];o.forEach((i,j)=>ev(ev_+j*.14+.05,'tick'));
+    return t=>{const z=M('shells')-.4;e.forEach((q,i)=>{const a=ev_+o.indexOf(i)*.14;live(q,t,m0+.1+i*.07,z,X[i],940,{up:hop(t,a,.42,1,38)});pop(k[i],t,a+.05,z,{x:X[i]+(i==2?0:0)+118,y:940-q.h+20})})}});
+  scene('metal',m0-.05,a0+.3,s=>{
+    const I=[['shells',280,400,'Shells',M('shells')],['salt',330,960,'Salt',M('salt')],['cow',430,1500,'Cattle',M('cattle')]].map(([n,h,x,w,t])=>({e:sp(s,n,h),x,t,l:lab(s,w,x,890,60)}));
+    I.forEach(q=>ev(q.t-.1,'pop'));go(m0+.3,.5,960,250,50,120);
+    return t=>{const b=a0;I.forEach(q=>{live(q.e,t,q.t-.2,b,q.x,840,{up:hop(t,q.t+.25,.35,1,14)});show(q.l,t,q.t-.1,b)})}});
+  scene('gold',a0-.05,r0+.25,s=>{
+    const si=M('silver'),go_=M('gold'),ro=M('rot')-.35,S1=[...Array(9)].map(()=>disc(s,300,SILV)),S2=[...Array(9)].map(()=>disc(s,300,GOLD)),f=sp(s,'fish',260),n1=tx(s,'It doesn’t rot',960,120,130),fl=svg(s,[...Array(3)].map(()=>`<circle r=6 fill="${INK}"/>`).join('')),F=[...fl.querySelectorAll('circle')];
+    S1.forEach((_,i)=>ev(si-.3+i*.07,'tick'));S2.forEach((_,i)=>ev(go_-.3+i*.07,'tick'));ev(ro+.9,'wrong');go(a0-.05,.5,960,250,50,40);go(ro-.05,.5,...n1.stop,60);
+    return t=>{const b=r0,sh=P(t,ro,.5,io);S1.forEach((e,i)=>{const k=P(t,si-.4+i*.07,.34);put(e,cl((t-si+.4-i*.07)/.1)*(1-P(t,b,.3)),mix(740,440,sh)+((i*37)%15-7),mix(300,860-i*e.k,k));e.style.zIndex=i});
+      S2.forEach((e,i)=>{const k=P(t,go_-.4+i*.07,.34);put(e,cl((t-go_+.4-i*.07)/.1)*(1-P(t,b,.3)),mix(1180,830,sh)+((i*29)%15-7),mix(300,860-i*e.k,k));e.style.zIndex=i});
+      const d=P(t,ro+.35,1.1,io);at(f,1400,900,{o:fade(t,ro,b),r:0,calm:1});f.b.style.transform=`rotate(${180*d}deg) translateY(${0}px)`;f.b.style.transformOrigin='50% 50%';f.b.style.filter=`brightness(${1-.16*d}) sepia(${.35*d})`;show(n1,t,ro,b);
+      F.forEach((c,i)=>{const a=t*(3.1+i)+i*2;c.setAttribute('cx',1400+160*Math.cos(a)+40*Math.sin(a*2.3));c.setAttribute('cy',700+50*Math.sin(a*1.7));c.style.opacity=P(t,ro+.9,.3)*(1-P(t,b,.3))})}});
+  scene('rare',r0-.05,p0+.25,s=>{
+    const wh=M('wheelbarrow')-.75,bu=M('buy')-.1,ho=['house','bakery','shop','house'].map((n,i)=>sp(s,n,[330,420,390,330][i],{seed:i})),X=[950,1200,1450,1680],bw=sp(s,'barrow',330),y=sp(s,'farmer',430),tg=X.map(()=>{const e=tag(s,170,104,46);e.set('Sold');return e}),n=tx(s,'And it’s rare',960,120,130),x=mid(s,'',cross(RED,170),170,170);
+    go(r0,.5,...n.stop,40);go(wh-.05,.5,960,160,46,40);ev(wh+.1,'whoosh2');X.forEach((_,i)=>ev(bu+i*.16,'tick'));const no=p0-.95;ev(M('village')+.1,'wrong');go(no-.3,.45,960,960,40,40);
+    return t=>{const z=p0-.35,w=walk(t,wh,bu-wh+.2,-260,470,5,16);ho.forEach((e,i)=>live(e,t,r0+.1+i*.06,z,X[i],870));live(y,t,wh,z,w.x-205,905,{up:w.up,r:3});live(bw,t,wh,z,w.x+70,920,{r:w.r*.4});show(n,t,M('rare')-.15,wh-.1);
+      tg.forEach((e,i)=>pop(e,t,bu-.1+i*.16,z,{x:X[i],y:500-(i==1?70:i==2?40:0),r:2*Math.sin(t*2.2+i)}));pop(x,t,M('village')+.05,z,{x:400,y:380})}});
+  /* ── a strong door and a receipt ──────── */
+  const k0=S('paper'), K=(w,n)=>W('paper',w,n), lf=K('left')-.4, pa=K('soon')-.25, tp=K('thats')-.25, b0=S('bearer');
+  ground('white',k0,0,0,0);
+  const rc=(s,w=300)=>{const e=mid(s,'paper',`<div class="abs big" style="left:0;right:0;top:${w*.1}px;text-align:center;font-size:${w*.17}px">Receipt</div>${[0,1].map(i=>`<div class=abs style="left:${w*.13}px;right:${w*.13}px;top:${w*(.38+i*.12)}px;height:${w*.022}px;border-radius:9px;background:#17191c30"></div>`).join('')}<div class="abs" style="left:${w*.13}px;top:${w*.6}px;font-size:${w*.13}px;font-weight:560">10 gold</div>`,w,w*.84,`border-radius:${w*.05}px`);return e};
+  scene('vault',k0-.05,pa+.3,s=>{
+    const bk=sp(s,'bank',680),bn=sp(s,'banker',520),you=sp(s,'you',520),C=[...Array(9)].map(()=>disc(s,190)),r=rc(s,300),hv=K('heavy'),st=K('steal'),re=K('receipt')-.3,wk=lf,cx=1290,x1=760;
+    C.forEach((_,i)=>ev(lf+.45+i*.07,'tick'));go(k0-.05,.5,960,160,40,80);ev(re+.1,'whoosh2');ev(K('receipt')+.1,'done');const seal=t=>{const[x,y]=fly(t,re,.6,cx-60,640,x1+250,420,110);return[x+88,y+78]};go(re-.35,.35,...seal(re),22,60);path(re,.62,k=>{const[x,y]=seal(re+k*.62);return{x,y,r:22}});
+    return t=>{const z=pa,w=walk(t,lf,.6,420,x1,2,24),wb=3*Math.sin(t*5.5)*fade(t,hv-.2,lf);live(bk,t,k0+.05,z,cx+60,905);live(bn,t,k0+.2,z,1720,940,{up:hop(t,re,.4,1,22)});live(you,t,k0+.12,z,w.x,940,{up:w.up+hop(t,re+.5,.4,1,26),r:wb+w.r,sy:mix(1,.93,fade(t,hv-.2,lf))});
+      C.forEach((e,i)=>{const u=lf+.35+i*.07,[x,y,p]=fly(t,u,.45,w.x+((i*17)%9-4)+wb*(6+i*.9),420-i*C[0].k,cx+55,700,150),a=k0+.35+i*.05;put(e,cl((t-a)/.1)*(1-P(t,u+.32,.13)),x,y-(1-cl((t-a)/.25))*80,mix(1,.3,p),wb);e.style.zIndex=i+2});
+      const[x,y]=fly(t,re,.6,cx-60,640,x1+250,420,110);put(r,cl((t-re)/.12)*(1-P(t,z,.3)),x,y,mix(.5,1,P(t,re,.5)),4)}});
+  scene('pass',pa-.05,b0+.25,s=>{
+    const A=['you','baker','shoemaker','farmer','woman'],X=[250,605,960,1315,1670],e=A.map(n=>sp(s,n,PH[n]*1.35)),r=rc(s,220),n=note(s,{w:640,art:'bill10'}),J=.5,g0=pa+.45;
+    const pos=t=>{const k=cl((t-g0)/J,0,4),i=Math.min(3,Math.floor(k)),p=io(cl((k-i)*1.2));return[mix(X[i],X[i+1],p),290-90*Math.sin(Math.PI*p)]};for(let i=0;i<4;i++)ev(g0+i*J+.28,'pop');
+    go(pa-.05,.45,X[0],290,16,90);path(g0,4*J,k=>{const[x,y]=pos(g0+k*4*J);return{x,y,r:16}});const me=tp+.05;go(me,.55,960,210,30,70);ev(me+.1,'whoosh2');ev(K('money')+.05,'done');
+    return t=>{const z=b0-.35,f=P(t,me,.5,io),[x,y]=pos(t);e.forEach((q,i)=>live(q,t,pa+.02+i*.05,z,X[i],930,{up:hop(t,g0+(i-1)*J+.25,.35,1,i?26:0)}));put(r,fade(t,pa+.1,me+.18),mix(x,960,f),mix(y,210,f),mix(1,1.7,f),3*Math.sin(t*2)*(1-f));put(n,P(t,me+.16,.22)*(1-P(t,z,.3)),mix(1500,960,f),mix(290,210,f),mix(.4,1,f),mix(6,0,f)+.5*Math.sin(t))}});
+  /* ── I promise to pay the bearer ──────── */
+  const B=(w,n)=>W('bearer',w,n), by=B('but')-.3, as=B('ask')-.3, n0=S('belief');
+  ground('white',b0,0,0,0);
+  scene('gone',b0-.05,by+.3,s=>{const C=[...Array(12)].map(()=>disc(s,420)),go_=B('gone')-.35;go(b0-.05,.5,1420,880,44,40);ev(go_+.1,'whoosh');
+    return t=>{C.forEach((e,i)=>{const k=P(t,go_+(11-i)*.04,.5,x=>x*x),a=b0+.05+i*.03;put(e,cl((t-a)/.1)*(1-P(t,go_+(11-i)*.04+.3,.2)),960+((i*37)%19-9)+k*((i%2?1:-1)*500),880-i*e.k-k*700,1,k*80);e.style.zIndex=i})}});
+  scene('bearer',by-.05,n0+.25,s=>{
+    const o={w:1180,art:'pound10'},n=note(s,o),m=note(s,o),ho=mid(s,'mid','',1200,330,`border-radius:34px;background:linear-gradient(160deg,#f6f4f0,#d9d5cd);box-shadow:0 18px 40px #0003`),T=tx(ho,'Bank of England',600,126,80);add('abs','',`left:60px;right:60px;top:40px;height:26px;border-radius:13px;background:#17191c`,ho);
+    const pr=B('promise')-.1,in_=as+.45,ou=B('another')-.35;ev(by+.1,'pop');ev(in_+.1,'whoosh2');ev(ou+.1,'whoosh2');ev(B('banknote')+.1,'done');ho.style.zIndex=4;n.style.zIndex=m.style.zIndex=3;const sx=-299,sy=-1;go(by-.05,.5,960+sx,430+sy,40,140);path(as+.02,.01,k=>({x:960+sx,y:430+sy,r:40}));path(in_,.55,k=>({x:960+sx,y:mix(330,1000,k*k)+sy,r:40}));hide(in_+.32,ou+.2);path(ou,.6,k=>({x:960+sx,y:mix(1000,330,out(k))+sy,r:40}));
+    return t=>{const z=n0-.35,h=P(t,as,.45),d=P(t,in_,.55,x=>x*x),u=P(t,ou,.6);put(ho,cl((t-as)/.15)*(1-P(t,z,.3)),960,mix(1180,900,h)+(t>in_+.4&&t<ou+.3?4*Math.sin((t-in_)*34)*Math.min(1,(t-in_-.4)*5,(ou+.3-t)*5):0));
+      const lift=mix(430,330,P(t,as,.4,io)),tilt=.7*Math.sin(t*1.2)*(1-d);put(n,cl((t-by)/.15)*(t<in_+.56?1:0),960,lift+d*670+40*(1-P(t,by,.5)),mix(mix(.94,1,P(t,by,.5)),1,d),tilt);n.style.clipPath=d?`inset(-40px -40px ${Math.max(-40,lift+d*670+253-800)}px -40px)`:'none';
+      const Y=mix(1000,330,u);put(m,t>ou?1-P(t,z,.3):0,960,Y,1,.7*Math.sin(t*1.2)*u);m.style.clipPath=u<1?`inset(-40px -40px ${Math.max(-40,Y+253-800)}px -40px)`:'none'}});
+});
