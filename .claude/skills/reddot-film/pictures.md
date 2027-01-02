@@ -27,6 +27,7 @@ Ask for each idea: *what would a smart friend draw on a napkin?* Then make that,
 | "any", "all sorts of" | one thing that changes before your eyes: the same note in English, then Spanish, then Japanese |
 | a place in an app | a simplified window with the real names and the real order |
 | one number or one word that matters | only large letters and the dot |
+| a figure of speech (the cloud) | the real thing it stands for, with the figure on top: a cloud resting on the servers of a data centre |
 | something everybody knows from real life | it has to look like the real thing: an even 8 by 8 chessboard, a banknote, a keyboard |
 
 - **The idea, not the sentence.** A list of ideas should happen to *one* picture that stays on screen, so that they can be compared.
