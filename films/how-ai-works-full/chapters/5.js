@@ -4,7 +4,7 @@ chapters.push(()=>{
   const typed=(e,x,a,t,v=24)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*v)))}, keys=(x,a,v=24)=>{for(let i=0;i<x.length;i+=2)ev(a+i/v,'key')};
   const on0=T_('your')-.05, cn=T_('cant')-.1, dn=PL('done'), sg=PL('sign'), rx=r0-.62;
   open('white',t0-.35,942,762,66,{arc:0});
-  scene('toolstitle',t0-.3,on0+.3,s=>{const[,w]=word(s,'The tools',{size:330,y:360,t:T_('tools'),b:on0-.5,arc:170});return w});
+  scene('toolstitle',t0-.3,on0+.3,s=>{const[,w]=word(s,'The tools',{size:330,y:360,t:T_('tools'),b:on0-.5,arc:-100});return w});
   enter('white','barrier',on0,[943,868,67],[1024,704,54],rx,{zoom:0,map:track([[on0,0],[sg-.05,38],[sg+.75,76],[rx-.46,120]]),filter:'brightness(1.03)'});
   scene('tools',on0+.1,r0+.1,s=>{
     const wr=T_('write')-.1,ml=T_('mail')-.08,ca=T_('calendar')-.08,pg=PL('page')-.15,nm=PL('plugins')-.1,co=PL('connectors')-.1,ea=PL('each')-.1,pk=PL('pick')-.05,o=rx-.02;
