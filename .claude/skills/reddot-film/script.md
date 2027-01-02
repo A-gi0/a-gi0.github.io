@@ -24,6 +24,8 @@ The grouping is the heart of a RedDot film. It doesn't have to be the only possi
 
 **A technical part** goes from the real thing to the easy thing: what it is, the main one first, then the others, then how to change them, and last the one thing the viewer actually has to do ("Yes, that's a lot of files. But you don't have to think about them. Just talk to it."). Keep the technical names: the calm ending is what makes them harmless.
 
+**A how-to ends** with one quick run-through of what to do, in the order of the film, in about 20 seconds. Not a second step-by-step guide with its own example and jokes: by then the viewer has seen it all.
+
 ## The chain
 
 - Each step solves one problem and leaves the next one open. If two scenes could change places without anybody noticing, the chain is broken.
