@@ -25,13 +25,13 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 6:24 Other AIs as tools
 6:49 The settings: how it works your way
 7:11 Permissions: what it may do
-7:32 Instructions: what you tell it (CLAUDE.md, AGENTS.md)
+7:33 Instructions: what you tell it (CLAUDE.md, AGENTS.md)
 7:58 Memory: what it picks up by itself
-8:12 Skills: how to do one job
+8:13 Skills: how to do one job
 8:53 Change it all by just asking
-9:07 The whole picture
+9:08 The whole picture
 9:20 How this film was made
-9:51 A hunch
+9:52 A hunch
 10:03 Your turn: from idea to agent
 
 The narration, the music, the paper scenes and the food photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
