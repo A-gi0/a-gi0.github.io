@@ -37,7 +37,7 @@ def apart(ws, mine):
         if q: m = a+(b-a)*len(q[0])/len(q[0]+q[1]); out += [[q[0],a,m],[q[1],m,b]]
         else: out.append([w,a,b])
     return out
-source = lambda sc: f"takes/{sc['take']}.mp3"
+source = lambda sc: next(p for p in (f"takes/{sc['take']}.wav", f"takes/{sc['take']}.mp3") if os.path.exists(p))   # .wav: cut out of an earlier narration
 try: words = json.load(open('words.json'))
 except FileNotFoundError: words = {}
 key = lambda p: f"{p}:{os.path.getsize(p)}"

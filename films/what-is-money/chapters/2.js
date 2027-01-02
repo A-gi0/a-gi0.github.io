@@ -17,7 +17,7 @@ chapters.push(()=>{
     go(nb-.05,.5,960,905,44,80);A.forEach((_,i)=>ev(k0+i*.1,'tick'));
     return t=>{const b=s0-.35;e.forEach((q,i)=>live(q,t,nb+.05+i*.05,b,...C[i],{up:hop(t,Q('everybody',2)-.05,.4,1,30)}));ps.forEach((p,i)=>{draw(p,P(t,k0+i*.045,.5,io));p.style.opacity=.32*(1-P(t,b,.3))})}});
   /* ── with strangers, you swap ─────────── */
-  const T=(w,n)=>W('swap',w,n), y0=T('so')-.3, ev0=T('by')-.35, st=T('and',3)-.25, g0=S('metal');
+  const T=(w,n)=>W('swap',w,n), y0=T('so')-.3, ev0=T('by')-.35, st=T('you',4)-.25, g0=S('metal');
   const X=[300,860,1420];
   scene('swap',s0-.1,st+.3,s=>{
     // the dot is the day: it stands in the sky, and in the evening it goes down

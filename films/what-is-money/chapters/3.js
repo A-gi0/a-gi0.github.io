@@ -38,7 +38,7 @@ chapters.push(()=>{
     go(pa-.05,.45,X[0],290,16,90);path(g0,4*J,k=>{const[x,y]=pos(g0+k*4*J);return{x,y,r:16}});const me=tp+.05;go(me,.55,960,210,30,70);ev(me+.1,'whoosh2');ev(K('money')+.05,'done');
     return t=>{const z=b0-.35,f=P(t,me,.5,io),[x,y]=pos(t);e.forEach((q,i)=>live(q,t,pa+.02+i*.05,z,X[i],930,{up:hop(t,g0+(i-1)*J+.25,.35,1,i?26:0)}));put(r,fade(t,pa+.1,me+.18),mix(x,960,f),mix(y,210,f),mix(1,1.7,f),3*Math.sin(t*2)*(1-f));put(n,P(t,me+.16,.22)*(1-P(t,z,.3)),mix(1500,960,f),mix(290,210,f),mix(.4,1,f),mix(6,0,f)+.5*Math.sin(t))}});
   /* ── I promise to pay the bearer ──────── */
-  const B=(w,n)=>W('bearer',w,n), by=B('but')-.3, as=B('ask')-.3, n0=S('number');
+  const B=(w,n)=>W('bearer',w,n), by=B('but')-.3, as=B('ask')-.3, n0=S('plan');
   ground('white',b0,0,0,0);
   scene('gone',b0-.05,by+.3,s=>{const C=[...Array(12)].map(()=>disc(s,420)),go_=B('gone')-.35;go(b0-.05,.5,1420,880,44,40);ev(go_+.1,'whoosh');
     return t=>{C.forEach((e,i)=>{const k=P(t,go_+(11-i)*.04,.5,x=>x*x),a=b0+.05+i*.03;put(e,cl((t-a)/.1)*(1-P(t,go_+(11-i)*.04+.3,.2)),960+((i*37)%19-9)+k*((i%2?1:-1)*500),880-i*e.k-k*700,1,k*80);e.style.zIndex=i})}});
@@ -48,19 +48,4 @@ chapters.push(()=>{
     return t=>{const z=n0-.35,h=P(t,as,.45),d=P(t,in_,.55,x=>x*x),u=P(t,ou,.6);put(ho,cl((t-as)/.15)*(1-P(t,z,.3)),960,mix(1180,900,h)+(t>in_+.4&&t<ou+.3?4*Math.sin((t-in_)*34)*Math.min(1,(t-in_-.4)*5,(ou+.3-t)*5):0));
       const lift=mix(430,330,P(t,as,.4,io)),tilt=.7*Math.sin(t*1.2)*(1-d);put(n,cl((t-by)/.15)*(t<in_+.56?1:0),960,lift+d*670+40*(1-P(t,by,.5)),mix(mix(.94,1,P(t,by,.5)),1,d),tilt);n.style.clipPath=d?`inset(-40px -40px ${Math.max(-40,lift+d*670+253-800)}px -40px)`:'none';
       const Y=mix(1000,330,u);put(m,t>ou?1-P(t,z,.3):0,960,Y,1,.7*Math.sin(t*1.2)*u);m.style.clipPath=u<1?`inset(-40px -40px ${Math.max(-40,Y+253-800)}px -40px)`:'none'}});
-  /* ── a number in a computer ───────────── */
-  const N=(w,n)=>W('number',w,n), sa=N('when')-.35, pl=S('plan');
-  open('ink',n0,960+250,180,40,{arc:0});
-  scene('digits',n0-.05,sa+.3,s=>{
-    const nu=N('number')-.25,sm=N('same')-.3,wo=N('without')-.15,v=note(s,{w:560,art:'bill10'}),eq=tx(s,'=',960,0,150,WHITE),d=add('abs','',`left:0;width:1920px;top:470px;text-align:center;font:600 260px Mono;letter-spacing:-.06em;color:#fff;white-space:nowrap`,s);const w=wide(add('abs','2,418.07',`font:600 260px Mono;letter-spacing:-.06em;visibility:hidden;white-space:nowrap`,s)),x0=(1920-w)/2,cw=w/8;
-    for(let i=0;i<9;i++)ev(nu+i*.05,'key');const px=x0+cw*5.5,py=470+260*.97;
-    const c=lab(s,'the same promise',960,800,66,'#fff');go(nu+.05,.5,px-4,py+2,23,120);ev(sm+.1,'pop');ev(wo+.1,'whoosh2');
-    return t=>{const k=P(t,nu,.5,lin),f=P(t,wo,.7,x=>x*x);show(d,t,nu-.1,sa-.35);if(k<1){const q=[...'2418'].map((c,i)=>k*8>i+2?c:String(Math.floor(rnd(Math.floor(t*22)+i*7)*10)));d.innerHTML=`${q[0]},${q[1]}${q[2]}${q[3]}<span style="opacity:0">.</span>${k>.8?'07':String(Math.floor(rnd(Math.floor(t*22))*90+10))}`}else d.innerHTML='2,418<span style="opacity:0">.</span>07';
-      put(v,cl((t-sm)/.15)*(1-P(t,wo+.35,.35)),960+500*f,mix(250,-120,f),mix(.9,1,P(t,sm,.45,back)),1.5*Math.sin(t)+24*f);show(c,t,N('promise')-.25,sa-.35);c.style.opacity*=.8;eq.style.opacity=0}});
-  scene('two',sa-.05,pl+.25,s=>{
-    const dn=N('down')-.35,up=N('up')-.35,X=[500,1420],A=X.map((x,i)=>mid(s,'paper','',640,340,'border-radius:36px')),L=A.map((a,i)=>add('abs',['Your boss','You'][i],'left:52px;top:44px;font-size:52px;font-weight:520;opacity:.62',a)),V=A.map(a=>add('abs','','left:48px;top:138px;font:600 128px Mono;letter-spacing:-.06em;white-space:nowrap',a)),p=[sp(s,'baker',300),sp(s,'you',250)],f=x=>'$'+Math.round(x).toLocaleString('en-US');
-    for(let i=0;i<7;i++){ev(dn+i*.08,'key');ev(up+i*.08,'key')}go(sa-.05,.5,960,560,30,60);const nm=N('nothing')-.2;
-    const c=lab(s,'no coins, no notes, no van',960,880,60,'#fff');go(dn-.1,.4,X[0]+400-62,560,30,0);go(up-.1,.4,X[1]-400+62,560,30,0);
-    return t=>{const z=pl-.35;A.forEach((e,i)=>{const k=P(t,sa+.05+i*.08,.5,back);put(e,cl((t-sa-.05-i*.08)/.15)*(1-P(t,z,.3)),X[i],580,mix(.92,1,k))});p.forEach((e,i)=>live(e,t,sa+.15+i*.08,z,X[i],416));V[0].textContent=f(mix(52140,49540,P(t,dn,.55,io)));V[1].textContent=f(mix(310,2910,P(t,up,.55,io)));
-      V[0].style.color=t>dn&&t<dn+.9?RED:INK;V[1].style.color=t>up&&t<up+.9?OK:INK;show(c,t,nm,pl-.35);c.style.opacity*=.75}});
 });

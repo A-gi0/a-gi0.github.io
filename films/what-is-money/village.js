@@ -84,8 +84,21 @@ function layers(s,look,dig,o={}){const e=strata(s,look,dig),w=e.w;e.ph=phone(w,'
 // a month as a bar: as long as the pay, cut into the mortgage, food and the rest. e.draw(t,pay,mortgage,food,o)
 function month(s,x0=136,y=560,h=190,px=.34){const B=[['#0a2022','#fff'],['#e9bd59',INK],['#f6f3ee',INK]].map(([b,c])=>add('abs','',`left:0;top:${y}px;height:${h}px;border-radius:22px;background:${b};color:${c};box-shadow:0 14px 30px #0004;overflow:hidden`,s)),T=B.map(b=>add('abs big','','left:30px;top:0;white-space:nowrap;font-size:52px;line-height:1.12;font-weight:520',b)),I=[sp(s,'house',185),sp(s,'loaf',96),sp(s,'shoes',100)];
   const pay=add('abs big','',`left:${x0}px;top:${y+h+44}px;font-size:76px;color:#fff;white-space:nowrap`,s),ln=svg(s,'<path fill=none stroke="#fff" stroke-width=6 stroke-linecap=round />'),p=ln.querySelector('path'),e={B,T,I,pay,ln,x0,y,h,px};
-  e.draw=(t,P_,M,F,o=1,w={})=>{const q=[M,F,Math.max(0,P_-M-F)],n=['Mortgage','Food','The rest'];let x=x0;q.forEach((v,i)=>{const W=v*px-8;B[i].style.left=x+'px';B[i].style.width=Math.max(0,W)+'px';B[i].style.opacity=o*(W>8?1:0);const s_='$'+(Math.round(v/10)*10).toLocaleString('en-US');T[i].innerHTML=W>150?`${n[i]}<br><span style="font:600 50px Mono;letter-spacing:-.05em">${s_}</span>`:'';T[i].style.top='34px';T[i].style.fontSize=W<225?'38px':'52px';
+  e.draw=(t,P_,M,F,o=1,w={})=>{const q=[M,F,Math.max(0,P_-M-F)],n=['Mortgage','Food','The rest'];let x=x0;q.forEach((v,i)=>{const W=v*px-8;B[i].style.left=x+'px';B[i].style.width=Math.max(0,W)+'px';B[i].style.opacity=o*(W>8?1:0);const s_='$'+(Math.round(v/10)*10).toLocaleString('en-US');T[i].innerHTML=W>150?`${n[i]}<br><span style="font:600 50px Mono;letter-spacing:-.05em">${s_}</span>`:'';T[i].style.top='34px';T[i].style.fontSize=W<185?'32px':W<225?'38px':'52px';T[i].style.left=W<185?'20px':'30px';
       at(I[i],x+W/2+(w.dx?.[i]||0),y+(w.dy?.[i]||0),{o:o*(w.o?.[i]??1)*(W>60?1:0),up:w.up?.[i]||0,r:w.r?.[i]||0});x+=v*px});e.end=x0+P_*px-8;p.setAttribute('d',`M${x0} ${y+h+14}V${y+h+30}H${e.end}V${y+h+14}`);ln.style.opacity=o*.8;const z='Your pay: $'+(Math.round(P_/10)*10).toLocaleString('en-US');if(pay._x!==z)pay.textContent=pay._x=z;pay.style.opacity=o;e.mx=x0+M*px/2-4};
   return e}
 // a scene that fills the whole picture opens together with its ground, as the same circle
 const iris=(s,t,a,d,x,y)=>{const p=d?P(t,a,d,io):1;s.style.clipPath=p<1?`circle(${p*2250}px at ${x}px ${y}px)`:'none'};
+// the central bank's lever, bolted to the wall on the left; the dot is its handle. Up = loans cost more, down = less.
+// e.ball(a) = where the handle is when the lever stands at angle a (degrees, up = +); e.set(a,o) draws it
+function lever(s,x=206,y=540,k=.95){const e=add('abs','','left:0;top:0;width:0;height:0',s),R=500*k;
+  add('abs',`<img src="art/leverbase.png" style="display:block;width:${780*k}px;height:${520*k}px">`,`left:${-390*k}px;top:${-300*k}px;transform-origin:${390*k}px ${300*k}px;transform:rotate(90deg);filter:drop-shadow(${-10*k}px 0 14px #0003)`,e);
+  const arm=add('abs','',`left:0;top:${-25*k}px;width:${R}px;height:${50*k}px;transform-origin:0 50%`,e);
+  add('abs','',`left:${222*k}px;top:0;width:${(500-222)*k}px;height:${50*k}px;border-radius:${10*k}px ${25*k}px ${25*k}px ${10*k}px;background:linear-gradient(#fffefb,#eae6de 55%,#c9c3b7);box-shadow:0 10px 16px #0003`,arm);
+  add('abs','',`left:${214*k}px;top:${-9*k}px;width:${40*k}px;height:${68*k}px;border-radius:9px;background:linear-gradient(#f4f1ea,#bdb6a9);box-shadow:0 3px 6px #0004`,arm);
+  e.R=R;e.ball=a=>[x+R*Math.cos(a*Math.PI/180),y-R*Math.sin(a*Math.PI/180)];
+  e.set=(a,o=1,dx=0)=>{e.style.opacity=o;e.style.transform=`translate(${x+dx}px,${y}px)`;arm.style.transform=`rotate(${-a}deg)`};return e}
+// the dot holds the handle while the lever goes from a0 to a1
+const pull=(l,t,d,a0,a1,r=52)=>path(t,d,k=>{const[x,y]=l.ball(mix(a0,a1,io(k)));return{x,y,r}});
+// words on a page of the paper calendar
+const page_=(s,h,txt,size,o)=>{const e=sp(s,'calendar',h,o);e.t=add('abs big',txt,`left:0;width:${e.w}px;top:${h*.25}px;height:${h*.56}px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:${size}px;line-height:1.08`,e.b);return e};

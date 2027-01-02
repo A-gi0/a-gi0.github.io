@@ -2,9 +2,12 @@
 A solid loaf is baked, a dashed one is only promised."""
 import glob, json, os, sys
 import cv2, numpy as np
-H = dict(loaf=300, salt=420, oven=640, fish=300, shoes=300, wood=300, lunch=420, shells=420, cow=560, sheep=560, offended=560, barrow=560, counter=420, press=600, old=760, bakery=800, house=700, shop=800, bank=800, gov=700, school=600, tv=640, plate=700, padlock=700, cap=440, holiday=640, hospital=560, barber=700, car=420)
+H = dict(loaf=300, salt=420, oven=640, fish=300, shoes=300, wood=300, lunch=420, shells=420, cow=560, sheep=560, offended=560, barrow=560, counter=420, press=600, old=760, bakery=800, house=700, shop=800, bank=800, gov=700, school=600, tv=640, plate=700, padlock=700, cap=440, holiday=640, hospital=560, barber=700, car=420, bigbakery=900, bigben=900, calendar=700, cbank=560, factory=640, leverbase=520, pagoda=800, tank=560, temple=640)
 SKIP = {'people', 'village', 'bed', 'lever', 'cat', 'bridge', 'robotbake'}
-os.makedirs('art', exist_ok=True); S = {}
+os.makedirs('art', exist_ok=True)
+# pictures made earlier keep their sizes, so new ones can be added with only the new files in pics/
+try: S = json.loads(open('art/sizes.js').read().split('=', 1)[1])
+except FileNotFoundError: S = {}
 def outline(a, name, col, dash, thick):
     """a dashed line along the edge of the alpha mask"""
     h, w = a.shape; p = 12; m = np.pad((a > 90).astype(np.uint8), p); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
