@@ -25,7 +25,7 @@ vo=load('narration.wav')[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0))); vo*=.12/np.sq
 # stretches of music: file, from / to (s in the film), from (s in the file); neighbours overlap by X and crossfade
 at={q['id']:q['start'] for q in tm['scenes']}; X=3.5; m=np.zeros((N,2))
 P=[('a',0,at['guess'],0),('c',at['guess'],at['world'],0),('f',at['world'],at['makers'],0),('e',at['makers'],at['three'],0),('d',at['three'],at['tools'],0),('g',at['tools'],at['settings'],0),
-   ('i',at['settings'],at['try1'],0),('g',at['try1'],at['made'],70),('e',at['made'],at['share'],95),('a',at['share'],ev['total']-X,None)]
+   ('i',at['settings'],at['map'],0),('g',at['map'],at['made'],70),('e',at['made'],at['share'],95),('a',at['share'],ev['total']-X,None)]
 def even(q):                                                          # lift the quiet stretches of a track a little, slowly, never its ending
     b=SR//10; e=np.sqrt(np.mean(q[:len(q)//b*b].reshape(-1,b,2)**2,axis=(1,2))); k=np.hanning(61); k/=k.sum(); e=np.sqrt(np.convolve(np.pad(e**2,30,'reflect'),k,'valid'))
     g=np.clip((np.sqrt(np.mean(q**2))/(e+1e-9))**.6,.7,1.6); return q*np.interp(np.arange(len(q))/b-.5,np.arange(len(g)),g)[:,None]
