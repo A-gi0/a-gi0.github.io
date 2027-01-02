@@ -11,6 +11,7 @@ From there one example runs through the whole film: Nora, who has a bakery and w
 | `qa_pauses.py`, `qa_exits.sh`, `redo.py`, `align.py`, `shift.py` | Measure the pauses, show how each filmed clip hands over to the drawn dot, redraw a few seconds, and reuse the pictures that stay the same after new words |
 | `engine.js`, `chapters/` | The animation. Every frame is a function of the time, and movements are tied to spoken words |
 | `noise.py`, `env.py` | The picture that appears out of noise, and the loudness curve the dot speaks with |
+| `street.py` | More empty wall beside the paper street, so that the camera can stop at the hospital |
 | `mix.py` | Narration, music and synthesised sound effects, plus `captions.srt` |
 | `tween.py` | Pictures in between two pictures of a clip, so clips that are stretched to fit the voice stay smooth |
 | `render.mjs`, `full.sh` | Renders every frame with headless Chromium and encodes the film |
