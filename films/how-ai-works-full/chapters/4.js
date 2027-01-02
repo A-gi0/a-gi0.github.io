@@ -58,7 +58,7 @@ chapters.push(()=>{
   draws.push(t=>{const a=L('done')-.02,on=t>=a&&t<re-.1;dk.style.visibility=on?'visible':'hidden';if(on){dkp.style.strokeDashoffset=1-P(t,a,.3,io);dk.style.opacity=1-P(t,re-.72,.2)}});
   const sy=re;
   /* ── something done? the agent. And that is a chat box too ── */
-  const B2=(w,n)=>W('best',w,n), sa=S('assistant');
+  const B2=(w,n)=>W('best',w,n), sa=S('three');
   scene('best',sy-.6,sa+.3,s=>{
     const mo=B2('if')-.15,us=B2('use'),ag=B2('agent'),z=us-.5,cb=B2('chat'),ty=cb+.1,wk=ty+1.05,o=sa-.5,BX=330,BY=500,BW=1260,BH=190;
     // what people want done; all of it goes into the dot
@@ -73,12 +73,20 @@ chapters.push(()=>{
     return t=>{aw(t);ch.forEach(({e,x,y,a},i)=>{const k=P(t,a-.1,.6,back),q=P(t,z+i*.012,.34,x=>x*x),d=(1+.035*(t-a))*k*(1-q);put(e,cl((t-a+.1)/.12)*(1-cl((q-.7)/.3)),x*d,y*d,mix(.4,1,k)*(1-.7*q))});
       pop(bx,t,cb-.3,o,{s:.9});const n=Math.floor((t-ty+.05)*24);tx.textContent=n>0?T.slice(0,n):'Ask anything';tx.style.opacity=n>0?1:.38;show(cap,t,cb+.25,o);cap.style.opacity*=.75;const u=P(t,g1+.1,.9,io);rp.style.strokeDashoffset=1-u;rp.style.opacity=u?1-P(t,o,.3):0}});
   /* ── only half an idea: that is what the assistant is for ── */
-  const B=(w,n)=>W('assistant',w,n), v0=S('assistant'), z0=S('strength'), ta=B('thats')-.1, tD=B('in')-.1, yt=B('you',2)-.1;
+  const B=(w,n)=>W('assistant',w,n), v0=S('assistant'), z0=S('strength'), ta=B('thats')-.1, tD=B('chatgpt')-.1, yt=B('you',2)-.1, hf=B('but')-.2;
   // a light bulb in two halves; the right one can be missing. The dot is its light
   const GL='M105 290C105 245 30 215 30 140A120 120 0 0 1 270 140C270 215 195 245 195 290Z',bulb=(w,css,s)=>{const n='b'+w,e=add('abs',`<svg width=${w} height=${w*1.3} viewBox="0 0 300 390" style="overflow:visible"><defs><clipPath id=${n}l><path d="M0 -20H150V400H0Z"/></clipPath><clipPath id=${n}r><path d="M150 -20H320V400H150Z"/></clipPath></defs><g clip-path="url(#${n}l)"><path d="${GL}" fill="#fffdf6" stroke="${INK}" stroke-width=9 /><rect x=103 y=302 width=94 height=22 rx=11 fill="${INK}"/><rect x=103 y=332 width=94 height=22 rx=11 fill="${INK}"/><rect x=124 y=362 width=52 height=18 rx=9 fill="${INK}"/></g><g clip-path="url(#${n}r)" class=miss fill=none stroke="${INK}" stroke-opacity=.38 stroke-width=7 stroke-dasharray="3 19" stroke-linecap=round><path d="${GL}"/><rect x=103 y=302 width=94 height=22 rx=11 /><rect x=103 y=332 width=94 height=22 rx=11 /></g><g class=full opacity=0><path d="${GL}" fill="#fffdf6" stroke="${INK}" stroke-width=9 /><rect x=103 y=302 width=94 height=22 rx=11 fill="${INK}"/><rect x=103 y=332 width=94 height=22 rx=11 fill="${INK}"/><rect x=124 y=362 width=52 height=18 rx=9 fill="${INK}"/></g><path d="M150 26V290" class=cutl stroke="${INK}" stroke-width=9 stroke-linecap=round /></svg>`,css,s);return e};
-  open('sun',v0-.33,960,540,46);
-  scene('half',v0-.3,ta+.3,s=>{
-    const al=B('all')-.1,ide=B('idea')-.1,cl_=B('clue')-.1,ca=B('chat')-.2,ag=B('agent')-.2,o=ta-.42;
+  open('sun',v0-.33,527,864,44,{arc:0});
+  // in both apps: a tab for the chat, and one for the agent
+  scene('tabs',v0-.3,hf+.4,s=>{
+    const cin=v0-.12,ca=B('chat')-.06,ag=B('agent')-.1,X=[150,1000],W_=770,Y=210,H_=640,c=X.map((x,i)=>{const e=add('abs paper card',`<div class="abs big" style="left:52px;top:44px;font-size:96px">${['ChatGPT','Claude'][i]}</div>`,`left:${x}px;top:${Y}px;width:${W_}px;height:${H_}px;background:#fff`,s),sg=add('abs','',`left:46px;top:186px;width:${W_-92}px;height:136px;border-radius:44px;background:#17191c12`,e),kn=add('abs','',`left:12px;top:12px;width:${(W_-116)/2}px;height:112px;border-radius:34px;background:${INK}`,sg),tb=['Chat',i?'Code':'Codex'].map((n,j)=>add('abs mid',n,`left:${12+j*(W_-116)/2}px;top:12px;width:${(W_-116)/2}px;height:112px;font-size:70px;font-weight:580;letter-spacing:-.02em`,sg));
+      // under the chat: old chats; under the agent: folders
+      const l1=add('abs','','inset:0',e),l2=add('abs','','inset:0',e);[0,1,2].forEach(j=>{add('abs','',`left:60px;top:${384+j*78}px;width:${[520,400,580][(j+i)%3]}px;height:34px;border-radius:17px;background:#17191c14`,l1);add('abs',`<div class=abs style="left:0;top:0;width:76px;height:60px">${FOLDER}</div><div class=abs style="left:108px;top:14px;width:${[380,280,440][(j+i)%3]}px;height:34px;border-radius:17px;background:#17191c14"></div>`,`left:60px;top:${370+j*82}px;width:640px;height:62px`,l2)});ev(cin+i*.12+.05,'pop');return{e,kn,tb,l1,l2,a:cin+i*.12,z:ag+(i?.3:0)}});
+    const tx=(i,j)=>[X[i]+46+12+(W_-116)/2*(j+.5)+118,Y+186+104],click=(t,[x,y])=>{go(t-.05,.08,x,y,22);go(t+.04,.16,x,y,32);ev(t,'tick')};
+    go(ca-.42,.4,...tx(0,0),32,120);click(ca+.06,tx(0,0));go(ag-.3,.32,...tx(0,1),32,50);click(ag+.06,tx(0,1));go(ag+.12,.28,...tx(1,1),32,90);click(ag+.44,tx(1,1));
+    return t=>c.forEach(({e,kn,tb,l1,l2,a,z},i)=>{pop(e,t,a,hf,{s:.9});const k=P(t,ca+.06,.14),q=P(t,ag+(i?.44:.06),.24,io);kn.style.opacity=k;kn.style.transform=`translateX(${(W_-116)/2*q}px)`;tb.forEach((b,j)=>b.style.color=k>.5&&(q>.5?j:!j)?'#fff':'#17191c99');l1.style.opacity=1-q;l2.style.opacity=q})});
+  scene('half',hf,ta+.3,s=>{
+    const al=B('all')-.1,ide=B('idea')-.1,ca=B('clue')-.05,ag=Math.max(ca+.55,B('one',2)+.05),o=ta-.42;
     const b=bulb(340,'left:790px;top:120px;width:340px;height:442px;transform-origin:50% 90%',s),q=add('abs bub me','Something for dogs …','left:0;top:210px;height:116px;line-height:112px;border-radius:58px;padding:0 50px;font-size:56px;transform-origin:100% 60%',s);q.style.left=720-wide(q)+'px';
     const C=[['Chat?','paper',330,ca],['Agent?','tl',1190,ag]].map(([n,c,x,a])=>{ev(a,'pop');return[add('abs mid '+c,n,`left:${x}px;top:760px;width:400px;height:150px;border-radius:75px;font-size:80px;font-weight:580;letter-spacing:-.025em`,s),a]});
     ev(al,'pop');ev(ide,'pop');go(al-.3,.5,960,120+140*340/300,50,40);go(ca-.3,.5,530,716,44,40);go(ag-.32,.55,1390,716,44,110);
@@ -95,7 +103,7 @@ chapters.push(()=>{
     return t=>{show(d[0],t,tD-.05,o);show(d[1],t,t1,o);show(c[0],t,t2,o);show(c[1],t,t3,o);show(nt,t,t3+.35,o)}});
   // the bridge: you on one side, the agents on the other, and the assistant in between
   scene('bridge',yt-.35,z0+.3,s=>{
-    const lo=B('loud')-.15,tg=B('together')+.05,wh=B('when')-.15,bc=B('becomes'),jb=B('job')-.1,it=B('does')-.1,or=B('or',2)-.05,an=B('agent',2)-.15,wi=B('will')-.1,o=z0-.6,DX=960;
+    const lo=B('loud')-.15,tg=B('together')+.05,wh=B('when')-.15,bc=B('becomes'),jb=B('job')-.1,it=B('does')-.1,or=B('or')-.05,an=B('agent',2)-.15,wi=B('will')-.1,o=z0-.6,DX=960;
     const sv=add('abs','<svg width=1920 height=1080 style="overflow:visible;filter:drop-shadow(0 26px 34px #7a520c50)"><defs><linearGradient id=bg x1=0 y1=0 x2=.3 y2=1><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#ece8e0"/></linearGradient></defs><path fill="url(#bg)" d="M540 980 Q960 360 1380 980 L1270 980 Q960 560 650 980 Z"/></svg>','left:0;top:0;transform-origin:960px 980px',s);
     const ty=x=>{const u=(x-540)/840;return (1-u)*(1-u)*980+2*u*(1-u)*360+u*u*980},DY=ty(DX)-44;
     const L=[['You',96,yt],['Agents',1400,or]].map(([n,x,a])=>[add('abs lab',n,`left:${x}px;top:110px;font-size:48px`,s),a]);
@@ -118,10 +126,10 @@ chapters.push(()=>{
       put(j2,cl((t-jb+.02)/.12)*(1-z),mix(DX-22,1390,m2),mix(140,372,m2)-60*Math.sin(Math.PI*m2)-16*z,mix(.55,1,a)*mix(1,.98,m2),4*Math.sin(Math.PI*m2));
       AG.forEach(([e,a],i)=>{pop(e,t,a-.05,o,{s:.85});const on=i==0;e.style.opacity*=on?1:1-P(t,an+.1,.35);if(on)e.firstChild.style.transform=`rotate(${360*Math.max(0,t-wi)*.9}deg)`});pop(me_,t,wi-.05,o);pg2.style.opacity=P(t,wi+.38,.35)}});
   /* ── and behind all three, a model ────── */
-  const K=(w,n)=>W('strength',w,n), h3=S('three');
+  const K=(w,n)=>W('strength',w,n), h3=S('three'), w9=S('own');
   open('ink',z0-.33,960,620,64);
-  scene('strength',z0-.3,h3+.2,s=>{
-    const al=K('behind')-.1,md=K('model')-.15,pk=K('you')-.05,sg=K('strong'),sm=K('small')-.1,qk=K('quick')-.15,bi=K('big')-.1,hd=K('harder')-.25,cd=K('claude')-.1,op=K('opus')-.1,mo=K('most')-.15,fa=K('fable')-.1,mk_=K('make')+.1,o=h3-.55;
+  scene('strength',z0-.3,w9+.2,s=>{
+    const al=K('behind')-.1,md=K('model')-.15,pk=K('you')-.05,sg=K('strong'),sm=K('small')-.1,qk=K('quick')-.15,bi=K('big')-.1,hd=K('harder')-.25,cd=K('claude')-.1,op=K('opus')-.1,mo=K('most')-.15,fa=K('fable')-.1,mk_=K('make')+.1,o=w9-.55;
     const PL=[['Chat','paper',430],['Agent','tl',960],['Assistant','',1490]].map(([n,c,x],i)=>{const a=al+i*.12;ev(a+.05,'tick');return[add('abs mid '+c,n,`left:${x-210}px;top:150px;width:420px;height:140px;border-radius:70px;font-size:74px;font-weight:580;letter-spacing:-.025em;${c?'':`background:${SUN};color:${INK}`}`,s),a]});
     const ln=add('abs',`<svg width=1920 height=1080 fill=none stroke="#fff" stroke-opacity=.45 stroke-width=7 stroke-linecap=round>${[430,960,1490].map(x=>`<path d="M960 620C960 440 ${x} 480 ${x} 300" pathLength=1 stroke-dasharray="1 1"/>`).join('')}</svg>`,'left:0;top:0',s),lp=[...ln.querySelectorAll('path')],ml=add('abs big','The model','left:0;top:760px;font-size:130px;color:#fff',s);ml.style.left=960-wide(ml)/2+'px';ev(md+.1,'pop');
     path(md-.05,.5,k=>({x:960,y:620,r:64+34*Math.sin(Math.PI*k)+16*k}));
@@ -177,10 +185,10 @@ chapters.push(()=>{
       show(q2,t,bu+.06,th-.42);const v=P(t,we-.1,.4,back);wl.style.opacity=cl((t-we+.1)/.12);wl.style.transform=`scale(${mix(.7,1,v)})`;
       w(t);c.forEach((k,i)=>{pop(k.e,t,at[i][0]-.12);const u=P(t,d0-.4+i*.05,.55,io);if(u>0)put(k.e,1-u,(96+i*160-k.x)*u,-92*u,mix(1,.12,u));show(k.l,t,at[i][1]-.1);k.l.style.opacity*=.7})}});
   /* ── the app: one program, on every screen ── */
-  const op=D('place')+.05,dx0=w0-.62;
+  const op=D('place')+.05,a9=S('assistant'),dx0=a9-.62;
   scene('app',d0-.2,op+.3,s=>{const[,w]=word(s,'The app',{size:330,y:360,t:D('app'),b:op-.5,arc:170});return w});
   enter('white','devices',op-.35,[527,864,44],[527,864,44],dx0,{zoom:0,filter:'brightness(1.04)',map:track([[D('browser'),0],[D('phone')-.3,6],[D('phone')+.3,24],[D('phone')+.36,25],[D('computer')-.28,40],[D('computer')-.22,41],[D('computer')+.45,66],[dx0,120]])});
-  scene('devices',op,w0+.3,s=>{
+  scene('devices',op,a9+.3,s=>{
     const ta=D('talk'),br=D('browser'),ph=D('phone'),cm=D('computer'),e=add('abs paper','','left:420px;top:150px;width:1080px;height:420px;border-radius:30px;overflow:hidden',s);e.innerHTML='<div class=abs style="left:0;top:0;width:1080px;height:104px;background:#e3e0da"></div><div class=abs style="left:32px;top:42px;width:20px;height:20px;border-radius:50%;background:#bdb9b1;box-shadow:34px 0 #bdb9b1,68px 0 #bdb9b1"></div><div class="abs" style="left:160px;top:22px;width:880px;height:60px;border-radius:30px;background:#fff;font-size:38px;line-height:57px;padding-left:32px;font-weight:460"></div>';const url=e.children[2],U=['chatgpt.com','claude.ai','gemini.google.com'];
     // it is where you talk to it
     const b1=add('abs me','What can I do with old bread?','right:50px;top:150px;height:92px;line-height:88px;border-radius:46px;padding:0 40px;font-size:46px;font-weight:440;white-space:nowrap;transform-origin:100% 100%',e),b2=add('abs','Bread pudding.','left:50px;top:270px;height:92px;line-height:88px;border-radius:46px;padding:0 40px;font-size:46px;font-weight:440;background:#17191c12;white-space:nowrap;transform-origin:0 100%',e);

@@ -1,7 +1,7 @@
 """Some filmed clips hold a picture for two or more pictures in a row, which looks like lag.
 This keeps the pictures that are new, spreads them evenly in time and fills in the rest by optical flow:
 python3 even.py <clip> ...   (the clip as it was is kept in raw/<clip>)"""
-import glob, os, sys
+import glob, os, shutil, sys
 from multiprocessing import Pool
 import cv2, numpy as np
 cv2.setNumThreads(0)                     # set before the first picture, or the worker processes wait for each other for ever
@@ -33,4 +33,4 @@ if __name__ == '__main__':
             k = min(max(int(np.searchsorted(t, i, 'right'))-1, 0), len(u)-2); jobs.append((name, i, u[k], u[k+1], float(np.clip((i-t[k])/(t[k+1]-t[k]), 0, 1))))
     with Pool(4) as p: p.map(one, jobs, chunksize=2)
     for name in sys.argv[1:]:
-        os.rename(f'even/{name}', f'frames/{name}'); fs = sorted(glob.glob(f'frames/{name}/*.jpg')); print(name, 'held now', times(fs)[2])
+        shutil.rmtree(f'frames/{name}', ignore_errors=True); os.rename(f'even/{name}', f'frames/{name}'); fs = sorted(glob.glob(f'frames/{name}/*.jpg')); print(name, 'held now', times(fs)[2])
