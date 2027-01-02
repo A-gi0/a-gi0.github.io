@@ -18,24 +18,25 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 4:21 The app: where you work
 4:44 One AI that knows you, or ten that don't
 5:07 The tools: what it can reach
-5:26 Four hundred receipts
-5:38 Other AIs as tools
-6:09 The settings: how it works your way
-6:20 Permissions: what it may do
-6:41 Notes: plain text it reads before it starts
-6:58 Write them in the settings
-7:11 Or leave it to the chat: memory
-7:24 Or open the file: CLAUDE.md and AGENTS.md
-7:44 Skills: one thing, just the way you like it
-8:25 Update them by asking
-8:37 The whole picture
-8:49 Try it, step one: make a folder
-9:05 Step two: open it in the app
-9:20 Step three: say what you want
-9:39 Now with your own folder
-9:52 How this film was made
-10:24 A hunch
-10:35 Your turn
+5:27 Four hundred receipts
+5:40 Other AIs as tools
+6:10 The settings: how it works your way
+6:21 Permissions: what it may do
+6:43 Notes: plain text it reads before it starts
+7:00 The main one: CLAUDE.md or AGENTS.md
+7:15 Memory: notes it writes itself
+7:28 Skills: one thing, just the way you like it
+8:08 Change them by hand
+8:24 Or just say it in the chat
+8:35 All you have to do: talk to it
+8:43 The whole picture
+8:56 Try it, step one: make a folder
+9:12 Step two: open it in the app
+9:26 Step three: say what you want
+9:46 Now with your own folder
+9:59 How this film was made
+10:30 A hunch
+10:42 Your turn
 
 The narration, the music, the paper scenes and the food photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 
