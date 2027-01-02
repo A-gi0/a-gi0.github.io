@@ -24,13 +24,18 @@ for e in ev['events']:
 vo=load('narration.wav')[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0))); vo*=.12/np.sqrt(np.mean(vo[np.abs(vo).max(1)>.02]**2))
 # stretches of music: file, from / to (s in the film), from (s in the file); neighbours overlap by X and crossfade
 at={q['id']:q['start'] for q in tm['scenes']}; X=3.5; m=np.zeros((N,2))
-P=[('a',0,at['guess'],0),('c',at['guess'],at['world'],0),('b',at['world'],at['loop'],0),('e',at['loop'],at['two'],0),('d',at['two'],at['memory'],0),('b',at['memory'],at['builtin'],14),('e',at['builtin'],at['oneplace'],100),('c',at['oneplace'],at['try1'],0),('e',at['try1'],at['share'],20),('a',at['share'],ev['total']-X,None)]
+P=[('a',0,at['guess'],0),('c',at['guess'],at['world'],0),('f',at['world'],at['makers'],0),('e',at['makers'],at['three'],0),('d',at['three'],at['tools'],0),('g',at['tools'],at['settings'],0),
+   ('b',at['settings'],at['skill'],0),('c',at['skill'],at['try1'],40),('g',at['try1'],at['made'],70),('e',at['made'],at['share'],95),('a',at['share'],ev['total']-X,None)]
+def even(q):                                                          # lift the quiet stretches of a track a little, slowly, never its ending
+    b=SR//10; e=np.sqrt(np.mean(q[:len(q)//b*b].reshape(-1,b,2)**2,axis=(1,2))); k=np.hanning(61); k/=k.sum(); e=np.sqrt(np.convolve(np.pad(e**2,30,'reflect'),k,'valid'))
+    g=np.clip((np.sqrt(np.mean(q**2))/(e+1e-9))**.6,.7,1.6); return q*np.interp(np.arange(len(q))/b-.5,np.arange(len(g)),g)[:,None]
 for f,a0,b0,fr in P:
-    q=load(f'music/{f}.mp3'); n=min(int((b0+X-a0)*SR),N-int(a0*SR)); d=len(q)/SR; fr=max(0,d-n/SR-.5) if fr is None else fr; q=q[int(fr*SR):int(fr*SR)+n]; lack=n-len(q)
+    q=load(f'music/{f}.mp3'); n=min(int((b0+X-a0)*SR),N-int(a0*SR)); d=len(q)/SR; end=fr is None; fr=max(0,d-n/SR-.5) if end else fr; q=q[int(fr*SR):int(fr*SR)+n]; lack=n-len(q)
+    tail=np.sqrt(np.mean(q[-2*SR:]**2))/np.sqrt(np.mean(q**2)); q=q if end else even(q)
     q=q*.05/np.sqrt(np.mean(q**2)); k=int(X*SR); r=np.sin(np.linspace(0,np.pi/2,k))[:,None]
     if a0: q[:k]*=r
     if b0<ev['total']-X-1: q[-k:]*=r[::-1]
-    m[int(a0*SR):int(a0*SR)+len(q)]+=q; print(f,f'{d:.0f}s long,',round(a0,1),'to',round(a0+len(q)/SR,1),'SHORT' if lack>SR else '')
+    m[int(a0*SR):int(a0*SR)+len(q)]+=q; print(f,f'{d:.0f}s long,',round(a0,1),'to',round(a0+len(q)/SR,1),'SHORT' if lack>SR else 'ends quiet' if tail<.5 and not end else '')
 # duck the music under speech, slowly
 b=SR//100; act=np.sqrt(np.mean(vo[:N//b*b].reshape(-1,b,2)**2,axis=(1,2)))>.012; g=np.zeros(len(act)); lv=1.
 for i,a in enumerate(act): tgt=.5 if a or act[i:i+18].any() else 1.; lv+=(tgt-lv)*(.10 if tgt<lv else .018); g[i]=lv
