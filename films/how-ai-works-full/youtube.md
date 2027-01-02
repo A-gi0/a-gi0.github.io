@@ -8,35 +8,35 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 0:56 Language models read, and guess the next word
 1:10 Why all the fuss? Language
 1:24 Almost everything runs on language
-1:44 DNA is a language too
-2:02 So is code, and AI itself
-2:26 Who makes them, and two to stick with
-2:48 A chat or an agent?
-3:03 Meet Nora: a website for a bakery
-3:16 A folder and a loop
-3:42 Only half an idea? The assistant
-4:04 The model behind them, and how strong
-4:19 How to use it, and how to use it well
-4:40 The app: where you work
-5:03 One AI that knows you, or ten that don't
-5:26 The tools: what it can reach
-5:46 Four hundred receipts
-5:59 Other AIs as tools
-6:22 The settings: how it works your way
-6:31 Permissions: what it may do
-6:53 Notes: plain text it reads before it starts
-7:10 The main one: CLAUDE.md or AGENTS.md
-7:24 Memory: notes it writes itself
-7:37 Skills: one thing, just the way you like it
-8:17 Change them by hand
-8:33 Or just say it in the chat
-8:44 All you have to do: talk to it
-8:53 The whole picture
-9:05 Try it: a folder, the app, and what you want
-9:50 Now with your own folder
-10:00 How this film was made
-10:31 A hunch
-10:43 Your turn
+1:46 DNA is a language too
+2:03 So is code, and AI itself
+2:28 Who makes them, and two to stick with
+2:49 A chat or an agent?
+3:04 Meet Nora: a website for a bakery
+3:18 A folder and a loop
+3:43 Only half an idea? The assistant
+4:05 The model behind them, and how strong
+4:20 How to use it, and how to use it well
+4:41 The app: where you work
+5:04 One AI that knows you, or ten that don't
+5:27 The tools: what it can reach
+5:47 Four hundred receipts
+6:00 Other AIs as tools
+6:23 The settings: how it works your way
+6:32 Permissions: what it may do
+6:54 Notes: plain text it reads before it starts
+7:12 The main one: CLAUDE.md or AGENTS.md
+7:26 Memory: notes it writes itself
+7:38 Skills: one thing, just the way you like it
+8:19 Change them by hand
+8:35 Or just say it in the chat
+8:45 All you have to do: talk to it
+8:54 The whole picture
+9:06 Try it: a folder, the app, and what you want
+9:51 Now with your own folder
+10:01 How this film was made
+10:32 A hunch
+10:44 Your turn
 
 The narration, the music, the paper scenes and the food photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 
