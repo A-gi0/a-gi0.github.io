@@ -1,6 +1,7 @@
 chapters.push(()=>{
   const g0=S('settings'), q0=S('perm'), n0=S('instr'), m0=S('memory'), k0=S('skill');
   const typed=(e,x,a,t,v=24)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*v)))}, keys=(x,a,v=24)=>{for(let i=0;i<x.length;i+=2)ev(a+i/v,'key')};
+  const ENV_='<svg width=180 height=122 viewBox="0 0 180 122" style="display:block;filter:drop-shadow(0 12px 16px #0005)"><rect x=2 y=2 width=176 height=118 rx=12 fill="#fff"/><path d="M6 10l84 62 84-62" fill=none stroke="#17191c55" stroke-width=6 stroke-linejoin=round /></svg>';
   // the four settings, named in a small row beside the menu for as long as they are gone through
   header(SETS.map(q=>q[0]),[q0-.2,n0-.2,m0-.2,k0-.2],S('update')-.2,0,612);
   /* ── the settings: what there is so far, and the four things that make it yours ── */
