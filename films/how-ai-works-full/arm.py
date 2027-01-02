@@ -26,7 +26,7 @@ def at(p):
     a=float(np.interp(p,ta,sm)); j=int(np.argmin(np.abs(an-a)+1e-3*np.abs(ta-p))); f=F[K[j]]; m=band(an[j]); L=(f-P)*m
     M=cv2.getRotationMatrix2D((float(hx),float(hy)),-float(np.degrees(a-an[j])),1); o=f*(1-m)+P*m+cv2.warpAffine(L,M,(W,H),flags=cv2.INTER_LINEAR)
     # the middle of the arm is the arm itself, so that nothing behind it shines through
-    k=band(a,0)*np.clip((11-np.abs((xx-hx)*np.sin(a)-(yy-hy)*np.cos(a)))/4,0,1)[...,None]*(-((xx-hx)*np.cos(a)+(yy-hy)*np.sin(a))<1180)[...,None]; return np.clip(o*(1-k)+cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*k,0,255).astype(np.uint8)
+    k=band(a)*np.clip((11-np.abs((xx-hx)*np.sin(a)-(yy-hy)*np.cos(a)))/4,0,1)[...,None]*(-((xx-hx)*np.cos(a)+(yy-hy)*np.sin(a))<1180)[...,None]; return np.clip(o*(1-k)+cv2.warpAffine(f,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*k,0,255).astype(np.uint8)
 n=0
 for i in range(A,Z+1): cv2.imwrite(f'frames/barrier/{i+1:04d}.jpg',at(i),[1,95]); n+=1
 for x in json.load(open('tween.json')):

@@ -14,6 +14,7 @@ From there one example runs through the whole film: Nora, who has a bakery and w
 | `street.py` | More empty wall beside the paper street, so that the camera can stop at the hospital |
 | `noball.py` | Takes the filmed ball out of the clip with the laptop and the data centre, so that the drawn dot makes the jump |
 | `qa/` | Looks through the whole film: `stale.mjs` finds pictures drawn before their clip pictures were ready, `flash.py` blinks, `held.py` clips in which something moves only in every second picture |
+| `even.py`, `arm.py` | Spread the movement evenly in clips that hold a picture too long; the arm of the barrier swings too far for that, so it is turned around its hinge |
 | `mix.py` | Narration, music and synthesised sound effects, plus `captions.srt` |
 | `tween.py` | Pictures in between two pictures of a clip, so clips that are stretched to fit the voice stay smooth |
 | `render.mjs`, `full.sh` | Renders every frame with headless Chromium and encodes the film |
