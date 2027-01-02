@@ -10,8 +10,11 @@ from tween import flows, tween
 def times(fs):
     g = [cv2.resize(cv2.imread(f, 0), (480, 270), interpolation=cv2.INTER_AREA).astype(np.int16) for f in fs]
     d = np.array([np.abs(a-b).mean() for a, b in zip(g, g[1:])]); n = len(fs); dup = np.zeros(n, bool)
+    # the same for the blocks that change the most: a small thing that moves is lost in the mean of a large, still picture
+    e = np.array([np.sort(cv2.blur(np.abs(a-b).astype(np.float32), (15, 15))[7::15, 7::15].ravel())[-4:].mean() for a, b in zip(g, g[1:])])
     for i in range(1, n-2):                                              # picture i+1 repeats picture i, in the middle of a movement
         l, r = d[max(0, i-2):i].max(), d[i+1:i+3].max(); dup[i+1] = min(l, r) > .1 and d[i] < .4*min(l, r)
+        l, r = e[max(0, i-2):i].max(), e[i+1:i+3].max(); dup[i+1] |= min(l, r) > 1.5 and e[i] < .35*min(l, r)
     u = [i for i in range(n) if not dup[i]]; t = np.array(u, float); m = len(u); off = t-np.arange(m)
     k = np.exp(-.5*(np.arange(-6, 7)/2.2)**2); k /= k.sum(); pad = np.r_[2*off[0]-off[6:0:-1], off, 2*off[-1]-off[-2:-8:-1]]
     s = np.convolve(pad, k, 'valid'); w = np.minimum(1, np.minimum(np.arange(m), np.arange(m)[::-1])/4)
