@@ -1,5 +1,5 @@
 chapters.push(()=>{
-  const k0=S('skill'), t0=S('steps'), h0=S('shelf'), v0=S('about'), u0=S('update'), l0=S('talk'), m0=S('map');
+  const k0=S('skill'), t0=S('steps'), h0=S('shelf'), u0=S('update'), m0=S('map');
   const typed=(e,x,a,t,v=24)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*v)))}, keys=(x,a,v=24)=>{for(let i=0;i<x.length;i+=2)ev(a+i/v,'key')};
   /* ── skills: guide it once, and it knows every step ── */
   const K=(w,n)=>W('skill',w,n), N=(w,n)=>W('steps',w,n), H=(w,n)=>W('shelf',w,n), U=(w,n)=>W('update',w,n);
@@ -44,8 +44,8 @@ chapters.push(()=>{
       // week two: first the same layout, then the dishes, then the photos
       {const i=P(t,nx,.6),z=P(t,shut-.1,.32,io);put(B.e,cl((t-nx)/.18)*(1-z),0,120*(1-i)-16*z,mix(.94,1,i))}B.r.forEach((r,i)=>{lay(r,1,1);r.q.style.opacity=P(t,sm+i*.1,.3);const pu=Math.exp(-(((t-sy-i*.08)/.13)**2));r.f.style.background=`rgba(233,189,89,${.3+.6*pu})`;r.f.style.transform=`scale(${1+.05*pu})`;typed(r.h,r.d,DT[i],t,40);r.c.style.opacity=P(t,DT[i]+.3,.25);const k=P(t,FT[i],.4,back);r.im.style.opacity=cl((t-FT[i])/.14);r.im.style.transform=`scale(${mix(.7,1,k)})`})}});
   /* ── a whole shelf of them, and it only reads the spines ── */
-  scene('shelf',shut-.1,v0+.1,s=>{
-    const mn=H('many')-.15,lk=H('looks')-.2,tt=H('titles'),un=H('until'),wm=H('weekly')-.15,rc=H('menu')+.1,tk=H('takes')-.1,o=v0-.52,N_=BK.length;
+  scene('shelf',shut-.1,u0+.1,s=>{
+    const mn=H('many')-.15,lk=H('looks')-.2,tt=H('titles'),un=H('until'),wm=H('weekly')-.15,rc=H('menu')+.1,tk=H('takes')-.1,o=u0-.52,N_=BK.length;
     const pl=add('abs','',`left:100px;top:${YB}px;width:1720px;height:34px;border-radius:8px;background:linear-gradient(180deg,#fff,#d9d5cc);box-shadow:0 24px 40px #00000030`,s),h=add('abs c big','As many as you like','top:150px;font-size:130px',s);
     const bk=BK.map((b,i)=>{const[n,c,f,wd,ht]=b,e=add('abs',`<div class=abs style="left:0;right:0;top:34px;height:7px;background:${f};opacity:.3"></div><div class=abs style="left:0;right:0;bottom:44px;height:7px;background:${f};opacity:.3"></div><div class="abs mid" style="inset:52px 0 60px"><span class=big style="writing-mode:vertical-rl;font-size:${n.length>11?50:54}px;color:${f}">${n}</span></div>`,`left:${b.l}px;top:${YB-ht}px;width:${wd}px;height:${ht}px;border-radius:9px 9px 3px 3px;background:linear-gradient(90deg,#0003,#fff2 18%,#fff0 40%,#0000 75%,#0003),${c};box-shadow:0 10px 24px #0003`,s),j=i<3?3-i:i-3,a=b==B0?land-.06:mn-.1+j*.13;if(b!=B0)ev(a+.12,'tick');return{e,x:b.x,h:ht,a,sp:e.querySelector('span'),me:b==B0}}),b0=bk[3];
     // the dot rolls along the tops and reads the titles
@@ -57,51 +57,21 @@ chapters.push(()=>{
       bk.forEach(b=>{const k=P(t,b.a,.45,back),d=dotAt(t),rs=P(t,lk-.3,.3,io)-P(t,ask-.1,.3,io),nr=rs*cl(1-Math.abs(d.x-b.x)/95);let y=b.me?0:220*(1-k);if(b.me)y-=70*P(t,rc-.1,.3,io)+120*dm;put(b.e,cl((t-b.a)/.1)*(1-.5*rs*(1-nr))*(1-z)*(1-(b.me?dm:.72*dm)),0,y);b.sp.style.transform=`scale(${1+.1*nr})`});
       pop(e,t,ask,o);const g=P(t,rc-.1,.25,io);hi.style.background=`rgba(233,189,89,${g})`;hi.style.color=g>.5?INK:'#fff';
       const k=P(t,tk+.02,.55,back),v=P(t,tk+.02,.5,io);put(c,cl((t-tk-.02)/.15)*(1-z),mix(B0.x-960,0,v),mix(120,0,v)-16*z,mix(.3,1,k));li.forEach(([e,a])=>show(e,t,a,1e9,{dy:14}))}});
-  /* ── you can change all of it by hand … ── */
-  const A_=(w,n)=>W('about',w,n);let AX,AY;
-  open('ink',v0-.35,1550,316,30,{arc:0});
-  scene('about',v0-.3,u0+.2,s=>{
-    const al=A_('all')-.1,hd=A_('hand')-.1,nt=A_('notes')-.1,ev_=A_('every')-.05,st=A_('settings')-.1,cg=A_('chatgpt')-.1,pe=A_('personalization')-.1,ca=A_('claude')-.1,is=A_('instructions')-.1,rs=A_('rest')-.1,fi=A_('files')-.1,op=A_('open')-.1,ty=A_('type')-.1,o=u0-.48;
-    // everything we have seen, as what it is: four files
-    const row=(names,X,y,w,at,f)=>names.map((n,i)=>{const fo=n=='skills',e=add('abs',fo?FOLDER:NT(w),`left:${X[i]-w/2-(fo?w*.18:0)}px;top:${y}px;width:${w*(fo?1.36:1)}px;height:${w*1.16}px;transform-origin:50% 60%${fo?';filter:drop-shadow(0 8px 10px #0004)':''}`,s),l=add('abs',n,`left:0;top:${y+w*1.16+32}px;font-size:${f}px;font-weight:540;letter-spacing:-.01em;white-space:nowrap;color:#fff`,s);l.style.left=X[i]-wide(l)/2+'px';const a=at(i);ev(a+.05,'pop');return{e,l,a,x:X[i]}});
-    const R1=row(['about me','CLAUDE.md','memory','skills'],[330,750,1170,1590],430,216,i=>al+i*.14,60),R2=row(['CLAUDE.md','memory','skills'],[480,960,1440],400,236,i=>rs+i*.15,64),out=st-.32;
-    const[,h1]=word(s,'By hand',{size:150,y:130,color:'#fff',t:hd,b:out-.1,arc:150,lead:.3}),[,h2]=word(s,'In the settings',{size:120,y:112,color:'#fff',t:st+.1,b:rs-.5,arc:150,lead:.3});go(ev_-.34,.42,330+96,442,28,-70);ev(ev_+.06,'tick');
-    // the one for every chat: a page in the app
-    const T=['I run a bakery.','Keep it short.'],pg=[['ChatGPT',110,cg,'Personalization',pe],['Claude',990,ca,'Instructions',is]].map(([n,x,a,h,b])=>{const e=add('abs paper card',`<div class="abs big" style="left:44px;top:38px;font-size:76px">${n}</div><div class=abs style="right:48px;top:58px;font-size:44px;font-weight:440;opacity:.55">Settings</div>`,`left:${x}px;top:330px;width:820px;height:560px;background:#fff`,s),p=add('abs',h,`left:36px;top:150px;height:92px;line-height:88px;padding:0 34px;border-radius:26px;font-size:56px;font-weight:560;white-space:nowrap;background:#17191c0c`,e),f=add('abs','','left:36px;top:268px;width:748px;height:250px;border-radius:26px;box-shadow:inset 0 0 0 4px #17191c26',e),l=T.map((x,j)=>add('abs','',`left:38px;top:${20+j*106}px;height:100px;line-height:98px;font-size:62px;font-weight:480;white-space:nowrap`,f)),k=b+.12;ev(a,'pop');ev(b,'tick');keys(T[0],k,40);keys(T[1],k+.42,40);return{e,p,l,a,b,k}});
-    go(cg-.34,.45,110+780,346,30,-90);go(pe-.32,.45,110+36+wide(pg[0].p)+44,330+196,24,80);go(ca-.35,.5,990+780,346,30,150);go(is-.32,.45,990+36+wide(pg[1].p)+44,330+196,24,80);
-    // the rest: open the file, and type
-    const wx=370,wy=250,ww=1180,wh=560,w=notepad(s,'CLAUDE.md',wx,wy,ww,wh),TX=['For prices, see prices.md','We open at 7.'],ln=TX.map((x,i)=>add('abs',x,`left:48px;top:${200+i*112}px;font:480 76px/96px Mono;letter-spacing:-.05em;white-space:pre`,w)),lw=ln.map(wide),V=30,d=TX[1].length/V,LY=wy+200+112+52;AX=wx+48+lw[1]+30;AY=LY;
-    go(fi-.35,.5,480+104,412,26,120);ev(op-.02,'tick');ev(op+.1,'tick');ev(op+.14,'whoosh2');ev(op+.5,'pop');go(op+.1,.45,wx+48+30,LY,20,-30);keys(TX[1],ty,V);path(ty,d,k=>({x:mix(wx+48+30,AX,k),y:LY+5*Math.sin(k*44)*(1-k),r:20}));
-    return t=>{const z=P(t,o,.32,io);h1(t);h2(t);
-      R1.forEach(({e,l,a},i)=>{const dim=i?1-.72*P(t,nt,.35):1,b=i?0:Math.exp(-(((t-ev_-.1)/.13)**2));pop(e,t,a,out,{s:.4});e.style.opacity*=dim;e.style.transform+=` scale(${1+.09*b})`;show(l,t,a+.1,out,{dy:14});l.style.opacity*=dim});
-      pg.forEach(({e,p,l,a,b,k})=>{pop(e,t,a-.05,rs-.42,{s:.93});const h=P(t,b-.05,.25);p.style.background=`rgba(${[mix(23,233,h),mix(25,189,h),mix(28,89,h)]},${mix(.05,.75,h)})`;p.style.opacity=P(t,a+.2,.3);l.forEach((q,j)=>typed(q,T[j],k+j*.42,t,40))});
-      R2.forEach(({e,l,a},i)=>{const c=i?0:Math.exp(-(((t-op-.04)/.09)**2));pop(e,t,a,op+.12+(i?.05:0),{s:.4});e.style.transform+=` scale(${1-.07*c})`;show(l,t,a+.1,op+.12,{dy:14})});
-      const k=P(t,op+.12,.5);put(w,cl((t-op-.12)/.14)*(1-z),mix(480-wx-ww/2,0,k),mix(537-wy-wh/2,0,k)-16*z,mix(.2,1,k));typed(ln[1],TX[1],ty,t,V)}});
-  /* ── … but the easiest way is to say it ── */
-  open('teal',u0-.35,AX,AY,20,{arc:0});
-  scene('update',u0-.3,l0+.1,s=>{
-    const op=U('easiest')-.3,js=U('say')-.1,ad=U('add')-.15,cl_=U('claudemd'),up=U('update')-.15,sk=U('skill'),nx=U('next')-.15,kn=U('knows')-.15,o=l0-.5;
-    const C=add('abs paper card','<div class=abs style="left:0;top:0;right:0;height:84px;border-radius:30px 30px 0 0;background:#17191c0d"></div><div class=abs style="left:40px;top:16px;font-size:44px;font-weight:560">Chat</div>','left:110px;top:130px;width:850px;height:830px;background:#fff',s),ti=C.children[1];
-    // the two files
-    const F=[['CLAUDE.md',130,390,['For prices, see prices.md','We open at 7.'],'We deliver now.',cl_+.5],['<span style="color:#17191c99">weekly-menu/</span>SKILL.md',550,410,['Prices on the right','No glitter'],'Soup on Fridays',sk+.25]].map(([n,y,h,L,nw,a],i)=>{const e=add('abs paper',i?`<div class=abs style="left:0;top:0;bottom:0;width:30px;border-radius:10px 0 0 10px;background:${INK}"></div>`:'',`left:1040px;top:${y}px;width:770px;height:${h}px;border-radius:${i?'10px 28px 28px 10px':'28px'}`,s);add('abs',n,`left:${i?70:54}px;top:34px;font:580 56px Mono;letter-spacing:-.05em;white-space:nowrap;color:${RED}`,e);const ls=[...L,nw].map((x,j)=>{const q=add('abs',x,`left:${i?60:44}px;top:${122+j*82+i*12}px;height:74px;line-height:70px;padding:0 14px;border-radius:16px;font-size:54px;font-weight:480;white-space:nowrap`,e);q._w=wide(q);return q}),d=nw.length/26;keys(nw,a,26);ev(a+d+.1,'done');
-      const X=1040+(i?60:44)+14,Y=y+122+2*82+i*12+44;go(a-.42,.42,X,Y,17,120);path(a,d,k=>({x:X+46+(ls[2]._w-40)*k,y:Y+5*Math.sin(k*44),r:17}));return{e,ls,nw,a,d,b:op+i*.25}});ev(op+.05,'pop');ev(op+.3,'pop');go(u0-.05,.5,1040+770-30,148,30,130);
-    // what she says, as she goes; and then somebody asks
-    const bb=(x,me,y,a)=>{const e=add('abs '+(me?'me':''),x,`${me?'right':'left'}:36px;top:${y}px;height:112px;line-height:106px;border-radius:56px;padding:0 44px;font-size:56px;font-weight:440;white-space:nowrap;transform-origin:${me?100:0}% 100%;${me?'':`background:${SUN};font-weight:540;`}`,C);ev(a+.05,'pop');return[e,a]},Q=[bb('We deliver now.',1,128,js),bb('Add that to CLAUDE.md.',1,256,ad),bb('On Fridays, soup. Always.',1,452,up-.72),bb('Update the menu skill.',1,580,up)],R=[bb('Do we deliver?',1,128,nx),bb('We do.',0,290,kn)];ev(nx-.3,'whoosh2');
-    go(F[0].a+F[0].d+.12,.5,1040+770-30,148,30,-190);go(F[1].a+F[1].d+.1,.45,1040+770-30,568,30,90);go(kn-.38,.45,110+36+wide(R[1][0])+6,130+290+10,28,-20);go(kn+.75,.5,1780,148,30,130);
-    return t=>{pop(C,t,u0-.05,o,{s:.94});F.forEach(({e,ls,nw,a,d,b},i)=>{pop(e,t,b,o,{s:.92});typed(ls[2],nw,a,t,26);const h=P(t,a+d,.2)*(1-P(t,a+d+1.1,.5)),h2=i?0:P(t,kn-.2,.25);ls[2].style.background=`rgba(233,189,89,${.75*Math.max(h,h2)})`});
-      const z=nx-.35;Q.forEach(([e,a])=>pop(e,t,a,z));R.forEach(([e,a])=>pop(e,t,a));ti.textContent=t>z+.2?'New chat':'Chat'}});
-  /* ── all those files, and one box to talk to ── */
-  const TK=(w,n)=>W('talk',w,n);
-  open('sun',l0-.35,1780,148,30,{arc:0});
-  scene('talk',l0-.3,m0+.1,s=>{
-    const lt=TK('lot')-.25,bt=TK('but')-.05,th=TK('think')-.25,ta=TK('talk')-.02,en=TK('things')+.3,o=m0-.48,BX=300,BY=450,BW=1320,BH=180;
-    // the dot runs along the top, and there is a file wherever it has been
-    const C=9,FW=124,run=.95,X=i=>190+i*192,f=[...Array(27)].map((_,n)=>{const i=n%C,r=Math.floor(n/C),x=X(i)+16*Math.sin(n*2.3),y=252+r*246+16*Math.cos(n*3.1),e=add('abs',NT(FW),'left:0;top:0',s),a=lt+run*(C-1-i+.6)/C+r*.07;if(!(n%2))ev(a+.03,'tick');return{e,x,y,a,g:7*Math.sin(n*1.7),q:th+.018*((n*7)%27)}});
-    go(l0+.1,.45,1840,172,30,10);path(lt,run,k=>({x:mix(1840,110,k),y:172-14*Math.abs(Math.sin(k*Math.PI*5)),r:30}));ev(th+.1,'whoosh2');
-    // they all go behind one box, and the dot is its button
-    const bx=add('abs paper','',`left:${BX}px;top:${BY}px;width:${BW}px;height:${BH}px;border-radius:${BH/2}px;transform-origin:50% 50%`,s),tx=add('abs','',`left:74px;top:0;height:${BH}px;line-height:${BH-8}px;font-size:72px;font-weight:460;white-space:nowrap`,bx),Q='Keep it short. And no glitter.',V=24,DX=BX+BW-BH/2,DY=BY+BH/2;ev(bt+.05,'pop');go(bt-.05,.55,DX,DY,48,0);keys(Q,ta,V);
-    const sd=ta+Q.length/V+.15;go(sd,.08,DX,DY,38);go(sd+.1,.16,DX,DY,48);ev(sd,'tick');
-    const an=add('abs bub ik','Noted.',`left:${BX}px;top:${BY+BH+56}px;height:128px;line-height:120px;border-radius:64px;padding:0 60px;font-size:68px;font-weight:520;transform-origin:0 0`,s);ev(en,'done');
-    return t=>{f.forEach(({e,x,y,a,g,q})=>{const k=P(t,a,.45,back),u=P(t,q,.6,io);put(e,cl((t-a)/.12)*(1-cl((u-.8)/.2)),mix(x-FW/2,960-FW/2+(x-960)*.35,u),mix(y,DY-FW*.58,u)-60*Math.sin(Math.PI*u),mix(.4,1,k)*mix(1,.62,u),g*(1-u))});
-      pop(bx,t,bt,o,{s:.9});const n=Math.floor((t-ta)*V);tx.textContent=n>0?Q.slice(0,n):'Just say it …';tx.style.opacity=n>0?1:.38;pop(an,t,en,o)}});
+  /* ── all four can be changed by hand, or just by saying it ── */
+  open('teal',u0-.35,1550,316,30,{arc:0});
+  scene('update',u0-.3,m0+.1,s=>{
+    const op=U('open')-.25,hd=U('change')-.1,bt=U('but')-.05,ta=U('talk')-.1,A=[U('add')-.15,U('remember')-.15,U('make')-.15],L=[U('claudemd'),U('remember')+.42,U('skill')+.1],nx=U('next')-.15,kn=U('knows')-.15,o=m0-.5;
+    // the same four, in the same order
+    const RX=1040,RW=770,RH=186,Y=i=>130+i*214.7,MID=960-RX-RW/2,rw=SETS.map(([n,d],i)=>{const e=add('abs paper card',`<div class=abs style="left:34px;top:33px">${setIcon(i,120)}</div><div class="abs big" style="left:196px;top:34px;font-size:64px">${n}</div><div class="abs d0" style="left:198px;top:108px;font-size:46px;font-weight:440;white-space:nowrap">${d}</div><div class="abs d1" style="left:198px;top:108px;font-size:46px;font-weight:540;white-space:nowrap"></div>`,`left:${RX}px;top:${Y(i)}px;width:${RW}px;height:${RH}px;background:#fff`,s);ev(op+i*.1,'tick');return{e,d0:e.querySelector('.d0'),d1:e.querySelector('.d1'),a:op+i*.1}});
+    // by hand: a press on each
+    const hh=i=>hd+.05+i*.24,cX=RX+RW-30;go(op-.05,.45,cX+MID,Y(0)+12,28,130);for(let i=0;i<4;i++){go(hh(i)-.2,i?.2:.18,cX+MID,Y(i)+12,28,i?-30:0);ev(hh(i)+.02,'tick')}
+    // or in the chat
+    const C=add('abs paper card','<div class=abs style="left:0;top:0;right:0;height:84px;border-radius:30px 30px 0 0;background:#17191c0d"></div><div class=abs style="left:40px;top:16px;font-size:44px;font-weight:560">Chat</div>','left:110px;top:130px;width:850px;height:830px;background:#fff',s),ti=C.children[1];ev(bt+.15,'whoosh2');ev(bt+.3,'pop');go(bt+.05,.6,110+850-30,148,30,60);
+    const Q=[['We deliver now.','Add that to CLAUDE.md.','+ We deliver now.',1],['Flour comes on Thursdays.','Remember this.','+ Flour on Thursdays.',2],['That’s the perfect invoice.','Make this a skill.','+ Invoices',3]].map(([x,y,n,r],i)=>{const a0=i?L[i-1]+.5:ta,a=A[i],e=add('abs me',`<div style="opacity:.8">${x}</div><div class=cm style="font-weight:600">${y}</div>`,`right:36px;top:${114+i*236}px;height:206px;border-radius:50px;padding:26px 46px;font-size:55px;line-height:1.36;font-weight:440;white-space:nowrap;transform-origin:100% 100%`,C),w=wide(e),top=130+114+i*236;ev(a0,'pop');ev(a+.05,'tick');ev(L[i]+.1,'done');keys(n,L[i]+.08,40);
+      go(a-.3,.36,110+850-36-w+6,top+12,26,i?110:130);go(L[i]-.25,.42,cX,Y(r)+12,28,120);return{e,cm:e.querySelector('.cm'),a0,a,n,r}});
+    // and in the next chat it is still there
+    const bb=(x,me,y,a)=>{const e=add('abs '+(me?'me':''),x,`${me?'right':'left'}:36px;top:${y}px;height:124px;line-height:118px;border-radius:62px;padding:0 50px;font-size:62px;font-weight:440;white-space:nowrap;transform-origin:${me?100:0}% 100%;${me?'':`background:${SUN};font-weight:560;`}`,C);ev(a+.05,'pop');return[e,a]},R=[bb('Do we deliver?',1,128,nx),bb('We do.',0,300,kn)];ev(nx-.3,'whoosh2');go(kn-.4,.45,110+36+wide(R[1][0])+6,130+300+10,28,120);go(kn+.7,.5,1780,148,30,150);
+    return t=>{const sl=P(t,bt+.05,.6,io);pop(C,t,bt+.2,o,{s:.94});
+      rw.forEach(({e,d0,d1,a},i)=>{pop(e,t,a,o,{x:mix(MID,0,sl),s:.9});const pr=Math.exp(-(((t-hh(i)-.04)/.1)**2)),q=Q.find(q=>q.r==i),l=q&&L[i-1],h=q?P(t,l,.25)*(1-P(t,l+1,.5)):0,h2=i==1?P(t,kn-.2,.25):0,H=Math.max(h,h2,.55*pr);e.style.transform+=` scale(${1+.03*Math.max(pr,q?Math.exp(-(((t-l-.15)/.13)**2)):0)})`;e.style.background=`rgb(${[mix(255,246,H),mix(255,219,H),mix(255,143,H)]})`;const k=q?P(t,l,.2):0;d0.style.opacity=.64*(1-k);if(q)typed(d1,q.n,l+.08,t,40)});
+      const z=nx-.35;Q.forEach(({e,cm,a0,a})=>{pop(e,t,a0,z);cm.style.opacity=P(t,a,.18)});R.forEach(([e,a])=>pop(e,t,a));ti.textContent=t>z+.2?'New chat':'Chat'}});
 });
