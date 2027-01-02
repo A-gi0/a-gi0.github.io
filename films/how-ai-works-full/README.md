@@ -1,8 +1,8 @@
-# How AI works: the full film
+# How to AI
 
 The code behind the longer (10:41) version of [the short film](../how-ai-works/). Same red dot, same paper worlds, same voice.
-Many kinds of AI, all of which learn by guessing; language models, which guess the next word; why language is the special one (loans, laws, code and DNA are all written, and so is AI); and how an agent differs from a chat.
-From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (in the cloud or on your own computer), the settings (switches, which are part of the app's code, and notes in plain words, sorted by how far they reach) and the tools. It ends with a first project, step by step: a bakery folder as the template, and next to it an empty folder for the viewer's own idea.
+Many kinds of AI, all of which learn by guessing; language models, which guess the next word; why language is the special one (loans, laws, chemistry, DNA and code are all written, and so is AI); and how an agent differs from a chat.
+From there one example runs through the whole film: Nora, who has a bakery and wants a website. Three compartments: the app (a folder on your computer, or the same in the cloud), the tools (connectors to your programs, and other AIs) and the settings (permissions, which are part of the app's code, notes in plain words, and skills). It ends with a first project, step by step: a bakery folder as the template, and next to it an empty folder for the viewer's own idea.
 
 | File | What it does |
 | --- | --- |
@@ -20,4 +20,4 @@ From there one example runs through the whole film: Nora, who has a bakery and w
 The filmed paper scenes, the bakery photos, the music and the narration were generated with Higgsfield and are not stored here
 (`clips/`, `frames/`, `music/`, `takes/`), so the film cannot be rendered from this folder alone.
 
-Product names were checked on 31 December 2026. They will not stay right for long, which the film says too.
+Product names were checked between 31 December 2026 and 2 January 2027. They will not stay right for long, which the film says too.
