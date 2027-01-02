@@ -132,8 +132,8 @@ chapters.push(()=>{
       const l1=add('abs','','inset:0',e),l2=add('abs','','inset:0',e);[0,1,2].forEach(j=>{add('abs','',`left:60px;top:${384+j*78}px;width:${[520,400,580][(j+i)%3]}px;height:34px;border-radius:17px;background:#17191c14`,l1);add('abs',`<div class=abs style="left:0;top:0;width:76px;height:60px">${FOLDER}</div><div class=abs style="left:108px;top:14px;width:${[380,280,440][(j+i)%3]}px;height:34px;border-radius:17px;background:#17191c14"></div>`,`left:60px;top:${370+j*82}px;width:640px;height:62px`,l2)});ev(cin+i*.12+.05,'pop');return{e,kn,tb,l1,l2,a:cin+i*.12,z:ag+(i?.3:0)}});
     const tx=(i,j)=>[X[i]+46+12+(W_-116)/2*(j+.5),Y+186+138],click=(t,[x,y])=>{go(t-.05,.08,x,y,20);go(t+.04,.16,x,y,28);ev(t,'tick')};
     go(ca-.42,.4,...tx(0,0),28,120);click(ca+.06,tx(0,0));go(ag-.3,.32,...tx(0,1),28,50);click(ag+.06,tx(0,1));go(ag+.12,.28,...tx(1,1),28,90);click(ag+.44,tx(1,1));
-    // but which one? it goes back and forth between the two
-    const bu=B('but');go(bu-.02,.34,...tx(1,0),28,46);go(bu+.42,.34,...tx(1,1),28,46);
+    // but which one? it goes back again
+    go(B('but')+.02,.38,...tx(1,0),28,46);
     return t=>c.forEach(({e,kn,tb,l1,l2,a,z},i)=>{pop(e,t,a,hf,{s:.9});const k=P(t,ca+.06,.14),q=P(t,ag+(i?.44:.06),.24,io);kn.style.opacity=k;kn.style.transform=`translateX(${(W_-116)/2*q}px)`;tb.forEach((b,j)=>b.style.color=k>.5&&(q>.5?j:!j)?'#fff':'#17191c99');l1.style.opacity=1-q;l2.style.opacity=q})});
   scene('half',hf,ta+.3,s=>{
     const al=B('all')-.1,ide=B('idea')-.1,ca=B('clue')-.05,ag=Math.max(ca+.55,B('one',2)+.05),o=ta-.42;
