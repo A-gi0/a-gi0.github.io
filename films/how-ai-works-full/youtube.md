@@ -8,33 +8,34 @@ What is an AI actually doing, who makes it, and how do you get real work out of 
 0:56 Language models guess the next word
 1:19 Why all the fuss? Language
 1:33 Almost everything runs on language
-1:58 DNA is a language too
-2:15 So is code, and AI itself
-2:40 Who makes them, and two to stick with
-3:01 A chat or an agent?
-3:18 Meet Nora: a website for a bakery
-3:31 A folder and a loop
-4:04 How to use it, and how to use it well
-4:25 The app: where you work
-4:49 One AI that knows you, or ten that don't
-5:11 The tools: what it can reach
-5:31 Four hundred receipts
-5:43 Other AIs as tools
-6:13 The settings: how it works your way
-6:24 Permissions: what it may do
-6:46 Notes: what it should know
-7:05 Memory: notes it writes itself
-7:18 Notes for one project: CLAUDE.md and AGENTS.md
-7:37 Skills: one thing, just the way you like it
-8:18 Update them by asking
-8:30 The whole picture
-8:42 Try it, step one: make a folder
-8:58 Step two: open it in the app
-9:13 Step three: say what you want
-9:32 Now with your own folder
-9:45 How this film was made
-10:17 A hunch
-10:29 Your turn
+1:53 DNA is a language too
+2:10 So is code, and AI itself
+2:35 Who makes them, and two to stick with
+2:56 A chat or an agent?
+3:13 Meet Nora: a website for a bakery
+3:26 A folder and a loop
+3:59 How to use it, and how to use it well
+4:21 The app: where you work
+4:44 One AI that knows you, or ten that don't
+5:07 The tools: what it can reach
+5:26 Four hundred receipts
+5:38 Other AIs as tools
+6:09 The settings: how it works your way
+6:20 Permissions: what it may do
+6:41 Notes: plain text it reads before it starts
+6:58 Write them in the settings
+7:11 Or leave it to the chat: memory
+7:24 Or open the file: CLAUDE.md and AGENTS.md
+7:44 Skills: one thing, just the way you like it
+8:25 Update them by asking
+8:37 The whole picture
+8:49 Try it, step one: make a folder
+9:05 Step two: open it in the app
+9:20 Step three: say what you want
+9:39 Now with your own folder
+9:52 How this film was made
+10:24 A hunch
+10:35 Your turn
 
 The narration, the music, the paper scenes and the food photos are AI-generated: ElevenLabs (voice, music), Seedance (paper scenes) and Nano Banana (pictures), all through Higgsfield. The chess game is modelled and rendered in Blender, and the rest animated in code, by an AI agent, Claude, made by one of the companies in the film.
 
@@ -49,6 +50,7 @@ Names and numbers were checked between 31 December 2026 and 2 January 2027:
 - AlphaZero: https://arxiv.org/abs/1712.01815
 - Nobel Prize in Chemistry 2024: https://www.nobelprize.org/prizes/chemistry/2024/press-release/
 - Chat, Work and Codex in ChatGPT (search results, 1 January 2027): https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt
+- Custom instructions written under Personalization are kept in an AGENTS.md file (search results, 2 January 2027): https://developers.openai.com/codex/app/settings
 - Custom instructions in ChatGPT: https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions
 - Instructions in Claude, used in all conversations: https://support.claude.com/en/articles/10185728-understanding-claude-s-personalization-features
 - Memory in ChatGPT: https://help.openai.com/en/articles/8590148-memory-in-chatgpt-faq
