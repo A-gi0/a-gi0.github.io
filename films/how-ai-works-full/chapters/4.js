@@ -205,9 +205,12 @@ chapters.push(()=>{
     const mk=add('abs','','left:0;top:0;width:1920px;height:1080px',s);mk.style.webkitMaskImage=mk.style.maskImage='radial-gradient(circle 55px at 742px 673px,transparent 98%,#000 100%)';const A=win(mk);quad(A.e,W_,H_,[[390,442],[752,426],[790,655],[424,695]]);
     // the same one, in the cloud: it flies over and stays
     const B=win(s),Z=.385,GX=1287,G=add('abs big','GitHub','left:0;top:782px;font-size:96px',s);G.style.left=GX-wide(G)/2+'px';const cl_=add('abs','the same folder, in a data centre','left:0;top:890px;font-size:44px;font-weight:460;white-space:nowrap;opacity:0',s);cl_.style.left=GX-wide(cl_)/2+'px';
+    // the small green lights on the servers: dark, then they wake as the folder lands, and blink as they work
+    const LI=[[1090,1089,[476,497,518.5,539,560,581.5,602.5,647.5]],[1175.5,1173.5,[481.5,503,524,545.5,566.5,590,610.5,656]],[1262.5,1260,[487.5,508.6,530.9,552.8,574,597.5,619,666]],[1353.5,1351,[492,514.8,537.6,559.7,582.4,605.2,627.3,675.6]],[1450,1446.2,[498.4,521.3,544,567.4,590.6,614.4,637.3,686.2]]].flatMap(([a,b,Y],i)=>Y.map((y,j)=>({e:add('abs','',`left:${mix(a,b,j/7)-4.5}px;top:${y-4.5}px;width:9px;height:9px;border-radius:50%;background:#1fe0a0;box-shadow:0 0 9px 3px #1fd69a99;opacity:0`,s),d:Math.hypot(i-2,j*.45)*.07,n:i*8+j})));
     const f0=O('a',3)-.15;ev(fo-.1,'pop');[0,1,2].forEach(i=>{ev(fi-.1+i*.12,'tick');ev(f2-.05+i*.12,'tick')});ev(gh,'pop');ev(f0,'whoosh2');ev(f0+.75,'done');
     return t=>{s.style.transform=`scale(${zk(t)})`;const a=P(t,fo-.25,.4),o=1-P(t,lo,.3,io),z=P(t,f0,.8,io),out_=1-P(t,ox-.05,.25,io);A.e.style.opacity=a*o;
       const wv=i=>Math.exp(-(((t-f2+.02-i*.12)/.13)**2));A.k.forEach((e,i)=>{pop(e,t,fi-.15+i*.12);e.style.transform+=` scale(${1+.1*wv(i)})`});B.k.forEach((e,i)=>e.style.transform=`scale(${1+.14*wv(i)})`);
+      LI.forEach(l=>{const a=t-f0-.72-l.d,h=k=>{const v=Math.sin(l.n*12.9898+k*78.233)*43758.5453;return v-Math.floor(v)},u=a*3.2+h(0),n=Math.floor(u),on=m=>h(m+1)>.42?1:.12;l.e.style.opacity=a<0?0:out_*cl(a/.08)*Math.max(1-a/.5,mix(on(n-1),on(n),cl((u-n)*4)))});
       const s0=.57,x=mix(426,GX-W_*Z/2,z),y=mix(440,266,z)-230*Math.sin(Math.PI*z),k=mix(s0,Z,z);B.e.style.opacity=cl((t-f0)/.12)*out_;B.e.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${4*Math.sin(Math.PI*z)}deg)`;
       show(G,t,gh-.1,ox-.05);show(cl_,t,on-.05,ox-.05,{dy:14});cl_.style.opacity*=.75}});
   /* ── an AI in every program, and none of them talk ── */
