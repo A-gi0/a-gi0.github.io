@@ -13,12 +13,12 @@ chapters.push(()=>{
   // what a country makes in a year, and what its government owes
   scene('years',am-.05,pb+.3,s=>{
     const ja=O('japans')-.3,XA=590,XB=1260,px=128,H1=tx(s,'Makes in a year',XA+2*px-20,90,62,WHITE),H2=tx(s,'Owes',XB+2*px-20,90,62,WHITE),row=(name,y,n,a,ao)=>{const l=tx(s,name,270,y+118,66,WHITE),im=sp(s,name=='Japan'?'pagoda':'gov',name=='Japan'?230:210),S_=[...Array(10)].map((_,i)=>sp(s,'loaf',64,{flat:1,seed:i})),D=[...Array(Math.ceil(n))].map((_,i)=>sp(s,'loafw',68,{flat:1,seed:i}));S_.forEach((_,i)=>i%3||ev(a+.1+i*.03,'tick'));D.forEach((_,i)=>i%2||ev(ao+i*.05,'tick'));if(n%1)D.at(-1).b.style.clipPath=`inset(-5% ${100-100*(n%1)}% -5% -5%)`;
-      return t=>{const z=pb;show(l,t,a,z);live(im,t,a,z,270,y+100);S_.forEach((e,i)=>at(e,XA+(i%5)*px,y+66+Math.floor(i/5)*84,{o:P(t,a+.05+i*.03,.15)*(1-P(t,z,.3)),s:mix(.7,1,P(t,a+.05+i*.03,.3,back)),calm:1}));D.forEach((e,i)=>at(e,XB+(i%5)*px,y+68+Math.floor(i/5)*84,{o:P(t,ao+i*.05,.2)*(1-P(t,z,.3)),calm:1}))}};
+      return t=>{const z=pb-.14;show(l,t,a,z);live(im,t,a,z,270,y+100);S_.forEach((e,i)=>at(e,XA+(i%5)*px,y+66+Math.floor(i/5)*84,{o:P(t,a+.05+i*.03,.15)*(1-P(t,z,.3)),s:mix(.7,1,P(t,a+.05+i*.03,.3,back)),calm:1}));D.forEach((e,i)=>at(e,XB+(i%5)*px,y+68+Math.floor(i/5)*84,{o:P(t,ao+i*.05,.2)*(1-P(t,z,.3)),calm:1}))}};
     const A=row('America',250,12.7,am+.1,O('owes')-.35),J=row('Japan',610,20,ja,O('owes',2)-.3);go(am-.05,.5,H2.stop[0],H2.stop[1],H2.stop[2],80);
-    return t=>{show(H1,t,am+.1,pb);show(H2,t,am+.2,pb);A(t);J(t)}});
+    return t=>{show(H1,t,am+.1,pb-.14);show(H2,t,am+.2,pb-.14);A(t);J(t)}});
   scene('never',pb-.05,r0+.25,s=>{
     const q=quest(s,'When is it paid back?',960,330,150,WHITE),pr=O('probably')-.2,[,w]=word(s,'Probably never',{size:210,y:360,t:O('never')-.05,b:r0-.35,color:WHITE,arc:120}),c=lab(s,'and that might be fine',960,640,64,WHITE);go(pb,.5,...q.pt,80);
-    return t=>{show(q,t,pb,pr);w(t);show(c,t,O('might')-.3,r0-.35);c.style.opacity*=.75}});
+    return t=>{show(q,t,pb+.18,pr);w(t);show(c,t,O('might')-.3,r0-.35);c.style.opacity*=.75}});
   /* ── a country never retires ──────────── */
   const ra0=S('race'), slip=(s,txt,w=300)=>mid(s,'paper mid big',`<span>${txt}</span>`,w,150,'border-radius:18px;font-size:60px');
   ground('ink',r0,0,0,0);

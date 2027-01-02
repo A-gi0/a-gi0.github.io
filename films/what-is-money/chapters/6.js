@@ -8,11 +8,11 @@ chapters.push(()=>{
   scene('climb',fa+.1,sd+.3,s=>{
     const q=quest(s,'What if it goes really fast?',960,420,130),X=[400,960,1520],A=[Q('loaf')-.3,Q('two')-.35,Q('four')-.35],D=[Q('one')-.2,Q('two')-.1,Q('four')-.1],C=[['Today',64],['Next<br>month',56],['The month<br>after',40]].map(([x,z],i)=>page_(s,340,x,z,{seed:i})),Lo=X.map((_,i)=>sp(s,'loaf',150,{seed:i})),T_=[1,2,4].map((n,i)=>tx(s,'$'+n,X[i],[740,720,700][i],[150,200,260][i]));
     go(fa+.12,.5,...q.pt,80);T_.forEach((e,i)=>{go(D[i]-.1,.5,...e.stop,110);ev(A[i]+.1,'pop');ev(D[i]+.35,'tick')});
-    return t=>{const z=sd;show(q,t,fa+.35,Q('a')-.3);C.forEach((e,i)=>{live(e,t,A[i],z,X[i],450);live(Lo[i],t,A[i]+.1,z,X[i],650);show(T_[i],t,D[i],z)})}});
+    return t=>{const z=sd;show(q,t,fa+.35,Q('a')-.3);C.forEach((e,i)=>{live(e,t,A[i],z-.14,X[i],450);live(Lo[i],t,A[i]+.1,z-.1,X[i],650);show(T_[i],t,D[i],z-.12)})}});
   scene('payday',sd-.05,le+.3,s=>{
     const me=sp(s,'you',440),b=sp(s,'baker',540),c=sp(s,'counter',250),cal=page_(s,330,'Pay<br>day',78),rn=Q('spend')-.15,bu=Q('day')-.25,sv=Q('nobody')-.3,no=Q('saves')-.05,j=jar(s,300,380,'#fff','#fff'),x_=mid(s,'',cross(RED,130),130,130),N_=[...Array(5)].map((_,i)=>note(s,{w:190})),L_=loaves(s,5,92);
     go(sd,.5,960,150,46,60);go(no-.35,.5,640,330,46,120);ev(rn,'whoosh2');ev(bu+.5,'done');ev(no+.05,'wrong');for(let i=0;i<5;i++){ev(bu+i*.09,'tick');ev(bu+.55+i*.09,'pop')}
-    return t=>{const z=le,w=walk(t,rn,.85,620,1080,4,34),e=P(t,sv-.05,.3);live(cal,t,sd+.05,z,300,520);live(me,t,sd+.05,z,w.x,960,{up:w.up+hop(t,bu+.9,.4,1,24),r:w.r});live(b,t,sd+.1,z,1610,940);live(c,t,sd+.15,z,1560,985);
+    return t=>{const z=le,w=walk(t,rn,.85,620,1080,4,34),e=P(t,sv-.05,.3);live(cal,t,sd+.22,z,300,520);live(me,t,sd+.05,z,w.x,960,{up:w.up+hop(t,bu+.9,.4,1,24),r:w.r});live(b,t,sd+.2,z,1610,940);live(c,t,sd+.25,z,1560,985);
       // the whole pay flies over the counter at once, and the bread comes back
       N_.forEach((n,i)=>{const[x,y,p]=fly(t,bu+i*.09,.5,w.x-40+i*16,960-me.h-50-i*13,1560,700,170);put(n,cl((t-sd-.3)/.15)*(1-P(t,bu+i*.09+.4,.14)),x,y,mix(1,.7,p),-7+i*4)});
       L_.forEach((l,i)=>{const a=bu+.55+i*.09,[x,y]=fly(t,a,.5,1540,720,1010+(i%3)*145-(i>2?-72:0),i>2?400:484,150);at(l,x,y,{o:cl((t-a)/.1)*(1-P(t,z,.3)),calm:1})});

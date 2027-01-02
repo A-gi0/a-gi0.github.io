@@ -31,12 +31,12 @@ chapters.push(()=>{
   scene('govpay',bg-.05,sl+.3,s=>{
     const g=sp(s,'gov',480),mo=H('more')-.35,C=[...Array(9)].map((_,i)=>disc(s,300,PAPER)),h=tx(s,'The government’s interest',960,90,96,WHITE),in_=H('interest')-.3,d=dark(s,330);d.style.background='radial-gradient(circle at 36% 28%,#7b848c,#434a51 60%,#2b3035)';const hg=n=>n*C[0].k;
     go(bg,.5,960,300,46,80);go(in_,.5,...h.stop,90);for(let i=4;i<9;i++)ev(mo+.15+(i-4)*.16,'tick');
-    return t=>{const z=sl;live(g,t,bg+.05,z,560,930);show(h,t,H('the',6)-.3,z);C.forEach((e,i)=>{const a=i<4?H('has',2)-.3+i*.05:mo+.1+(i-4)*.16;put(e,cl((t-a)/.1)*(1-P(t,z,.3)),1440+((i*37)%15-7),890-i*e.k*1.9-130*(1-P(t,a,.35,x=>1-(1-x)**2)));e.style.zIndex=i});d.style.opacity=0}});
+    return t=>{const z=sl;live(g,t,bg+.05,z,560,930);show(h,t,H('the',6)-.3,z-.14);C.forEach((e,i)=>{const a=i<4?H('has',2)-.3+i*.05:mo+.1+(i-4)*.16;put(e,cl((t-a)/.1)*(1-P(t,z,.3)),1440+((i*37)%15-7),890-i*e.k*1.9-130*(1-P(t,a,.35,x=>1-(1-x)**2)));e.style.zIndex=i});d.style.opacity=0}});
   // the bread slows down, the debt speeds up
   scene('apart',sl-.05,d0+.05,s=>{
     const db=H('debt')-.35,px=138,B_=loaves(s,7,78),O_=[...Array(12)].map((_,i)=>sp(s,'loafw',82,{flat:1,seed:i})),h1=tx(s,'The bread slows down',0,120,84,WHITE),h2=tx(s,'The debt speeds up',0,560,84,WHITE),X=i=>215+i*px,tb=i=>i<4?sl+.2+i*.06:sl+.55+[.35,1.1,2.3][i-4],to=i=>i<4?db-.1+i*.05:db+.25+1.5*Math.pow((i-3)/9,.6);h1.style.left=h2.style.left='136px';
     path(db-.45,.45,k=>({x:mix(1440,X(3)+70,io(k)),y:mix(300,790,io(k)),r:mix(40,38,k)}));go(sl,.5,1440,300,40,40);path(db+.2,1.75,k=>{const t=db+.2+k*1.75;let n=3;while(n<11&&t>to(n+1))n++;const a=n<11?cl((t-to(n))/(to(n+1)-to(n))):0;return{x:X(n+a)+70,y:790-16*Math.sin(Math.PI*a),r:38}});for(let i=4;i<12;i++)ev(to(i),'tick');[4,5,6].forEach(i=>ev(tb(i),'tick'));
-    return t=>{const z=d0-.3;show(h1,t,sl,z);show(h2,t,db-.15,z);B_.forEach((e,i)=>live(e,t,tb(i),z,X(i),400));O_.forEach((e,i)=>at(e,X(i),842,{o:P(t,to(i),.15)*(1-P(t,z,.3)),calm:1}))}});
+    return t=>{const z=d0-.3;show(h1,t,sl+.2,z);show(h2,t,db-.15,z);B_.forEach((e,i)=>live(e,t,tb(i),z,X(i),400));O_.forEach((e,i)=>at(e,X(i),842,{o:P(t,to(i),.15)*(1-P(t,z,.3)),calm:1}))}});
   /* ── so make loans cheap again? ───────── */
   const mn=D('but')-.35, ev_=D('everybody')-.4;
   open('sun',d0,1803,790,38,{arc:0});

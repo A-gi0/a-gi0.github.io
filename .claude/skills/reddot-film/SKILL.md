@@ -27,6 +27,8 @@ Nothing goes public without a clear yes. Uploads to YouTube start as private.
 - **Plain words first.** Say each idea the way you'd say it across a kitchen table, and let any technical word come after it, or not at all.
 - **The hardest steps get a second example from the viewer's own life.** The baker borrows for an oven, *and* you borrow for a house. Your mortgage, your neighbour, your monthly pay. Go slower there (voice at 1.0), and keep the first example on the same terms so that the two are easy to compare.
 - When the film comes back to its central thought, each return adds something new.
+- **Look for a way of seeing the subject that isn't the usual one**, and play with it ("tonight, everybody forgets every debt: in the morning, not one brick is missing").
+- **Leave the viewer with something to use**: one tip or question that grows out of the central thought ("are you an oven, or are you lunch?"). If it's about money or health, say in the description that it's general information.
 - About 3 minutes is ideal. About 10 minutes is the limit for a large topic.
 - Say each point once. Afterwards, read the whole script again and look for lines that repeat or contradict each other.
 - Shorter means fewer words. Never squeeze the voice or the pauses.
@@ -117,6 +119,7 @@ Start from a copy of `films/what-is-money`. Its parts:
 | `mix.py` | voice, music, small sounds, captions |
 | `check.sh`, `look.sh` | does everything run, and how do chosen seconds look |
 | `qa_hold.py`, `qa_pauses.py` | stand-stills, hard cuts and broken frames; the length of every pause |
+| `qa_overlap.mjs` | moments where two texts lie on top of each other |
 
 - Everything is timed to spoken words and never to fixed seconds.
 - Things are stacked in the order they're created. Create a ground or a clip *before* the scene that stands on it, or it will cover the scene.
@@ -132,7 +135,7 @@ Start from a copy of `films/what-is-money`. Its parts:
 - [ ] Look at each picture without the words: does it show the idea? Is it large enough? Does a thing from real life look like the real thing?
 - [ ] No lag (`qa_hold.py`): nothing with people or things in it stands still, and no clip repeats a picture. Plain text may rest for half a second.
 - [ ] No hard cuts (`qa_hold.py` lists jumps): the only large changes are worlds that open from the dot.
-- [ ] One title leaves before the next one comes. Two never show on top of each other.
+- [ ] One title leaves before the next one comes. Two never show on top of each other (`qa_overlap.mjs` lists every such moment).
 - [ ] The dot doesn't jump, above all where a clip begins or ends (`qa_exits.sh`).
 - [ ] All pauses are as asked for (`qa_pauses.py`).
 - [ ] The transcript matches the script, and captions are made.

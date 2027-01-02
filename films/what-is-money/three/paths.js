@@ -81,7 +81,7 @@ PART.bread=()=>{
     for(let i=0;i<10;i++){ev(T.ppl+i*.06,'tick');ev(T.coin+.3+i*.06,'pop');ev(T.loaf+.3+i*.05,'pop');ev(T.buy+.45+i*.06,'tick');ev(T.print+.75+i*.1,'pop');ev(T.up1+.5+i*.08,'tick');ev(T.up2+.35+i*.06,'tick');ev(T.ten+.3+i*.07,'tick');ev(T.tl+.5+i*.06,'pop');ev(T.so+.5+i*.07,'tick')}
     ev(T.print+.15,'whoosh2');ev(T.dawn+.1,'whoosh2');ev(T.won+.1,'done');ev(T.two+.1,'done');ev(T.split+.35,'wrong');ev(T.inf+.35,'pop');ev(T.grow,'whoosh2');ev(T.cheap,'whoosh2');ev(T.oven+.2,'done');ev(T.one+.4,'done');ev(T.ea,'whoosh2');ev(T.tm+.35,'tick');ev(T.hb+.3,'wrong');ev(T.more+.35,'tick');ev(T.more+.55,'tick');ev(T.both+.3,'wrong');ev(T.pan,'whoosh2');ev(T.jump+.3,'pop');
     return t=>{show(qn,t,S('ten')+.1,T.a-.02);const z=T.dusk+.15,S_=(k,a,b)=>show(w[k],t,a,b,{dy:26,oy:0});show(w.d10,t,t<T.again?T.coin+.3:T.again+1.1,t<T.again?T.buy-.1:T.tw-.15);show(w.l10,t,t<T.again?T.loaf+.3:T.again+1.1,t<T.again?T.buy-.1:T.tl-.05);
-      S_('one',t<T.again?(t<T.dawn?A('costs')-.1:T.up1-.1):T.one-.05,t<T.again?(t<T.dawn?z:T.two):T.each-.1);S_('two',T.two+.02,T.near);w.two.style.opacity*=t>=T.two?1:0;S_('half',T.split+.1,T.inf-.15);S_('inf',T.inf-.05,T.join);S_('exp',T.join+.3,T.real-.1);S_('cheap',T.real+.05,T.again-.1);S_('d20',T.tw,T.so+.9);S_('l20',T.tl+.1,T.so+.9);S_('no',T.each,T.ea-.1);P1.forEach(([e,a],i)=>show(e,t,a,(i?T.hb:T.tm)-.1,{oy:0}));show(pd,t,T.pan+.55,T.b-.75,{oy:0});show(p1,t,T.more+.1,T.b-.75,{oy:0});show(p2,t,T.both,T.b-.75,{oy:0});show(pj,t,T.jump,T.b-.75,{oy:0});
+      S_('one',t<T.again?(t<T.dawn?A('costs')-.1:T.up1-.1):T.one-.05,t<T.again?(t<T.dawn?z:T.two):T.each-.36);S_('two',T.two+.02,T.near);w.two.style.opacity*=t>=T.two?1:0;S_('half',T.split+.1,T.inf-.42);S_('inf',T.inf-.05,T.join);S_('exp',T.join+.3,T.real-.34);S_('cheap',T.real+.05,T.again-.1);S_('d20',T.tw,T.so+.9);S_('l20',T.tl+.1,T.so+.9);S_('no',T.each,T.ea-.1);P1.forEach(([e,a],i)=>show(e,t,a,(i?T.hb:T.tm)-.1,{oy:0}));show(pd,t,T.pan+.55,T.b-.75,{oy:0});show(p1,t,T.more+.1,T.b-.75,{oy:0});show(p2,t,T.both,T.b-.75,{oy:0});show(pj,t,T.jump,T.b-.75,{oy:0});
       L3.forEach(([e,a])=>show(e,t,a,T.pan,{oy:0}));PR.forEach(([e,a],i)=>show(e,t,a,T.pan,{oy:0}))}});
 };
 
@@ -188,7 +188,7 @@ PART.tax=()=>{
     const w=quest(s,'What if the debt grows faster?',960,80,110,WHITE),y=tx(s,'Year 1',960,80,120,WHITE),g=tx(s,'The debt grows all by itself',960,80,110,WHITE),u=x=>toPx('tax',T.less,x),a=lab(s,'for old promises',u([-4.9,0,3]).x,950,62,WHITE),b=lab(s,'for the school and the doctor',u([2.3,0,3]).x,950,62,WHITE),c=lab(s,'the debt',0,0,50,WHITE),x=lab(s,'ten loaves in tax',u([2.3,0,3]).x,950,62,WHITE);c.style.left='0';c.style.top='0';
     go(T.a+.2,.5,...w.pt,90);go(T.k[0]-.05,.5,...y.stop,90);go(T.self-.1,.55,...g.stop,110);for(let i=0;i<10;i+=2)ev(T.ten+.3+i*.05,'pop');T.k.forEach(a=>{ev(a+.55,'pop');ev(a+.1,'whoosh2')});ev(T.sch+.1,'wrong');ev(T.doc+.1,'wrong');ev(T.more+.45,'pop');ev(T.pay+.45,'pop');ev(T.self+.2,'whoosh');
     return t=>{const z=T.b-.35,k=T.k.findLastIndex(a=>t>=a-.05);show(w,t,T.a+.15,T.vil);show(x,t,T.ten+.1,T.k[0]-.1);if(k>=0&&y._k!==k){y._k=k;y.firstChild.textContent='Year '+(k+1)}show(y,t,T.k[0]-.05,T.self-.1);show(g,t,T.self+.05,z);show(a,t,T.k[0]+.3,T.self);show(b,t,T.k[0]+.3,T.self);
-      const p=toPx('tax',t,[q.BX,2*r(t),-1.2]);put(c,fade(t,T.ask+.2,T.self+.4)*.85,p.x-c.w/2,p.y-72)}});
+      const p=toPx('tax',t,[q.BX,2*r(t),-1.2]);put(c,fade(t,T.ask+.2,T.self-.3)*.85,p.x-c.w/2,p.y-72)}});
 };
 
 /* ── since the year 2000: three times the bread, seven times the promises ─── */
