@@ -83,7 +83,7 @@ chapters.push(()=>{
     const C=[['Chat?','paper',330,ca],['Agent?','tl',1190,ag]].map(([n,c,x,a])=>{ev(a,'pop');return[add('abs mid '+c,n,`left:${x}px;top:760px;width:400px;height:150px;border-radius:75px;font-size:80px;font-weight:580;letter-spacing:-.025em`,s),a]});
     ev(al,'pop');ev(ide,'pop');go(al-.3,.5,960,120+140*340/300,50,40);go(ca-.3,.5,530,716,44,40);go(ag-.32,.55,1390,716,44,110);
     return t=>{pop(b,t,al-.1,o,{s:.7});pop(q,t,ide-.05,o);C.forEach(([e,a])=>pop(e,t,a-.1,o))}});
-  enter('sun','assistant',ta,[1024,437,50],[919,297,50],tD-.2,{map:track([[ta+.3,0],[tD-.62,50],[tD+.2,53]])}); label(ta+.45,'The assistant',INK,Math.max(1,tD-ta-1.2));
+  enter('sun','helper',ta,[1132,442,53],[1017,366,48],tD-.2,{map:track([[ta+.3,0],[tD-.62,50],[tD+.2,53]])}); label(ta+.45,'The assistant',INK,Math.max(1,tD-ta-1.2));
   scene('twins',tD-.3,yt+.2,s=>{const mk=(a,b,x)=>{const n=add('abs',a,`left:${x+6}px;top:330px;font-size:74px;font-weight:460;color:#17191cb0`,s),w=add('abs big',b+'<b class=e></b>',`left:${x}px;top:432px;font-size:236px`,s);return[n,w]};
     const d=mk('ChatGPT','Dot',260),c=mk('Claude','Duet',1060),t1=B('dot')-.12,no=B('no',2)-.02,t2=B('claude')-.1,t3=B('duet')-.12,o=yt-.35,e1=endOf(d[1],38),e2=endOf(c[1],38);ev(tD+.05,'tick');go(tD-.16,.5,e1[0],e1[1]-23,23,60);ev(t1+.1,'pop');ev(t2+.05,'tick');
     // no relation: the red one shakes its head
@@ -189,24 +189,27 @@ chapters.push(()=>{
     return t=>{const o=ph-.48,u=dx0+.1;show(e,t,op+.02,o);url.textContent=U[t<br-.02?0:t<br+.26?1:2];pop(b1,t,ta-.05);pop(b2,t,ta+.65);R.forEach(r=>{put(r.e,1-P(t,u,.2));show(r.top,t,SM[r.i]-.1,1e9,{dy:8});r.b.forEach(([q,a])=>pop(q,t,a))})}});
   /* ── a folder on your computer, and the same one in the cloud ── */
   const O=(w,n)=>W('own',w,n), n0=S('inbuilt'), ox=n0-.62, so=O('so'), th=O('there');
-  const FR=track([[so-.35,0],[so+.25,30],[th+.05,68],[ox-.25,100],[ox,112]]),BOB=[...Array(30).fill(0),7,7,7,8,8,9,9,10,10,10,11,11,11,12,12,12,13,13,13,14,14,14,14,14,14,15,14,15,14,16,27,39,48,54,59,63,64,64,63,61,58,55,45,40,34,28,22,16,12,8,5,2,0,-1,-1,-1,-1,-1,0,0,1,1,2,3,4,4,6,7,8,8,9,9,10,11,11,11,12,12,12,12,12,12,11,11,11,10,10,10,9,9,8];
-  enter('sun','laptop',w0-.35,[772,735,58],[1338,173,56],ox,{zoom:.03,map:FR});ev(th+.05,'pop');ev(so+.55,'whoosh2');
-  scene('own',w0-.1,n0+.1,s=>{s.style.transformOrigin='1338px 173px';const zs=w0-.07;   // the drawings move with the slow camera
+  // the cloud is a data centre: a paper cloud on a row of server racks. The lid closes, and the drawn dot makes the jump (noball.py)
+  const TO=th-.68,TL_=th+.02,CX=1285,CY=161,zo=.03,FR=track([[so-.35,0],[TO-.04,41],[TL_,66],[th+.72,90],[ox+.1,118]]),zk=t=>1+zo*cl((t-w0+.07)/(ox-w0+.07)),at_=(x,y,r,t)=>({x:CX+(x-CX)*zk(t),y:CY+(y-CY)*zk(t),r:r*zk(t)});
+  go(w0-.81,.46,742,673,53,130);ground('sun',w0-.35,1,742,673,{name:'datacentre',t:w0-.07,out:ox,early:.26,at:[CX,CY],zoom:zo,map:FR});ev(w0-.35,'whoosh');
+  path(w0-.35,TO-w0+.35,k=>{const t=w0-.35+(TO-w0+.35)*k;return at_(742,673+4*Math.sin(Math.PI*cl((t-TO+.14)/.14)),54,t)});      // it sits on the laptop, and dips before the jump
+  path(TO,TL_-TO,k=>at_(mix(742,CX,k),mix(673,CY,k)-4*270*k*(1-k),mix(54,50,k),TO+(TL_-TO)*k));path(TL_,ox-.2-TL_,k=>{const t=TL_+(ox-.2-TL_)*k;return at_(CX,CY+5*Math.sin(Math.PI*cl((t-TL_)/.22)),50,t)});ev(TO+.02,'whoosh2');ev(TL_+.02,'pop');
+  scene('own',w0-.1,n0+.1,s=>{s.style.transformOrigin=`${CX}px ${CY}px`;   // the drawings move with the slow camera
     const ins=O('inside'),fo=O('folder'),fi=O('files'),gh=O('github'),thg=O('thing'),f2=O('files',2),on=O('only'),cd=O('cloud'),W_=640,H_=420,lo=so-.5;
     const TL=[['menu',`<svg width=92 height=104 viewBox="0 0 92 104"><rect x=4 y=4 width=84 height=96 rx=10 fill="#fff" stroke="#17191c" stroke-width=6 /><path d="M22 34h48M22 54h48M22 74h30" stroke="${RED}" stroke-width=7 stroke-linecap=round /></svg>`],['prices',`<svg width=92 height=104 viewBox="0 0 92 104"><rect x=4 y=4 width=84 height=96 rx=10 fill="#fff" stroke="#17191c" stroke-width=6 /><path d="M4 32h84" stroke="#2f7a74" stroke-width=16 /><path d="M22 56h22M22 78h22M62 56h10M62 78h10" stroke="#17191c" stroke-width=7 stroke-linecap=round /></svg>`],['photos','<img src="frames/bakery/0002.jpg" style="width:112px;height:104px;object-fit:cover;border-radius:12px;display:block">']];
     const win=par=>{const e=add('abs','',`left:0;top:0;width:${W_}px;height:${H_}px;border-radius:22px;background:#fffdf8;transform-origin:0 0;box-shadow:0 0 0 5px #17191c22`,par);add('abs',`<div style="width:104px;height:82px">${FOLDER}</div><div class=big style="font-size:74px">Bakery</div>`,'left:30px;top:26px;display:flex;align-items:center;gap:24px',e);const k=TL.map(([n,h],i)=>add('abs',`<div style="height:108px;display:flex;justify-content:center">${h}</div><div style="text-align:center;font-size:42px;font-weight:520;margin-top:8px">${n}</div>`,`left:${30+i*200}px;top:170px;width:180px`,e));return{e,k}};
     // on the screen of the laptop, behind the ball
-    const mk=add('abs','','left:0;top:0;width:1920px;height:1080px',s);mk.style.webkitMaskImage=mk.style.maskImage='radial-gradient(circle 60px at 772px 735px,transparent 98%,#000 100%)';const A=win(mk);quad(A.e,W_,H_,[[402,482],[784,461],[826,716],[438,766]]);
+    const mk=add('abs','','left:0;top:0;width:1920px;height:1080px',s);mk.style.webkitMaskImage=mk.style.maskImage='radial-gradient(circle 55px at 742px 673px,transparent 98%,#000 100%)';const A=win(mk);quad(A.e,W_,H_,[[390,442],[752,426],[790,655],[424,695]]);
     // the same one, in the cloud: it flies over and stays
-    const B=win(s),Z=.41,G=add('abs big','GitHub','left:0;top:520px;font-size:96px',s);G.style.left=1342-wide(G)/2+'px';const cl_=add('abs','the same folder, in the cloud','left:0;top:626px;font-size:44px;font-weight:460;white-space:nowrap;opacity:0',s);cl_.style.left=1342-wide(cl_)/2+'px';
+    const B=win(s),Z=.385,GX=1287,G=add('abs big','GitHub','left:0;top:782px;font-size:96px',s);G.style.left=GX-wide(G)/2+'px';const cl_=add('abs','the same folder, in a data centre','left:0;top:890px;font-size:44px;font-weight:460;white-space:nowrap;opacity:0',s);cl_.style.left=GX-wide(cl_)/2+'px';
     const f0=O('a',3)-.15;ev(fo-.1,'pop');[0,1,2].forEach(i=>{ev(fi-.1+i*.12,'tick');ev(f2-.05+i*.12,'tick')});ev(gh,'pop');ev(f0,'whoosh2');ev(f0+.75,'done');
-    return t=>{s.style.transform=`scale(${1+.03*cl((t-zs)/(ox-zs))})`;const a=P(t,fo-.25,.4),o=1-P(t,lo,.3,io),z=P(t,f0,.8,io),out_=1-P(t,ox-.05,.25,io),bb=BOB[Math.round(cl(FR(t),0,119))]||0;A.e.style.opacity=a*o;
+    return t=>{s.style.transform=`scale(${zk(t)})`;const a=P(t,fo-.25,.4),o=1-P(t,lo,.3,io),z=P(t,f0,.8,io),out_=1-P(t,ox-.05,.25,io);A.e.style.opacity=a*o;
       const wv=i=>Math.exp(-(((t-f2+.02-i*.12)/.13)**2));A.k.forEach((e,i)=>{pop(e,t,fi-.15+i*.12);e.style.transform+=` scale(${1+.1*wv(i)})`});B.k.forEach((e,i)=>e.style.transform=`scale(${1+.14*wv(i)})`);
-      const s0=.6,x=mix(440,1342-W_*Z/2,z),y=mix(480,288,z)-230*Math.sin(Math.PI*z)+bb*(z>=1),k=mix(s0,Z,z);B.e.style.opacity=cl((t-f0)/.12)*out_;B.e.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${4*Math.sin(Math.PI*z)}deg)`;
+      const s0=.57,x=mix(426,GX-W_*Z/2,z),y=mix(440,266,z)-230*Math.sin(Math.PI*z),k=mix(s0,Z,z);B.e.style.opacity=cl((t-f0)/.12)*out_;B.e.style.transform=`translate(${x}px,${y}px) scale(${k}) rotate(${4*Math.sin(Math.PI*z)}deg)`;
       show(G,t,gh-.1,ox-.05);show(cl_,t,on-.05,ox-.05,{dy:14});cl_.style.opacity*=.75}});
   /* ── an AI in every program, and none of them talk ── */
   const N=(w,n)=>W('inbuilt',w,n), ar0=S('around');
-  open('ink',n0-.35,1338,173,56,{arc:0});
+  open('ink',n0-.35,CX,CY,51,{arc:0});
   const typed=(e,x,a,t,v=26)=>{e.textContent=x.slice(0,Math.max(0,Math.floor((t-a)*v)))}, keys=(x,a,v=26)=>{for(let i=0;i<x.length;i+=2)ev(a+i/v,'key')};
   scene('inbuilt',n0-.3,ar0+.1,s=>{
     const pl=N('places'),ml=N('mail')-.1,ps=N('photoshop')-.1,ha=N('handy')-.1,cs=N('closest'),cv=N('cleverest')-.15,te=N('teach')-.15,ot=N('others')-.05,hr=N('hear'),o=ar0-.55,Y=192,WH=640;

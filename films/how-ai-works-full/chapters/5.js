@@ -77,7 +77,7 @@ chapters.push(()=>{
     // four kinds, eight models each
     const KD=[['Pictures',pi],['Film',fl],['Music',mu],['Voices',vo]],CW=254,TW_=121,TH=128,Y0=262,tl=[];
     const hd=KD.map(([n,a],c)=>add('abs',n,`left:${48+c*272}px;top:182px;font-size:50px;font-weight:560`,p));
-    const IM=['food/0001','bakery/0002','food/0006','bakery/0004','food/0003','bakery/0001','food/0005','bakery/0006'],RL=[['helix',0],['laptop',0],['dance',0],['phage',20],['finale',0],['gull',0],['coast',0],['towers',0]];
+    const IM=['food/0001','bakery/0002','food/0006','bakery/0004','food/0003','bakery/0001','food/0005','bakery/0006'],RL=[['helix',0],['datacentreball',0],['dance',0],['phage',20],['finale',0],['gull',0],['coast',0],['towers',0]];
     for(let c=0;c<4;c++)for(let i=0;i<8;i++){const x=48+c*272+(i%2)*(TW_+10),y=Y0+(i>>1)*(TH+12),e=add('abs','',`left:${x}px;top:${y}px;width:${TW_}px;height:${TH}px;border-radius:18px;overflow:hidden;background:${['#e7e2d8','#e7e2d8',INK,SUN][c]}`,p),a=KD[c][1];let ca;
       if(c==0)e.innerHTML=`<img src="frames/${IM[i]}.jpg" style="width:100%;height:100%;object-fit:cover;display:block">`;
       if(c==1){e.innerHTML='<img style="height:100%;width:228px;margin-left:-54px;display:block">';const[n,f]=RL[i];reel(e.firstChild,n,t=>t>dz-.2&&t<y0?cl(Math.floor(f+Math.max(0,t-fl)*24+.01),0,117):-1)}
