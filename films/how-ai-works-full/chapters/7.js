@@ -1,7 +1,7 @@
 chapters.push(()=>{
   /* ── the whole map ────────────────────── */
   const M=(w,n)=>W('map',w,n), m0=S('map'), d0=S('try1');
-  open('white',m0-.35,1780,148,30,{arc:0});
+  open('white',m0-.35,1530,540,48,{arc:0});
   scene('map',m0-.3,d0+.1,s=>{
     const Y0=132,c=cabinet(s,Y0),br=add('abs ik card',`<div class="abs big" style="left:44px;top:22px;font-size:68px">One AI</div>`,'left:110px;top:858px;width:1700px;height:114px',s),gt=add('abs','that gets to know you','right:56px;top:25px;font-size:52px;font-weight:440;white-space:nowrap',br),sh=add('abs c lab','Worth a screenshot','top:1000px;font-size:40px',s);gt.style.opacity=0;
     const at=[M('give'),M('give',2),M('give',3)],rw=['folder','tools','settings'].map((w,i)=>c[i].r.map((_,j)=>M(w)-.05+j*.22));

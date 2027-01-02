@@ -9,7 +9,7 @@ chapters.push(()=>{
     q.forEach((r,i)=>{r.e.style.left=x+'px';x+=r.w+26;r.a=T_('programs')-.12+i*.07;ev(r.a,'tick')});return t=>{w(t);q.forEach(r=>pop(r.e,t,r.a,on0-.5))}});
   enter('white','barrier',on0,[943,868,67],[1024,704,54],rx,{zoom:0,map:track([[on0,0],[sg-.05,38],[sg+.75,76],[rx-.46,120]]),filter:'brightness(1.03)'});
   scene('tools',on0+.1,r0+.1,s=>{
-    const wr=T_('write')-.1,ml=T_('mail')-.08,ca=T_('calendar')-.08,pg=PL('page')-.15,nm=PL('plugins')-.1,co=PL('connectors')-.1,ea=PL('each')-.1,pk=PL('pick')-.05,o=rx-.02;
+    const wr=T_('write')-.1,ml=T_('mail')-.08,ca=T_('calendar')-.08,pg=PL('in')-.1,nm=PL('plugins')-.1,co=PL('connectors')-.1,ea=PL('each')-.1,pk=PL('pick')-.05,o=rx-.02;
     // it can write almost anything
     const b=add('abs bub ik','','left:1052px;top:818px;height:100px;line-height:94px;border-radius:50px;padding:0 42px;font-size:47px;transform-origin:0 50%',s),X='A poem. A contract. A love letter …';keys(X,wr+.15);ev(wr,'pop');
     // but not open these two
