@@ -58,9 +58,9 @@ chapters.push(()=>{
     ev(no,'pop');TX.forEach((q,k)=>q.forEach((x,i)=>keys(x,T0[k]+i*.3,44)));
     const LX=1320,pt_=add('abs big','Plain text',`left:${LX}px;top:262px;font-size:88px`,s),PL=['English','Español'].map((x,i)=>{const e=add('abs paper',x,`left:${LX}px;top:${410+i*136}px;height:108px;line-height:104px;border-radius:54px;padding:0 50px;font-size:60px;font-weight:540;white-space:nowrap;transform-origin:0 50%`,s);ev([en,sp][i]+.05,'tick');return{e,w:wide(e),a:[en,sp][i],y:410+i*136}});ev(pl,'pop');
     go(no-.2,.5,PX+PW-32,PY+18,32,170);PL.forEach(({w,a,y},i)=>go(a-.34,.38,LX+w-8,y+12,25,i?40:-60));
-    // they are files
-    const FX=[480,960,1440],FY=500,FN=['about me','memory','bakery'],F=FN.map((n,i)=>{const e=add('abs',NT(236),`left:${FX[i]-118}px;top:${FY}px;width:236px;height:274px;transform-origin:50% 60%`,s),l=add('abs',`${n}<span style="background:${SUN};border-radius:12px;padding:0 8px;display:inline-block">.md</span>`,`left:0;top:${FY+306}px;font-size:58px;font-weight:540;letter-spacing:-.01em;white-space:nowrap`,s),x=l.querySelector('span'),w=wide(l),w0=w-wide(x);const a=i?fi+(i-1)*.16:sv+.3;ev(a,'pop');return{e,l,x,w,w0,a}});ev(sv,'whoosh2');
-    const r3=i=>rd+i*.3;[0,1,2].forEach(i=>{go(r3(i)-.28,.28,FX[i]+104,FY+6,25,i?54:130);ev(r3(i),'tick')});
+    // they are files; they stand in the middle, and make room for the word above them
+    const UP=120,dn=t=>-UP*(1-P(t,md-.3,.6,io)),FX=[480,960,1440],FY=500,FN=['about me','memory','bakery'],F=FN.map((n,i)=>{const e=add('abs',NT(236),`left:${FX[i]-118}px;top:${FY}px;width:236px;height:274px;transform-origin:50% 60%`,s),l=add('abs',`${n}<span style="background:${SUN};border-radius:12px;padding:0 8px;display:inline-block">.md</span>`,`left:0;top:${FY+306}px;font-size:58px;font-weight:540;letter-spacing:-.01em;white-space:nowrap`,s),x=l.querySelector('span'),w=wide(l),w0=w-wide(x);const a=i==2?sv+.3:fi+i*.16;ev(a,'pop');return{e,l,x,w,w0,a}});ev(sv,'whoosh2');
+    const r3=i=>rd+i*.3;[0,1,2].forEach(i=>{go(r3(i)-.28,.28,FX[i]+104,FY-UP+6,25,i?54:130);ev(r3(i),'tick')});
     // .md is short for markdown: the dot is the point, and then the full stop
     const Z=230,WY=96,wd=add('abs','',`left:0;top:${WY}px;height:${Z}px;transform-origin:0 50%`,s),G=[['m',1],['ark',0],['d',1],['own',0]].map(([x,k])=>{const e=add('abs big',x,`left:0;top:0;font-size:${Z}px;transform-origin:0 50%;color:${k?INK:RED}`,wd);e.style.color=INK;return{e,k,w:wide(e)-0}}),W1=G.reduce((a,g)=>a+g.w,0),W0=G[0].w+G[2].w,BL=WY+Z*.885,R_=21;
     ev(md,'pop');FN.forEach((_,i)=>ev(md+.1+i*.08,'tick'));ev(mk,'whoosh2');ev(mk+.55,'done');go(md-.34,.42,960-W0/2-R_*1.1,BL-R_,R_,-60);go(mk-.02,.6,960+W1/2+R_*1.5,BL-R_,R_,-120);
@@ -69,10 +69,10 @@ chapters.push(()=>{
     go(bu,.45,FX[2]+104,FY+6,25,60);ev(nt-.16,'tick');ev(nt-.02,'tick');ev(nt+.02,'whoosh2');ev(nt+.4,'pop');go(nt+.1,.5,DX,DY,22,40);
     return t=>{const z=P(t,o,.32,io);
       {const a=P(t,n0+.05,.5),f=P(t,no-.32,.42,x=>x*x);put(ck,cl((t-n0-.05)/.15)*(1-cl((f-.5)/.5)),0,50*(1-a)+560*f,1,9*f);sk.style.transform=`scaleX(${P(t,cd,.42,io)})`}
-      {const k=P(t,no-.1,.5,back),f=P(t,sv,.5,io);put(pd,cl((t-no+.1)/.15)*(1-cl((f-.55)/.45)),mix(0,FX[0]-PX-PW/2,f),mix(0,FY+137-PY-295,f)+50*(1-P(t,no-.1,.5)),mix(.8,1,k)*mix(1,.24,f),-1.2*(1-f))}
+      {const k=P(t,no-.1,.5,back),f=P(t,sv,.5,io);put(pd,cl((t-no+.1)/.15)*(1-cl((f-.55)/.45)),mix(0,FX[2]-PX-PW/2,f),mix(0,FY-UP+137-PY-295,f)+50*(1-P(t,no-.1,.5)),mix(.8,1,k)*mix(1,.24,f),-1.2*(1-f))}
       pt.forEach((e,i)=>{const k=t<sp?0:1;typed(e,TX[k][i],T0[k]+i*.3,t,44)});show(pt_,t,pl,sv-.05);
       PL.forEach(({e,a},i)=>{pop(e,t,pl+.25+i*.12,sv-.05);const on=i?P(t,sp,.2):P(t,en,.2)*(1-P(t,sp,.2));e.style.background=on>.02?`rgb(${[mix(255,233,on),mix(255,189,on),mix(255,89,on)]})`:'#fff'});
-      const g=P(t,nt,.35,io);F.forEach(({e,l,x,w,w0,a},i)=>{const b=Math.exp(-(((t-r3(i)-.05)/.13)**2)),c=i==2?Math.exp(-(((t-nt+.1)/.09)**2)):0;pop(e,t,a,nt,{s:.4});e.style.transform+=` scale(${1+.09*b-.06*c})`;const q=P(t,md+i*.08,.35);put(l,P(t,a+.12,.3)*(1-g),FX[i]-mix(w0,w,q)/2,14*(1-P(t,a+.12,.4)));x.style.opacity=q;x.style.transform=`scale(${mix(.5,1,P(t,md+i*.08,.4,back))})`});
+      const g=P(t,nt,.35,io);F.forEach(({e,l,x,w,w0,a},i)=>{const b=Math.exp(-(((t-r3(i)-.05)/.13)**2)),c=i==2?Math.exp(-(((t-nt+.1)/.09)**2)):0;pop(e,t,a,nt,{s:.4});e.style.transform=`translate(0,${dn(t)}px) `+e.style.transform+` scale(${1+.09*b-.06*c})`;const q=P(t,md+i*.08,.35);put(l,P(t,a+.12,.3)*(1-g),FX[i]-mix(w0,w,q)/2,dn(t)+14*(1-P(t,a+.12,.4)));x.style.opacity=q;x.style.transform=`scale(${mix(.5,1,P(t,md+i*.08,.4,back))})`});
       {const q=P(t,mk-.02,.6,io),a=P(t,md-.05,.4);let x=0;G.forEach(h=>{const k=h.k?1:q;h.e.style.transform=`translate(${x}px,0) scaleX(${Math.max(.01,k)})`;h.e.style.opacity=h.k?1:cl(q*1.6-.3);x+=h.w*k});put(wd,a*(1-z),960-x/2,24*(1-a)-16*z)}
       {const k=P(t,nt,.45);put(nw,cl((t-nt)/.14)*(1-z),mix(FX[2]-wx-ww/2,0,k),mix(FY+137-wy-wh/2,0,k)-16*z,mix(.2,1,k))}}});
   /* ── one way to write them: in the settings ── */

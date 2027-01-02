@@ -53,7 +53,7 @@ chapters.push(()=>{
     draws.push(t=>{if(t<w0-.4||t>l0+1)return;const s=cs(t);fr.style.transform=`translate(${960-cx(t)*s}px,${540-cy(t)*s}px) scale(${s})`;
       const q=q_(t),h=MH;
       fl.forEach(f=>{const k=P(t,f.a-.1,.5,back),z=P(t,ch-.42,.32,io);put(f.e,cl((t-f.a+.1)/.15)*(1-z),0,f.y+60*(1-P(t,f.a-.1,.5))-26*z,mix(.7,1,k));f.h.forEach((h,j)=>{const z=P(t,f.b[j]-.1,.35);h.style.opacity=z*(j?.62:1);h.style.transform=`translateY(${26*(1-z)}px)`})});
-      const k=P(t,ch-.05,.5);put(md,cl((t-ch+.05)/.2),RX-MW,BY-MH+46*(1-k),mix(.9,1,k));
+      const k=P(t,ch-.05,.42);put(md,cl((t-ch+.05)/.2),RX-MW,BY-MH+34*(1-k),mix(.95,1,k));
       let x=46;const H=P(t,h2-.12,.35);tk.forEach(({e,u,f,i,w})=>{const a=f==1?1:f==2?1-cl(q*3):cl(q*1.9-.9*i/9);e.style.opacity=f==1||f==2?H*a:a;e.style.transform=`translate(${x}px,${h-(u?190:262)+26*(1-H)}px) scaleX(${f==2?1:Math.max(.01,a)})`;x+=w*a});
       s1.style.top=s2.style.top=h-104+'px';s1.style.opacity=.62*P(t,wa-.1,.35)*(1-cl(q*3));s2.style.opacity=.62*cl(q*3-1.6);
       g.clearRect(0,0,1100,560);const[mx,my,z]=mc(t),ux=1100-(RX-mx),uy=560-(BY-my),A=AT.map((a,i)=>{const p=pos(i,t),d=WT[i]?(i==22?1:P(t,wa+(i==40?.02:.2),.35,back)):back(cl(cl((q-.45)/.55)*1.75-.75*(a[1]+5.64)/12.04));return{x:ux+p[0]*z,y:uy+p[1]*z,z:p[2],k:Math.max(0,d),r:AR[a[0]]*z,c:AC[a[0]],i}});
